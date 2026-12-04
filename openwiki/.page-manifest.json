@@ -46,14 +46,14 @@
     "/openwiki/modules/auth-and-provisioning.md": {
       "gitHead": "5896368ce9ff80f549543f96449e2dfd8ed9163a",
       "sourceFingerprint": "sha256:d69b7f71ae927907a73ea471c2ef810e4005b92025237b61458d464a26a55152",
-      "pageVersion": "sha256:4fb8fca1e03c37bc2eac72c229d22e4d2ecdb0e058181565b138ba9912e627fd",
+      "pageVersion": "sha256:710a4a83846d763d3ba7f6db1a7fe72407d003ffb31ac91a1ef4ecebe353f6e1",
       "completedBy": "openwiki/0.5.0",
       "completedRunId": "54a3b81a-a047-4e75-a1c9-8da3cf415d8c"
     },
     "/openwiki/modules/batches-and-lifecycle.md": {
       "gitHead": "5896368ce9ff80f549543f96449e2dfd8ed9163a",
       "sourceFingerprint": "sha256:d69b7f71ae927907a73ea471c2ef810e4005b92025237b61458d464a26a55152",
-      "pageVersion": "sha256:94f7aac202d65213eab0a4032c5160b6648fa75178a4805b25dfba4143364344",
+      "pageVersion": "sha256:c2aad5c8a359062b568fe67cd038cf5163066489758c7b32836bca580005c9cc",
       "completedBy": "openwiki/0.5.0",
       "completedRunId": "54a3b81a-a047-4e75-a1c9-8da3cf415d8c"
     },
