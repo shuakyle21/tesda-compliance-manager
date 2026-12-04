@@ -3,6 +3,9 @@ type: workflow
 title: "Workflow: Report Assembly and XLSX/T2MIS Export"
 description: "How a report becomes a file: the trainer redirect, the paged roster join, the EGACE and employment rollups, the single direction from read to download, the header/filename copy boundary, and the rule that a failure must reach the reader rather than a blank cell."
 tags: ["reports", "export", "t2mis", "xlsx", "roster", "sync-failed", "trainer-role", "copy-boundary", "fr-15", "fr-10"]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-04T11:21:48.235Z
 sources:
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
@@ -12,6 +15,8 @@ sources:
     resource: repo://docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
+  - id: openwiki-source-bac9ca9767a57004b7fbd175
+    resource: repo://lib/supabase/database.types.ts
   - id: openwiki-source-fa1460427741e716baf8631a
     resource: repo://modules/batches/data/batches.ts
   - id: openwiki-source-ad910b8b276ad30bfcde3f16
@@ -50,10 +55,7 @@ sources:
     resource: repo://tests/unit/reports-domain.test.ts
   - id: openwiki-source-9643403557bfc8e75aa7f9e4
     resource: repo://tests/unit/t2mis.test.ts
-verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-21T03:38:28.236Z
-generated: { by: "openwiki/0.5.0", at: "2026-11-21T03:38:28.236Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 ---
 
 # Workflow: Report Assembly and XLSX/T2MIS Export
@@ -63,19 +65,20 @@ the route's first fetch to `<a download>.click()`, and names at each hop where t
 and what the person at the screen sees instead.
 
 The mechanics of the pieces live next door: the module and its writer on
-[Reports, EGACE and the T2MIS export](/openwiki/modules/reports-and-t2mis-export.md), the layout and
-the reverse (import) direction on [Import, export and the T2MIS layout](/openwiki/modules/import-export.md),
-who may read which columns on [Data Model and RLS](/openwiki/architecture/data-model-and-rls.md), and
-the schema these columns come from on
-[Live Supabase and migrations](/openwiki/operations/live-supabase-and-migrations.md). This page is the
+[Reports, EGACE and the T2MIS export](../modules/reports-and-t2mis-export.md), the layout and the
+reverse (import) direction on [Import, export and the T2MIS layout](../modules/import-export.md),
+who may read which columns on [Data Model and RLS](../architecture/data-model-and-rls.md), and the
+schema these columns come from on
+[Live Supabase and migrations](../operations/live-supabase-and-migrations.md). This page is the
 composition.
 
 Two framings up front:
 
-- **A downloaded file is a working copy, not an upload to TESDA.** The workbook is assembled locally
-  and never sent anywhere; TESDA SIS/T2MIS/BSRS stay authoritative, so nothing in the header or the
-  filename may claim receipt or approval (rule 27, locked by
-  `docs/adr/ADR-001-billing-and-domain-model.md`).
+- **A downloaded file is a school-side working copy, not an upload to TESDA.** The workbook is
+  assembled locally and never sent anywhere; TESDA SIS/T2MIS/BSRS stay authoritative, so nothing in
+  the header, the filename or the toast may claim receipt or approval (rule 27, locked by
+  `docs/adr/ADR-001-billing-and-domain-model.md` and restated as the running decision in
+  `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md`).
 - **A short spreadsheet looks exactly like a correct one.** Almost every decision below — paging,
   failing the snapshot, keeping `''` and "not recorded" separable, grading the zero-row toast — exists
   because a truncated or half-blanked export fails silently, while an *error* fails loudly and is
@@ -83,11 +86,12 @@ Two framings up front:
 
 ## One direction only: read → compose → serialize → download
 
-Nothing in this flow writes, refetches or reconciles. The state is read once by the server route,
-composed into a `Batch[]` tree, handed to a client island, flattened to strings, serialized into
-OOXML bytes, and dropped into an object URL. There is no second read on click of the export button,
-so the refetches that keep screen and file in agreement have to be deliberate clicks (the callout's
-Retry, or a reload).
+Nothing in this flow writes, refetches or reconciles. The state is read once by the server route —
+from `modules/batches/data/*`, because `modules/reports` has no `data/` layer of its own — composed
+into a `Batch[]` tree, handed to a client island, flattened to strings, serialized into OOXML bytes,
+and dropped into an object URL. There is no second read on click of the export button, so the
+refetches that keep screen and file in agreement have to be deliberate clicks (the callout's Retry,
+or a reload).
 
 The byte-level half of the path reads in order:
 
@@ -200,14 +204,15 @@ positive `trainer` verdict.
 segment layout performs, so layout and page agree for one request; it returns `null` whenever the
 layout is already rendering a state. It also redirects on `profiles.role === 'trainer'` itself; the
 page then re-checks through `getProfileSnapshot` + `resolveTrustedRole` and redirects again. The
-second check is not just belt-and-braces: `requireScope` only sees an `ok` scope, so on the page the
+second check is not just belt-and-braces: `requireScope` only returns an `ok` scope, so on the page the
 gate can be reached before the profile is trusted, and the page's version is what keeps a trainer off
 a screen whose every `learner_details` cell would be empty.
 
 `resolveTrustedRole` is called on `profiles.role` alone, never `resolveRouteRole`: the route resolver
 honours a `?role=` preview override, so a real trainer asking for `?role=admin` would walk past the
-gate. The redirect is why this workflow is office-only — `learner_details` has no trainer read policy.
-The route's own comment records that no redirect existed while the screen still rendered mock data.
+gate. The redirect is why this workflow is office-facing — `learner_details` has no trainer read
+policy. The route's own comment records that no redirect existed while the screen still rendered mock
+data.
 
 The gate is also a cost: the profile snapshot it already holds is reused for `deriveTenantAccess`
 rather than fetched twice, and the verdict is folded in with `withTenantAccess`, which rewrites only
@@ -217,8 +222,8 @@ an `ok` snapshot — so "you belong to no school" can never disguise a real read
 This is a *route* concern by construction: rule 11 keeps `app/` to fetch-and-compose, and rule 8 is
 enforced by the `import/no-restricted-paths` zones in `eslint.config.mjs` (its `domains` list includes
 both `"reports"` and `"import-export"`). Every `modules/*/data/**` is private to its module and only
-`app/` may reach it, so the tenant, the schools and the membership verdict are resolved in the page;
-the `ReportView` client island never calls Supabase.
+`app/` may reach it, so the tenant, the schools and the membership verdict are resolved in the page
+against `modules/tenancy` and `modules/batches`; the `ReportView` client island never calls Supabase.
 
 ## Hop 2 — the roster join, and why it pages
 
@@ -270,8 +275,10 @@ The toolbar's export button calls `exportXlsx(rows, tenantOf, setToast, rosterFa
 split across two modules by design, and the split direction is forced:
 
 - **The layout** — 48 ordered `{ header, value }` columns and `buildT2misRows` — is
+<!-- openwiki: broken internal link [/modules/import-export/domain/t2mis.ts] link "/modules/import-export/domain/t2mis.ts" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
   [`modules/import-export/domain/t2mis.ts`](/modules/import-export/domain/t2mis.ts), the same contract
   the CSV import parses back.
+<!-- openwiki: broken internal link [/modules/reports/domain/xlsx.ts] link "/modules/reports/domain/xlsx.ts" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
 - **The writer** is [`modules/reports/domain/xlsx.ts`](/modules/reports/domain/xlsx.ts).
 - **They meet in `modules/reports/ui/exportXlsx.ts`.**
 
@@ -289,8 +296,9 @@ which school label are in play. `ReportView` passes `?? { code: '—', name: '�
 tenant the catalog lacks. It flattens the portfolio: one line per scholar, cells read from that catalog
 row, `Batch.t2mis` and `ScholarRow`, each guarded by `?? ''` so a missing dependency blanks a cell
 instead of throwing. An unresolved tenant blanks its provider cells, and a qualification with no registry
-link blanks the six registration columns. Dates go out through `isoToT2misDate`, and `Age` prints `''`
-rather than `0` when `ageOn` could not compute.
+link blanks the six registration columns. Dates go out through `isoToT2misDate` (`YYYY-MM-DD` →
+`MM/DD/YYYY`, anything else passes through so a malformed value is visible rather than erased), and
+`Age` prints `''` rather than `0` when `ageOn` could not compute.
 
 `tests/unit/t2mis.test.ts` is the red test on both sides of the layout. It holds the 48 headers equal to
 a header row copied verbatim from the TESDA sheet (down to `'Province '` and two columns both called
@@ -315,7 +323,7 @@ EOCD, all five part paths, row 1 as header and data from row 2 with `A1`/`B3` re
 writer, or the join has a red test to answer to.
 
 **The copy boundary.** Nothing in the artifact says "working copy" — the check for rule 27 therefore
-lives in three separate places, and none of them is the workbook:
+lives in one screen string and one doc block, and neither reaches the workbook:
 
 | Surface | Text | Where it is enforced |
 | --- | --- | --- |
@@ -324,12 +332,13 @@ lives in three separate places, and none of them is the workbook:
 | Filename, sheet name, toast | `TESDA-T2MIS-EGACE-Employment-Report.xlsx`, sheet `EGACE-Employment`, "Excel export ready" | `exportXlsx.ts` |
 | Module header | "This is an internal working copy. Producing the file is not a submission." | `t2mis.ts` doc block |
 
-Every string is TESDA-prefixed and TESDA-shaped, so a reader who opens the sheet has no in-file cue that
-it was not filed. The sibling `BillingStatementModal` does carry the cue — "Internal working copy ·
-TESDA SIS and BSRS remain authoritative" — which makes the mismatch between surfaces visible rather than
-hypothetical. ADR-002 is the lock: honesty is carried by copy, and wording that implies official standing
-is a defect, not a cosmetic one. Adding that line to the toolbar meta (or the toast) is the cheapest fix
-and needs no change to the writer.
+Every string the reader actually meets is TESDA-prefixed and TESDA-shaped, so a person who opens the
+sheet has no cue that it was not filed. The sibling `BillingStatementModal` does carry the cue —
+"Internal working copy · TESDA SIS and BSRS remain authoritative" — which makes the mismatch between
+surfaces visible rather than hypothetical. ADR-002 is the lock: honesty is carried by copy, exports must
+read as internal working copies, and wording that implies official standing is a defect, not a cosmetic
+one. Adding that line to the toolbar meta (or the toast) is the cheapest fix and needs no change to the
+writer.
 
 ## Legibility rules a new export unit must honour
 
@@ -338,17 +347,21 @@ Rule 23 is written for screens, but every clause bites harder in a file a reader
 - **Dates always carry the year.** The sheet writes `MM/DD/YYYY`; an ISO passthrough would still be
   legible, but a bare `04/21` would not.
 - **A metric with no source prints `—` plus what is missing, never `0`.** This is where the export and
-  the screen split: `EgaceSummaryStrip` and `EgaceOutcomesTable` do print `—` for untracked stages
-  (`hasEgaceOutcomes` guards both), but the sheet has no such guard — a stage the batch never tracked
-  reaches the file as `0` from `egaceVal`. `tests/unit/reports-domain.test.ts` records the ambiguity
-  explicitly ("both return 0 … a caller cannot tell '0 employed' from 'employment not tracked'"). A new
-  export unit over EGACE figures must add the `—` distinction; the T2MIS sheet itself is unaffected
-  because every one of its cells is a string column.
+  the screen split: `EgaceSummaryStrip` and the `EgaceOutcomesTable` body/total cells do print `—` for
+  an untracked stage (guarded per row by a missing `b.egace`, and by `hasEgaceOutcomes` on the strip and
+  TOTAL row), but the sheet has no such guard — a stage the batch never tracked reaches the file as `0`
+  from `egaceVal`. `tests/unit/reports-domain.test.ts` records the ambiguity explicitly ("a caller cannot
+  tell '0 employed' from 'employment not tracked'"). A new export unit over EGACE figures must add the
+  `—` distinction; the T2MIS sheet itself is unaffected because every one of its cells is a string
+  column.
+- **Status is text, not colour alone.** The sheet carries no fills at all, which makes it compliant by
+  omission: `Assessment Results`, `Training Status` and the employment columns are their own words.
+  Never reintroduce a tone-only signal by moving a badge into a cell.
 - **ULI is the permanent learner key.** A column keyed on anything else is unstable across re-imports; a
-  row without one cannot be reconciled, which is why `parseLearnerCsv` requires the header and rejects
-  the row.
+  row without one cannot be reconciled, which is why `parseLearnerCsv` requires the `uli` header and
+  rejects the row.
 - **The sheet stays reachable by the trainer-safe fields** (rule 5): the T2MIS layout is exactly the
-  projection of `learners` + `learner_details` a trainer could read, no billing deadline or BSRS.
+  projection of `learners` + `learner_details` a trainer could read, with no billing deadline or BSRS.
 
 ## The failure this flow is most exposed to
 
@@ -386,14 +399,15 @@ keeps meaning "not recorded".
    therefore resolves through the `??` placeholder: its whole provider block, `Congressional District`
    included, exports blank and its School label renders `—`. `tests/unit/t2mis.test.ts` fills
    `Congressional District` from a hand-built fixture, so the fixture passes where the live route does not.
-2. **`congressional_district` arrives as an empty string.** `getProfileSnapshot` fetches with
-   `select('*, profile_tenant_memberships(is_default, tenants(*))')`, so nothing is omitted at the query
-   level — the blank comes from `mapTenantRow`'s `congressionalDistrict: row.congressional_district ?? ''`
-   only when the column is absent from the generated row type. This is a types/mapper fix, not a select
-   fix, and it should land with the tenant-catalog gap so the column does not go from one `''` to another.
+2. **`congressional_district` is read but never written.** `getProfileSnapshot`'s `select('*')` does fetch
+   it and `lib/supabase/database.types.ts` carries it, so `mapTenantRow`'s
+   `congressionalDistrict: row.congressional_district ?? ''` would hold a value — but no tenant surface
+   renders or sets the field. The `Congressional District` column's
+   `value: ({ tenant }) => tenant.congressionalDistrict` is therefore the layout's one cell with a mapper
+   and no author, and its blank comes from the data, not from the query.
 
-Both are the blank-versus-missing problem in its quietest form, and either is a one-line change that
-should land with a writer-side expectation, not alone.
+Both are the blank-versus-missing problem in its quietest form, and each is a single-populated-field fix
+that should land with a writer-side expectation, not alone.
 
 ## Changing this flow
 

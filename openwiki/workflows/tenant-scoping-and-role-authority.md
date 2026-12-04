@@ -6,8 +6,8 @@ tags: [workflow, tenancy, authorization, rls, routing, failure-modes]
 sources:
   - id: openwiki-source-d5b285e555b6625fe0efdaa2
     resource: repo://app/(dashboard)/dashboard/page.tsx
-  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
-    resource: repo://app/(dashboard)/layout.tsx
+  - id: openwiki-source-a8f82cfd8b3b550b92770944
+    resource: repo://app/(dashboard)/legacy-redirect.tsx
   - id: openwiki-source-c6dae8084d42ad61957f6c24
     resource: repo://app/(dashboard)/overview/page.tsx
   - id: openwiki-source-b20398739f9d1bb1e83b20b2
@@ -18,6 +18,8 @@ sources:
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
+  - id: openwiki-source-377995b97e2edfb728fa1c9e
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/table-view/page.tsx
   - id: openwiki-source-ce194fb513f902915fafa99b
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
   - id: openwiki-source-fac1d0830b5bfbb903fdd40f
@@ -26,14 +28,14 @@ sources:
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
   - id: openwiki-source-20d1ca31256bf756f33f5462
     resource: repo://app/(dashboard)/tenant-scope.ts
-  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
-    resource: repo://app/(dashboard)/trainer/page.tsx
   - id: openwiki-source-6e6cc525e98e274ad6c10b29
     resource: repo://app/(dashboard)/users/new/actions.ts
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
   - id: openwiki-source-624c50c8276ea1f31b187ca3
     resource: repo://docs/adr/ADR-005-demo-account-tenant-scoping.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
   - id: openwiki-source-3da0446fc6c5da744a43e0a3
     resource: repo://modules/auth/data/role.ts
   - id: openwiki-source-6af3f09918cb46eabe775144
@@ -55,9 +57,9 @@ sources:
   - id: openwiki-source-15e8a5a27099d775d1c019e1
     resource: repo://tests/unit/tenant-scope.test.ts
 verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-21T03:38:28.236Z
-generated: { by: "openwiki/0.5.0", at: "2026-11-21T03:38:28.236Z" }
+  - by: openwiki/0.9.0
+    at: 2026-12-04T11:21:48.235Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 ---
 
 # Workflow: School Scope and Acting Role, End to End
@@ -69,14 +71,14 @@ trainer outright; the role resolves second and can only change what renders.
 
 Neither answer is the security boundary. Postgres RLS sits under every step, switching on the same
 `profiles.role` column and the same membership rows
-([runtime isolation model](/openwiki/architecture/tenant-isolation-and-rls.md)). A mistake in this
+([runtime isolation model](../architecture/tenant-isolation-and-rls.md)). A mistake in this
 workflow therefore **misleads rather than leaks** — a caller can be shown a write button RLS will
 deny, or another role's copy, but not another school's rows. That is exactly why the widening
 points at the end are worth knowing: they are accurate-looking wrong answers.
 
 The route tree that hosts these calls — the `(dashboard)` authentication gate, the segment layout,
 the legacy `?batch=` redirect stubs — belongs to
-[Routing, Layout Gates and the Request Path](/openwiki/architecture/nextjs-routing-and-request-path.md).
+[Routing, Layout Gates and the Request Path](../architecture/nextjs-routing-and-request-path.md).
 This page follows the data and the decisions through those hooks.
 
 ## Two authorities, one of them spoofable
@@ -90,8 +92,8 @@ Clerk is identity only and no longer appears on either side: the dashboard once 
 `publicMetadata.role` while the sidebar read the database, showing one admin as ADMIN and VIEWER on
 the same screen (audit I5). RLS reads `app_private.current_role()`, which selects `profiles.role`
 from the row `app_private.current_profile_id()` resolves out of the JWT `sub`
-([migration](/supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L339-L378)) — so a
-decision made on anything but that column can disagree with the database that enforces it.
+([migration](repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L339-L378)) —
+so a decision made on anything but that column can disagree with the database that enforces it.
 
 ## The ordered path
 
@@ -109,7 +111,7 @@ flowchart TD
     F -- "yes" --> F1["redirect /trainer before any fetch"]
     F -- "no" --> G["page returns scope and profile"]
     G --> H{"writes offered"}
-    H -- "admin or coordinator" --> H1["write control rendered"]
+    H -- "trusted admin or coordinator" --> H1["write control rendered"]
     H -- "viewer or unresolved" --> H2["toOfficeRole narrows to read-only viewer"]
     G --> I["data layer query with tenant_id = scope.tenantId"]
     H1 --> J["Postgres RLS"]
@@ -130,8 +132,10 @@ boundary; everything above it is a decision the database must still confirm.
 [`app/(dashboard)/tenant-scope.ts`](repo://app/(dashboard)/tenant-scope.ts#L1-L13) exists in `app/`
 for a boundary reason, not a layering accident: it joins `modules/auth`'s private `data/` (the
 Clerk identity) to `modules/tenancy`'s private `data/` (the profile read), and only `app/` may
-import across that line ([rule 8](/RULES.md)). The *rule* it applies lives one module away, in
-[`modules/tenancy/domain/scope.ts`](/modules/tenancy/domain/scope.ts).
+import across that line — the `import/no-restricted-paths` zone forbids `modules/*` from reaching
+another module's `data/` while `app/**` stays unrestricted
+([rule 8](repo://RULES.md#L41-L43), [zones](repo://eslint.config.mjs#L31-L34)). The *rule* it
+applies lives one module away, in `modules/tenancy/domain/scope.ts`.
 
 `cache()` on `getSignedInProfile` and `resolveRouteScope` is what makes the two-call shape
 affordable. The segment layout and the page both ask "which school is this, and may they see it?"
@@ -149,8 +153,8 @@ what keeps this time window from becoming a wrong answer:
   collapses to `'none'`.
 - `resolveRouteScope` checks `'unknown'` **before** `'none'`, so "we could not check" never renders
   as "you were never assigned a school". `deriveTenantAccess` encodes the same rule one module down,
-  and [`tests/unit/tenant-access.test.ts`](/tests/unit/tenant-access.test.ts) pins both halves by
-  name.
+  and [`tests/unit/tenant-access.test.ts`](repo://tests/unit/tenant-access.test.ts) pins both halves
+  by name.
 
 ## Step 3: the scope outcome is selection, not authorization
 
@@ -171,7 +175,7 @@ shareable (rule 30's locked domain fact: *tenant context lives in the URL path s
 A `TenantScope` is only ever built from `profile.tenants`, and `profile.tenants` is an RLS-scoped
 read. The downstream `tenant_id = scope.tenantId` filter therefore *selects* among schools RLS
 already allows; it never grants. That is rule 2's permitted half, pinned by
-[`tests/unit/tenant-scope.test.ts`](/tests/unit/tenant-scope.test.ts) — a scope is built for a
+[`tests/unit/tenant-scope.test.ts`](repo://tests/unit/tenant-scope.test.ts) — a scope is built for a
 member school (`scopeForCode(profile([AKB, NEN]), 'nen')` resolves) and is `null` for a school the
 profile is not a member of. RLS would deny a foreign `tenantId` anyway; the `null` is the friendlier
 of the two denials.
@@ -182,6 +186,11 @@ pages carry it. `requireScope` calls the same cached resolver and narrows to `ok
 rather than calling `notFound()` because **layouts and pages render in parallel**: a thrown 404 from
 the page could beat the layout's explanation of *which* state applies. The page contributes nothing,
 and nothing is broken by that — with no scope there is no tenant id to query with.
+
+`redirectToDefaultScope`, the sibling in the same file, is what legacy unscoped paths use instead of
+a section layout: it forwards to the default school carrying the search params through, and returns
+(with no redirect) only when there is no school to send the caller to — which is what lets
+`legacy-redirect.tsx` render its two states.
 
 ## Step 3b: the trainer refusal lives in `requireScope`, before any fetch
 
@@ -205,11 +214,12 @@ The placement is deliberate on two axes:
   than a bounce to `/trainer` that hides the mistyped code.
 
 Because the refusal sits in `requireScope`, no office page starts its fetch for a trainer and rule
-5's server-side omission holds structurally rather than route by route. Three routes keep a second
-guard (`billing`, `report`, and the school dashboard's `profile.role === 'trainer'` line); all three
-are now unreachable, and only `billing`/`report` justify theirs at all — they fetch their own
-snapshot and derive the access verdict from it rather than from the profile `requireScope` already
-returned. The same column drives two redirects outside this segment: the `/dashboard` landing
+5's server-side omission holds structurally rather than route by route. The three routes that keep a
+second guard stay for their own reasons rather than for the redirect: `billing` and `report` each
+fetch their own profile snapshot and derive the **membership** verdict from it
+(`deriveTenantAccess`), so the trainer check rides on a snapshot they hold anyway; the school
+dashboard's `profile.role === 'trainer'` line beside `toOfficeRole(profile.role)` is pure
+redundancy. The same column drives two redirects outside this segment: the `/dashboard` landing
 dispatch to `/trainer` (or `/overview` for an admin) and `/overview`'s admin-only bounce.
 
 ## Step 4: the trusted role, and the two narrowings
@@ -220,7 +230,7 @@ dispatch to `/trainer` (or `/overview` for an admin) and `/overview`'s admin-onl
   decisions may read only this. It is async for signature stability; its body is the synchronous
   `asResolvedRole`. A missing profile row yields `null` — no role — rather than a fallback to Clerk.
 - `resolveRouteRole(params, dbRole)` — `?role=` **first**, then `resolveTrustedRole`. A dev/demo
-  affordance from before live identity existed ([ADR-005](/docs/adr/ADR-005-demo-account-tenant-scoping.md)
+  affordance from before live identity existed ([ADR-005](repo://docs/adr/ADR-005-demo-account-tenant-scoping.md)
   records that the override outranks the database role, which is why the demo account is
   internal-only).
 
@@ -230,28 +240,35 @@ sit entirely outside the redirect mechanism and lean on the same reasoning — `
 prefers `resolveTrustedRole` because its Clerk-invitation branch has no RLS behind it, and
 `/schools/new` uses neither resolver because platform admin is a different axis again.
 
-`resolveRouteRole`'s result reaches a page through `toOfficeRole`, which narrows anything that is
-not `admin`/`coordinator`/`viewer` — a trainer the gate let through, an unparsed string, `null` — to
-read-only `viewer`. [`tests/unit/display-role.test.ts`](/tests/unit/display-role.test.ts) pins that
-as a *least-privilege* rule rather than a cosmetic default. `resolveDisplayRole` is the same
-narrowing with the override in front of it; it has no live caller in `app/` today and survives as
-the tested composition of the two halves.
+`resolveRouteRole`'s result, when a screen uses it at all, is narrowed by `toOfficeRole`, which turns
+anything that is not `admin`/`coordinator`/`viewer` — a trainer the gate let through, an unparsed
+string, `null` — into read-only `viewer`. [`tests/unit/display-role.test.ts`](repo://tests/unit/display-role.test.ts)
+pins that as a *least-privilege* rule rather than a cosmetic default. `resolveDisplayRole` is the
+same narrowing with the override in front of it; it has no live caller in `app/` today and survives
+as the tested composition of the two halves.
 
-Screens holding a profile from `requireScope` take the trusted role straight off it,
-`toOfficeRole(await resolveTrustedRole(profile.role))`, with no second profile read. `batch-cards`
-renders the RQM editor only for a trusted `admin`/`coordinator`; every other role gets a read-only
-card.
+Screens holding a profile from `requireScope` take the trusted role straight off it, with no second
+profile read — `documents` runs `toOfficeRole(await resolveTrustedRole(profile.role))`, and both
+`batch-cards` and `table-view` gate the RQM editor on a trusted `admin`/`coordinator`, giving every
+other role a read-only card.
 
 ## Step 5: the check the role gate does not replace
 
 The forms and actions still carry their own authority, because a rendered control is never the
-authority. `POST`-side [`t/[tenantCode]/actions.ts`](/app/(dashboard)/t/[tenantCode]/actions.ts)
+authority. `POST`-side [`t/[tenantCode]/actions.ts`](repo://app/(dashboard)/t/[tenantCode]/actions.ts)
 re-resolves the school from a `tenantCode` form field against the caller's own memberships — no
 tenant id is ever read from the form — then calls `resolveTrustedRole(profile.role)` and refuses
 anything but `admin`/`coordinator`. It distinguishes "could not check" from "refused": an `unknown`
-resolution returns a save failure, any other non-`ok` returns `denied`. The write then lands on the
-`batches` UPDATE policy (`can_manage_tenant`), which for a viewer matches zero rows and surfaces as
-`conflict-or-denied` — indistinguishable, on purpose, from a concurrent edit.
+resolution returns `SAVE_FAILED`, any other non-`ok` returns `DENIED`. Both the denial and the
+`unknown` distinction are pinned in [`tests/unit/rqm-action.test.ts`](repo://tests/unit/rqm-action.test.ts),
+in which both resolvers are mocked — so the test proves the action's own policy, not that the page
+supplied a real scope.
+
+The write then lands on the `batches` UPDATE policy, and here the database repeats the action's
+reasoning in its own terms: `can_manage_tenant(tenant_id)` on both `using` and `with check`, where
+that helper is `current_role() in ('admin', 'coordinator') and can_access_tenant(tenant_id)`. For a
+viewer the update matches zero rows, which the data layer reports as `conflict-or-denied` —
+indistinguishable, on purpose, from a concurrent edit.
 
 ## Step 6: the fetch and the membership fold
 
@@ -293,14 +310,14 @@ a read-only banner). Billing has no trainer variant, so a previewed trainer narr
 preview can only make a screen looser, and the fallback keeps it least-privilege when the role
 resolves to nothing.
 
-`?role=` reaches exactly one page, which is the honest state of the migration: billing is the one
-route where it is a presentation override. `/users/new`, `/schools/new` and every other scoped page
-read it nowhere.
+`?role=` is also *named* in several other files, which is not the same as being read there: only
+billing imports `resolveRouteRole` and the `?role=` narrowing. Every other scoped page reads
+`resolveTrustedRole` alone, so its own `?role=` changes nothing.
 
 ## Where authority can be silently widened
 
-- **A redirect gated on `resolveRouteRole`.** The URL then picks the role. Rule 2's predecessor is
-  explicit and the whole trainer refusal collapses if it drifts.
+- **A redirect gated on `resolveRouteRole`.** The URL then picks the role. `resolveTrustedRole`'s
+  own doc comment names this failure and the whole trainer refusal collapses if it drifts.
 - **A role-shaped check that reads anything but `profiles.role`.** Clerk metadata is the historic
   offender (audit I5); a second role vocabulary is the same bug in new clothes, which is why
   `Profile.role` is typed as the shared `UserRole` rather than a local enum.
@@ -332,4 +349,4 @@ a real trainer. The related schema detail is that the single `batches` UPDATE po
 `admin`/`coordinator` only: a viewer keeping the RQM editor after a role-source regression gets a
 denial, not a silent write, and that is the failure mode the whole ordering is arranged to make
 visible in the right place (per-table policy detail in
-[Supabase Data Model and RLS](/openwiki/architecture/data-model-and-rls.md)).
+[Supabase Data Model and RLS](../architecture/data-model-and-rls.md)).

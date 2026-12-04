@@ -20,6 +20,8 @@ sources:
     resource: repo://app/(dashboard)/tenant-scope.ts
   - id: openwiki-source-6e6cc525e98e274ad6c10b29
     resource: repo://app/(dashboard)/users/new/actions.ts
+  - id: openwiki-source-a2371d6362e5db4bc834ad03
+    resource: repo://CLAUDE.md
   - id: openwiki-source-852d3a9765c4d719dcd1ae2c
     resource: repo://docs/adr/ADR-006-platform-admin-and-school-registry.md
   - id: openwiki-source-2fda883e9b76745f69f487f7
@@ -60,17 +62,17 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
   - id: openwiki-source-fe5bad314b3fc436410eb4b1
     resource: repo://tests/unit/user-access.test.ts
-generated: { by: "openwiki/0.5.0", at: "2026-11-21T03:38:28.236Z" }
 verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-21T03:38:28.236Z
+  - by: openwiki/0.9.0
+    at: 2026-12-04T11:21:48.235Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 ---
 
 # Tenancy, the School Registry and Tenant Scope
 
-`modules/tenancy` owns FR-02 and answers three questions no entity contract can answer for itself: *which school is this screen about*, *does this person belong to one at all*, and *is this person the operator who provisions schools*. It also owns the two write paths that grant school access and create schools. Where "who may see it" is decided is not here: that is Postgres RLS. This module supplies the selection layer and the honest verdicts above it — see [Tenant Isolation and RLS](/openwiki/architecture/tenant-isolation-and-rls.md) for the boundary and [Data Model and RLS](/openwiki/architecture/data-model-and-rls.md) for the policy shapes.
+`modules/tenancy` owns FR-02 and answers three questions no entity contract can answer for itself: *which school is this screen about*, *does this person belong to one at all*, and *is this person the operator who provisions schools*. It also owns the two write paths that grant school access and create schools. Where "who may see it" is decided is not here: that is Postgres RLS. This module supplies the selection layer and the honest verdicts above it — see [Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md) for the boundary and [Data Model and RLS](../architecture/data-model-and-rls.md) for the policy shapes.
 
-Two rules frame every decision below. Rule 1 and rule 2 put authorization in Postgres and allow a `tenant_id = scope.tenantId` filter only as scope *selection*; rule 30 is the ADR-006 boundary that keeps the platform admin inside the school registry.
+Three rules frame every decision below. Rule 1 and rule 2 put authorization in Postgres and allow a `tenant_id = scope.tenantId` filter only as scope *selection*; rule 30 is the ADR-006 boundary that keeps the platform admin inside the school registry.
 
 ## How the rest of the app borrows the membership fact
 
@@ -88,11 +90,11 @@ Tenant context lives in the URL path segment (`/t/<code>/<section>`) — a locke
 
 `scopeForCode(profile, code)` builds a `TenantScope` only from `profile.tenants`, itself an RLS-scoped read of `profile_tenant_memberships`. An unknown *or foreign* code therefore yields `null`, never a scope. Code matching is case-insensitive on both sides — the wanted code is lowercased and each membership's `code` is lowercased per comparison, so `/t/akb` finds `AKB` — and `scopedPath` lowercases on the way out, so a link and its match always agree.
 
-`defaultScope` picks the `is_default` membership, falls back to the first, and returns `null` with none. ADR-005's one-membership-per-profile decision makes that fallback resolve to the single row, and the fallback is what lets an admin grant written with `is_default: false` still land a single-school person in their school.
+`defaultScope` picks the `is_default` membership, falls back to the first, and returns `null` with none. ADR-005's one-membership-per-profile decision makes that fallback resolve to the single row (the demo-account consequence; the request-time path is in [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md)), and the fallback is what lets an admin grant written with `is_default: false` still land a single-school person in their school.
 
 `SCOPED_SECTIONS` is the single list of code that lives under `/t/<code>`. It is a compile-time anchor, not a mirror of the directory tree: `ScopedSection` is derived from it, the Sidebar's workspace rows and `Topbar`'s activity-log link both go through `scopedPath` with a `ScopedSection`, and `legacyRoute(section)` types each old unscoped route's target. Two consequences bite. **A section added outside the list is reachable but unscoped** — `(sections)` holds nothing automatically, and a page added outside the group earns no legacy redirect and no nav row.
 
-`parseScopedPath` is the read side of the same rule and is the module's most-called export: the Shell's Sidebar and Topbar resolve the active school and the activity link from it. It accepts a bare `/t/<code>` and defaults the section to `dashboard`, which is what makes the segment root a valid landing. Route composition lives in `app/(dashboard)/tenant-scope.ts`, not in the module, because it joins `modules/auth` identity to `modules/tenancy`'s profile (rule 8). `resolveRouteScope` is `cache()`-wrapped and the `/t/[tenantCode]` layout renders each non-`ok` state; the four arms, `requireScope()` and the trainer redirect are documented in [Next.js Routing and the Request Path](/openwiki/architecture/nextjs-routing-and-request-path.md). One detail belongs here: a foreign code yields `not-a-member` with a `fallback` scope, **never an all-schools scope** — `redirectToDefaultScope` is the only thing that forwards to a default, and only for a legacy unscoped path. `resolveTenantAccess()` in the sibling `app/(dashboard)/tenant-access.ts` is the same composition for the verdict alone; both files ride on `cache()` at the reads they call — `tenant-scope.ts` caches its own `getSignedInProfile` — so a layout and its page pay one profile read.
+`parseScopedPath` is the read side of the same rule and is the module's most-called export: the Shell's Sidebar and Topbar resolve the active school and the activity link from it. It accepts a bare `/t/<code>` and defaults the section to `dashboard`, which is what makes the segment root a valid landing. Route composition lives in `app/(dashboard)/tenant-scope.ts`, not in the module, because it joins `modules/auth` identity to `modules/tenancy`'s profile (rule 8). `resolveRouteScope` is `cache()`-wrapped and the `/t/[tenantCode]` layout renders each non-`ok` state; the four arms, `requireScope()` and the trainer redirect are documented in [Next.js Routing and the Request Path](../architecture/nextjs-routing-and-request-path.md). One detail belongs here: a foreign code yields `not-a-member` with a `fallback` scope used only for the layout's "Go to <school>" link, **never an all-schools scope** — `redirectToDefaultScope` is the only thing that forwards to a default, and only for a legacy unscoped path. `resolveTenantAccess()` in the sibling `app/(dashboard)/tenant-access.ts` is the same composition for the verdict alone; both files ride on `cache()` at the reads they call — `tenant-scope.ts` caches its own `getSignedInProfile` — so a layout and its page pay one profile read.
 
 ## Why the verdict is `domain/` and not `data/`
 
@@ -100,7 +102,7 @@ Tenant context lives in the URL path segment (`/t/<code>/<section>`) — a locke
 
 It lives in `domain/` because another module's `data/` is private (rule 8): every module's snapshot contract has to fold this verdict, and none of them may import tenancy's `data/`. Rule 14 keeps it I/O-free.
 
-`TenantAccess` is `granted` | `none` | `unknown`. `deriveTenantAccess` reads it off a profile snapshot with a deliberate mapping: `not-found` → `none` (a signed-in person with no profile row has no membership either way, and the honest message is the same one), `sync-failed` and `unconfigured` → `unknown`. `withTenantAccess` then replaces **only** an `ok` snapshot; `sync-failed` and `unconfigured` pass through untouched, and `unknown` changes nothing. The failure this prevents is silent and documented in `tests/unit/tenant-access.test.ts`: "you belong to no school" is a tidier story than "the fetch broke", so a fold that rewrote failures would bury a real error behind a plausible one. Screens render `shared/ui/NoTenantAccessState` for the folded state.
+`TenantAccess` is `granted` | `none` | `unknown`. `deriveTenantAccess` reads it off a profile snapshot with a deliberate mapping: `not-found` → `none` (a signed-in person with no profile row has no membership either way, and the honest message is the same one), `sync-failed` and `unconfigured` → `unknown`. `withTenantAccess` then replaces **only** an `ok` snapshot; `sync-failed` and `unconfigured` pass through untouched, and `unknown` changes nothing. The failure this prevents is silent and documented in `tests/unit/tenant-access.test.ts`: "you belong to no school" is a tidier story than "the fetch broke", so a fold that rewrote failures would bury a real error behind a plausible one. The fold lives at the route, not in tenancy's `data/`, for the same rule 8 reason: a foreign route composes it around its own snapshot. Screens render `shared/ui/NoTenantAccessState` for the folded state.
 
 The asymmetry between the two verdict helpers is the trap. `tenantAccessOf` takes a `Profile` and so can never return `unknown` — a caller that has a profile has already read one. Only `deriveTenantAccess` sees the fetch's own outcome. A page replacing the latter with the former, to "avoid a snapshot", silently upgrades every unreadable profile to `none`.
 
@@ -114,7 +116,7 @@ Its snapshot is the standard union plus one: `ok`, `not-found` (authenticated bu
 
 ## Member administration
 
-`data/users.ts` is the write half: set a person's role and grant them a school. `ASSIGNABLE_ROLES` in `domain/userAccess.ts` is deliberately narrower than `UserRole` — the UI-only `'owner'` has no enum value, so offering it would build a write Postgres rejects. `validateUserAccessDraft` takes `allowedTenantIds` as an argument so a submitted school outside the admin's own generates "Choose a school you have access to" instead of a bare RLS denial. Validation is a usability contract throughout; the Server Action's admin check is defence in depth, load-bearing only on the Clerk-invitation branch, which has no RLS beneath it. The action and the invitation flow are walked through in [User Provisioning and Membership](/openwiki/workflows/user-provisioning-and-membership.md).
+`data/users.ts` is the write half: set a person's role and grant them a school. `ASSIGNABLE_ROLES` in `domain/userAccess.ts` is deliberately narrower than `UserRole` — the UI-only `'owner'` has no enum value, so offering it would build a write Postgres rejects. `validateUserAccessDraft` takes `allowedTenantIds` as an argument so a submitted school outside the admin's own generates "Choose a school you have access to" instead of a bare RLS denial. Validation is a usability contract throughout; the Server Action's admin check is defence in depth, load-bearing only on the Clerk-invitation branch, which has no RLS beneath it. The action and the invitation flow are walked through in [User Provisioning and Membership](../workflows/user-provisioning-and-membership.md).
 
 `findUserByEmail` is where an access bug would be quietest, since `assignUserAccess` changes the role of whatever row comes back. Three defenses stack: `escapeLikePattern` escapes `\`, `%` and `_` for the `ILIKE` (backslash first, or it escapes its own output; `_` is a legal character in real addresses and matches any single character); a comment records that PostgREST rewrites `*` before Postgres could escape it; and an exact normalized-equality re-check turns any residue into `not-registered`, which falls through to the invitation path rather than granting the wrong person. `not-registered` stays ambiguous by design — distinguishing "nobody has that address" from "they belong to another school" would leak other tenants' membership.
 
@@ -132,7 +134,7 @@ The app asks through `public.current_user_is_platform_admin()`, a `security defi
 
 `getPlatformAdminSnapshot` wraps that RPC in `cache()` and reads `data === true` — a false on an unexpected shape shows the smaller surface. `isPlatformAdmin` collapses every failure to `false` for callers where a failed check should *hide* a link rather than render into a denial (the Sidebar and the dashboard layout); the route and the action must use the snapshot, because they need `sync-failed` and `denied` told apart (rule 24's six states).
 
-**The reach is the registry and nothing else** (P3, rule 30): `tenants` (SELECT/INSERT/UPDATE, no DELETE), `qualifications`, `tenant_qualifications`, unassigned `profiles`, and seating a tenant's *first* member. No policy grants `batches`, `learners`, `documents`, `lamr_*` or `activity_log`. Two sharp edges sit on that reach.
+**The reach is the registry and nothing else** (P3, rule 30): `tenants` (SELECT/INSERT/UPDATE, no DELETE), `qualifications`, `tenant_qualifications`, unassigned `profiles`, and seating a tenant's *first* member. No policy grants `batches`, `learners`, `documents`, `lamr_*` or `activity_log` — `grep is_platform_admin` over the migrations is the check, and it must not gain a compliance-table hit. Two sharp edges sit on that reach.
 
 - **The seating INSERT policy carries two predicates and neither may be removed:** `profile_id <> current_profile_id()` — the operator seats other people, never themselves — and "the target tenant has no members yet". Without the first, an operator could insert `(any tenant, own profile_id)` and gain everything `can_access_tenant` gates in one statement. Without the second it would be self-service into established schools. The policy is correct only while the companion SELECT policy shows the operator every membership row; narrowing that silently weakens the INSERT, because the empty-tenant subquery reads the table through those policies.
 - **`qualifications` is `for all`, not read-only.** There is `/schools/new`, but there is no screen editing the national qualifications list or an existing school's program list; those writes are reachable only by statement today.
@@ -150,6 +152,26 @@ Hiding the sidebar row is usability, the route and RLS are the control. `/school
 `app/(dashboard)/schools/new/actions.ts` sequences authorization, the qualification list, validation, then the write, returning a discriminated form state rather than throwing (a thrown digest strands the operator). `authorizePlatformAdmin` returns `denied` for a signed-out or non-operator caller, and keeps `unconfigured` and `failed` distinct from `denied` — an operator who cannot be checked is not an operator who was refused. `duplicate-code` stays distinct from `failed` because it is the one failure the operator can fix. Because the action re-validates against the live list, a page rendered before the registry changed still cannot submit a foreign id.
 
 One state stops at the page: an empty `qualifications` registry makes the form unsubmittable, because a school must record at least one program. And ADR-006 records "deliberately not done": no `/schools` list, no edit or deactivate flow, no way to enrol a new program at an existing school.
+
+```mermaid
+flowchart TD
+  A["POST /schools/new — createSchoolAction"] --> B{"signed in?"}
+  B -- no --> D1["denied"]
+  B -- yes --> C{"getPlatformAdminSnapshot"}
+  C -- unconfigured --> D2["unconfigured"]
+  C -- sync-failed --> D3["failed"]
+  C -- not a platform admin --> D1
+  C -- platform admin --> E["listQualifications (live ids)"]
+  E -- unreadable --> D3
+  E --> F["validateSchoolDraft(draft, allowedIds)"]
+  F -- errors --> D4["invalid + field errors"]
+  F -- command --> G["create_school RPC (security invoker)"]
+  G -- 42501 --> D1
+  G -- 23505 --> D5["duplicate-code"]
+  G -- other --> D3
+  G -- null uuid --> D3
+  G -- uuid --> D6["created"]
+```
 
 ## Failure modes in one place
 

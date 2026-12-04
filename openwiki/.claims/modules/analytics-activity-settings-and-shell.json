@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4717ad6026597010ad3ee0f5e454c5251487e8aed13022e162e7cd5a4fde426b",
+  "pageVersion": "sha256:b32d260074679c861b7ba58fd1802ec47a52489fcf798f36901a2e4cba2690f0",
   "claims": [
     {
       "id": "claim_aa666939cb5145cab6c67242e475bbe9",
@@ -11,7 +11,7 @@
           "version": "repo-lines-v1:sha256:2229a2b9824e6b5881855b4978bda16a8fd0307730ba80fb11188a9e5ebc140c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZDQ2YTk3N2Y3OGY3MjE2ZDlhODljNzAxZjVkZTY3YWI0YWRhODQ3ZGYyYTIwMWIzMDc3ZWNiYTgxNDc1YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNTYzMDRiMGVlYWJkODhhZDRjYmRkNjBiZGY0NjY1MWFkODU3YWQxZTAxMDRlNDJhYmZmNmIwNDNhZThlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwNzYzZDBiYWY2MThlM2FkMWZkMzI0NTNhNjRhMTBhYjFhNTE3NTEyZjU1OTA2NTM5OGQ1ZGNmMmEzMWFjNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMifQ"
         },
         {
-          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L58-L64",
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L57-L63",
           "version": "repo-lines-v1:sha256:69c28fc735f2a227a97999097c26d59fb58275b73fa17794b2563ca213aa4090:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjNGQ3NGZkNmNlNTQ0ZGUzZGUwNGM4NzQxMzU5YjI0NmYwMjljYjNhNDkyNDBlYmUyOGExOTU5ZDgyMzA3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzllMDk4MGJjY2E4YTQ0N2FlNDU3ZWMxYjdiMmNjODg0ZjVhNDY3MWFhMDc5MGY0NjU0M2EwYWJmMTBiMTBmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM2MTcyZGViMGViYTA4MTIxNmYxZmI4OGNkZjMxYzEzNTJlZGMyNjI0ODNlZDQ0NmI5MDViOTIyM2Y2MDZmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JlODVkMGYzZWE0NWNjMDI2NmZhMTlkMmRjYWQyYTk3NjFmOWNhMTA0NWU4NDU5ZTgxYzQzYTFmMGFjNzI4OSJ9"
         },
         {
@@ -337,11 +337,11 @@
           "version": "repo-lines-v1:sha256:b4c0894da663888b2c48dc4997923dfaf8b1b852bfdad6ab3315257b76363ed7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNzM0ZjI5OWE2ZGVjNThjY2U5MzFjMTEyYTVhYTllNDYxNjJkY2Q5NTdlMzFiZTkxZDQwOTFhNDk2MThkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2ZDgxYjMzMjhiNGM4ZWRlZWJkYzlkN2E5YTAxMTY4NDNhYjUyMWJkOTYxNGQxZGZiNjczMWZlZDI1ODVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk3ZjRhOThkNDBmMTA5ZjE5YTFlZTM0YzAyOWQ5ZTBhZmYyOTQyN2I2ZmYyYjNjMDdiZGI2MGJmZjY4ZDVmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJjNTY1NTdkMGViYjhmMjc2M2ZkODVmZGI5YzE0ZjE5YzA4OGQyZTcxYmY1ZjRmMmZiOTM3NTg2ZDA4Y2IyMiJ9"
         },
         {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L107-L111",
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L107-L112",
           "version": "repo-lines-v1:sha256:9d3cfa9340d22f3e96a1f474b49d4a61f42a71f47bb983f64241853f9f95db21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE2MGMwODViNjRkN2ZmMzJkNDZkYjdiMTBkOTNlOTMxNjBiMjQ3YWM0MGI2MjVhZGZkYWFjNmIxNWI1NmQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIxMDYzYzRkZWE2OGEzODE2NjExMGJhZDJkMzM4YjRkNzJlMDJkMzdiZTA4MTVhNzg0NTFlOTkzMzJkNmRmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWIzMGZmZWRlODZlOTI4YmI0M2JkMTkyNWNkNjZjZGNlZGE0NGNiMDU0ZjI2MDlkNDk1MTQ0NzQ5NTA3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE3MDQyNTY2ZThkZDA5NzA5M2FlMjc0NjhjZGRkM2RiYjBhYWMzY2YzN2EwZGU3NmI1Y2M2OWRkOGVlZmQ5YyJ9"
         },
         {
-          "resource": "repo://app/(dashboard)/trainer/page.tsx#L1-L20",
+          "resource": "repo://app/(dashboard)/trainer/page.tsx#L1-L21",
           "version": "repo-lines-v1:sha256:8321e08e821368a75643bf5a8036f9e94db0b4cb834d3a75b93b5f2df61a7a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NjQwMWE3YWVlYjAyNGNkNTJiODdhMjBiMGY3NzQ5YTk3NTA0MzhkZDlhMjhlMDcyZTJlMTIyZWRlYjI5NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMmE0MmVlMTMyNzUzNWQwMzg0Y2ZiZjU1ODU1ZmJiYzBkNzdiZGZiY2ZkZTFhMGM0Yjg2MjBiOGM3MjQyNGEifQ"
         }
       ]
@@ -665,10 +665,86 @@
           "version": "repo-lines-v1:sha256:2a529c4ba20cd2943ccf82dd0b79740989ad2b2643dca0b9d8f5c645d621dab7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNzhlYWMyNzdmOWU4Njg4MWY5MmFiMWUzMWRkMjJlYTAzOGJmZWJlNWJjNWI3NzRiZTlkMjFiZTdkZTA4M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MTk1ZDY5MDJhNDlmZWFmYTA1OGE3MTM5MTAzYTFmYjUyNWNlNjA5OWZlNmIzY2ZkYjBmOTRhMDQ0ZWE0ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMGNjNDAyNWEwNzAyMGI2YmU0MDhhOTZmYzVhOWZiNGE3MTViYWY0MmNkODA1NTgwMWEyMzgyOTY5MGQzZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_da7160bc028a440e9291fcadb2ad9611",
+      "statement": "The activity log's `appendActivity` has exactly one caller in the repository — `setBatchRqmCodeAction` — and `tests/unit/rqm-action.test.ts` pins the surrounding contract: an identical re-save skips the append, and a failed append still reports the save as saved with `logFailed` set.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L118-L136",
+          "version": "repo-lines-v1:sha256:d1e6a6007bb77755bb49f2814d60164c1b65925ccec44133649a09d3408185b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxM2VmMDg2NzZjM2VlNGZmZjAyZWRlYjI3MTlkOTRjZGU4YzMyOWQ3YzA0Zjk5ZjcxZDNlOGJkNjNjOWYxMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZjdjYjk1ZTUyMTA4MTA4YjBlOTk1Y2Y5OGM3MTViMzk2MTdkYzZlOWVhNmQwZjQwMTZlNTI1NzhkNzBiNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZTk4Mzg2OWJlYTRhZWY1M2FmMGY1ZDYxM2M4MGVjOTU1MmQ5NzYyZDQ4NGZjMTgyMDExNDhjOWQ4MDg5ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L69-L72",
+          "version": "repo-lines-v1:sha256:5fcaa320e0a78e0a544071989c316d26579ca80ff6677ff1b4703dcc9f55d3f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAyM2YzMzE5MDJiNzQ2MmYxYWY4YjExZGM1ZjAyZjA2ZThmNTNkM2YwZWYxNDAyYmZjZjYyOTM4MmFkYTE0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU4MWM3ZWEyYTI4ZmNiZmFiMjdmOWNjYmI0YTIxMzRlYjk2MDljM2I2ODc5NTljYmMwYmYyMjhkMzIxNWY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_01eb865eea3444eb9b0d6cd198f6c5b4",
+      "statement": "`getActivitySnapshot`'s `limit` is optional, and an unbounded call returns the whole feed with `hasMore === false`, because both the `range` call and the overflow check are gated on `limit !== undefined`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/activity/data/activity.ts#L104-L134",
+          "version": "repo-lines-v1:sha256:b9914c5ffe8ab0dca60c753ad8b381aea8b6cd15026ff49aabb0ce08752a3335:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTQxNzc2OTlmZTk0YjFkYzQ5ODBkY2UxZjFjYWM2NmJjYzJiZTcwOGE3ODMyYmNmZTJkOGRkZmNmZDgxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNzZhMjI4NzE1MWFmNzk2OGU2ZTFlZmQwYzZjMWE5OGJlODk0ZjhjM2FmMzhjNDM3NmNmODJhMWM3MTc1ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZTQzZDJmYjM1YmQ4ZGZhNDViMjc4MDk1NGIwZDM5ODk3YTI5ZThjN2VjYmU0Y2MxZjM2NmIzZjYxOTQwZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3702520c90e6457eaccbc38deb55aeaf",
+      "statement": "The activity-log page head's \"Export\" button and the analytics page head's \"Export\" button are markup only with no handler, so export is a planned capability on both screens rather than a working one.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx#L50-L56",
+          "version": "repo-lines-v1:sha256:675cbe1ffc00b5b243c5e66d4001c241cf2fa02736c7192bbd5002dcfdcc5d59:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxYmVjYmExMjMwZTYyNDdlMWE4MDQ4ODk2YmRmOGE5NjM0OTVkZmMxYjAzNGI2ZTIzYmVhMjFmYmRkMTk4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdkYTMxMzhkNzFmOWQ5M2UwMTZjZDRlY2E1MjY3YTBjMTA5MzAzNDQ4MzE1ZWYxYWRiMTliZThlNTE3ZjE4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjliZmE2Mjg3ZTNiNzBmNTJlNmE0MTliODc5ZTQ2MjM5NWM5NDE4MmExMDU2ZDJiOGZlZTRlMDI2ZWZkOTQ0YSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx#L54-L61",
+          "version": "repo-lines-v1:sha256:d459c6dd4e08aadbe1934274866ef8b965cebcf9fde7647b8790ed425555d0f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmNDJlYzcyODcxOGExM2UzODE5NDkzNDU2Y2YzMWM3NTU5NzdmYWQ0MzdkZTBjOTE0MzA1MjMwY2E3NGJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1NjMwNGIwZWVhYmQ4OGFkNGNiZGQ2MGJkZjQ2NjUxYWQ4NTdhZDFlMDEwNGU0MmFiZmY2YjA0M2FlOGVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I4YjYwMGE1YjQ0OGIxZTRkMDJkZjA5NzQ2ZWQzY2EzMTcyZjc1YzRhYWJiMDFkZGUwODBlMzZjYWIwNzRiNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b7c93bca2c84ed2ae8d088a2a7fe3d5",
+      "statement": "The Sidebar's Escape ladder is implemented in one listener: Escape closes the open school dropdown first, otherwise the drawer, and does nothing while an operations modal is open because the modal owns the key; the op overlays and their completion toast live in the same `SidebarOverlays` subtree so the toast outlives the modal.",
+      "evidence": [
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L204-L212",
+          "version": "repo-lines-v1:sha256:24834da122460bed4cc53236508446052b1c942d7facfed1d56592b421e3f95b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2NmMzNDM4MjBjZjA0ODUyY2FjNTljZjQxNjE5Y2UyODJlMmE1YzExMjBlMTJiYTU3YWI0NDlhYjI0NWE0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlMDJkY2JiNjE5N2I5MTgxMDhlNzY5MzIxMzdjODFkYThkZmFlZjM2MDJkNmEyNDQ2ODUxNzRiZjJiYzNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU4MWVlZmQxY2UyODk4MDk5ZWUxNTA2YWVmMTY0ZGQyNGY3MWI1ODk0ZjljYjI1YTBkNDQ4MjI0OWQxODQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY5N2IzY2U5ZDZkODc2MDcyZDkzZWY1NDk5ZTY0MWEwMzNkNTk3ODgzM2FkZmEyNTYzODBiY2VkYjNjZDBjZSJ9"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L386-L411",
+          "version": "repo-lines-v1:sha256:05b99a7db63d1540ba7a3c80e8626521190c144548be0ad89e4be50b91a221dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWRjZjE5MTUzZGU2OTI1YTY4NGI3MWVhMDQ0MDFhNjA5MDhkYWMzOTVhYjNhZDE2Y2Q0MjZmY2ZmNjgwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNmMzOTc5NmFjNWM5NTAxMmI4ZmM5YjlkYTBiYzZkYzdkZmM2MjY1ZGQ4ZjYxNGUyY2Y0NjQ3NDQzNDhiMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NjNiNGE1OGIxZjhmNzA0OGU4OGY1YzJjOTRhMzBiMTg0N2U0MGRhODQ2M2Y3NzJiOGUzYzFlMzJhMGJkM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMzQ3OWI3NWVlN2JmZTg3ZjY4OTM1NzYyNWRlOGRhYTc5MGZmOTdhMzVjZDU4ZDA3YjE0NTA3ODY5NmJiMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1da0b540c82c4fee85312f8cf663e7f1",
+      "statement": "`eslint.config.mjs`'s `domains` array is the switch for module `data/` privacy: `activity` and `settings` are both listed, and an omitted module folder gets no enforced boundary at all.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L33-L38",
+          "version": "repo-lines-v1:sha256:980d6687fbfaf7d9fc3038c1fb1a8ed925c953c558a573c0a962ad337695ccc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODg5ZjA2NTcwZTZhZTQ1ZjliZmYxZmY5Y2I2ZjAzMDAxN2U4OGZjZGE2MTAzZmY5ZjYzYWFhNTgxOTcwMTA2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY4ZTE1NWFhNjIzNWI0Zjg4ZWQ1MjYwYjVhZjI0MDZlMTZlMTI4Y2E4NTk0NjhjMDQwZDcxYjk3NTRmYzZkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkxYzNlOTViZDAyN2ZlNzIwOWYzOWM0NTA4YWU5MWI3Y2ViODY2MjcwYzI3Yzg4MDdjN2YyZjdjZGU3MzZmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmZWUxMGU0MmEwOGMwZGYwYTE0NjZkODBiZDhkNWJjNTgwZmJiZmExZDZmMTNhMTVlZWRjYzc2YzU0ZmM5NCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L7-L11",
+          "version": "repo-lines-v1:sha256:da77bfa448cb4f4cef8bcde7f52948c753c37e23db2918c0cb54c55876b81936:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkNTcxZDMzNDRkZjM3YTkxMjczOTg2NGI2Yjc2NmM3MmYwYjFlMzI1ZTBhZmY0MTUyZWM1NjRiZGRjMDExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5ODk3MjJkZGFkMjdiY2FmNjdjMmNiMGQ3M2ExMWMxYjNjODI2YjI5MDgzOTQ2NDVkZThmM2E1MjI3ZDdjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e6e3c51a37748019a061c687ddbce17",
+      "statement": "A URL naming a school the caller does not belong to resolves to the default membership rather than to a phantom school, and every rendered workspace row points into the resolved active school — both pinned by `sidebar.test.ts`.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/sidebar.test.ts#L527-L548",
+          "version": "repo-lines-v1:sha256:3f3decc16c625b936776797260226eb7545f9ebeb1e8059dcf1dd7b4fde4ba24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NTlkM2UyZTk5MmMyYjdiZWRjNjJhMjM4NzU1N2EzNjJjOTQyYmFlNDU0M2E4YjQ4NDVkYTEzYzgxOWM1ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZDJlN2Q0YmZkODUzZGQ2YjgwZDM5N2JjZWYyYzc4YzIxZDFkZDc5NDE3ZDFkNTI1OWViYmUzMzVlY2JhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjVmOWJkMjIyZjQ4OTYxNTMzNWIyYmI4MWI3MGEzYTBkMGZjNWNjZmYzYzQ1MGU1NGFjZjE2ZTJiY2EwYjQifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }
