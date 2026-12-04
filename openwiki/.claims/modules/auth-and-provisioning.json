@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:710a4a83846d763d3ba7f6db1a7fe72407d003ffb31ac91a1ef4ecebe353f6e1",
+  "pageVersion": "sha256:093ae7601c4c1d2a27e84c3b2da255aebb575d71225087bb0c0d34513855d9c6",
   "claims": [
     {
       "id": "claim_22a949120d3740e686590c9a89a48a6c",
@@ -375,10 +375,88 @@
           "version": "repo-lines-v1:sha256:5f259b2f36c80d0f8740578a33c52d7d7609df0a95496a9f2955b4c48ce896b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMTRiN2Y4OTIxNzZiMzU4YjY0OWIyOTgyYTE5MjNkNWM3ZjA4YWI0ZDMxZWNmMGEyODdlZmU0ZDQyM2RkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiYTYwZjZkZWNlMTczMGY0N2M3ZTE0OTBiZTAzMzc4OTkwZGFjODllZjA1ZmFlYzZmMTY2MTk4NzI0Y2Q4NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c09bdc29bae447f38bc89a6d204181be",
+      "statement": "`createSupabaseServiceClient()` throws when `NEXT_PUBLIC_SUPABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY` is missing rather than degrading to an anon client, so a misconfiguration fails as a boot-time error instead of as a confusing RLS denial later.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/service.ts#L16-L24",
+          "version": "repo-lines-v1:sha256:26bd4d0d989fc11c826b31a50159f6f272b2584be0f44acb8274fa347fed61b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY5ZjQyZWIyMjIwMTY0ODlmOTc3OWUzZTQ4Njk4ZDMwZmQwMDNlNjFkMzViMGQ3OWI2MDJhNThiZDJlOGJiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I1N2E0MTE5NWJjMWY5OTdkNTkyYzVkYTgxOWViOTAyNGU3MzMyOThkNjEwMjViNzY0MjQ5MjY1YzZiZTM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMzNmJjMGZmYWZhNWU3NTY2MDYyNmQzN2Y0ODE3Y2E1MDkxNzEwOTkxNjNlNzJlYzYzN2YwMDI3YjI1MjI3MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f72032d87384409992f93ab25649f7a3",
+      "statement": "The service-role key isolation is enforced only by review (`RULES.md` rule 3 is `[review]`), not by a lint zone in `eslint.config.mjs`; therefore a second importer of `lib/supabase/service.ts` is a review obligation and a security change, and any new caller of `data/provisioning.ts` writes with RLS fully bypassed, where the client's own `where` clauses are the only narrowing left.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L26-L30",
+          "version": "repo-lines-v1:sha256:470eef0ef445bc9adfb235a97fccf6998723d222bd50d714665c2a0f6f90bd86:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjZTkzNGFhMmMwNWRkMDRmMjYzMTMzODcxYTFlNmU4ZGZjZGJjNzM3Zjk2OWQyYTkzYmNiMmJmYzczYWRkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQxNTE3ODk5ZGJhMTlhMTdkNWI1ZDQyNTkyYzkxN2UwOTkwY2IzNDRlYjY2MDVkZGIzZmJlZGMzOWU4NDRmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RkNDQzNGM5M2FlMDg1MTZiNzViMzFlNGZkYzdkMDY3NThmNzc4ZjI4NDA3ZTVkOWY0MjU3NzczZDE1ODY2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk2ZWY1ZGIyYzQ0NmJhYzA3OWQzMTkxMGI2OGQ1ZjQ4YmJjNTYxZGU2OTlhMTNkZmYxZTNiNjgzMjBlNmU4NyJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/service.ts#L4-L14",
+          "version": "repo-lines-v1:sha256:a5df11815f7373e7f6402cd2b2d290143c6c3c8c616cf237ab207db1476534a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZWQ5ZGQ2ZDVmNzY2MzVlM2VkOWQ5ZmNlMDRiNmQxNTRhMjNkY2Q0YjY3NDg4OTkxZDc4YTBhZWZmZTFlOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMGRhOGI3NTE5NWQyMjMzM2RiZmViZTM5ZDRlYjY4MjBjMWZmY2Q1YTUwMTQ4MTI1MDAwNTNhNTc0ZWQwMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYjQwZjc1OGY5YmEyNzNjODE1MzMxOWYwMzdlNjQwNjQ4N2IwMDliZmYzZDE2YTI0YTk3NjViNWFmMGM3OTMifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:2d77c37e82808405e385ac18da9272f53d6b606ea6b4a8d137ca8b3f53518833:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDA5Y2QxNjg3ZjBkYWIyNmY2NmVkYWJmOWM1YWUzNDAxMzgwNmI1NDJhNTg2MGNhMDQ5ZjBmZTI2NGRhYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad7281787de14a39a92cd60d78942096",
+      "statement": "The webhook is at risk of the permanent-unprovisioned state specifically on the membership insert: `ensureTenantMembership` logs and rethrows non-`23505` errors, which makes the POST route answer `500` so Clerk retries, and `user.updated` re-reaches the same helper and repairs the gap a `200` would have sealed.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L26-L44",
+          "version": "repo-lines-v1:sha256:c817def723c897083c427bfab73db8b56d5bdb6291745d1684a129da6c43f37b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkOGM4ZTcyYjViYmFmNjY4NzlhNGI4YTUyMjdkNWI3ZjA0YjVjODE0MjM4M2IxNDFmNDFjZmU3ZmE5M2RhZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDg1MmRmYjhmYWYxOWRhZWM3Mjc4MjUwZGY0ZDMxMWUwYzg2YmE2NGFhNTRmMDc2ZDk5ZmEzMGQzNDhhNGEifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L95-L148",
+          "version": "repo-lines-v1:sha256:081570cc54274c145d226ae790ac0cffcd8d82867a6f3f77ebcee4a36abdfaf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZmI1MWUwMzMxYTRmNzRlM2U0NmRhNjkyN2Q0MzMzM2M2OGY4MGY5NGNkOGZmYmVlOTJhNTlkZDlkZmUwNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5OTc0MWQyMWIzOWNlYmQzMTQwMTRmMzNkMjQyZjFiZTM4Y2MxNmZiZWY0ZjdlYTcyZmJjNzIyZjFiZGEwMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiYjU5OWZiYTkxZTBhMGU5MWU4MzA1MDU2M2M4ZTI2NDVkOTAxZjY2OWYxNTFlODBiNTAxOTM0ODhjMDFhNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6532774493164b9183b496d8542cec6a",
+      "statement": "`authorizeAdminCaller` on `/users/new` treats a `not-found` profile snapshot as `denied`, so a signed-in user with no profile row cannot reach the Clerk invitation branch that has no RLS behind it.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L56-L81",
+          "version": "repo-lines-v1:sha256:73023cb8d76514c2161f490fa71fd25bd69760470c75ea2e000c3e07f85d7b2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjhjOTE4MDYyZTBjMDVjNTk1MWQ5YTg4OWJmYTNhMWI3MTI4NjBhZjYzYWEzYjA0YzE1ZDQ2NWE1Y2E0MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YTEyMjYxYTQ1YWRmZjZjOTc0MjY4NWRkOGJiN2JkOGY5OGFjYjIxN2RjYWY3ZGEyNTc4YzkwNDFmOTZhOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzkzNGE5ODY2NzdhZTJkOWVhZWI4YmIxZTBjMGIzZTFjMDQ5NDg4ZjBlZTQ5MGUwM2UzZTdlNGZjY2FjYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f65846e8de45430f8aca245ad8ee89d6",
+      "statement": "Besides `app/(dashboard)/layout.tsx` and `app/api-docs/page.tsx`, the soft `getAuthUserId()` is used by `/schools/new` (page and action), `/users/new` (page and action), the billing and report pages, and `tenant-scope.ts` / `tenant-access.ts`, all of which handle `null` themselves.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L74-L74",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJjZWUyZTYwYTA3MWFmNmIyMjlkYTQ0NzYzMWZhOTUwOTAyNmQ2NzI5N2ZkMWY5OWQ4NTc2ODA4MzFhNzc5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkMGZkZjI3YjI2NzI2NjZmZWIzMTIxZWQzZjMxYzk5YThiY2NmMGU3MzdiZDEwOTI5OWUyNjMyYWE2YjE5NCJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L82-L82",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzMjE0OGI5MThkYjM0N2I0OGViNmQ0MDlkMjI2MzFkODBkZTUxNjZlM2UyN2NiYzZmYTc1ZWUwZDNiMzRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MTA4YjRiYjU2Y2ZjMTI0YWNiMGVhNWMzYjI0YjU0MzNkZmQwN2Y3MjY0ODRmYjViMGFlYmVlMmFmODQyNiJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L47-L47",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzMWFiYTM5YzUwOWNhNmEzY2I5ZDIxNWRjMzAyNDYxM2NmYjcyZjFmMThiMzVhYWYxZmI2Y2VmODdjY2U3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1YWYxN2ZkOWZkMjQ5YTBiNTdkZGMwNzBkMGUyNWZjNTkyNGYzYzVmNTRhOWVmNDM4ZjIxNTllOGU5MjQ2NyJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L52-L52",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI2MjUxZTgwOWFiMjQzM2E5N2U0NmZjZDllOGE5YWI5ZDYyNWI0Zjc4YzY4OThmNzU3NWU1YTJkOGIzZGVmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYWJlYTNiY2NlYjhhMjlmNGJmODhkZTgwMjVhY2U1M2YzNzNjOTI3MmU5N2JhNDk0NGU5MWU0NjU2NDdjZSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L38-L38",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA3OTQ0YTBlNDMwMGEyNjVjNWU0YTlhOGMzOGZiMjdiYmFlMmE4YzhiMTk2ODVhN2RhMWVlODRjOWY4M2ZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MTA4YjRiYjU2Y2ZjMTI0YWNiMGVhNWMzYjI0YjU0MzNkZmQwN2Y3MjY0ODRmYjViMGFlYmVlMmFmODQyNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-18T03:56:44.398Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:81cb52e8fbb7dffedff25239e3339b45d0b8f648347230eda7669572b7f537e6",
+  "pageVersion": "sha256:269047cc530ee314a4e5f35ff99c5d706f74d5108ee9d0f9c84c453c58b12dff",
   "claims": [
     {
       "id": "claim_6f9fd758088a42308e57f2fd9d391bc6",
@@ -92,21 +92,21 @@
     },
     {
       "id": "claim_d87ebadacebe485b9a1ab62f1f169ccd",
-      "statement": "The T2MIS detail cells map into `learner_details` rather than `learners` because RLS filters rows and not columns: `learners` is readable by a trainer for their own batches, so dates of birth, contact numbers and salary would otherwise be reachable by any assigned trainer, while the import runs as an admin/coordinator who holds `can_manage_tenant`.",
+      "statement": "The T2MIS detail cells map into `learner_details` rather than `learners` because the two tables need different readers and RLS filters rows not columns: `learners` is readable through `can_read_batch` for a trainer's own batches, so contact details, birth dates and salary ranges would be one API call away, while `learner_details` is `can_manage_tenant` only.",
       "evidence": [
         {
           "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L111-L126",
           "version": "repo-lines-v1:sha256:f3036ff8554093e9a30ce09cda7d4b4b4c8550e58109b4090b744403d57e11f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmOTc0ZmQ3YTI5ZjkzZWVhOWQxNWQ0ZjcxNTZlMzAzYWJlZDM0ZDM3ODY5YjBlMWJiMWFlY2VmYTljZWIyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NmY5YmU1NjUwODJiODg0ZWFiMWQ0ZTg2ZTI0MDk1NWE0NjRmNzczYzllMGUwMGNjNGEwZmQ2MThlZjgyMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0Y2RkYjlhMTE0ZTU4MTZlYjRlYTBlZTYwMDg5Yjg4NDMwYzY1YTllMTU1M2FiMjE3OWYwODg0NTA4ODNiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZDY0NzJiOTY4ZTgzZTliYTEzYmQzMGRlNGU0NjIzMmFjMzVjZDUwMGFkNTU4MmUxYTdjZTJlZjc2YzY3OTUifQ"
         },
         {
-          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L55-L69",
-          "version": "repo-lines-v1:sha256:5e71d4c6c7990d7f35c20b215526102afc5748d2b0de3b123b1bc1fc05772954:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MmY4OWJhNzIwYzUzM2I4MTNmMTZhN2U5ZWRkODYyZWNlNDBlODc3MzlmNTA1OTJhZWY2YzkwMTU0NTkyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZTFmMTBhNjc3MzA5YTdhMGU4MGRiMjMzZjg1ZmVjZTAxOGVkZTRiNGMyOWViNWE2OWUxMDMxMTA0NjMwYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZjViNzVmOWFiNDg3ZWVlZDViYWRhMDkwYmU5ZjJlZjNkMWVhZmU4OTVkMzE4Yzg2NjAyYzY0ZmRiZjhiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZTk2MmE2NDI0OGUzMTljYzY3Y2NmZTRjNmE4NzYwZGMyYTBjNzZhMWVhMjIxODhkODU1OTlmY2JlMjJkMTgifQ"
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L54-L69",
+          "version": "repo-lines-v1:sha256:9053e6a0a9873fbf34e2d89f54a672fdf5288aad67f2e21fd3e93de6e78d0d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZTFmMTBhNjc3MzA5YTdhMGU4MGRiMjMzZjg1ZmVjZTAxOGVkZTRiNGMyOWViNWE2OWUxMDMxMTA0NjMwYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZTQ1NTM3YTFiZWQ1OGJhMmZkOWQ5NzI1MGQ0YzQwMmYzYjVhMGYzNzhmZGQ4NDZkMzVjYzE3ODg4NDBkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZTk2MmE2NDI0OGUzMTljYzY3Y2NmZTRjNmE4NzYwZGMyYTBjNzZhMWVhMjIxODhkODU1OTlmY2JlMjJkMTgifQ"
         }
       ]
     },
     {
       "id": "claim_127dfb3a59e5476f86c486a420fb0576",
-      "statement": "`validateRows` rejects a row in a fixed order — missing last/first name, `uli` outside `/^[A-Za-z0-9-]{8,20}$/`, any parse-stage problem, then a ULI already seen in the file — and a rejected row is skipped and reported rather than imported; only a file where nothing survives is `validation-failed`.",
+      "statement": "`validateRows` rejects a row at the first matching reason in a fixed order — missing last/first name, `uli` outside `/^[A-Za-z0-9-]{8,20}$/`, any collected parse problem, then a ULI already seen in the file — and rejects the row wholesale rather than partially, joining all problems into one semicolon-joined reason; only a file where nothing survives validation is `validation-failed`.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/data/learnerImport.ts#L193-L196",
@@ -170,7 +170,7 @@
     },
     {
       "id": "claim_8f62543de26b4f2ea08125f2dde34ef9",
-      "statement": "Reconciliation is application-side on ULI because no index supabase-js `onConflict` could target exists on it: `learners`' unique constraint is `(tenant_id, batch_id, learner_no)` and the ULI index added by `20261111120000` is partial (`where uli is not null`). Reconciliation is therefore scoped inside one batch, so the same ULI at another school inserts instead of colliding.",
+      "statement": "Reconciliation is application-side on ULI because no index supabase-js `onConflict` could target exists on it: the applied `learners` table declares unique `(tenant_id, batch_id, learner_no)` (and `learner_no` is optional and absent from most reports), the ULI index `20261111120000` adds is partial (`where uli is not null`), and the separate `learners_uli_idx` is not unique. Reconciliation is therefore scoped inside one batch, so the same ULI at another school inserts instead of colliding.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/data/learnerImport.ts#L12-L16",
@@ -179,6 +179,14 @@
         {
           "resource": "repo://modules/import-export/domain/learnerImport.ts#L269-L278",
           "version": "repo-lines-v1:sha256:84d38ea1b40bf43a8c7875dff99bfa3e48c93b5a116142617306763047370086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyODg4MWVmN2E2MjEwM2EwOTU0MzNhNDU4MGRkZWZhMGM2NmI4NDIwMTg4NGM0MDk5NTdmYjI5MzY3YzExOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L157-L170",
+          "version": "repo-lines-v1:sha256:8200a8c0f30722ef016c6bfbae86335883f122cec2d5aab8891cc29d1aed7a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MTJiMjMyMjhjODAxYzc3MGQ5MzZlNWIyZGMwNmFiYWQ2ZmQyODA4YTIwYzJmNWZlMWQ5OWUwMmYzNWE0ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZjI4OTliYTM4YjE0MWJkMDA0Yjg2Nzc0Yzk5NjNhZTllMTBiZjAzZGVkMzYxY2VkM2IyOGI2YzYzYzJlMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZjViNWVkYzhiMGI3MjY3MTczNjdmOTVmNmMwYWJiMDdlOWNkMGM2NDJkNzUzYWUwYzE4OGY3YmQ1NTMyMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMjA1OTgwMTM2YzFiZGE3OGUwYjhhZjAxZTNhMTBmZWQwYTQ1MTgwN2VkZGE4ZTY0Mzg2MDMxYjM1MjgxMWMifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L322-L329",
+          "version": "repo-lines-v1:sha256:82196e6a47a9199c41af3bc08247b9682516c3a03a31ef7aae63709ec62497d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY0MTc3ODEzMjFhMjVkN2NjOGM2ZDgyZDIxNGVmNzkwNDNlN2I2ZDJmNGExNWM3MGMwNzMyNWVhMTBlNjYwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzMWQ1ZmZmZDY2NTc0YTcwYzVhZGIzODYxOWVlZTRiYWU0MWU1Njg3YWYzNTE3ZmM1ZWUxYzYxNTI5MDA5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg5YzMxOWU2ODhlOTZjNDAxOTZjMjJkMDAzZTE5YzQzZDhiZWIzMTYyODdjOGZjZDUwYmQwODNhN2EyZmVkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQxNjA4Y2FhN2JjNzMyYzE3YTRhMzM4YjJkZmE3NzFmYzMxOWFmMTE5ZTg1NjU4NDlhZmI1MTk2MmZkYzgxNyJ9"
         },
         {
           "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L128-L135",
@@ -280,21 +288,21 @@
     },
     {
       "id": "claim_b4bc8d0167fe4d3cb0190e8ded4a2a9a",
-      "statement": "Because the T2MIS sheet repeats 'Municipality City' and 'Province' for provider and learner, `rowsToRecords` keys by header and the later — learner — cell wins, so the provider cells are dropped from this import; the wider provider/qualification columns are the export's concern only.",
+      "statement": "Because the T2MIS sheet repeats 'Municipality City' and 'Province' for provider and learner, `rowsToRecords` keys by trimmed lowercased header and the later — learner — cell wins, so the provider cells are dropped from the import; `normalizeHeader` then canonicalises a fixed alias table (surname, assessment results, ext.) onto the keys the parser reads.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/domain/csv.ts#L68-L84",
           "version": "repo-lines-v1:sha256:a1078e8b28479b5cee7126ee3ebfbf47b2feb6a54d65eda8dfb2bfa8f3f2c90b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExODE5YzAxZmM4ZmU2ZjI3YTc5YmE2NGFhYzgxMGU1YmU1Y2IyOTM3NzQwYmUyMzU0ZDgyMGNlZmU3MDYyYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://modules/import-export/domain/learnerImport.ts#L31-L60",
-          "version": "repo-lines-v1:sha256:f6fedfd46544de150b49c963fc0f8ddb4e7788428a72579f424ac878bee62ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYmI0ZWRhMzdkMTc3NjhkMjkxZmYxNDEzZjcyMjc4N2MyNDA4N2RiYmE2ZWMwY2ViMjg1ZTA1NWQwNDc3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGZjZDNmZjBmN2U4YTY2MjczYmUwYWE2NDAwMmM3NjExNGRiNTZlNjYxZDQwNWE3MTRlYTc2ODQxMDdhMTEifQ"
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L31-L102",
+          "version": "repo-lines-v1:sha256:cd5ac51b4092d4eb8cccddfa1a017bf642616a195d0242282e83066ac7590c40:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYzhmODk0MzI5ZGVjZDY2ZmEzZDQ1NGJhZjkxYzkxYWU2NTdjOTUyZDA1ZGU3MjIxZmNiOWJkYzllNWFiMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYmI0ZWRhMzdkMTc3NjhkMjkxZmYxNDEzZjcyMjc4N2MyNDA4N2RiYmE2ZWMwY2ViMjg1ZTA1NWQwNDc3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4OTRiZWMwZWY5Y2UxNTQ2YjY4M2YwODUxYjdiMmUyYjc2ODk5YjM5ZWVhMGM4MmMwYjhjNTEwZTJmYTVhMjQifQ"
         }
       ]
     },
     {
       "id": "claim_695f98845d834942bbe654ea3d7bbafc",
-      "statement": "`importLearnersCsv` has never executed against a live database because no Supabase env exists in this environment; only the `domain/` layer plus the pure `summariseWrites` are unit-tested, and `importLearnersCsv` is typechecked only, so a policy, FK or constraint failure would first appear in production.",
+      "statement": "`importLearnersCsv` has never executed against a live database because no Supabase env exists in this environment: `learner-import.test.ts` imports only `domain/` symbols plus `summariseWrites` and hands that function `{ saved, error }` literals, so no test reaches a client and a policy, FK or constraint failure would first appear in production.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/README.md#L17-L19",
@@ -303,6 +311,10 @@
         {
           "resource": "repo://tests/unit/learner-import.test.ts#L1-L9",
           "version": "repo-lines-v1:sha256:f5d8c1ac5bab37f4247d1eb77e31d72d4731195cbb5f99202dd484c0d3e55620:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZTQ2OTFiYTY1MzE0ODhiZmUxMzM5NjNlMmNjMjU5OTMwYjQxZjBmNTVhYjVlNWNlYTJhZDYxMWQ4NDE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA4MjAxMDkyOTI0NTg4NmJmZTBkYTlmZWJjMWZlYWFjMjUwODgwNDRhODNmOGUxNzg4YjU3NGMwOWYyNDg3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUxM2EwNjYxNWUxZTlhMzRhMGI3OTJiNDY1M2MxMmNhN2Q5YWVlNDllYTBjNTNjZTgxY2IwMjFhY2E2NzZlNSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/learner-import.test.ts#L120-L137",
+          "version": "repo-lines-v1:sha256:4cb954415171c4d6db853e5e308574418b5e24b7fb8b3c3f96ed132694478cae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MTk3MjUyMGU1NTQwYTIxYTcyMDQzOWU1NDZmOWEyMmE2ZjUyMTc0YmQwY2M1ZDVkZDFjYWI3ZDA0NmU4ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -358,8 +370,12 @@
     },
     {
       "id": "claim_dc6f19cd314d4b7fb2da7b46cc6707e5",
-      "statement": "A change to the import must keep new columns in `learner_details` and the `DETAIL_COLUMNS` map rather than the fixed `learners` literal, or a names-only re-import starts blanking data; a new column also needs a migration and `database.types.ts` regeneration first.",
+      "statement": "A change to the import must keep new columns in `learner_details` and the `DETAIL_COLUMNS` map rather than the fixed `learners` literal, or a names-only re-import starts blanking data; a new column also needs a migration and `database.types.ts` regeneration first, and a new sheet header must be added to both `DETAIL_COLUMNS` and `T2MIS_COLUMNS` identically or the round-trip test fails.",
       "evidence": [
+        {
+          "resource": "repo://RULES.md#L68-L70",
+          "version": "repo-lines-v1:sha256:e0c9b14cc5e8439ad84c0a2b31ba31e5878b14774a8bbc2836b169250b353626:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3MWFiMmY0NzIwMDIwNmY5ZGQ5M2JiZDM4ODhmY2UzMDM1ZThlOTQxYWU5ZGI5ZmY3NzRhZmJlNDYyYjA0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzY2QyODFmNDhmMmVhYzc2NzJmZDcxMDcxNTJhMjE2NmM4MTJkOTMzMjFmZDQ5NjE2ZjY5ZWZkMTFkNTBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJkZGZhYWIxMTk1NzMwZmVlMjE5MTBlZjQ3NzUzZjdkNmI0ZjBkOTUxZWUxN2FjMDMxN2U0NjE3YWJkMTE3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMxMjNhMjViYzk1YWM3OTZhZjg5ZTlmNDBkYTU1MDllZDhkYzY5ZGJlN2Y3NWJkYTg2YTRhYTJmNWVjMzY3MCJ9"
+        },
         {
           "resource": "repo://modules/import-export/data/learnerImport.ts#L109-L119",
           "version": "repo-lines-v1:sha256:918cb91b45997a89327bce16e43e4321e0c589b554103654e7eeb952eb47f60b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYjE2Yjk5NmNjNmUxMDIwZTkwMWM3ZThmNmUyNGQ2OWE0MzE0NGRhZjQ5ZGUwMzFkNDg0YTViZDU4ZTcxNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTgzNTQ5OWU1YmE5MWY4NzI2N2M5NTJiNzhlYWVkZDZjNDY2Zjk1YjY4ODFiMDdiNDZjY2FlYzBjZGYxNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkN2EyNmRhN2I2MTJjNDYyNDc2ZjYxMTQ0YWFjZWNjNzlhMzBiNGExMjNmMDM0NzRmMWVlZDJjNGE3ZDBjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZTc1ZjAzNmYzMDNmODkxNzczOGJkNzFjOTNkODJjMjE0NDAzZGRjZmQ4ZmYwMDZiZjUyNWQwZjQxMDA2OTAifQ"
@@ -367,16 +383,28 @@
         {
           "resource": "repo://modules/import-export/domain/learnerImport.ts#L31-L66",
           "version": "repo-lines-v1:sha256:c61e4cccaa870dceb2c90fbeb2a74ccf45faec2cffe0633f819388eef6690e8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZmU3M2I0ZTNjZWZmZTNkM2RjMjRmMTI0NmJjNWZhM2Q5OTRjMzY2ZjIxOGQ2ZDkyNTcyYzA5ZDZjYjYyYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYmI0ZWRhMzdkMTc3NjhkMjkxZmYxNDEzZjcyMjc4N2MyNDA4N2RiYmE2ZWMwY2ViMjg1ZTA1NWQwNDc3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZjg0YjhiMTYyZjUwNjZhYTdlMWM0MmQ2ZDkzZmJhOTcxYmQwZGFmODhiYmIwOTA3NDBhMzk3NWI0ZWUzY2IifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L85-L143",
+          "version": "repo-lines-v1:sha256:6bc2e78f485e98db0fbb07e0fc88151fdde0e03765882e83b60b0173e31a1276:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMTNkZjlhZTcwMTdlZThjMWEzNmQ2MjM5OGExMzhjNDc4MjU4ZDg0NTgyN2ViZTJiMGU1M2I1YWQwZjc3YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NTQwZDBlMjlhMmY1ZGNhZTBiYTA3NzU2YzQ5YTRhODU1Yjk2OGE1N2RlNmI1NTZiMzc2MmQ1MGEwN2I0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNzIzM2U2NTM3MjQ1ODc4MzFkOGQ5ZjYwMTI1NDg4ZTQzYmQzNDkyNmJjMDUxYTdmZmMwY2FjM2ZhOTVjYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YWJkMzIwNDllMjBjYjgwMWI2NTI5NGQwZDdmMTE3ZmUyZjI3YWNhMDFhZTBmYmIyYmJkYzAzNTY1NjA4NzgifQ"
+        },
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L79-L139",
+          "version": "repo-lines-v1:sha256:2b7f1bbcfe4a413c66603ad215bf2c9edc24623ad7892cf107aa4a83a4662ca5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYjU2Zjk2YTk5MzdjZjgxOTdlODFkYTM2ZDM0ZWI4NzNkY2YxYjZmYTE0ZjI0ODFkODg1YWFjMTc1ODcxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZjE5M2UwZjY0MDU1YWQ4YTVhNjg2YWRjYTg5NWZmZjIzYTRjYTVhYjZkYThiZTU5ZGM2YzJkMzIwZGZhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyZDBhNDEzNWUxZjJmYTE3NjhjYWU5N2ZlOGE0NjBkNDc2NWE0NGQ3ZjY5NzM2NTM5NjE5NmUzZjM0MjQzYTAifQ"
         }
       ]
     },
     {
       "id": "claim_267c221dc29048cebdf069319b048480",
-      "statement": "`importLearnersCsv` runs `validation-failed` checks before any network call (each parse status maps to a distinct error string), then enters a try/catch in which a failure to read the batch's tenant or the batch's existing `(id, uli)` rows returns `sync-failed` with the raw database text, and any thrown error is caught into a `sync-failed` carrying the thrown message.",
+      "statement": "`importLearnersCsv` runs its `validation-failed` checks before any network call (each parse status maps to a distinct error string), then enters a try/catch in which a failed batch-tenant read, a failed existing-roster read, or a thrown error all become `sync-failed` carrying the raw driver or thrown message; an unseen batch yields 'Batch not found or not accessible.', indistinguishable from not-permitted.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/data/learnerImport.ts#L170-L217",
-          "version": "repo-lines-v1:sha256:5497c0aebe9ca5dc211511c77ae846e0e50c90ce7944bdb45afd937a373c4029:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTI2M2NlNDg0ZTcwNmMwMjg3NjJmYzUwNDc3NWIyMWE3NjRhZTNlOTU1NDM1ZDFiODVlY2U3Yzg3NjRjNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMTUxOWNiNDgyOGM5NDc1ZmUzMWNlNTU0NmM2NmZlODFiZDQ1NjQ4YzYzYjIyMzc0M2ExNjMwMzJhZWEzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L172-L217",
+          "version": "repo-lines-v1:sha256:aa430b50106c8cc19430402fb58c014df107b4ab4a6399f709815d3483fa40e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMTc4N2JjZWRiY2ZkNGI4NThmMjgzMDE2ZWUxNzZmZjM4OTkxMTc0OGMwZDY5MzQyOGFkYTg2MzFkODFlOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNjhjMjg4YTQwY2FkOWRmYzljNTNkZTViMzVmZmYzYTg4NzNhNjZjOGQyMTZmY2Y0ODZmZmUwNzk1YzRkMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L56-L63",
+          "version": "repo-lines-v1:sha256:e330a41896cf2d5e0d7f1839552ac830722a3b97999db02149c12c432e181f40:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE5MTEzNzE3NzA2MmQ3NTkxNmQxM2M0M2JhNzA3NWFiNWJhZDRkOGM4YjczYzFmNGFlMjNjYTUzMjgyMWU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdkZDU0ODQ0ZjQ0MTE5ZTk1ODQ1MjdlMmY5ZjA4ZTZmMWMzYTYxZjc2ZjBhNTgyNDZiOGUzYTFhZDMyM2MxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZhMzgxYWRlNTgxMWRjZDA5NzE3NmJmMGRmOGI0ZjRiODZlYzY3ZjA2YmY0ODVmODEyYjVhYmJjMWM1ZjEyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUwM2UyMmU5NzhkM2IwM2Y4NDY0OTU0ZDY1MzE5ZWE5M2Y3M2Y1NzZlYWYzMjA2NjcwNmM4OGJjMmIxNWY0YSJ9"
         }
       ]
     },
@@ -392,11 +420,15 @@
     },
     {
       "id": "claim_3bd76dfcefcd42d98d4e8fec81296298",
-      "statement": "`learners` rows are updated one at a time (supabase-js has no bulk update with per-row values), and `saved` only increments after that row's learner update *and* details write both succeed — which is why `partial` counts always mean fully-applied rows.",
+      "statement": "`learners` rows are updated one at a time (supabase-js has no bulk update with per-row values) and `saved` increments only once that row's learner update and its details upsert both succeed, so a `partial` count always means fully-applied rows; `writeDetails` uses `onConflict: 'learner_id'`, so an existing details row is found by key and cannot be duplicated.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/data/learnerImport.ts#L136-L158",
           "version": "repo-lines-v1:sha256:10eb63e2f1dd17b43676374a24822d207087d87e724bee2a0318a36d0bfef8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2M2NlYWJhN2RkNjljZTI3M2E5NGUwN2MxYzM4YmExNWFkYWVkZTVhMWFjOTUwNTY1MWMyODA1YmU1Mzg1NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NmFjMzQ0Mzk2NjE4MGI1N2Y1NjhjMTQyODY1OGU3YjAyZGU1ZDA2MGZlZjRiYjVhOThiYjJjNjdmY2QwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzN2JkYmVkY2IzN2MwZWE0YmNmMDAyMDMxYjYxZDJhZjZmYjdjNGI3OTJkZjY0YmNmYjA5NDJkZTdhNjcyOWEifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L83-L93",
+          "version": "repo-lines-v1:sha256:5ce2d0f9e40082bc125ebe0d56da7e91603148c8587c2c01d0d7edf6d5e2f458:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZjEzZmIwNmQ3MWIyNmFkYjIxMTRkNWU3MjRjYTZkZDZiY2MwNGM5NWRiZjkwYjI2ZDQwODU4M2Y1YzRjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0ODBhZDc3YjU1ZTQyNzdmNzk0ZWU0OWVlYmFkMTlhMzVjZjJhNDE5MjVjYTE4MjM4ODBkYjMxZTQ3ZTFiMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZDNlNzkwNThmN2M1NjVlM2I2MGZmMjZhZDk0ZTRhOWEyY2Q4NWNhYTc1MTQxMjI0YTA5NWI0NDE2YmVmNGIifQ"
         }
       ]
     },
@@ -462,19 +494,19 @@
     },
     {
       "id": "claim_3c888fc0b53b4b7fb5609c0ef6fbb215",
-      "statement": "The result renderer gives every status a distinct panel: each `validation-failed` error is listed, `skipped` rows render as `Row N (ULI) — reason`, `partial` carries an explicit saved-vs-not statement plus the raw error, `sync-failed`/`unconfigured` say nothing was saved, and any result is fronted with 'not a TESDA submission' (rule 27) — so the raw driver text reaches the panel and the rule 6 mapping TODO is still open.",
+      "statement": "The result renderer gives every status a distinct panel: each `validation-failed` error is listed, `skipped` rows render as `Row N (ULI) — reason`, `partial` carries an explicit saved-vs-not statement plus the raw error, `sync-failed`/`unconfigured` say nothing was saved, and any result is fronted with 'not a TESDA submission' (rule 27) — the raw driver text therefore reaches the UI, so the rule 6 mapping TODO stays open.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/data/learnerImport.ts#L12-L21",
-          "version": "repo-lines-v1:sha256:53add277e78878b30a8d328fcfacb974662634e2a1b67a8a9162bfce97db3b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZmQyYzAxMjkxY2M5NWM2NjVhOGRmMjY0MGE3MmZiMWUwMzIwNGE5NTZlZjY5NzBmMjNjZGEyZDkyNGMzM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDA3MmYzMDRjODUzOTljOWMxODIxYWM1MzY3YmRkMTAwNjExNGI4M2M1Y2UxMThkMWU4NGM4Mjk4NWE5Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZWQ3NTZmMGNlZWE2YTZkOWYxOTBhOTQ5Y2ZjMTI1NjYzMGI0YWQ3NTgyN2Q1YWUzN2ZiYzNmOWMyMzgzOGIifQ"
+          "resource": "repo://RULES.md#L66-L68",
+          "version": "repo-lines-v1:sha256:bacb049655d667ca0dd17de15a1ac70067291529f23c4de45be5e651ff6100bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3YjNkZmEyOWZiZWFhYzkwYjA3YzA4MDE5M2ZhMTgyMDg0OGMyYTI3MTU2ZTk2OTc1NjljNThkYzNlOGE3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3MWFiMmY0NzIwMDIwNmY5ZGQ5M2JiZDM4ODhmY2UzMDM1ZThlOTQxYWU5ZGI5ZmY3NzRhZmJlNDYyYjA0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVkYTEzZGYyNTIwYzFjMmQxOGU4NGYyN2ViNjUyYzliYmU0NzRhMDZiNzMzOTg2YjYzZDNlNTU1Yjg0Y2Y0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM3N2RjMjY4MjljZDNlNWE5MmIwYjFhZGY5NDMxZTFkMTNiMTcwODY4OTNkMDVkZWY2NDY0YTFmZjA3N2Y0ZSJ9"
         },
         {
-          "resource": "repo://modules/import-export/data/learnerImport.ts#L160-L168",
-          "version": "repo-lines-v1:sha256:0c8587831122c876bd1daf1d18da21d7d57b2811369ec1684de6cdf15e34f579:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMwYTdiNWEyNzIwMzVlM2I0YzhlY2NkMDc4ZTkxY2IwZWMwYTY3NTJmZWY3YWQ2ZTBiOWY3M2Q3NDVmMDgyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU2YWMzNDQzOTY2MTgwYjU3ZjU2OGMxNDI4NjU4ZTdiMDJkZTVkMDYwZmVmNGJiNWE5OGJiMmM2N2ZjZDBjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU2OGMyODhhNDBjYWQ5ZGZjOWM1M2RlNWIzNWZmZjNhODg3M2E2NmM4ZDIxNmZjZjQ4NmZmZTA3OTVjNGQyMCJ9"
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L11-L21",
+          "version": "repo-lines-v1:sha256:8f3b4f8f9b3f27a7cd1fb1e851f0e510674d17b40fc985ea38bd35afa93b88ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZDUzMmUyZjhmZTYyOGZhNTIzMTM5N2FkZGNiZjA0NTA5MTZjMmQ5NjgyOTBiMTNjMmRmZWI5Yzc1Y2FjZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZWQ3NTZmMGNlZWE2YTZkOWYxOTBhOTQ5Y2ZjMTI1NjYzMGI0YWQ3NTgyN2Q1YWUzN2ZiYzNmOWMyMzgzOGIifQ"
         },
         {
-          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx",
-          "version": "repo-file-v1:sha256:59dcdae4b3a0ff53464f95761ab3ebdc0230431aaaa6ad1b6f2f7e5990f5b91e"
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L1-L54",
+          "version": "repo-lines-v1:sha256:59dcdae4b3a0ff53464f95761ab3ebdc0230431aaaa6ad1b6f2f7e5990f5b91e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -520,41 +552,41 @@
     },
     {
       "id": "claim_8c608440f980479cac5ba03d964c2987",
-      "statement": "The ULI rule is stricter than the schema: `validateRows` rejects any ULI outside `/^[A-Za-z0-9-]{8,20}$/` (a soft shape check, not TESDA's algorithm) while `learners.uli` is nullable and the export writes a blank cell for a missing one, so a null-ULI learner can never be updated by a re-import and comes back as a new insert.",
+      "statement": "`learners.uli` is nullable while `validateRows` admits only `/^[A-Za-z0-9-]{8,20}$/` (a soft shape check, not TESDA's algorithm), so `reconcileWithExisting` — which builds its map from `existing.filter((l) => l.uli)` — can never match a null-ULI learner and a re-import of it inserts a second copy; the uniqueness the index provides is only `where uli is not null`, and the import's own ULI requirement protects only the files it handles.",
       "evidence": [
         {
-          "resource": "repo://modules/batches/data/learners.ts",
-          "version": "repo-file-v1:sha256:5c828447c03e564a0ff5b5e9458a520afd10155a9749bab07fa6038295fbec6e"
-        },
-        {
-          "resource": "repo://modules/import-export/data/learnerImport.ts#L120-L133",
-          "version": "repo-lines-v1:sha256:3c0ec87030617c7ebc191e501d3e3f1a47e68d08585ca923274c259b9378e365:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjMwMTgxY2M3YjQ3ZjRlMmY0N2FlOTMxMGE4Nzc1NTE3NDM5MmEyZGZiMGM5M2ZlYzU1YjdkMWQzNjNlMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YjU5YWNmZTg5MGJiOGUwMWQ3M2Y2NTA1ODU5ODc2YWYxZDUyMmQxMWIwMzY5MGRkMjUwOGUzYjE2YWQ3MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjhhNzcwYTVhZGMxMzY0ZWNjOTZjMGRlY2NlYWJlZWEwMTU4YjJhOWVkZjAxZmZjYTQyYjk4NWVkNGM5M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZWE0YWVlYmUyMWE2YTk5NzBlZjMzMTBkOGEwMjlhNzEyZDlmYzE5ZDYyYzg3ZWJiMmYyZmQ4MDk5OGViZjUifQ"
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L269-L278",
+          "version": "repo-lines-v1:sha256:84d38ea1b40bf43a8c7875dff99bfa3e48c93b5a116142617306763047370086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyODg4MWVmN2E2MjEwM2EwOTU0MzNhNDU4MGRkZWZhMGM2NmI4NDIwMTg4NGM0MDk5NTdmYjI5MzY3YzExOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://modules/import-export/domain/learnerImport.ts#L75-L97",
           "version": "repo-lines-v1:sha256:14a8e7cfe0a41ec5008a336318bd9ce19538aa7b377a67539932891e63924bd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMjMyZmY5ODNlZTVkMTU1MTE4YjMxZGM4MWJhODNhYmVmZTEzZjg4NWIwMGU1MzM3MDVlM2UyZmJhNDAyZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTMzOWIzODYwNDAyZGY4YmExZTFiMzBmZjg1NTlhNzVjNjcwMThmZWI4YjYzOGNjZmViYTU4MWRjNTA0ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwY2MxOTk4NDFiNjYzODJkOTMyZDA0ZWM2ODlkMTY0YWVhMDc3M2VhOGI5ZDU2ZTk4OTQyZWY2NzA1YTA3OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYzMzOWY1YzgwYWZlMzY1ODU4ZWMzNTY1MDljN2NlYjAzYjc2NzBlN2M2Nzk1YjhhZDEzMjBmOTkwZWVjMmEifQ"
         },
         {
-          "resource": "repo://modules/import-export/domain/t2mis.ts",
-          "version": "repo-file-v1:sha256:a3175c5af5f00cb87b5ee395706cbf65835880f1379602da9030ec8adadad4ef"
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L161-L170",
+          "version": "repo-lines-v1:sha256:f041b9acfc844421d940f1f6aef860d1090bff3184bd1ab9bfb48ab60d566bf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2EwZjlhNzdiNTgxNGI5NDhmMjYxYzkxMjU4MWRmMDJmNGVkZDBiNjZmY2ZjZWU1Njk1YzQyZmNkM2Q2MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZjI4OTliYTM4YjE0MWJkMDA0Yjg2Nzc0Yzk5NjNhZTllMTBiZjAzZGVkMzYxY2VkM2IyOGI2YzYzYzJlMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4M2VkMDVlYTU0ZDUyODExYmFjNjFkNjQwMWNiOTU1YmQ5ZTVkNmU2Yjk0NWI4OTk2ZGU3OWQwYTU5MjU1ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMjA1OTgwMTM2YzFiZGE3OGUwYjhhZjAxZTNhMTBmZWQwYTQ1MTgwN2VkZGE4ZTY0Mzg2MDMxYjM1MjgxMWMifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L128-L135",
+          "version": "repo-lines-v1:sha256:f232d505d663e73e36b727f8c7fe458c52a3651320e23936f764240fb385ada6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRhY2ZkYzgzZDlhNTE5ZGQyNGNhN2IwYThlZTM0NWJkZjBjYjY0YjI3NzE0MzlkOTNkNjA1OWMxZDBjYWRhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzMWQ1ZmZmZDY2NTc0YTcwYzVhZGIzODYxOWVlZTRiYWU0MWU1Njg3YWYzNTE3ZmM1ZWUxYzYxNTI5MDA5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ5MTlhZmUyZjE4NjQzNWJkYWYxMTgwMTA0YzBkOGVhODQzMDRhMmE3MDhjMTdiMzE0YTliMDhmYTNmZTNhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
       "id": "claim_3126ef7f9af94c4bafa465d8e616a69f",
-      "statement": "A ULI-keyed import can write onto the wrong grader's batch id in a flat course: the export falls back to the batch's `start_date`/`end_date` and program name for cells the scholar has no value for, and `parseLearnerCsv` never reads those back, so the batch-level dates are lost and the poster decides.",
+      "statement": "The export fills absent cells from the batch — 'Date Started', 'Date Finished' and 'Type of Scholarships' fall back to `batch.trainingStart`, `trainingEnd` and `program` — while `parseLearnerCsv` reads only `DETAIL_COLUMNS` headers, which exclude the two batch-level dates, so a re-imported sheet keeps taking those dates from the batch and a poster cannot override a learner's start date through an export→import edit.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/domain/learnerImport.ts#L36-L60",
-          "version": "repo-lines-v1:sha256:15b627ccdb78520336214444e95ae031b60686ce24942b1788b80b8efe55f574:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNTk2ZTZiNDZlNGJhOTI0MzEyMzZjNzIyYWJhZjU2OTI5YWVlZmRlMGU0Zjc2MTc2MTcxNWQ0MTNkMDBkNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjM2YwMjEwNzYyOThiOThhODdkZTJkNGM3MDMyMDAzYWFmZTEwYTJlNDVlNGNiOGIyNTI1NjQxZTQ2YWIzY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGZjZDNmZjBmN2U4YTY2MjczYmUwYWE2NDAwMmM3NjExNGRiNTZlNjYxZDQwNWE3MTRlYTc2ODQxMDdhMTEifQ"
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L31-L60",
+          "version": "repo-lines-v1:sha256:f6fedfd46544de150b49c963fc0f8ddb4e7788428a72579f424ac878bee62ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYmI0ZWRhMzdkMTc3NjhkMjkxZmYxNDEzZjcyMjc4N2MyNDA4N2RiYmE2ZWMwY2ViMjg1ZTA1NWQwNDc3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGZjZDNmZjBmN2U4YTY2MjczYmUwYWE2NDAwMmM3NjExNGRiNTZlNjYxZDQwNWE3MTRlYTc2ODQxMDdhMTEifQ"
         },
         {
-          "resource": "repo://modules/import-export/domain/t2mis.ts#L127-L131",
-          "version": "repo-lines-v1:sha256:a93ae6ce8352da15d9053574b95c21a00ff7d791c54caa84577e1405d586206d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY5MjczOTYwNmY5YzQ0Mjc2ZWFmMWNmZWVkNmY1NzZkMTQ5NmJlZWEyZGUyYjRlNzUzZDczZmZkYmE2MDM3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjYWM3NGViYWQwYTQ1ODkxZTc2MWU2NzAzMTQzNjZkODkzYTNhZWNjN2E3NGNkM2VlZDVkMmFhZGU5MWQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhhZDcwNmE2Nzk5ZTYwOGYyNDA3MWUyZDAxZWY3MGJiZTI2MDlmZTNiMTRlMmRhNzU3NjdjODEzNGRlN2I1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE5OTFmMDliMDFlMzYxZWFjNjA1N2U4MmNkOWZlZTg1MTk0NGQ3OGUzMzFhZjU4NmMxYjNhODc3OWJlOTAxOCJ9"
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L124-L131",
+          "version": "repo-lines-v1:sha256:81c10cf710675d830ce9bc5c8899aa1239b9e81f378e4b19950e63132f31d809:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ0MDhmYjIyY2E0OTM5OGM3ZTMyNzEzOGNhNjI1MGNmZTRkY2MzMGY4N2RmMzAyMDkyMGZiZjA1MmZkNmE2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjYWM3NGViYWQwYTQ1ODkxZTc2MWU2NzAzMTQzNjZkODkzYTNhZWNjN2E3NGNkM2VlZDVkMmFhZGU5MWQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg3NTg1OWE5Mzk2NmJmYWEzZjQyZmZiZGU0OGYyNjI5YTU5NmI3MWNjMWE4MzdkNGQyNjFmODRhYzBhNTM5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE5OTFmMDliMDFlMzYxZWFjNjA1N2U4MmNkOWZlZTg1MTk0NGQ3OGUzMzFhZjU4NmMxYjNhODc3OWJlOTAxOCJ9"
         },
         {
-          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L17-L18",
-          "version": "repo-lines-v1:sha256:a9a9690c6b9e9061f6b3a9ea6255644237ff027ca8a7df6cd43ed5da3ff0b95a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTViMjZkNzY0OGIyOGJkZDk2ZDJiNmFlMDMwYmIzMzExZWZmNjEwMzA0YzUwOGVhOTE3MTE4NDg3YTc1ODY1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY0MzI3MDk3N2MyYjRlNDgxMjAxNGJlNjhlNmFmOTliOTliNjhjY2U4MmYyZGQ1NzljMjU2NmE1YzhmOWJmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ1YTliOTBiYjA0MjYzODA2MjA3ZTM3ZDI3NmU4NmQzZTNlN2I0NjNiMTEwMjE4Y2E4ODlkZDVlMzFiYTcxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNmM2Q4MTVkMWUzYzQyOWViOTRlY2JlNmU2MjRkNTA5ZDQ2NDllY2NjN2I1NDAyNTNkZjc1MzI1ZWMwZmI1ZiJ9"
+          "resource": "repo://tests/unit/t2mis.test.ts#L127-L131",
+          "version": "repo-lines-v1:sha256:94aa234b0702ff66c62ca6e84dc0b93be27965dabeb4bd46c8cb74e6745779b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzN2M3Zjk4NWMzMmJiNmJmMjA5ZjA1NWNmM2VkYjU0NzIxZDRkYWJlZjhkM2VkMmVlZGJmYThkMmE3N2NiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQ3Y2VmMWZmMzM3NmRlNGE2ODAyZTJiZWUyZDM4NWQ4ZjQzZTZmMTQwOWNlMjg2OWM1NjA5NWUzNzYyZWYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMxODBhNDI3YzhhMDY4ZDYzMjRkNDEyOWMwMTliZTQyNzQyN2QxOTQyMmNhMDNmZTlkOWEwNzdiYjAxMjU1ZiJ9"
         }
       ]
     },
@@ -611,10 +643,114 @@
           "version": "repo-lines-v1:sha256:a5be04c1835a5e412ed2910d50940469fd185f94437642221dd1e30b8fb76f4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEyMWE0ZjhhZTRiOGE5MmU3YTg2ZDJhY2E0NDViNWRjZDg5MWEwYWY3YjdlZDQxNTFhYTU3ZGViM2RkNjI1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ5ZTgyMDhjZjk4NzNiMDY4M2E5NTdiNTVmZWZjYWExMzY2MjQ1ZTljZGQ1ODA0YjM0YzI3M2E3ODViMDdmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY2ZjliMGExYTYwN2ZhYjc5OTU0ZDU4ZjM5NDg2YjRhYTkyYzU4YjAzMjY1YWY1NDY4MmU0OWQ5NWY5ZTM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM5ZGJmMzFmNDFhNTFlZGRlNDlhYjk2ODhmMmViNmQxNmI4NjZmNmZhNGY3NmM4MGRhZGQzNmVmZmMzNDg0YyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_12930d12e7804acb8909d349c80714b8",
+      "statement": "The batch a row set is filed under is the single unresolved piece of the wiring: `importLearnersCsv` takes `batchId` as an argument, the modal is opened from a global sidebar with no batch context, and `SidebarOverlays` passes neither batch nor tenant to `ImportCsvModal`, so wiring the caller has to pick a batch as well as supply file bytes.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L166-L171",
+          "version": "repo-lines-v1:sha256:fccb2249ac524829096bf01f7a698bf5681ebb02f27e40986fa30940f95fae22:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM4MGY5NTllOGI5N2ZjMmYzOTZmZTQ1NDhkNmVmOGRhZTYxYzU1Yjk1MTJhYmY1MjI1MmQxYTQ1N2JmZjFiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQxYjI0Zjc2MjJjODZlYWExYzgzZjhjMDc5NzdiZWZhNTlmOThkYTQ3MDM3MzM4NDYwZjk4NTk0NmI4MjY3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhlOTcwMzJhNGVjNDk0MjU4NmUyZmQzYzNjYzIzOWY1YTkwM2ExNjA1YTU2N2VhODA3ZjIyOTc0ODQ1MGZiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ4NmQ2OTZkYmY5NDcxZDUwN2I3MWE5NmU5Y2EwZmIyMzkzODJhZmQyNzU2ZWFmMjIzOWY0MDlkNzkyZmIxMSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L16-L22",
+          "version": "repo-lines-v1:sha256:c08f2ec25c98701f0ea8f68a605fbe4a2e9b4bf603a44129fc05bb5691b63c41:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODEwZDU0NGEzYThmNGI5NzJiZWRkNjE2ZDQ0NTBkNzdkNzU0M2NmMjMwNWYxMTY2YWQyZDI4ZDk1ZTBmZjQxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0YzQ0YmI0YWM2OGU3OGI1ZWVkNzMyNzBmZTk0YWFjN2ZjNWJkYzRhZDViMzMxNDA4OWJiNWI4MGZhYjcwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU5OGIwMjkyYzFmNmRmZTkxMmJjZDNlMTFlZGVmM2ZkOWM1OGQ4NjE3ZTM3ZTlkMjU0OTdjNDE0YTU2MTk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkwMDZiMDg2ZjI4MTU4YmYzODFkODc2ZDJmZTUxZmRmMmQyNjZhZDIxNzEyNTkwYTFhZDRhYTA5ZDMxYzFiNCJ9"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L394-L405",
+          "version": "repo-lines-v1:sha256:d744c0c60ee687bbee6a7edbdeb0dae6d9799eacadb8bec0f718490b046b9d33:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MzQ3ZmM2MzIyMDVhNWY2NTRkMjQ1M2FhMDRmZThmYzM5MWIyYTk2N2QwZGIxMGU3ZjI5N2Q3NTg5ZmM0NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OTJhMTVjODJhNTcxYTZkZDEyYTUwNTIwOGQ3MTczMGNlNDg2N2M2M2MwNGRjMjRlNjU2OWUyMDkzZjhkODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZjNmOGI0Y2I0N2JlMmIzNTI1OTg0YmE3N2U3YjI3YmNkZGQ4Y2Q4NDM3YzZiMGY2NTljMDhlMThlODU5YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMTNiM2FjYzM2OTEyZjg1NWZlMDk2ODA0M2M4MTExYjZhODE3NzYyYzU4NTY2NWU5NjM4ZmJjYWNiNjNjZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ba011b1186f4f7db21d172a99822883",
+      "statement": "`domain/t2mis.ts` carries the date code for both directions and its laxness is load-bearing: a bare `MM/DD/YYYY` up to one-digit month/day and a five-digit Excel serial in 20000..80000 both yield a date and never an error, so a `DD/MM/YYYY` sheet passes the regex by accident and can silently swap month and day (`02/04/1961` reads as 4 February), while `31/12/1990` imports as 31 December and the row falls only on its unrecognised sex.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L153-L174",
+          "version": "repo-lines-v1:sha256:94935f1a0b3fe28e92ed3dfd038127e80fa89979ecc22ae3de0ce6e60aa975cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNjdhZmU3Y2Q1YTZlZDM1NzA2NDdhNDc1YjBkNDllNDBkZjliNTFkMTcxZjRjYjQ3OTZhNjI3NDdmMzc5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzY2Q4YmE5YzIyZjVlMmJmZjEwYjg0OGJlNzIzYzg0YTFlOWE0MzdlOTZhM2M1ODZiZGY0MzBiNzZiNmEyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNzdlYmNkY2U1YTQxOTAyYTE2NGEwMDUxYzdmMmIzMjQ3ZGQ1ZmUxOWFiZjRiYjdhMzAwN2M4ZmM5MmM1NGIifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L39-L63",
+          "version": "repo-lines-v1:sha256:33c7548245eee19956ba15fb69509af1ee94ee0a1553cae08eeb6abd246bc00c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZDJmMjBhOWJhNzU0MjhhYzMwNTI4MmMxZGJmNDQ3NDM1ZTBiZGMwYmIwOGY2ODY4MWJmMDc2ZGE0M2MwZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNzE3ZTViYzY2ZDAyNTFiODVmYjlkMjc3ZDQ4NDNmZTY1YmE0ZDlmY2RlYjE5OGZlN2M2NWQ3YWEwZWM1MTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L158-L179",
+          "version": "repo-lines-v1:sha256:c39cc47052e332a3c0175519ba40b3b71fa1d292de6aa4435078a6f1d01832a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2E5ZmUyMmQyNDk0MTgzYzM1ZmFkYzYxZGJhYjIyZjM5MzMwZDRiZGIwNjMyNzRiMmIwYWRmMDQxOGU3NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZWRjNTA1Nzk0YTdhNzc0NDVhMzAyNjJlNmEzOTcxYTIxMjRkOWQ2Yjg0NDEwNzk5ZmM4Y2MwYjQzNDhlY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2EyZTYzZTljMzM0MGFmYWMxNDYyZmFjZGNjNWQ4MTcyZWRhZGIzYjNjNzYyYzI1ZjIyMDBhZTU0NjBlYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c657d9e303b642b1b1e48a25198dec30",
+      "statement": "Exported T2MIS cells are quoted cell by cell including the header row, which is what keeps embedded commas and the `'Province '` trailing space intact through the scanner and makes the export→re-import round trip pass; a new unquoted header or a header the alias table canonicalises differently breaks the round trip and de-syncs the shared contract.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/domain/csv.ts#L34-L66",
+          "version": "repo-lines-v1:sha256:c04ec687de114ad6963bf844578d28165e0e975159583fedd71677b0abd93fae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZTg2OTRiYzhhODRmZWNjMDFkM2EwZDViYzFlN2Q3YzhjZDA0NTk3NDE4YjIwZmMwNjYxYTQyMTBkZjExZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5Mzk2YWNlZGZhZTUwZTY0Yjk2ZjQwNDYzMTIxNGIzNDEzNjJhODA4YzNiYWI1NDgxZmMwZTExNDcyMDY5NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4OGJiYjY5OTJlYzY0NzkxMTg0NGRjMWQwYTVhODA3NTY3Y2E3MjZiMzZiMGJlODc2NTUzZDNkODY5YTJiMjIifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L79-L102",
+          "version": "repo-lines-v1:sha256:f85d18b86c50f48d1433f24437042791caea057caa8bad1791a3ccac41ad67e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYTUxNzRiZDk3NGE4YTYzNzQyODI2OWNhMmJkZWI2MzQxZTM0ZjZkMWI5ZDczYzdlMDUyZjgyMTgzNGMxMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYzhmODk0MzI5ZGVjZDY2ZmEzZDQ1NGJhZjkxYzkxYWU2NTdjOTUyZDA1ZGU3MjIxZmNiOWJkYzllNWFiMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNDYwZGM5OTczNjRjOTFkZTZlMjE5MTY5MWM0MzMxN2Q3OTMxMzNhMWJiOTg5NDhhMWEzNTYxODMyNGU1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4OTRiZWMwZWY5Y2UxNTQ2YjY4M2YwODUxYjdiMmUyYjc2ODk5YjM5ZWVhMGM4MmMwYjhjNTEwZTJmYTVhMjQifQ"
+        },
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L124-L139",
+          "version": "repo-lines-v1:sha256:2b9460440db4e08c247fe489acf888cfd8c60a2a0846ff69635f016dc48a6e31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNzc4YzUwMTFlZjYyZTc5NjEwZjFhZWNmMDdjZmFjMGU4OGU2MzFlY2VjMjRlMWYxMWVkZDU2ZjhiMTFmMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkODVmNDlmODQ3YTA0MDRkZTM3ZTRmNTBkMTYyZTFmOTRjY2IxOTM1Y2Q3YWEzMWJlYzZkZjY5MjZhZDYwYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyZDBhNDEzNWUxZjJmYTE3NjhjYWU5N2ZlOGE0NjBkNDc2NWE0NGQ3ZjY5NzM2NTM5NjE5NmUzZjM0MjQzYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfbeca6cd9914cad89a723f6ee9c6eb2",
+      "statement": "`modules/import-export/README.md` is the module's authority for outstanding work — its Planned list holds `TES-49` (wire the modal) and the export triggers — while its Scope paragraph, which says the pipeline imports the `learners` column set and not the wider T2MIS shape, is stale because `DETAIL_COLUMNS` now writes the 23 `learner_details` cells.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/README.md#L3-L23",
+          "version": "repo-lines-v1:sha256:d9fb61254b7ae32d5c32de84e024dbfec03699f5e572dd44675ac4b9ded1679a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMmI2MzcwMTQ1NDExYjZhNDYwZmE1MGJmZTFkMWMyMDJiNDI2Y2NjNDM3NDUwNTMwZTA1ODc0Y2FjN2U5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYjk4ZDM1MmIwNGJiMzI0MDgxMjMxNzA5MTlkNjA0MDIzNWQyYmI0ZTViYTFiZmFjYmRiNmZlOTBiYjFhMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMTEyNDYwYWUxMjk1MTY3MDAyMTAxNzQ4MDc1ZDllZjU5NDEwNjUyMjUzY2NmNTg4ZTVkZmVhYjI1MzBjNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L31-L60",
+          "version": "repo-lines-v1:sha256:f6fedfd46544de150b49c963fc0f8ddb4e7788428a72579f424ac878bee62ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYmI0ZWRhMzdkMTc3NjhkMjkxZmYxNDEzZjcyMjc4N2MyNDA4N2RiYmE2ZWMwY2ViMjg1ZTA1NWQwNDc3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGZjZDNmZjBmN2U4YTY2MjczYmUwYWE2NDAwMmM3NjExNGRiNTZlNjYxZDQwNWE3MTRlYTc2ODQxMDdhMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91e931e32a9f4e5c9168199635cb2835",
+      "statement": "`summariseWrites` is exported from `data/learnerImport.ts` — the one symbol the I/O file exposes for test — solely so its grading rule can be exercised without a Supabase client; reading the insert failure into `{ saved: 0, error: null }` for the update step keeps a broken insert from half-applying updates.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L160-L171",
+          "version": "repo-lines-v1:sha256:e5c609b68828938c402f98b39ba21cc5170ae7ad1965a0c49e12b5337bd71a76:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMGE3YjVhMjcyMDM1ZTNiNGM4ZWNjZDA3OGU5MWNiMGVjMGE2NzUyZmVmN2FkNmUwYjlmNzNkNzQ1ZjA4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMWIyNGY3NjIyYzg2ZWFhMWM4M2Y4YzA3OTc3YmVmYTU5Zjk4ZGE0NzAzNzMzODQ2MGY5ODU5NDZiODI2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NmFjMzQ0Mzk2NjE4MGI1N2Y1NjhjMTQyODY1OGU3YjAyZGU1ZDA2MGZlZjRiYjVhOThiYjJjNjdmY2QwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ODZkNjk2ZGJmOTQ3MWQ1MDdiNzFhOTZlOWNhMGZiMjM5MzgyYWZkMjc1NmVhZjIyMzlmNDA5ZDc5MmZiMTEifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L209-L215",
+          "version": "repo-lines-v1:sha256:c68251edc74497e0ecb4e185314e30ea387f1918b926776bfdde957f81de3d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIzYWM4MWNhMWYwNDVhMzkxNWFhODI3ZWVhOTNhYTc3Mzk5NTFjNGFhYTIxNTJiNTFjMjVjNzA3NTE3YjVkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjOTM0ZjVjZjU4YzBmYjc2ODA0OGU1OTUwZGY1YjZkZTI1Zjk5M2U3OTNhM2QxYWE5YzczNmYzNDVmZGM1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA4NTFkMTZlNDY4ZDliNWY0YmI2NjVmY2Q5ZjE0ZjgyNTdiZTM2ODcwMGIxYWFmMmI1NGI0N2VjOWNjMDJmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRjYWQyMmQ5NzNjZGU4MmNhZTA0M2EwMWQxM2RlZDRjNWE3OGFmNDJjNTc3ZGRjZTg1MTAyYWU5OTIwMDgxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2214ee9b8984a619a68d4bb12f53b1c",
+      "statement": "`SidebarOverlays` already owns toast state for `SettingsModal`'s `onSaved`, so wiring the import can reuse that plumbing — meaning `tests/unit/sidebar.test.ts`'s assertion that the import overlay receives only `onClose` and never toasts has to change in the same edit — and the wired screen must then satisfy all six states of rule 24, with `unconfigured` disabling the importer rather than rendering an empty result.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L61-L63",
+          "version": "repo-lines-v1:sha256:cfc6de17edf6f9e72391705331669d2a2b3cf18320318ba7658cb40360971d66:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVlOWQ0MmNhMDJiZmRkOTIxOTMxN2VjM2JkMTc3MTA1N2U1YzgzZDBlMzkwZGI3ZjliZmVlMTJkM2M4YWM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5MDM1ZDQ5OGM1MmQzZjAwMWQ2N2U2ZDAyZjExNTkzNWI1YTYwYTEyOTQ3Y2QwNzMyZTgwOTgwYTdmMDI1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M5YzZlNWIyZTRkM2Q2NTliMzU2ODFmNTVhODBmOWU2MWZlYTQ5NDZmN2Q5NDhkN2VhYTQ3OTQ3Nzg4NzUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZmMjkyMWY1ODAyNTAyMWVhMGQ1ZDJjNDFlNjI2NjQ2ODIyM2ZlMTQwNDhmYjYyYzRmNDViMDEyMmU4ZDU1MCJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:9a266bf7c477b889d529c32f3320e9bceee41e137928cbd0a86dbe805c640c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ODk1ZTg1ODEzZTM5MzdlMDcyZWUzNDJlYzcyNTI0MzdjNGYyNDk2MjAzMmQ0OGU5Yjc2NThiOWQ2ODViYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYzRjMzMwNTBmMWMyYzYxY2RlNDhmZDNlOTcwZjg0ODY5ZjkzOWMwOGEzODRhZGQ1NjM1YjdiZmFlYjY2N2YifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L394-L416",
+          "version": "repo-lines-v1:sha256:f6b5be19e9330507265c38d07eaa6138358d9e9f8a125b2fb1863cc1b5045197:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MzQ3ZmM2MzIyMDVhNWY2NTRkMjQ1M2FhMDRmZThmYzM5MWIyYTk2N2QwZGIxMGU3ZjI5N2Q3NTg5ZmM0NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTU5M2ViODNjNzlmZTljNmQyNjhkMWMxYjg3ODdhMDkyODEwODYyYjIxZmU4YTFkMTYyZjRmMWQxZjMxMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZjNmOGI0Y2I0N2JlMmIzNTI1OTg0YmE3N2U3YjI3YmNkZGQ4Y2Q4NDM3YzZiMGY2NTljMDhlMThlODU5YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MWM4YTJiMmRjZjk3Y2JhMWRkNjRjYjc5ZDgxN2U4ZmNkYWU3MWU0MjhlZTczMWFjMjM1NGVjMWRjMjhmYzcifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sidebar.test.ts#L335-L351",
+          "version": "repo-lines-v1:sha256:08e986ab98215098ddb61d0d9a8e27f06e2c3a50317608d6a20b6f4b484a3dbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMjEzNjIwZWExOGMyNTQ5ODFiMTM3ZjQ1NDk1ZGQ1MmViZDc5ODUzMzFjMmI0YmMzZjEyMGVkNzViM2MzMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhOGYyMWI2MjMxOGVmZTkyNTA1N2QxN2M5YjMzNzY2MTc4NTVhNjBhNGMwZjQxOWZmNWRkNGI1OWExYTcwOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTFhYjFjNjc3NWRjMTY2OWZlMmJiYTk5NzgwNzk4MzFhY2U0YTZjZDE4YjE3MWJjZTU2ZmMxMGYzOTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYzlhMDhjNDk1ZDlhNjFkOWRiNzMwNWVkYjNiODMzMzg2MDE0NDVlY2Y2Yzg2NDczNjRiMGIwZDRhZDhjYjkifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

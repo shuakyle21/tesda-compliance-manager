@@ -1,7 +1,7 @@
 ---
 type: module
-title: Learner Import and the CSV Reconcile Path
-description: The FR-10 learner CSV intake pipeline — the pure RFC 4180 parser boundary, row validation into a draft, ULI-keyed reconciliation against the batch's existing roster, the explicit insert/update write plan and its discriminated outcome — plus the honest status (an overlay UI that is not wired, and a write path no live database has run).
+title: Import and Export — CSV Parser, Import Pipeline, and ULI Reconciliation
+description: The import-export module's pure domain layer — the RFC 4180 CSV scanner, header aliasing, row validation and ULI-keyed reconciliation — plus the T2MIS column layout the export builds from and the honest state of the half-built import (no screen is wired).
 tags: [import-export, csv, learner-intake, reconciliation, uli, write-path, validation, fr-10]
 sources:
   - id: openwiki-source-6c5e30490a0c4602d7931405
@@ -28,6 +28,10 @@ sources:
     resource: repo://modules/shell/ui/Sidebar.tsx
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-9db8826ef803807be7854211
+    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
   - id: openwiki-source-10f9f8c998debff047489862
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
   - id: openwiki-source-d779956f2a715b2e3f40cf22
@@ -36,26 +40,35 @@ sources:
     resource: repo://tests/unit/sidebar.test.ts
   - id: openwiki-source-9643403557bfc8e75aa7f9e4
     resource: repo://tests/unit/t2mis.test.ts
-generated: { by: "openwiki/0.5.0", at: "2026-11-18T03:56:44.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-21T03:38:28.236Z
+  - by: openwiki/0.9.0
+    at: 2026-12-04T11:21:48.235Z
 ---
 
-# Learner Import and the CSV Reconcile Path
+# Import and Export
 
-This module is the intake half of FR-10: a file comes in, becomes a draft, is reconciled against
-what the batch already holds, and is applied. The `learners`/`learner_details` write path is its
-centre of gravity, and everything before it exists to make that write safe.
+This module holds both halves of FR-10 that are not a report screen. **Export** is real and
+<!-- openwiki: broken internal link [/openwiki/modules/reports-and-t2mis-export.md] link "/openwiki/modules/reports-and-t2mis-export.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+live: [reports](/openwiki/modules/reports-and-t2mis-export.md) consumes the `T2MIS_COLUMNS`
+layout from `domain/t2mis.ts` and writes the workbook, and `modules/batches/data/learners.ts`
+imports `ageOn` from the same file to derive age. **Import** is the mirror image: a complete, pure
+domain layer — scanner, header aliasing, validation, reconciliation — and a `data/` pipeline,
+behind a modal that says the feature does not exist.
 
-**Status, stated plainly.** Nothing in `app/` calls the write path, and no write has ever run
-against tenant data — the T2MIS columns the parser targets are typed and unit-tested, not
-exercised. `ui/ImportCsvModal.tsx` is the only UI file and it renders one fixed "isn't available
-yet" panel. So: **a finished, tested domain layer, a typechecked-only data layer, behind a door
-that opens onto nothing.** The T2MIS terminal-report *layout* also lives in this module's
-`domain/`; the workbook writer and its triggers are
-[reports and T2MIS export](/openwiki/modules/reports-and-t2mis-export.md)'s subject and are not
-restated here.
+**Status, stated plainly.** `ui/ImportCsvModal.tsx` is the module's only UI file and renders one
+fixed "isn't available yet" panel. Nothing in `app/` calls `importLearnersCsv`, and no write has
+ever run against tenant data, so the write path is typechecked only. `README.md`'s Status table
+still calls CSV import "Planned"; it is built to the edge of the screen. The module's own
+`modules/import-export/README.md` is the better authority: its Planned list names `TES-49` (wire
+the modal) and the export triggers as outstanding, though its Scope paragraph still describes a
+`learners`-only import, which is now stale — the code writes `learner_details` too.
+
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+Because `domain/` is where nearly all the substance lives, [rule 14](/RULES.md) governs the
+module's shape: business rules stay pure there (rule 14 is **[review]**, so nothing mechanical
+enforces it), while the export keeps its DOM/Blob work in `modules/reports/ui/` and the import
+keeps its Supabase work in `data/`.
 
 ## The UI half is unfinished
 
@@ -87,6 +100,7 @@ it. The write plan is `reconcile → split → insert step → update step → s
    `skipped` and the import continues.
 4. **Read the batch's `tenant_id`** off the `batches` row (an RLS-scoped select) rather than
    accepting it as an argument, so a write can never target a tenant the caller could not already
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
    read ([rule 2](/RULES.md)).
 5. **Read the batch's existing `(id, uli)`**, reconcile in application code, split into `toInsert`
    (`existingId === null`) and `toUpdate`, insert unmatched rows and their details, then update the
@@ -100,13 +114,16 @@ await updateLearners(...)`), so a broken insert never also half-applies updates.
 and `partial` carry counts, `skipped` and a per-row `rowNumber`/`uli`/`reason`.
 
 Steps 1–3 and 6 are pure functions, which is why so much of the pipeline is directly unit-tested.
-Everything from `createSupabaseServerClient()` inward is asserted only as types.
+`summariseWrites` is even *exported* from `data/` — the one symbol the I/O file exposes for test —
+solely so the grading rule can be exercised without a client. Everything from
+`createSupabaseServerClient()` inward is asserted only as types.
 
 ## The parser boundary, and what a malformed row does
 
 `domain/csv.ts` is a hand-rolled RFC 4180 scanner: a character loop with a quote-state flag, `""`
 unescaped to `"`, `\r` swallowed, `\n` ending the row, a trailing unterminated cell flushed, and
 all-empty rows filtered out. It is deliberately dependency-free, and it lives in `domain/` because
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
 [rule 14](/RULES.md) keeps `domain/` pure — so the parser sits beside validation, not in `data/`.
 
 That boundary is why **the scanner must never be reimplemented with `split(',')`**: embedded
@@ -114,25 +131,50 @@ commas, embedded newlines and doubled quotes inside a quoted cell all survive th
 and would shred under a split. A name written `"Dela Cruz, Maria"` is the everyday case, not a
 contrived one.
 
-`rowsToRecords` then keys each row by trimmed, lowercased header. Two consequences: column lookup
-is case-insensitive, and where the T2MIS sheet repeats "Municipality City" and "Province" for
-provider and learner, the **later — learner — cell wins** the record key; the provider cells are
-lost to this import, which is correct because an import targets a batch the user already chose.
+`rowsToRecords` then keys each row by trimmed, lowercased header, and `normalizeHeader` maps a
+small fixed alias table onto canonical names before lookup (so `surname` reaches `last name`,
+`assessment results` reaches `assessment result`, `ext.` reaches `extension name`). Two
+consequences of the keying: column lookup is case-insensitive, and where the T2MIS sheet repeats
+"Municipality City" and "Province" for provider and learner, the **later — learner — cell wins**
+the record key; the provider cells are lost to this import, which is correct because an import
+targets a batch the user already chose.
+
+Aliasing is a one-way door for the export. An exported T2MIS sheet is quoted cell by cell — header
+row included — so the scanner sees every cell as quoted content and its embedding commas and
+`Province ` trailing space survive, which is what makes `tests/unit/t2mis.test.ts`'s round-trip
+case (export a row → re-import it → the same learner and detail values come back) pass at all. A
+new sheet header therefore has to be quoted likewise or the round trip breaks, and a header the
+alias table canonicalises differently from the export side silently stops matching its column.
 
 `validateRows` rejects a row at the **first** matching reason, in this fixed order: missing
 last/first name → `uli` outside `/^[A-Za-z0-9-]{8,20}$/` → any `problems` collected during parse →
-ULI already seen earlier in the file. Three details carry meaning:
+ULI already seen earlier in the file. Two properties of that ordering are load-bearing:
 
-- A **blank `Assessment Results` cell is `pending`; an unrecognised one is a problem.** Importing
-  `Competnt` as `pending` would quietly understate the batch, so it is refused instead.
-- `problems` holds the parse-stage discovery of unreadable content — an unreadable date, an
-  unrecognised sex, an unrecognised assessment result — collected into one semicolon-joined reason.
-- A **ULI duplicated inside the file** is rejected so the database index is never the failing
-  element; only the later occurrence loses.
+- **An empty or garbage `uli` is always refused** before the duplicate check can run, so the
+  seen-set only ever holds well-formed keys. The `uli` on a `SkippedRow` is whatever the cell held
+  (or `null`), so the operator can still find the line.
+- **A row is rejected wholesale, never partially.** Any single unreadable cell discards the whole
+  row rather than importing a learner with one field silently dropped, and there is no drop-column
+  or "ignore errors" mode to reach for. `problems` are joined with `; ` into one reason, and the
+  validation state is therefore **pending** rather than plan-ready: the row number, the ULI and
+  every detail can all be individually correct and the row still be lost to one bad `Sex` cell.
+- **The `ul...invalid` shape of `parseT2misDate` is not an error channel here.** It is one of the
+  `problems` that rejects the row, so a `MM/DD/YYYY` date that reads as a valid date is accepted
+  even when the sheet meant `DD/MM/YYYY` — `02/04/1961` becomes 4 February, silently. Dates in a
+  TESDA sheet are only unambiguous while the day is above 12.
+
+Three parse-time decisions shape what reaches validation:
+
+- A **blank `Assessment Results` cell becomes `pending`**, but an unrecognised one is refused
+  instead — importing `Competnt` as `pending` would quietly understate the batch.
+- `readAssessmentResult` returns `'pending'` as its own fallback, so a rejected row's
+  `assessmentResult` is never a third, unknown value.
+- Cell problems name the source header in the sheet's own words (`Sex "X" is not recognised`,
+  `"date of birth" value "31/12/1990" is not a date`) rather than the database column, so the
+  reason is actionable against a spreadsheet.
 
 Rows rejected here become `skipped` in an otherwise-successful `ok`/`partial` result; only a file
-where nothing survives is `validation-failed`. The `uli` on a `SkippedRow` is whatever the cell
-held, so a garbage ULI still shows the operator which line to look at.
+where nothing survives is `validation-failed`.
 
 ## One batch per file
 
@@ -161,22 +203,71 @@ Because `DETAIL_COLUMNS` is a `Partial`, a names-only file never touches `learne
 `writeDetails` returns before the query when the details object is empty.
 
 Row fields are read into a draft (`ParsedLearnerRow`) and only mapped into insert/update shapes at
-the query site; the authorisation argument for the details table — RLS filters rows, not columns,
-so a trainer's `learners` read would otherwise expose birth dates and salaries — is
-[data model and RLS](/openwiki/architecture/data-model-and-rls.md)'s topic. Date and sex
-normalisation (`parseT2misDate`, a sex alias map, the deliberate absence of `CHECK` on coded
-values) belongs to the shared T2MIS layout and is covered on
-[reports and T2MIS export](/openwiki/modules/reports-and-t2mis-export.md).
+the query site. The split is not cosmetic: `learner_details` needs its own readers, and RLS filters
+rows, not columns, so on `learners` a trainer's `can_read_batch` read would put contact details,
+birth dates and salary ranges one API call away. The details table is `can_manage_tenant` only. The
+<!-- openwiki: broken internal link [/openwiki/architecture/data-model-and-rls.md] link "/openwiki/architecture/data-model-and-rls.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+full policy argument is [data model and RLS](/openwiki/architecture/data-model-and-rls.md)'s topic.
+
+## The T2MIS layout: one ordered list, two consumers
+
+`domain/t2mis.ts` is this module's other export. `T2MIS_COLUMNS` is an ordered list of
+`{ header, value }` pairs — one entry per sheet column, `value` a function of
+`{ tenant, batch, scholar }` — and `T2MIS_HEADERS` / `buildT2misRows` are derived from it. The
+layout is one source of truth **on purpose**: the export writes it left to right, the import reads
+the same header strings back, and `tests/unit/t2mis.test.ts` pins the list against a verbatim copy
+of row 1 of the TESDA sheet, so a header added, reordered or retyped on one side fails the other.
+The strings are TESDA's including `'Province '` with its trailing space and the two duplicate
+"Municipality City" columns — do not tidy them.
+
+Three failure modes live in that file and all three lean blank rather than guess: `'Age'` prints
+`''` when `ageOn` returned 0 or less (no birth date, or one after the as-of date); the
+qualification cells fall back to `''` when the batch has no `tenant_qualifications` link; and
+`buildT2misRows` maps `?? ''` over each value, so a tenant the caller has no catalog row for yields
+blank provider cells instead of `undefined`. Dates cross the boundary in both directions —
+`parseT2misDate` in, `isoToT2misDate` out — and `parseT2misDate` accepts a bare Excel serial only
+in the 20000–80000 range, so an age or a headcount written into a date cell is rejected instead of
+read as a date in 1900. `parseT2misDate` also validates calendar reality (`02/30/2026` is
+`'invalid'`), which is what lets `readDetails` turn a wild cell into a row `problem` rather than a
+corrupt `date_of_birth`.
+
+Date parsing, the sex normalisation, and the deliberate absence of `CHECK` on coded values are
+sourced here but exercised through the import path; the assembled workbook, its triggers, and the
+<!-- openwiki: broken internal link [/openwiki/modules/reports-and-t2mis-export.md] link "/openwiki/modules/reports-and-t2mis-export.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+copy discipline are [reports and T2MIS export](/openwiki/modules/reports-and-t2mis-export.md)'s
+subject.
+
+## Export-side blind spots the import can trip over
+
+Two asymmetries matter more than the layout itself, because an applied migration makes them real
+data rather than hypothetical.
+
+- **`uli` is nullable.** The column is `text` with no `not null`, and the unique index only covers
+  `where uli is not null`, so a null-ULI learner is legal and can be multiplied inside a batch.
+  `reconcileWithExisting` builds its `Map` from `existing.filter((l) => l.uli)`, so a null-ULI row
+  can never be matched: a re-import of that learner inserts a second copy rather than updating.
+  The import's own ULI requirement protects only the files it handles, not the batch it lands in.
+- **The export fills absent cells from the batch.** `'Date Started'`, `'Date Finished'` and
+  `'Type of Scholarships'` fall back to `batch.trainingStart` / `trainingEnd` / `program`, while
+  `parseLearnerCsv` reads batch-level `Date Started` back only if the header matches a
+  `DETAIL_COLUMNS` key — and it does not, so those two dates are dropped on re-import and keep
+  coming from the batch. That is consistent, but it means a poster cannot override a learner's
+  start date through an export→import edit.
+
+Both are visible in `modules/batches/data/learners.ts`, which is the read side the export builds
+from, and in `tests/unit/t2mis.test.ts`'s fixtures — the null `learner_no` and the batch-level
+dates are there, not invented here.
 
 ## Why reconciliation is application-side on ULI
 
 `reconcileWithExisting` matches each valid row against the batch's existing ULIs and returns
 `existingId: null` for inserts, an id for updates. It is a `Map` lookup, not a database upsert,
-because **no index exists that supabase-js `onConflict` could target**. `learners`' unique
-constraint is `(tenant_id, batch_id, learner_no)` — and `learner_no` is optional and absent from
-most source reports. Migration `20261111120000` adds `learners_tenant_batch_uli_key` on
+because **no index exists that supabase-js `onConflict` could target**. `learners`' table-level
+unique constraint is `(tenant_id, batch_id, learner_no)` — and `learner_no` is optional and absent
+from most source reports. Migration `20261111120000` adds `learners_tenant_batch_uli_key` on
 `(tenant_id, batch_id, uli)`, but it is **partial** (`where uli is not null`), which still
-disqualifies it as an `ON CONFLICT` target.
+disqualifies it as an `ON CONFLICT` target. A separate non-unique `learners_uli_idx` exists for
+lookups and is equally useless as a conflict target.
 
 So ULI — the permanent learner key, ADR-001 Q1 — is what makes a re-import idempotent rather than
 duplicative. Three invariants have to hold together:
@@ -190,7 +281,11 @@ UNIQUE plus an in-memory seen-set is still check-then-act: two concurrent import
 can both pass `reconcileWithExisting` and race into the index. Anything keyed off name, row order
 or `learner_no` instead reintroduces duplicates. Updating `learners` one call at a time is a
 deliberate scale deferral — supabase-js has no bulk per-row update — written for a single batch's
-roster.
+roster. One consequence worth naming: `writeDetails` upserts `learner_details` with
+`onConflict: 'learner_id'`, so an existing details row is *found* by that key — a re-import cannot
+duplicate it, in the same way the in-file seen-set cannot duplicate a learner. The `uli` pattern is
+a soft shape check, not TESDA's algorithm, so a file carrying two real-world spellings of one ULI
+survives validation and the insert is where a `23505` from the partial index would first appear.
 
 **A matched row is updated, not skipped.** ADR-001 T2 says a re-import is an additive merge with
 "existing skipped, nothing ever deleted"; the shipped reconciler refreshes the matched row's
@@ -205,6 +300,7 @@ after its learner row, and a details error stops the loop — rows already saved
 upsert's only real trick is that it is single-object: it updates just the columns it carries, so a
 sparser re-import never blanks earlier details. Raw database text (table, column, constraint names)
 escapes into `sync-failed` and `partial`; the file carries a `TODO` to map it at the action
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
 boundary, which [rule 6](/RULES.md) requires and nothing does yet.
 
 Reads are not separately guarded: a failed tenant read, a failed roster read and a thrown error
@@ -227,29 +323,54 @@ the database.
 
 `tests/unit/learner-import.test.ts` asserts the parser (plain, quoted-with-escaped-quotes, no
 trailing newline), header keying, `empty`, `missing-columns`, blank→`pending`, every row rejection
-reason, the second-occurrence duplicate rule, the ULI match marking an update, and
-`ok`/`partial`/`sync-failed` from counts. Note what the file *imports*: `parseCsvRows`,
-`rowsToRecords`, `parseLearnerCsv`, `validateRows`, `reconcileWithExisting` and the pure
-`summariseWrites` — nothing from the I/O half. **`importLearnersCsv` has never executed**: no
-Supabase env exists in this environment, and multi-batch rejection, which lives in
-`parseLearnerCsv`, is tested elsewhere.
+reason, the second-occurrence duplicate rule and the ULI match marking an update. It also asserts
+an `ok`/`partial`/`sync-failed` grading from counts, but that does not reach the write:
+`summariseWrites` is handed `{ saved, error }` literals and never sees a client. Note what the file
+*imports*: `parseCsvRows`, `rowsToRecords`, `parseLearnerCsv`, `validateRows`,
+`reconcileWithExisting` and `summariseWrites` — nothing from the I/O half.
+**`importLearnersCsv` has never executed**: no Supabase env exists in this environment.
 
-A green suite therefore reads as "the rules work", not "import works". Every policy, FK or
-constraint failure would surface for the first time in production. Do not describe the write path
-as verified.
+The same rule that keeps the scanner in `domain/` puts the anti-regression coverage in the export
+suite: `tests/unit/t2mis.test.ts` holds the 48-header check, the date-serial bounds, and the
+export→import round trip, and it also owns the two import cases nothing else covers — multi-batch
+rejection and the `Competnt`-style unrecognised assessment result. So the honest reading is not
+"the import is untested" but "the import's pure rules are all tested, in the file next door, exactly
+as long as the two halves share a header contract."
+
+That contract is also why a green suite reads as "the rules work", not "import works". Every
+policy, FK or constraint failure would surface for the first time in production. Do not describe
+the write path as verified.
 
 ## Constraints on a change here
 
 - **Wire the modal before widening the write path.** The missing piece is a caller action: a file
   input, bytes to text, `importLearnersCsv(batchId, text)`, an `unconfigured` disable, and a
   renderer for the discriminated result. The batch is not resolved anywhere today — the modal opens
-  from a global sidebar with no batch context, so the wiring also has to choose one.
-- **Map the raw error text** to user copy at the action boundary (rule 6) before a human sees it.
-- **Keep hooks out of `domain/`** (rule 14) and keep `data/` the only Supabase layer
+  from a global sidebar with no batch context, so the wiring also has to choose one. `Sidebar
+  Overlays`' toast plumbing (`useState<ToastData>`) already sits there for `SettingsModal`'s
+  `onSaved`; the import can borrow it, which means `tests/unit/sidebar.test.ts`'s "passes only
+  `onClose`" assertion has to change in the same edit.
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+- **Satisfy [rule 24](/RULES.md)** when the modal becomes a real screen: loading, empty,
+  no-results, error/sync-failed, permission-denied and stale-data are all six required states, and
+  `unconfigured` must disable the importer rather than render an empty result.
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+- **Map the raw error text** to user copy at the action boundary ([rule 6](/RULES.md)) before a
+  human sees it.
+- **Never add a destructive mode.** "Nothing ever deleted" (ADR-001 T2) is currently literal and
+  holds only because the update literal omits the keys; any per-row delete or full-replace would
+  break attendance and document history that hangs off `learners.id`.
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+- **Keep hooks out of `domain/`** ([rule 14](/RULES.md)) and keep `data/` the only Supabase layer
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
   ([rule 10](/RULES.md)). New columns land in `learner_details` and `DETAIL_COLUMNS`, never on the
   fixed `learners` literal, or a names-only re-import starts blanking data.
 - **Adding a column means a migration first**, then `lib/supabase/database.types.ts`, then the
-  parser map. The schema this depends on (migration `20261111120000`) is **APPLIED**; coded values
-  are plain `text` with no `CHECK` on purpose.
+<!-- openwiki: broken internal link [/RULES.md] link "/RULES.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
+  parser map ([rule 20](/RULES.md)). The schema this depends on (migration `20261111120000`) is
+  **APPLIED**; coded values are plain `text` with no `CHECK` on purpose.
+- **A header change is a two-sided change.** It belongs in `DETAIL_COLUMNS` *and* `T2MIS_COLUMNS`,
+  spelled identically, or `tests/unit/t2mis.test.ts`'s header and round-trip cases are what catch
+  you — which is the point of the shared contract, not an inconvenience to route around.
 - Finally, the obvious gap: **there is no test for the I/O half.** Anything added there should
-  bring one, or keep saying so here.
+  bring one, and the fixture-less `importLearnersCsv` should be the first client a test doubles.

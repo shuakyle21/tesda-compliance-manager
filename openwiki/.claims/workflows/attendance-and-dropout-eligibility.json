@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cc3c3fa20d3eb1e52498399755caa7729f51a00152185039caa0973a3baf4422",
+  "pageVersion": "sha256:d37e36741fe57e7b698e73db0d3d9c31229f9e67e92c544b480617a5d47b2d23",
   "claims": [
     {
       "id": "claim_064644ff33bb49e58ae20d72de85efc0",
@@ -25,8 +25,8 @@
           "version": "repo-lines-v1:sha256:e8478dccba67d9ff6721e628e25a4d1b41c9b3c68216d9cbc2b0a8290d075f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODQ3OTdkMTQ3MGE4YmZmN2JkNWE2YTAyMTRlOTViOWYzMzMwNzg4MWU2NmMzNWZmNzAwNTgxYzcyMDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYThlMTNjYjJmY2E0MGFlZjNiNTA0NzUxZmRhZDMyZGMyNWQ3Mzg5ZGZkZGYxZGM3NjI2OWMxNWY1Nzk3OTIifQ"
         },
         {
-          "resource": "repo://modules/batches/data/batches.ts#L330-L340",
-          "version": "repo-lines-v1:sha256:479da6acaee5b726a64bb4a54dfe865dc80e2b04b050068848cf63aa123f4170:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjFjYWY3MDQyMmNjNzMzOTkwNjUxYzJkMzVjNDcyMTFhOGYyMjJkM2JlNzRkNDczNThiODc5ZDcwMDU0YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZWMwZWNkZjNiNGY5ODIwM2NmNmE1NzM5NTNkNTNiZDU4M2UxYWNjMjI0OWI0YjI1MTRmMDBmNDM5YjIzNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0OTI0YTM2ODg5YzRjYTM2NzE2NjRjM2QxYmFmZDY3MWNjNmY5ODA4N2U4MWU5NWViZGJjMjYzNTZjYjIwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZTIzZTU5MzQxYmNiZmZkOGNlZjRhZjg2OWZkNDEwMjYyZWY5N2Q2ZTU1ZDU0NWQyZDg3NGU0ZDRhYjIwODIifQ"
+          "resource": "repo://modules/batches/data/batches.ts#L335-L340",
+          "version": "repo-lines-v1:sha256:64ffcc65bd55d6082dd84755941bd279b4c70577895872df9af5acfcaa3c3e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2MTQwYWNkNmQ2NGRmNDk1NzI2OTQ5NjRlMTIwZjJmMzI1M2RjZDBhNjY5YWMzMWJlNjllZDBmZmM2YTgzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllYzBlY2RmM2I0Zjk4MjAzY2Y2YTU3Mzk1M2Q1M2JkNTgzZTFhY2MyMjQ5YjRiMjUxNGYwMGY0MzliMjM2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIxNzM4YTJkNDY3MTJjNmM2NDFkNDcxZDY3ZDA5YzE4ZmU2OTc5OTAzNjZlY2RlM2M4MTQzZDVmM2UyZTI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVlMjNlNTkzNDFiY2JmZmQ4Y2VmNGFmODY5ZmQ0MTAyNjJlZjk3ZDZlNTVkNTQ1ZDJkODc0ZTRkNGFiMjA4MiJ9"
         }
       ]
     },
@@ -78,7 +78,7 @@
     },
     {
       "id": "claim_aa81bf86d43246bdbbc5489e920e9662",
-      "statement": "`AnalyticsView` charts \"Training progress by batch\" from `b.progressPct` and its elapsed/remaining bars from the zero-defaulted `currentDay`/`totalDays` aliases, and `BatchTimeline` fills the training phase from `progressPct` while printing `Day currentDay/totalDays`; `batch.progressPct` stays non-nullable in `shared/types.ts` while `completedSessions`/`totalSessions` beside it are nullable, and the mapper marks the `currentDay`/`totalDays` aliases as compatibility shims that must not be rendered as a \"Day X of Y\" claim.",
+      "statement": "`AnalyticsView` charts \"Training progress by batch\" from `b.progressPct` even though `batch.progressPct` is the hand-typed stored percentage, and the zero-defaulted `currentDay`/`totalDays` aliases remain compatibility shims that must not be rendered as a real \"Day X of Y\" claim.",
       "evidence": [
         {
           "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L32-L40",
@@ -89,10 +89,6 @@
           "version": "repo-lines-v1:sha256:099d340808e88552ae918d87cf31638da35a3b0c09e5721e1ca438e1d2abcf9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTViZTljOGM3YzEwNTc4NTAzMzY0NjkzZDg3YTlkYWZjZTBmMGE1MTg5NzMxYzNhNmU0NmI3NTIyZGZiMTljZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ3NTQwN2UyNDY3YjNjMjNlN2YyMzdmYjNmOWEyZTE5OTU1MmU4ZDNlNDdjMTNmZDJlMjJhNjJkNTg3MWQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNiODNjODI4OGEyNWU3Y2I2YTI4MDY5ZjcwNzRhZDRjN2NiZDE2MTRiMTQ0OTZiOTFjYzQxOGZmZTgyODRlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4MDI4ZDcwYTJjOGUxMGRiZmJiMDhmMjA5M2Y3YTY0NmZlNGFjOTc5YzA1OWNmMmIxOGI3NDFiNGQ0Mjg4NCJ9"
         },
         {
-          "resource": "repo://modules/batches/ui/dashboard/BatchTimeline.tsx#L108-L111",
-          "version": "repo-lines-v1:sha256:b7f13a9787e8187b048716282a6929a7ae869c4471c453dac00a621ab0ec6e7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNmZjg0MGE2YzA1NzQzZmI2YjQ2MzAwNjdlZTllNTRkYjExOTQzMzUyZjVkOTY4ZTFkNTYyNTE1ODcyYWYwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA4YzE5ZjJiOTUzZTYzZjVlNzA3ZmJiODJhZWM4NzIwNmQyMGNkNjVmZTc5NWQ4MzdlYjNmZGRmMmI3YzZmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JjMjQ3ZTQ5ZmMyZDFkZWVhYzc3OWM4ZWRiMTE4NDczM2U2MjM5MzEyOTFlMzdkNDRlNmUxMWFhNmRiNzU3ZiJ9"
-        },
-        {
           "resource": "repo://shared/types.ts#L219-L219",
           "version": "repo-lines-v1:sha256:aa854b3cd9e9cdc93c39fa8c02adf41a603677f27ab502c787d7c0b8ccec9592:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE4NTRiM2NkOWU5Y2RjOTNjMzlmYThjMDJhZGY0MWE2MDM2NzdmMjdhYjUwMmM3ODdkN2MwYjhjY2VjOTU5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE4NTRiM2NkOWU5Y2RjOTNjMzlmYThjMDJhZGY0MWE2MDM2NzdmMjdhYjUwMmM3ODdkN2MwYjhjY2VjOTU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E0MjZhNWUzNmY5Mjc1M2JmYmNjYTJkN2JjODg5M2Q5YmUzYWUyNzJkYzhiYWEzN2Q0YzAwMDFjN2JhODcxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGEyZDU0ZWI4YTI4OTZiZmI3NGM3ZTNiZjkxYTg2NDRmZjhhNWNkNzlkNjgzNzI1YTZkMzUwYzZiNmMzYzM2MSJ9"
         }
@@ -100,15 +96,15 @@
     },
     {
       "id": "claim_96fa02c5b1414c1fa928b4dbb4916b31",
-      "statement": "`metrics.ts` is the one aggregate that reads the attendance pair: its `sessionProgress` filters to batches with a non-null `completedSessions` and a `totalSessions`, and a test pins `sessionProgressPct: null` for a batch whose only signal is `progressPct: 90`.",
+      "statement": "`modules/batches/domain/metrics.ts` is the one aggregate that reads the attendance-derived pair: its `sessionProgress` filters to active batches with a non-null `completedSessions` and a `totalSessions`, and the dashboard test pins `sessionProgressPct: null` plus `sessionTrackedBatches: 0` for a batch whose only signal is `progressPct: 90`.",
       "evidence": [
         {
           "resource": "repo://modules/batches/domain/metrics.ts#L25-L31",
           "version": "repo-lines-v1:sha256:b0780fcec77fe5f0921fa131351546502004f037cc5e6ed2100ed4ed3420fa60:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAxNzIxYmEwNzNiMjAzNThjOWRjNWEwMmY4MWI2MGIxMWQ2M2IzODEyYjZkMTk5NmEzMmVhZTY5MGEyYWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwNjA3ZmZmMjY1Y2IyMjhiZThjOGIzNGU3MDBjNTk4NmViZGMyNmNlN2MxMmQyNDNjOThiZTcyNzU5ZmI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIyNmE4NGE0NDM0ZmNmMGVkMTI4NjUwYjQxZWU2MGFhODIyZGI5ZGQwNzkzZTM4MGVlNTE4NzIyNmRmZmU2NSJ9"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L132-L146",
-          "version": "repo-lines-v1:sha256:7979a9211123c9c20f9bde4a89d3a5b681f40089c7b1142f3a9804096b26e0ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZWQ4ZjFiMjI2ZTU5YmYxN2ZlYzA0MDE3MDEwNmVmOTY5NjExZTE1ZTE1ZTRmM2FkZmUxZDBiYzkwNTBkMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZTdlZTc1ODY2ODkzYTEyMjM2OGZjOTBmZDk3MjliN2FjZmE1YjczYzlkYmNhNjczNzgzZWU2NzFmZDgxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWE2NGZkZTQxNzUyNWNiMWE2NmY2MTBjODg1MTlkYjU4ZTY3OGI1ZmU4ZDYzOGI1MTZiNmM2NDhhMjAwMzkifQ"
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L130-L135",
+          "version": "repo-lines-v1:sha256:70829a70e485206a0857f5e87b9f46e3f7f93c0cabcfacfba5bb1a9c243fb9f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYxOGVjY2QyODNjOTViMDFhMDlmMGVlZmRjYWQxYTNhNmE4MTg2ZDA4YmI1YjdjYzJmY2VjYjRjYTU4OTQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY5OGZkNjExM2E2ZTgzZWU1MDNhMjM5OThkNTIxOTk4ZGIyZWExMWFmOWQ2ZDg0ZmFiNDg1ZDkwNTE0YWJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJjNzM2OTBjNTU4ZWY5ZjBiMTYwNjA2OTMwNWU0OTZmN2Q4ZWRkYzc3ZjdjNmJlMWQyZWQ0Y2UzNjE2YWQwYiJ9"
         }
       ]
     },
@@ -286,7 +282,7 @@
     },
     {
       "id": "claim_7f198c03d5324c1d9f210306c83f97d5",
-      "statement": "No code reads the ADR-007 columns: grep over `app/`, `modules/`, `shared/` and `lib/` finds neither `excused` nor `max_absence_percent`, `database.types.ts` carries neither, and `attendance_records` appears in code only as an inline embed shape — and ADR-007 records that no shipped code encoded the retired rule either, so this was a schema and docs correction rather than a refactor.",
+      "statement": "No code reads the ADR-007 columns: no match for `excused` or `max_absence_percent` under `app/`, `modules/`, `shared/` or `lib/`, `database.types.ts` carries neither, and `attendance_records` appears in code only as an inline embed shape — and ADR-007 records that no shipped code encoded the retired rule either, so this was a schema and docs correction rather than a refactor.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L27-L31",
@@ -338,7 +334,7 @@
     },
     {
       "id": "claim_2e667cbb80e14cc0898b5f034d364e1e",
-      "statement": "The existing test pins cover only the progress side — distinct-date counting and null `completedSessions` for an empty embed or null `total_sessions`, plus the null/cap behaviour of `sessionProgress()` — with nothing touching `excused`, `max_absence_percent` or a dropout boundary.",
+      "statement": "The existing test pins cover only the progress side — distinct-date counting and null `completedSessions` for an empty embed or null `total_sessions`, plus the null/cap behaviour of `sessionProgress()` and the KPI-average exclusion — with nothing touching `excused`, `max_absence_percent` or a dropout boundary.",
       "evidence": [
         {
           "resource": "repo://tests/unit/batches.test.ts#L177-L188",
@@ -349,8 +345,12 @@
           "version": "repo-lines-v1:sha256:aa0b60e5ec4e8c61457794f3b93ed4c8b2583a6c941699d5764d5a81d30be546:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNzUwOTJmMDAxNDAzZmMwYzhkZGU5OWExN2QzNzU3NGRmOGU1MWUzOWUwNjY2YzVjZGYyM2E0NDFhNDU4ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYzVmNmI4ZTE2MzhiMzdjYWY1MjU5MjE1ZDA5MjViZDljYzhmMTdjODQ3NmRjY2M3ZDNkN2Y2NTI5ZWJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMTllNzk3OGQxZWU4MzdiMTQyZjJlZTVkY2Q1MWEwOTQ5YjA0Y2Y0YWUyMjMyYTI5MzJiMmQ4MmEyZDNmZjQifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L182-L192",
-          "version": "repo-lines-v1:sha256:72d5f4c71633534fdec17f222158f37928f7ea9f1285b0c86532ffe64ac253a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNGI3MGZlYWU5Mzc5MmI2ZDViNDU1YzVkYzEwYjVhYmUyZjg3ZjM2MzQ2ZjBmMzcyNjRiYWIzZWQ1ZmUyZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5NjU5M2QzZTA5MjBmYzk2MGMxMWExNWNmNjBhMWQ5YTNiNjljZWI2ZGQ1MjVjMzVjYzhiZjQ3NjIwZDhlOWUifQ"
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L158",
+          "version": "repo-lines-v1:sha256:5041bda0e206d58c2d8b6e75edeae1a686744e30600115037b0d3760ab1ada1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWE2NGZkZTQxNzUyNWNiMWE2NmY2MTBjODg1MTlkYjU4ZTY3OGI1ZmU4ZDYzOGI1MTZiNmM2NDhhMjAwMzkifQ"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L193-L201",
+          "version": "repo-lines-v1:sha256:b1870cfc2debd3105fc272e2f2e2d124deeb825ffff52d461cd2407558ed18a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwMjMzNzJmMjU2MjQ1Njg2ZDZiODFmNDM5NDUzNWM0ZDE3YzllZGYxYjA4MGM0MjE2ZThlYjBiNGMyOGIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmMDAwMGVkZjExOWM4MTEzY2NkNjhkZWNkNzA5MzQ0ODY5ZjZkMjA1MzJiN2E1ZjYyMTc2M2ZhNWJkNzcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYWU3OTRkMDE1NjQyMTgwMGY2MjdiYjkwMWM1ZGI4YTgxMmZmOTFjYWI4NGJiZjg5MTFiNDU0ZWI2ZmMwZiJ9"
         }
       ]
     },
@@ -416,7 +416,7 @@
     },
     {
       "id": "claim_cc4f01153d7e492496ef660d5d16b76c",
-      "statement": "Billing readiness consumes the hand-typed `batch.progressPct` rather than attendance: `mapBatchRow` fills it from the stored `progress_percent` column with an `orZero` default, and `isBillingReady`/`billingGate` compare against that value, so the progress gate and the per-learner dropout signal read different sources.",
+      "statement": "Billing readiness consumes the hand-typed `batch.progressPct` rather than attendance: `mapBatchRow` fills it from the stored `progress_percent` column with an `orZero` default, and `isBillingReady`/`billingGate` compare it against the 80% threshold, so the billing gate and the per-learner dropout signal read different sources.",
       "evidence": [
         {
           "resource": "repo://modules/batches/data/batches.ts#L245-L245",
@@ -427,8 +427,8 @@
           "version": "repo-lines-v1:sha256:da65fd4db465705cd7a3a83b5a7f2e6db51451d92e9ad11fe9639b12da0948e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NzcxYWEwMmUzNDQ2ZDEwZGI0OGVlN2EyMmNmNzg5NGNlMzg2YThmZGUxZWQ1OWE5NjY3ZTIyZmMyYWYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTA0ZDUwN2Q2MmQ0OTE5ZDRhZDlmZjQ4NDY3MmU2MzE3MDQ1MGJmOTUzMDA0OWRkOWI5ZTBlYzhhMDlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZmU4NTk5MzJhZDRkYWQzOTkwM2FhYjk3NjZjZTIxNzAwODViNjYzMjBiNmJiNjdmZDQ0OWYyMTI2ZjZjNjUifQ"
         },
         {
-          "resource": "repo://modules/billing/domain/readiness.ts#L60-L69",
-          "version": "repo-lines-v1:sha256:dc0a6023e3536fecc6ee0e543879103326e5fd094fc2bcd1e45216c886f9543e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YzUwMGY5Y2FmNmY3YzBmZGJkZTQ4OGYyZWE1ZDhiYTFjZWEwNjczZDdjNGRhMmI1ODJmNmQ4ZWRlMTM5ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NTdhYzgyMWQ2ZGFjYTQ0Mjc3OWQxN2NlMWM4Y2M2ZjMxOWZkYzcwMmZhZmJmNDkzMDM5NWU4YjJjZTBlNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYzFhYzA5ZGE2YjgzODhlYzI4YzczMTQyYTEyMTYwMDcxODlkMDI5NzQ0MzQ5ZGZlYzI2YzRmNTYwNzlmYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+          "resource": "repo://modules/billing/domain/readiness.ts#L60-L70",
+          "version": "repo-lines-v1:sha256:e7ad97d6a9f390018751dd285e27971fedf0f88a34d8132472367682954301bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YzUwMGY5Y2FmNmY3YzBmZGJkZTQ4OGYyZWE1ZDhiYTFjZWEwNjczZDdjNGRhMmI1ODJmNmQ4ZWRlMTM5ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYzFhYzA5ZGE2YjgzODhlYzI4YzczMTQyYTEyMTYwMDcxODlkMDI5NzQ0MzQ5ZGZlYzI2YzRmNTYwNzlmYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -598,15 +598,15 @@
     },
     {
       "id": "claim_ad9f478f08054f74817fbddea1f3f8ac",
-      "statement": "No test pins the eligibility side: tests/unit/batches.test.ts covers only distinct-date counting and its null cases and tests/unit/dashboard-domain.test.ts only the null/cap and KPI-average behaviour, so the ADR's 45-session worked example, an unmarked-gap case, an out-of-order row set and a post-as-of marking all need new fixtures.",
+      "statement": "No test pins the eligibility side: `tests/unit/batches.test.ts` covers only distinct-date counting and its null cases and `tests/unit/dashboard-domain.test.ts` only the null/cap and KPI-average behaviour, so the ADR's 45-session worked example, a 2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set and a post-as-of marking all need new fixtures.",
       "evidence": [
         {
           "resource": "repo://tests/unit/batches.test.ts#L179-L244",
           "version": "repo-lines-v1:sha256:b82d06f4bb08a56f5977fa05f93f79f5427e9e501479c284f972740a9d45c1b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMzRlNzRjNWJmZmY4YWE0YTVjZTRhODU2ZWE0MTI3YjNkZDYwMTg4ODc1Y2QxZjQ3ZTFmYjkyMDZiMTk3NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZWFhY2NlNjc5ZTA2MWU0NTRlNDE0MDQ1YmM3YTJiMThkZjIwY2E4Njg2MjZmOWUwY2ZiZmM5YTMzNjM1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNWQzNGZiYWMzNDEyMDNlNmU0ZjNjYTNiMDlhY2Y2MTIzMjQ0NDIzMWE0MWZkYjc1N2M3Njg3ZTAxZGEzMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZmNmZGUwODgzOTNmMmU3MDA3YTRjNGU2MGQxODgxNzljNmVjZDQ1ODNjNmVlZTQ1YmRhODdjNDI4ZjI2YzAifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L144-L202",
-          "version": "repo-lines-v1:sha256:a1c7281f3c07df151e1d566df3b567787966973c4ee7da7426209aed3999b7cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZWQ4ZjFiMjI2ZTU5YmYxN2ZlYzA0MDE3MDEwNmVmOTY5NjExZTE1ZTE1ZTRmM2FkZmUxZDBiYzkwNTBkMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhY2VjYjQ1NTcyN2ZiMjYwODc3NzgzZGNmOGFjZjgxZTAzYWNlNDUwMmJjYjQzNjAyYzFjZGY4MzM4ZjVlYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZTdlZTc1ODY2ODkzYTEyMjM2OGZjOTBmZDk3MjliN2FjZmE1YjczYzlkYmNhNjczNzgzZWU2NzFmZDgxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L201",
+          "version": "repo-lines-v1:sha256:2a92fa1dc0e45804376234df51496bc7d41e116a0ac12dd7938209d3dabd9452:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDIzMzcyZjI1NjI0NTY4NmQ2YjgxZjQzOTQ1MzVjNGQxN2M5ZWRmMWIwODBjNDIxNmU4ZWIwYjRjMjhiMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MWFlNzk0ZDAxNTY0MjE4MDBmNjI3YmI5MDFjNWRiOGE4MTJmZjkxY2FiODRiYmY4OTExYjQ1NGViNmZjMGYifQ"
         }
       ]
     },
@@ -629,10 +629,56 @@
           "version": "repo-lines-v1:sha256:c3b0ec536f44612595b8976076f54f9be7f4becb3576ee01c21dfefcb6e898c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYWNiODE3MjUxZTdiMzUwZTMxMzFkNTY0MzlmOGM4MDJjNWEzYmM4NmFjZDA3MzZjOGQ0MWZjNmY0MGYwMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOTFlMzY2ZWQ3ZGU5YjhlYzZkN2I3NzliNTE5NGY4NjM5MTY5MGNkNTY0ZDI0NTgwMDhkMmYzZjIxYTAxOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMmUzNDVjNzU0NGE0ZTE1NzA4ZjU5NjY4NTc5YWM0NzgwNjk4MjY3NTIwZDg5OGM3MTQzNjdkZDJmMjE3ODEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_978093f6d4e74f82be3fc6a065b9702a",
+      "statement": "Eligibility is derived on read from the snapshotted batch state, never stored: `total_sessions` off the batch row is one of the evaluator's inputs and there is no eligibility column or cache. Tests therefore fix a static as-of date by construction rather than reading a clock — `dashboard-domain.test.ts` states this explicitly because `daysToBilling` is precomputed against fetch time — so an eligibility suite supplies the as-of date as a fixture parameter.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L278-L278",
+          "version": "repo-lines-v1:sha256:ee88bf40222897d7c8177a8566411ed713d3c5468ce90f9711ffbec5c9510e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjYjk3NWI1ZGU5M2VjZjM3ZjA4MWI1MGJhMjVhMzI5MGI1ZmZjMDZjZWE4OGM3ZmQ5OGE0OGFlOWM3M2I3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhkN2I5NjgwZGY1NDNkMjEyNzQxYTM2Njc0MGQ0M2I5YWUwN2Y5MGMyYzUyOGU5NjZkZjQ5MzU2Y2FjNmQ4NiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:8708df063c7f62d12f081727e389ad87071dad93045316a5a7eabaaff22b0452:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM3ZDAyOTM2NzUzZWVlZjMwZDVhNzE1YjY3NjRhNTM3ZWYzNGFiYjJiNWJmZjY5NjZlYjQ5MmYzMTgyZWE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4ZmFlZmQzZmUyZjEzOTBhMDlkODE3NTRhOWU0MTE3N2M4MDRiNWZiNGNlZmYyZDJhNWY0MWVjOThlZTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZiNjc2ZDI2NGM0YTgwNWViYmQ1ZmU0MzhiMGE0MzAxMmJjYTdkMmJjMGJmY2JmMGI5MTY1ZWYxMWI4N2M4MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ded554a28d94d50a545c0e073a268ef",
+      "statement": "Progress and the dropout threshold divide by the same snapshotted `total_sessions`, so a corrected or re-snapshotted total moves both the progress percentage and the allowed-absence count at once, silently re-marking every scholar in the batch; only `completedSessions()` guards the missing-denominator case with a null.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L117-L123",
+          "version": "repo-lines-v1:sha256:e52e6e1f785a05112e4141c974a36186b0b14feca55596f1fc04a101dc199772:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwYzE1MTg1MzEzYjU3OWE0MDQyM2E3MWQxMjE0MWY2OTU2MTdhNGFjZmU4N2YzNWI1ZTlhMDEyN2M5MGU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE5NDE5YTUyY2FhYmRjNDgzMzU0N2IzY2VkZGRlMDJmM2Y1Y2QxMjdlZDAxZDM5YjI1ZjM0MWQ0MThiZjAwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFhOGUxM2NiMmZjYTQwYWVmM2I1MDQ3NTFmZGFkMzJkYzI1ZDczODlkZmRkZjFkYzc2MjY5YzE1ZjU3OTc5MiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/progress.ts#L15-L20",
+          "version": "repo-lines-v1:sha256:a11479eb6efb93cf24deaf9dc0be86c4a3c42a7055beb8773798a586233be125:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjMjhhNWMyMTkwM2Y4NDgyOTJhMWY4NzczMzU4NWM5ODE2ZjRmODc3MDkzNDdlMWFkMTI1NmY4ZmI1OWYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWViMzA3ZjdjY2RlOWQyZjc3YzM5MWZiYzc3MDZmNzJkNzRhMzViNzhiMWY5OTU2Y2YxN2IyNDFiODYxNjg1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q0N2IyM2JiNTgzNjMwYTY0ZDFkMjIwYmQzMmFhNGQ1M2IzMGVjN2MwNjFlZmI1NmFjZTNmODM4MDRjY2M4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg1N2U1YWE5ZTUyNTE3MGRhOGY2ZWI2Mzg4Y2U1ZjRhN2UzYjkxMjQ2NGYzZTI3ZmIxYWExYzAyYzFlNmRiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f27941008f3847c3a6065c4c1ff462a6",
+      "statement": "New attendance code belongs in `modules/attendance/` (rule 12) while `app/` may fetch from a module's `data/` and sibling modules may not, so reusing the batch mapper's attendance read from an eligibility surface runs against the import direction of rules 7–11.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L39-L52",
+          "version": "repo-lines-v1:sha256:553a11b87adf6b522d323d1e5e8669cb760f119443b4afd14c03cf29ba425e72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZWIyNDNmMDg3NTVmNzA1Y2ZlYTM3MjBhMjJiNzc3MDQyMzAyNmQzNWZhMzFiMmJmY2I0YWM2OGNhNWRjMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjFiYjBhZWQ0MDVhNDlkOTFkOTEwMTU2ZjA1MTIyOTFjOTUzZWYzODlmMzVhODlhMDU5MDVhNjdkNDY5YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmFkOTlkMjg3ZDk1MDMwNjBjNTczMWNkYzVjMWNiYTM5MTI4NTQzZGM3MmFkZGFmZTMwZjhjYjRmZWZmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTZlNjFiMTBmN2ZiYzcwODA4OTY3YzdiNGNhNDIzMTcyODg4MTFlYzY1YWU1OGUyMDBkYTQ3OTgxY2FmMzIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L7-L28",
+          "version": "repo-lines-v1:sha256:e018823e416faecbb3fe01623fb59916bec5268a73272c2ff031025cdfb00f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjZiYTE0ODAyNmQyODExYzVhNzBjNTY4NTU5Nzk5MDZhNjhmODY4ZmMzMmEyN2QyMDVmNzg1YjY4N2ZkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2FhNzllYjA3MjA1YTBmMTZmNzJkZGIxZGYwY2UwZjRjMjcwY2E4OWY2YjllZjZmYWY3MGE5NTc3MjE5YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/attendance/README.md#L3-L3",
+          "version": "repo-lines-v1:sha256:e78eb0895d731a69a684ffd1bfea5fb8ec6748452625407cd56e3b046c3f9f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNWI3NzNiOWJmY2Q3NDkxNTEwYzQ4NjAzN2ZjMzZmYTg0NzMwYTk2NGY4MTc0NDI0ZGIwOTdiNGYwYWVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViNDQ3MzAxMmQ0OWI0MWQwMDU1OWIzMDNjMmEzNzhlYmZjMDBmMGZiYjkyYzc0OGMxN2YwZWNlMTRhOGU3NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

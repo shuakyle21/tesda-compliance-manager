@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0d79b32928e1ac50998cc6782890fe4176f5ffc7b552858b9233d5cdd6748d10",
+  "pageVersion": "sha256:8899ef95a51f36d3406498b5655c3b48f7b21b4129dabd5ede7ad21ab8bb65ed",
   "claims": [
     {
       "id": "claim_3da86a224c694356bf364986c8531316",
@@ -517,10 +517,156 @@
           "version": "repo-lines-v1:sha256:adbd8587c77e891c2f7ed977095fc77ebd7835a60ac93488fdd6589b25951170:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgyZjU5OWM4Y2QyOTBlOGI4MDMxODViZGE4NTc2MTkyNzYxNGI5YWE2MmQ4ZDM5MDFhMDM2ZDkyODAzZjA0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODExYmI2YzNjMjBmZDNlNmE0ODU5YWEyMTY3MTEyNmUwMDQwYTQyODc2ODJmOTJjZjk4NTk0YTA2ZTczM2I1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY0NzAzN2FhMTg0ODkzMTgwMGJkYzBkYjhiZTI4ZTdkMDU3NGM2MTY2NGUwZTM2MDQzN2NjNjI3MGY1YjE5MiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_3b2c7ab87c40499190681084126514fa",
+      "statement": "`modules/reports` has no `data/` layer by design: it holds only `domain/` (xlsx writer, egace, employment) and `ui/`, derives every number from the shared batch snapshot plus the roster that `modules/batches/data` fetches, and its README lists `data/` under Planned rather than missing.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/README.md",
+          "version": "repo-file-v1:sha256:0cf33d7f3a3eefae4635f3bb142169615881b0cf7c9a921c7e3e8cd70a8b38f5"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L1-L143",
+          "version": "repo-lines-v1:sha256:3095dd46b616d7a67c6f2def9482f3224e0d12095d685b3d91e7a1c6bc1e06a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjM3ZGIxYjhkYjNmYmVhMzZhNWQyYTZmZmQ1ZjMzOTNhNTNlZjA1MDQ3ZTBiNWU2ZTE0YTQzNGU0MDZmZGZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwYmNjNTY0YWQxMWZkNTY1MDBmMTdlN2NjMWYxMzk5N2I3NTIwNTE4ZWM0ZGI1MTQ3Y2E2ODk0ODFlYTI5YWYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1aaade3eee90426ea1911a3a2da3fe69",
+      "statement": "A new export unit belongs in `modules/reports/ui/exportXlsx.ts`: the writer was first extracted verbatim from `ReportView` into `domain/xlsx.ts` (pure, unit-testable under rule 35, importable under rule 8) and DOM work was kept in one `ui/` function, which is the template for further exports.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:ad62aab7bd9d4bdecace12618b8e1279c50ad182f4566a64809c4792697a7ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZDhhOWRmMmQ2ZGI5NWM4N2Y4YjlkNDE3NzEwMjQxZjljMzVlNzYyMmU5ZTY0OTRiZTgwNWMxMTFmZTNiZTkifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L1-L42",
+          "version": "repo-lines-v1:sha256:afc3cc4f9078aeff72357f06e014e97ef9e3a40ece5f8991073a9bf6d4654492:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec59f5d121b04d10b2773fdab73cb06e",
+      "statement": "`ui/exportXlsx.ts` is the full DOM adapter and grades a zero-row workbook by `rosterFailed`: 'Export unavailable' with a retry when the roster failed, otherwise 'Nothing to export', and an `Export failed` toast when the build throws. It has no unit test; the writer and the row mapper it calls are what is pinned.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L42",
+          "version": "repo-lines-v1:sha256:2a45928c98bf6d308465c4c7579e538e81cd84bb6c2efd2748cc44f950caf397:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWVmZDYzYWM2ZTI2NmQxOWNlZGU2OGExMDBmNGFhNjM2NDA0NzJlYzFhZmNmNDg2NmM3M2I2ZjkwM2JmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTExNDAwN2RjY2Y5ZjQwNDY2MzAyYjFlZjA5NmY0NDIyNDI2ZWRlNTNkMGRlY2U2YWNhMWIxNjc2NjBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/report-xlsx.test.ts",
+          "version": "repo-file-v1:sha256:ecc2670723d460211e5f936e65c6eeb46184678a80459f9143a7e2775188f001"
+        }
+      ]
+    },
+    {
+      "id": "claim_b229a08325dc46bba1cdafc163eb1dfd",
+      "statement": "The migration `20261111120000` fills the T2MIS terminal sheet's 48 columns with plain-text coded values and no CHECK on purpose (only `sex` is constrained) because TESDA's value lists are unconfirmed, and it is not re-runnable: the `create table` and both `add constraint` statements lack `if not exists` guards.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L1-L60",
+          "version": "repo-lines-v1:sha256:c68a801d6379b76bf1ed6f2b4e160cb2ba8f2d247f06205356a6b4db18de44a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2E4ZTg2YjAyMTllNThjOGMyZjIzMjg4NGM5Yzg3NzczMWMwZWNiYWZiOTdjN2UwZjcxZWNkZWY3NTk4YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MTkyMTZiOWNkOTdlNDMzYzNlOTQ4ODVjOTE2N2FiNjc3ZTkyM2QwYjJhZmZlNjYwYWIwZmQ0N2EyNDdjYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZGU2ZmJmMmM0MzlmY2E4YmY5YmVjNjM2NzYwZjEyMmZjOTNjOWVjY2QzY2YzYTE1NDg5MWNhYjg3OGVlZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b750d9494fa4e2cac804ccae7f3e73e",
+      "statement": "The learner-side terminal fields the report and export read are the `learner_details` personal block (sex, date_of_birth, civil_status, highest_grade_completed, nationality, client_classification, address/contact), the training block (training_status, voucher_number, date_assessed) and the pre-training employment block (employment_status_before, date_employed, occupation, employer_name, employer_address, employer_classification, salary_range), all blanked through `orEmpty` when no row is visible.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L62-L105",
+          "version": "repo-lines-v1:sha256:e08d79ecac29c0e186d72256e1377334890d790e028850b7f7b1b50201e50966:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNzczYzlkOTgyZmJlNDI0MjU5ZGRkMGQxZWQxOWI5ZTJhYTBiMWYwODA3N2VmYWIxZmZjMWUwZjgxMTY1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzRmZTQ4YjViNTczNjE4NjQ3NmJkNTcyNDI4MGM1ZDdhMjY2MTMxYzMwNjg3MjMwZmIzNzQwZWVlMTU5OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZGUyY2M5MmZjYjkzZDhiYzU1YTZhNzgzM2YzMTMzYjJkMzdmMWVlNWM4MTE3NzAzZjhmNzE1OTVmMDExNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwODJjMTgwYThjMzFkODdhNjQzODM1OThjM2Y1OWJjZmQ2YmIyZTIxNWMzOWFkZGFlMDUwMzU3MmZlN2RmMjYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L63-L100",
+          "version": "repo-lines-v1:sha256:6c7659698de44b51d74706bdde30154cb9e2346f3e19b469dde3064fa76f57bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmFhYWVhZGE3MWVhZDRiMGZjZjlkZDhkYTAxMzk1ZjAxYjcyYzkxMDdkNzc3ZTk3ZGY4NDc3NTNlNTAyNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMjI4NDc3ZTQ1MmIyYjQ4Mzg3NmJlN2I3YTExZWFiN2ZlY2E4ZmVlMWIwMTVlODI2NmI3Y2VjY2YwNWUzYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyYmU1NWVjY2U4M2ZmNmQ1NzA2NzM1YzM4NzE0NGQxYjk2M2JhOGI5ZmI2N2M2YmQ5OWQ5ZjlmY2JhMDExMTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12ee0d3f277e4bbf872fefc390bd98cc",
+      "statement": "`getTenantRosterSnapshot` pages learners 1000 rows at a time and also issues a separate `batches` query for `training_calendar_code` and the `tenant_qualifications → qualifications` facts; an error on either query fails the snapshot because blank qualification cells would otherwise be indistinguishable from 'not recorded'.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L216-L292",
+          "version": "repo-lines-v1:sha256:81274bb5a412d72e5fec913102a5da13e54e077c07b4ccef01cf822c7ee5b89d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZDM4NWUxZjk3YWFlNmRiZjNmY2IyMDZjYTE1NTFmYmM4NzVkMWFkM2QyNmY3YjgyZGQ1NzI0ZDYwMTNmMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1OTI1OGU2OTdmZGJmMjgzMmFhOTQ5ZTM2NWYyN2E3NTM2OTM1NDc1MjVjZjNmMThhOWRiYzdiMmE4NjIyNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1532e6fde5ef4b8a94a65562b526e075",
+      "statement": "`tests/unit/reports-domain.test.ts` pins that employment buckets deliberately do not sum to `certified` (an `na`/unrecorded status counts as certified but no outcome bucket) and that `empTone` falls to `neutral` for it, so an absent status is not read as unemployment.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/employment.ts#L41-L71",
+          "version": "repo-lines-v1:sha256:da6aedd619bdfa4ef52cc6fb1737804f72eafd13be7779f28434672c2dcf56e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyOTQxZjZiNjA5MzJhOTFjMDI0ODk3ZmVkZTE0YzE4NjMzZDc1ZjZiZGRiY2ZkMmEyZmM2Mzg0NWQxODJjNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MjhkN2IzZWEwNWI0ODlhOWUwOTJlNzVkZGY1YzQzZmQ4MjA5MjczNmQ4MGJjM2FjMjc3Nzk0OGMyMzExNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/reports-domain.test.ts#L226-L269",
+          "version": "repo-lines-v1:sha256:f090e66caa25b44d0630c0388aa197b7b53f68969b8bacc18e638127aab953cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTE1NmNkZmQ1OWEwNmU1MWUwNzMyNjkxYTFkYzkzOWEzMjI2ZTI1ODQ0N2I2ZjBjYTE4ZDdjOTQyZGQyMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZDY1YWVlMTg1NjI4Yjc4NWI5MTdjMTcxYTNhOTUyNmE0NzViZGJmYWQ5NThmYzNlODFlODU1MDJkOWY3ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_03e8216767634bed9fb51f3107dc95a4",
+      "statement": "The employment cohort strip prints the follow-up `due` value as `f.due || '—'` and returns `null` when no cohort is selected, so the absent live source degrades to a missing section rather than an error.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/employment.ts#L19-L22",
+          "version": "repo-lines-v1:sha256:f1ba37aa02e0c0f7d5d1b93ab6609c3074d43c46887ddadeb51b099191db3302:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwNmE5Y2U4YmYyZmUxZTNjYTI1YTBiZGEyYmZmZjA2NzA1OTVkOWI3ODJlMzg5ZDRlM2QxMTU1MjA3MzYzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcwZjVlNTdkNzMzODM3YWE4ZmYzNTc3YjFhZjczMGQzYjk5MzE2ZTM4MDE1ZGY5MmYyYzQwNjZkMTA1N2JmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE2ZWUzYzVlOTZhMTAwYjhhNDI3NWRhNmQ3OTFlMDEyNjdjNGRkMjZiNWQ5NzJkMWFmODUyMjk4YzdmNTAzZiJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EmploymentCohortList.tsx#L12-L37",
+          "version": "repo-lines-v1:sha256:bcfdab80bbe288eaa6c84dc22051896d11af515c7db965e09072d3163aabfe5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OGJkNjRiYThjYmZlYzgxNGJjNjZmMjhlNTIxYjRiNWM1NTY2ODliYmFhZDExMjFkYjZlY2UzYTgwMWExNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzOWNiZDMxYWZkYzQ2Y2ZmYjU3YjdlNGE4NDE4ZDUwMTY3NGM1ZjU5YzIzYzVhOGQyMTFjYTQzMWYxY2Q1YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e12968d9607429fabfcee28f1b249a4",
+      "statement": "The `hasOutcomes` gate that turns EGACE dashes on is portfolio-wide and is passed from `ReportView` to both the summary strip and the table's TOTAL row, while the per-row dash keys off the individual batch's `egace` block — so a mixed portfolio shows summed totals beside per-row dashes.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/EgaceOutcomesTable.tsx#L88-L127",
+          "version": "repo-lines-v1:sha256:57aa179cf8d592629186cbb2ed5e859157fa5ac211e96fbc86fc2f0a59aceca6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNWJhOTZjMWM4MTAwNzkwNGFlNzYxNTBmODgyOWJjYzZkZWY0NjhjOTQwZDI0ZWJhM2U5YmI3NGQ2MTVmZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Yzc5ZGY4N2E4YTRjNDBkMjQwYzBmZWRmZjhiZmJjMDgxNTY5ZmFhNzk0YjU4NmRhYTE0Mjk5N2YyNGYxYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiYjc5MmJlNmY4YjJjOTU5ZDE4NzUzNDE5NDY4MmM3ODI5NjE3YTllZmNjZTQyMmY5YjM4YTM3NTJjOWJmYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxODMwMDc0MTM3OThjYjdkZDI5ZjBkN2Y0ZDNlOThkN2IxZWEwMTNlMDQ3M2IzNTQwNjg4MjQ3OGQxZjFhNTIifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EgaceSummaryStrip.tsx#L17-L40",
+          "version": "repo-lines-v1:sha256:3fd7bfc9a2e44b19b881559234dc95ef39adff489993de557f5c4266a674316c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YTRlNDliNTZjMDZjNmVhYmI0M2RhNzhjYjAyZjczZDVjMmIwMzQzMWM2ODhjYjBmY2EwZGJjMzhmZmVkOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNDlhNjFiNGM4ZDc4ZTRkMThlMmZjODBmMjE1NWE5NTNiYWY1YWNlY2Y5ZmRiM2QyNDIwNDFkOTM4NmNiYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWM1NmYyOWVmNTNlOTY3YTJjNDgxNTMxODIwZDEzMDBkMGU0ZmRjNjZlNmI5MzliN2U3MTNiZmQ0Yjk4M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YjYxNmM3Y2NlMTE3YWJjOWQxYzZmYzA2Y2YzNzQ1ZGQzZmNlMGUxMzJkNmJmOTU5YjBjODhkMDdmZDI1NTgifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L77-L92",
+          "version": "repo-lines-v1:sha256:85867dbf487d1f62a3e8c82201b6e8bccfb4b827331cbcb6508847525ca4e58e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MTRlNTNmYzQ4MDUwYTQxMDU5OWYzMmY0NjNmZGEyY2I3NWJjMWRkNjE0YTc4MTJlZDZiNjA4MWU1Y2ZlMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyOGVjYWJkOGVmMmFhNmE3NTc3MGZhODY4N2RhMjRiYzgxMTlmZDdhZDc4ZmM0ODEzZWFhODRhZTNkZDdiNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a01169a8018447108fae8fb2df2416f2",
+      "statement": "`eslint.config.mjs` lists `reports` among the domain modules whose `data/` stays private to every other module and whose public surface is `domain/` + `ui/`, which is what makes the cross-module import of `import-export/domain/t2mis.ts` the legal direction and a future `data/`-to-`data/` import illegal.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L5-L52",
+          "version": "repo-lines-v1:sha256:e614b8c8f3af813463b0b0d0ca243a41ae93124725ea02da25a7a501c27f7634:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OGZmZjA4MzAxYTJhOGYwODk0ZTZiOTI5ZmY3MzVmZmE1NGQxZWRkZmEwZDI1ODM0NWU4ODZmZDBlMmQyYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiODZhY2JiOWJiNjVkZDBkMzQ0NjQxOWYxZTg5YmQwYjVlYTZhYzNhMjM1ZGNmYzJhMDgyZTU2NzQyNGNjMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmODQyNDQ1YjQyN2JkNDQ4ZGUwMjVmNzM5MDI4ODlhNzEzOThjZDJmZWE2MDVhNTVlMzYzY2UyNWRiYWRjODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyZTJjZGQzZTVkMDY1YTgwNGU5NGE5ZDRmYWExZGZiYmI0M2NhMzQ0ZTYzN2RiNGY2MjA5ODBhNjMwMmU3OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f8c556b45aa40cca896e668126e483e",
+      "statement": "The report screen's footnote copy avoids implying submission: the employment table says schools must file each certified graduate's status with TESDA, while this app only produces the file (rule 27).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L88-L92",
+          "version": "repo-lines-v1:sha256:eb5ec5117e6e9f4d29b77509dd2e7d24b005b790d0e5355454449062fb37a3ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYwODBiYjhlY2U1NWY4MjA4NzQwYzllM2JlOTI5ODgxN2U2ZGQ1ZjU3ZGQ1ZDM3ZjFjODhlMGRmODlmZTZmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4OThmYTIzN2EzNGY2YTZmNzBmN2YxMTM1NzczMjY1MjVhNTJiNDExNGJiZmE5ZDM3Zjk2ZWJmNTUxYjkyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA5YjI0YTMxMzExOGU3ZWQ4MzQ3MjE5NGE5Nzg3MjM4NTI3YTk0MDVhOTcxMzZkOTQzNjQxYjgzYWE5NmJkMyJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EmploymentReportTable.tsx#L96-L104",
+          "version": "repo-lines-v1:sha256:6af4dbfb3b2672feaa4c2bd0f79f1a98824685a77075276dc161ce2e80faa84c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzMDA0ODQ3ZTA0ZDg4NDEyZjk0ZWFiNmIwNTY0OWQ2MmIwNDIzZDA0OWJiNGIzMjdhODE2MzE2ZDY0NDNjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiMzIxNWYxOTUwYTYwNDkyOGU3YmQyMjQ4NmE2ZmEzZDhhNmY0OGU2MTEwMzVmY2FmZWU4MjZkM2MxOTRlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ1MTM4MGUwMDE1ZWIxZjE4YjdiZjUxMDM2YTUyZTI0ZWFkNzBkZWE2NzFkMDUzM2VkZGZhOTdlNmU2NGM2NiJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

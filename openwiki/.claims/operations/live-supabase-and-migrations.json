@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:67d363f5a14f0db06dc908453d06cdb8301a78e10c0c16e097aea71adefc555e",
+  "pageVersion": "sha256:b9611e7f3e670bc87f5fb90c6780da68b10222d9aab37830cbd6860628716804",
   "claims": [
     {
       "id": "claim_1090f681b531453080e48d31ee2a12d2",
@@ -373,10 +373,164 @@
           "version": "repo-lines-v1:sha256:f232d505d663e73e36b727f8c7fe458c52a3651320e23936f764240fb385ada6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRhY2ZkYzgzZDlhNTE5ZGQyNGNhN2IwYThlZTM0NWJkZjBjYjY0YjI3NzE0MzlkOTNkNjA1OWMxZDBjYWRhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzMWQ1ZmZmZDY2NTc0YTcwYzVhZGIzODYxOWVlZTRiYWU0MWU1Njg3YWYzNTE3ZmM1ZWUxYzYxNTI5MDA5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ5MTlhZmUyZjE4NjQzNWJkYWYxMTgwMTA0YzBkOGVhODQzMDRhMmE3MDhjMTdiMzE0YTliMDhmYTNmZTNhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_4e9f04ce72fd4a318ea00ace8a98619e",
+      "statement": "Rule 36's `[deny]` is wired as a list in `.claude/settings.json` `permissions.deny` that names the eight Supabase MCP mutation tools twice (bare and instance-id-prefixed), `db push`/`db reset`/`migration up` under both `supabase` and `npx supabase`, and `Bash(psql:*)`; because the deny list is session-wide an agent must edit the file to obtain an exception.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json#L5-L32",
+          "version": "repo-lines-v1:sha256:1f86a97465abd32d6fe731fa87f23be4a10476784b3469173e0049b855b7ffa0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDlmZGM1OTIzNDU1ZDJmY2EwODQwZjhjMTAwODEwMDg3YWFkNDllZjQwODNjOWM2ZjAzNzUyMDgyNmViYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NzI3OTgyMDg0OWMzODYzNjJhZTZkYzMxNjA2ZTk5NjU3MDU2OTRjOTdiZDJhYmI2MTMzZjBhMzIyNDRjY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4OWYxODVkMzFiMDBmY2JlNDFlZjFiNjI5NmEzMjdmNjkxZmQ4MGM3NjU2NmE0NmViZDM2YWZjYWU4ZDIzODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd8c7d5076b34c1fa08c97a848ec6e16",
+      "statement": "Destructive shell and work-discarding Git commands share the deny list with rule 36 and four of them sit under `permissions.ask`, so the file protects uncommitted work generally — which is why rule 37 can let read-only reviewers keep `Bash`.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json#L24-L41",
+          "version": "repo-lines-v1:sha256:48cca7ba17e251180a70503dc91d1babb6e5f39bc4c25f2edb45c03b299d5c26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmYTczNzZlNzlkYzkzYTA2NzA1NTMwNTk1YjM2ZTMxZjM1YzNiNTU5YWM2OGU3Nzc4MGQ0YzFiMjQyYWY1ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZTA2YmVlYTk4M2QxYWJjNjRkMzYyNjUxODQyOGMwNjAyOThiOTlhYTcxYzUwYzMyYzM3MjcxMzY0MThkNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZTE0NGU2NDVhMTYwMWQ5YmEwNzQxZDI3NzY1ODk0MmEwMTYyOTUxNWEwMGQ3ZDNlYTY1ZGU2YWEyOGMzNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMDUyNzcxYTc3ZDM1YTZlMTZmODdlY2YyNDAwN2FiMzc1NGUxMWRiN2MzYWY4NGQ5NTg1YzQxYWRiNmYxZjAifQ"
+        },
+        {
+          "resource": "repo://RULES.md#L161-L167",
+          "version": "repo-lines-v1:sha256:82c04012a24e7ca9f1876035c2937a8783fd99958bb879779f624fa24a876ae2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MDZiNWM4OGI0YmVjMDI1N2Y3YzU5NjQxZTM0YTM3YzI0ZGE3ZTYxMTg5NTZkYzJlMzVjOWQ0NDlmM2I3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVhZjZmZjJjNjhiNjQ4Yjk3YzFmYjFkNWE4MGViODJhYjAxNTY1Yzk5MjY1ZWExNmIyZmFjYjQ3NzBjMTM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkyOWI1YjgxNjNlMTJkNjUyMmQxYjAyNGFjZDEzOWQzMGE0NzU2ODZkMmE4NWI5YjkyNmM4ZTI5NzliYjA2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c084a6b62234a32bd8f9ef858bf9965",
+      "statement": "`20261024110000`'s own header still says NOT APPLIED while the ledger records it ❌ and only \"partly checked\" with its column live, so a `db push` re-runs it and neither header nor row can settle it; its statements are guarded, so the cost of a replay there is a redundant run rather than an abort.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:d8fa70735a2b6fa407011721454b80cc1f7317ad6aa807ebf6d9524e3f8bda22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTJjY2QzNDE0M2YyYTZiYzA5Y2QyZWE1MGI5M2JiY2U1YTQyMGVmNzk0YTM4MDRhMzA1MzIzZmMxMTE3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNjllM2RlZmUwODU3OGY5ZDI5OTk0ZDNkNmMzZjc0OGZkYzYyOTBlYjIzMjk5NDljNGFmZWIwZGNiNzNlMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L112-L126",
+          "version": "repo-lines-v1:sha256:11e5979139e8d798c91133342f2ea560dffc7c8faad2245b05167e8a36e4053d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTQzNmQyYmFiZDYzOGFkZTg2NzkxZTE2MmU3ZGU1YTZiMWIzMTI4YzZhZTllZDkzNTA0ZmJmM2M1M2RjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZWQyNTc5MzI0MTZkYjQ3MGJiZGE1ZmVhNTY5Y2Q4ZDhhZTNjNTk4ZWY4ZmNiNzZhYjYwODQ5YTRkNTE1MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMWU5NmUyOWY1NjA2NTFhMDRjZDdhNDViMjQ0ZWJhYmViMzRjYjg4MjA2ZGI1YzdkYWNhMThmMDg1NTNmNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6171b46ad5814722b6ae17bbc415b6cc",
+      "statement": "Both repaired ledger rows (`20260904120000`, `20260910120000`) are repair-records: applied by hand and then recorded after an operator verified the object inventory live, and the 2026-10-24 block says it re-verified first-hand rather than inheriting.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/README.md#L57-L73",
+          "version": "repo-lines-v1:sha256:6fd2b139a502225b08091a80e56a84a686ccc300269f83a37efc9b87eabd5a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMmYwN2IxNDRkNDBiYmZiMjY1YmE1MThhMzEyMzg5OGQwOGVjMTE3ODEzODVjNTIxNTVmYzAyOTNmYzA4MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMTg0ODYyZGE4Y2U4Yzk5Zjk2NWIzY2I1ZGU3MTExYTQxMjBmMjlhZTdjNGE2N2IyMTMwNmE4ZTViMDFjMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNmExNjhlYmVkYzg0YThiNThkM2U1NTc4OWNkNzYyYTgwNzc2YzMzNjg2NWY5OTE5OTNjMjk4N2U5M2ExZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzOGY1OTkxOTM0OTYzMDI3MDJlN2JiZjg5ZGQzNDc1NzAyM2E4YTczY2IyY2YzMTIyMzY0ZDg2M2Y0NWIyZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97caaff4c51d4a479b2ce35b5f651fc1",
+      "statement": "`20261111120000` is recorded ✅ but not re-runnable: its header states it went in piecemeal and was repair-recorded by hand, and `create table public.learner_details`, its policies and trigger and two bare `add constraint`s fail on a second run.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L3-L7",
+          "version": "repo-lines-v1:sha256:44739ab0fc876e41685a0bdc8c59cb7f8f139441ad1b5475fac7d51a7554c70b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFlMzdjYmU1Mjk4MDFkYWZmY2EyMTJhZDQ4NGU4NDkwNDBhZWFkZTI5YjhmNTU4NjYxNjU1ZjFhZGM5NWMzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQyYWFhZWFkYTcxZWFkNGIwZmNmOWRkOGRhMDEzOTVmMDFiNzJjOTEwN2Q3NzdlOTdkZjg0Nzc1M2U1MDI3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjE0NmJjYjA1YjQxZmFmMjE5NGViYWNlMGEwZWRlOTlmZGVhYzljMjBjOWE2NWY5ZWMwYmM2OWE3NzE5ZmExOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RjYWZiOWIxZDBmYjI2ZGQ0M2U0YjM3MDg4Mzk3NTU2OTM1ODAwZmMwZGFmMTg0ZTVjYzRmNWE3M2Q3MTRjYSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L40-L80",
+          "version": "repo-lines-v1:sha256:40149fafb149a18e4c941768b116ac1133101daa810d40970af6f0e2236760e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MzYxM2I0M2NhYTI0YmEzZGQyNzI4M2VkODQ1YTU5ZjE0NWNlMmVlYmU0MThkZmU4YjI3ZDZlNjliMWRmNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMDIyYTEzMzFmMTIwMmE4NmIzZmY2ZjlkNmYxZGM0ODljZTg4NjNmOWRiNmVkN2U4MmYxMzMzNTFiYWQyYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhODQwODgwZWQzMDM5MzI3Yzc0MmM1NTExNmRkMTkwNjNiMDk2NjU1Y2JmNDIyYWFkZjcyMGIzMjVlMmVmMzAifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L112-L126",
+          "version": "repo-lines-v1:sha256:11e5979139e8d798c91133342f2ea560dffc7c8faad2245b05167e8a36e4053d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTQzNmQyYmFiZDYzOGFkZTg2NzkxZTE2MmU3ZGU1YTZiMWIzMTI4YzZhZTllZDkzNTA0ZmJmM2M1M2RjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZWQyNTc5MzI0MTZkYjQ3MGJiZGE1ZmVhNTY5Y2Q4ZDhhZTNjNTk4ZWY4ZmNiNzZhYjYwODQ5YTRkNTE1MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMWU5NmUyOWY1NjA2NTFhMDRjZDdhNDViMjQ0ZWJhYmViMzRjYjg4MjA2ZGI1YzdkYWNhMThmMDg1NTNmNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfea078832084dfb88e6eb5f1ceeb40b",
+      "statement": "`database.types.ts`'s header records its hand-written work as verified: one block was checked field-by-field against generator output on the live project, the T2MIS block was checked the same way after its migration landed, and two deliberate divergences are documented — so the file is no longer a pending queue.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:58226af4a60bd75888a32934892a50dc9fe0841ed360e1f427609344a7068135:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYzEzMzhkNWY5MWQxNjFlNTE2NzEyMDUyY2NmOWUyMTIzMTQ2NjhlNWNmZWQ5M2IyZjVjOGVmZjJlMDRhY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOGZlMWE3YTIzYTExNDgyNDI0MjE4ZGU0ZmFiYzAzY2Y0ODc5NjU0ZDk2NDA0NDI3MDgxZjZlZTUyZDAyZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eabf6cef848d44159ee001033487e40f",
+      "statement": "`attendance_records.excused` and the `max_absence_percent` columns from the recorded ADR-007 migration are absent from `database.types.ts`, so a regeneration would gain them while dropping the hand-carried `batches.billing_deadline` — the step-7 goal is a full-inventory regeneration, not a patch.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L287-L300",
+          "version": "repo-lines-v1:sha256:54e52fff11fb8f8421ddbbfcf064de5354c542630b6cbd57cfe7d2659d258aee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYjI1NTVmYmRkYTI3MWRhZmUyZWI5YmIwZThlMDliOTVhYWRhNjNjOTEyNmViYWJkYTcxOWU1YzVjMTRkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YjNhYWExOGFlNmI3MDg5ODliZWEyZTM0ZWQxMmZlNGQyZTc3ZjlhMjM2YTc5Yzg3ZWFkMTliYjdjZDFhZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4N2FhNTk1ODYwNGY0ZTk2OTI5YzlmNjc0YWJmOWVjZDNkODU5NWFhOWRmNWRiZjFlOTY5OTBkMmU5NTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYmViMzJlYjg3Y2ViZTIzODhjZDI1MTA2YmJjYjY2ZTBiNDAwM2ZjNDI3MTY4YWY5Mzg3NjNmZTU3MWE5NTYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L30-L40",
+          "version": "repo-lines-v1:sha256:ba4647b08c04e00e9ed6588aabec25b210822220440c289c57ed0f6678937560:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4OTQwYjY0MDJjYTY0ZTZmMTQzMjAzNGU5YTAxODQ0OGY0OWRkZDFjNzRjZTljZjFiNzMyNGI1MzZiZDQxMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyZTNkNjExMWI2YmY1NjEwZGM4MmU1NjVlZTMwZTM3OTkyYmEzZWJiMjkxYmNlYmFmYTM2NzNiYjZhYjNiNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5f310f700ee4be4851ee46239ca71df",
+      "statement": "A hand-edited type file is cheap to maintain because embed-carrying calls cast at the boundary, but it stops being free where SQL names a table directly (`learnerImport.ts` uses `from('learner_details')`), so regeneration, not a manual edit, is what puts those objects back in front of the compiler.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L60-L70",
+          "version": "repo-lines-v1:sha256:8b8f2b9b92a89459e963151e0accff00225af122e99f2374ca75fdccc3a71b63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDAzYzE1YWI2YmU3MzI0ZDZjZDNkY2ExNTM1ZTk4Y2YxZDA4N2Q0ZmZlMzYxMDM4NmUwNTA0ZmE1YjQxOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MzRhMDQ3MTgzZmEzN2I4ZDEwMWQxNzAyZGViYTQ4ZDZlYTlmOTRiODU4NTQzNzMwMWE0ZmRmZDFkNjRmOTkifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L78-L92",
+          "version": "repo-lines-v1:sha256:a857113b712ff51e812f45c2b748cf17eb53d394c43b1e92e0e21e4d2fd94e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YTcwNGM1Y2IzZWI4YjNmYjdjMWUxNWZhOThhNjI0NDFhYmJkMDFhNjkyNTRiMTliOTdjYzBmMzQ2Mzg0ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTEwZWE1Y2MzNjJmZWVlMjM1MjQwNmM3MjVlYjNmZGNlYzc4NTcxMTM4ZDgwMmU4MWY4MjRiODdhN2M0YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MGY3ODk3NjAxNzRhNjg0Y2M4YThlNjFhMzM4M2YwMjk1YzQ2NDI0MmY2NjkwYzllYmIxYzY1YTQ4YTEyZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90468fdfd63848dba9341f0783c57011",
+      "statement": "`verify_user_admin_setup.sql` is the verification shape for the create-user screen: Part 1 restates `20260904120000`'s four policies idempotently, Part 2 makes a temporary role change for observation, and both parts share one transaction so it aborts as a whole.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/seeds/README.md#L18-L22",
+          "version": "repo-lines-v1:sha256:ce7f39567c61af6fe6562a49bd26e5b74bffa275868163870c37b5e08765b190:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUyYTVkZjViY2Y1ZWM2MjMzYTg0NmJlY2E3OWVkNjI3ZGUxZTdjNDY5YzBjYzFhMzMyNTVhMDc2M2ZhYzFmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRkNTRmYWVlZTQ4ODkyYmI3NDEyZjdjOTc0ZDM4ODZjMmE0MWMwNWQ5MmY0YmJkNGM0OTVjNDY2ZWJiMDA3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdiMGVhNWZiMDZkMmQ0YWFhNjdjZWNiYzM0YzVlMmRlZDEyODhjMmZlYWU4MWU3YTc5OGJhNjY3OWZhNTcyNCJ9"
+        },
+        {
+          "resource": "repo://supabase/seeds/verify_user_admin_setup.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:68a7864dc7200c4efca53c471d8c8f2e6caa2103b40ca27a50909ae02f66a658:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYTU2M2ZkMjdmMDMxNzcyYmU3MmFmZWQyYmExNDNkYzk3ZjRiNjFlNmMzOWE1Zjc5N2Q4OWM4MmVjNjg0YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjA3OTM0MDc4OTdhYjJkNTNjNmMwODgxNzI4YjI1MGJlMjMxOWM3NDRkMzQ5NWNlNTc0Y2Y4NzJiZTlmNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyY2QzNTAyMDI4ODc3MzFkNTRhYjEyYzgxMTMwOGU4NTJkZjlmMzQzYTJkODZkYzk4MGFiYTQzYmY2NTNlMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_79afef88696440cdbbb8aa5cc6c6051e",
+      "statement": "`supabase/seed.sql` is a deliberate two-line placeholder — the initial schema migration does the seeding — and it exists only so `supabase db reset` has a valid configured seed path instead of a glob over the non-idempotent `seeds/` directory.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/config.toml#L71-L76",
+          "version": "repo-lines-v1:sha256:563fa2f8e6bc7a637d2c7445d3d86c558fb22c62892128c9793f6062a3a3d55e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE2MzdjOGRhZWY3YjNjOGQ0Y2YzOTU3NmJmMzk2NDFmMWQ5YzQyOGVjNTk1MzViYjhmZTliZDE0ZjkzOWQ5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM1NjVhOTY4Y2JiZmE3ZWI3NTQxMjE3NjZhYWI0ZDZlMjI1MTkxNDkxYWUwZTJiYzYxMWIxYjMwODJhZmI1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU0NGI0MDY1ZDQwOGRjNjhkNDM5OTFlNGUxZmE2Y2UxM2QxMGE3NzViYzIwZWFkMjdjNDRhMGY0MTkyODM2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc3Mzc3NzI0YWFiZTVlMjc2YjIxMTA0MGNkNTI5NzZlYzg2NjNhNzkwMTAzZTBjNDYxYjQwMDJlNzFkMzAzMSJ9"
+        },
+        {
+          "resource": "repo://supabase/seed.sql#L1-L2",
+          "version": "repo-lines-v1:sha256:d72dd4e59b496c6cb397784cbd37dd7e78e2f902e2f597dc4f911e58e85ca903:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxODliMzZhMDUwNjBjYjI2MWUxYzEzYTU4YzUxZWJjNGQ0MjViNjU2Y2M2OWRiYTcyMGQ3Y2RiNjQzZWNkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQzYThmYzY4NDhjNGVlOWY1YTAwNTMzOTFlMjNkNzgwNTc3ZWMxZGVmZTJmMzJhMzMyOThlYmRjNDY3MWVlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://supabase/seeds/README.md#L1-L20",
+          "version": "repo-lines-v1:sha256:0e8f00bcfd8eae6f85e7c414a6843eeb84082bb5dd1f1fe32717c65c58590b48:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTE5NzE4MjIwNTMwYTI5MGMxZjA2M2RmM2RmYWE1ODMzMzJkM2RlY2M2ZTU4MWZiNTRiYzNhMGRjMWVlZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OTFlMDE0ZjU1MDNlYjViMmZjYTgxZGI0MmY2ZjcyNzY1OTgwYmE1YjVlNDhlZjEzNWI2Y2Y2OWQ3ZjkyY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNzgwNTg3NDI5ODY4MDUyMTE2Y2VkODc0MmE3NjI4NWExZDFiYmZiOWQyMDEyNTBkZjBlZTU5ZjI4NTQ1YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdaf45c349cb4ef690eff93778db9b2c",
+      "statement": "Every `lib/supabase` client is constructed as `createClient<Database>(…)`, so a regeneration is a whole-file replacement that changes the table, enum and function shapes seen by all three modules at once and is safe only against a full-inventory database.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/client.ts#L25-L25",
+          "version": "repo-lines-v1:sha256:3b64e84c16a31243481f8595023f6d572438d98db21d31d29a6fe6f8a1a680c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2NGU4NGMxNmEzMTI0MzQ4MWY4NTk1MDIzZjZkNTcyNDM4ZDk4ZGIyMWQzMWQyOWE2ZmU2ZjhhMWE2ODBjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2NGU4NGMxNmEzMTI0MzQ4MWY4NTk1MDIzZjZkNTcyNDM4ZDk4ZGIyMWQzMWQyOWE2ZmU2ZjhhMWE2ODBjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY5YTk3ZWE1MjM5NDYxZGVlMWMxNDIzMzQyY2RhY2Y5ZmZmZTBjODRjODExMThiZTdhODcwNWJjODM2NzYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJjNjdmMjUxNGE4ZTE3NTU2ZTFjN2I1NTE4NDFkMjFhMDg0OTMxMzNkYzE4M2FlZjA0NzVhMzRiNGRlZDM1OSJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/server.ts#L43-L43",
+          "version": "repo-lines-v1:sha256:660ee82e6e4d66d681533a67ae713d5533826b7ff6f72a99e94b5648f99ceb46:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwZWU4MmU2ZTRkNjZkNjgxNTMzYTY3YWU3MTNkNTUzMzgyNmI3ZmY2ZjcyYTk5ZTk0YjU2NDhmOTljZWI0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwZWU4MmU2ZTRkNjZkNjgxNTMzYTY3YWU3MTNkNTUzMzgyNmI3ZmY2ZjcyYTk5ZTk0YjU2NDhmOTljZWI0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVkYWRkNjcxMjAwZjI0YmU0MTM5OTBmZjViMDU3ZDhjN2E2MWExY2NiN2ViMTAzODhhOTY2MDkzNjE4ZWI3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTYyZWM0ZDAzZWMwNDZlMjdhODMzNThmNjdlOThhMTU4Nzg0YmNkY2E0M2ViNTExYjlkYmIwOGY5MmI1N2YwZCJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/service.ts#L26-L26",
+          "version": "repo-lines-v1:sha256:77844ea52ebd36bdea5e78278ce0b939ab1c33c0c2363adc755a12bec0ce9197:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiM2U3Y2QwYzNhNjIzMDQ3NjY4MTYxZDEwNGU5OWQ4NjIwOWNhM2U3NzU0YTI1YjExOWE0OTA3ODc4MDQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUwYzJiN2MyNWEyYWRkNGUyMTRmZjgzYzk3MTM4MTI1NjRkY2JkZDk1OTg1OGNjOTgwOWI5NTc4YjA1NzY3NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

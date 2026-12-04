@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1589a371d4ae5833071db19fd35bf29fceee25e9c2009670245bb92885ad475a",
+  "pageVersion": "sha256:a5162bf0caa8b6126285bd2552934669550d948612fda8dc2d94ab78254e136b",
   "claims": [
     {
       "id": "claim_3dec0b941769449991349e1035245b1f",
@@ -239,24 +239,6 @@
       ]
     },
     {
-      "id": "claim_cdcf7c37fbe5465d9ce6bc4b397c5b4b",
-      "statement": "The tenantless verdict is operationalized by `resolveRouteScope`, which collapses a profile snapshot into `ok`/`not-a-member`/`no-tenant-access`/`unknown`; the `/t/[tenantCode]` segment layout renders every non-`ok` arm while the dashboard layout only passes a null role and empty tenant list to the shell, so the access verdict is never policed by the shell layout.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/layout.tsx#L24-L35",
-          "version": "repo-lines-v1:sha256:5da07ec8be2724f22021a86de98cce6e470654e2cd7bd6e4252b7ccd41391c03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMjg5MTAwNDlhZDQ5NDI3ZjNkMTMyNDQ3YWU2YjEyNGUzNWRjODUyOGQ0MzVlY2ZlNjYzMzlmOTA0NmI2MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNWFiMjIwZmU0YjdlNDQ4YmE0ZmI0M2FjYjQ4OTUwOTc3ZGJhZDU3Njg4ZGRhNTU3MDIyYjA0Y2ViYWY0ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzAxMTlkZWFiODEwNzM1ZTYyMjM2ZmJiOTJmNzY0NzM0ZWY2OWMxYjZhYzI4ZmNmMzczZjExOGI2ZTAwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMmFlNTllNjZjNzExMDI0YzBhNjYwZjJkOGI0NzdmOGFjNTkzM2VkMjBlYTAwNmZmNTdlY2ZmZjQwMjFmMGYifQ"
-        },
-        {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L26-L49",
-          "version": "repo-lines-v1:sha256:16a8ba3aacef1ccd9d2682589015ad5a86a1b753375609339eb2e9e123750f24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhM2Y3NTIwNjVkN2Y4NTIzNWUwZmJiZjFmY2M5Nzc3MzY5NjcwM2U3YzBmMjBiNzk0NjE1ZDYzODdmYTRhZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZmEzZDNmZjc5OWM0MWE5MDVjYWJiOGZkYjNlZWNjN2U0OWMwMjQ3YzUzNGU0NDIxMDE3ZDYyZmQ1MmQxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
-        },
-        {
-          "resource": "repo://app/(dashboard)/tenant-scope.ts#L46-L52",
-          "version": "repo-lines-v1:sha256:3bd54eb3ce3abd91968177633f92cd611ea4d7a60b06b84658d5fbd7b3b4fa3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIxYTM4NTdiMDI4OTgxODE1MzJmNmFiYTNhNDQ1ZGEzZDVlZTRhNTA3Yzk0NGE0N2Q4N2IzMDBmZTEwZjA0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZiYjc5N2Q5NjU5NWE2ZjkwNTk0ZDNjNDFlOGRiNzk4OWRlNDU0NmI1NWQ5N2NlMzQ1MmY2NTNhMWRkMTQxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM0N2I5NjIxZTRjZjE1OTI0OTE2YWFkMzBhNzNkMTgyN2M2OWI0ZjliNWFkZjAwNTRjZGE3NDE4MzMxYTNiYiJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_8c331983dd9c4e40bfd1452ccde204f5",
       "statement": "`/users/new` renders a distinct empty state for every guard it cannot satisfy, including an admin who belongs to no school, so a denied operator never receives a form whose only possible outcome is a denial.",
       "evidence": [
@@ -278,7 +260,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.5.0",
-    "at": "2026-11-21T03:38:28.236Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T11:21:48.235Z"
   }
 }

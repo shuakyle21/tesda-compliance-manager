@@ -1,8 +1,8 @@
 ---
 type: operations-runbook
 title: Live Supabase, the Migration Ledger and Applying a Change
-description: Operating the one hosted Supabase project with no staging — the rule 36 human-permission gate and how the refusal is wired, how to read the migration ledger and confirm objects by name, why a filename must match the recorded version, the one standing unapplied-file hazard, why dev seeds never become migrations, and the canonical-migration/additive/regenerate/fix-mappers sequence for a landed change.
-tags: ["operations", "supabase", "migrations", "rule-36", "migration-ledger", "seeds", "database-types"]
+description: Operating the one hosted Supabase project with no staging — the rule 36 human-permission gate and how the refusal is wired, answering schema questions from checked-in files before asking, why the ledger and not a header settles deployed state, the two repair-recorded entries that do not reproduce, and the canonical/additive/record/regenerate sequence for a landed change.
+tags: ["operations", "supabase", "migrations", "rule-36", "migration-ledger", "schema-drift", "database-types", "seeds"]
 sources:
   - id: openwiki-source-1fe463fcf07912e5cdbb5a91
     resource: repo://.claude/settings.json
@@ -50,21 +50,23 @@ sources:
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
   - id: openwiki-source-acb73c82b90d7c0325351e5f
     resource: repo://supabase/migrations/README.md
+  - id: openwiki-source-4614a1f5d04b7b7127b1eefd
+    resource: repo://supabase/seed.sql
   - id: openwiki-source-a05cedbd998904c07b2c5395
     resource: repo://supabase/seeds/README.md
   - id: openwiki-source-ed8b9458b94ac5a0bce68fde
     resource: repo://supabase/seeds/verify_user_admin_setup.sql
-generated: { by: "openwiki/0.5.0", at: "2026-11-21T03:38:28.236Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-21T03:38:28.236Z
+  - by: openwiki/0.9.0
+    at: 2026-12-04T11:21:48.235Z
 ---
 
 # Live Supabase, the Migration Ledger and Applying a Change
 
-This page is the *procedure* for touching the hosted project. What the live schema actually is — which migration created what, and the RLS that decides access — is on [Data Model and RLS](/openwiki/architecture/data-model-and-rls.md); the local gate that must be green before any of this is worth doing is on [Verification and Test Strategy](/openwiki/operations/verification-and-test-strategy.md). Read this page when you are about to run something, not to answer a schema question.
+This page is the *procedure* for touching the hosted project. The schema itself — which migration created what, and the RLS that decides access — is on [Data Model and RLS](../architecture/data-model-and-rls.md); the local gate that must be green before any of this is worth doing is on [Verification and Test Strategy](verification-and-test-strategy.md). Read this page when you are about to run something, not to answer a schema question.
 
-The database is shared and there is exactly one of it. Everything written there is a school's compliance record, and this app is an internal working layer — TESDA SIS/T2MIS/BSRS stay authoritative, so nothing here claims submission.
+The database is shared and there is exactly one of it. Everything written there is a school's compliance record, and this app is an internal working layer — TESDA SIS/T2MIS/BSRS stay authoritative, so nothing here claims submission (rule 27).
 
 ## The gate: rule 36 is `[deny]`
 
@@ -72,20 +74,19 @@ The database is shared and there is exactly one of it. Everything written there 
 
 > **Never execute statements against the live Supabase project without explicit user permission, or an agreed plan that covers it.** Covers `execute_sql` (**including read-only `select`s** — the tool is denied, not the statement kind), `apply_migration`, branch create/merge/reset, and edge-function deploys, by any route: the MCP server, the CLI (`db push`, `db reset`, `migration up`), or `psql`. State exactly what will run and why, then wait. There is one hosted project and no staging, so an unreviewed statement lands on real tenant data. `[deny]`
 
-Two things about the phrasing matter more than the list. The line is drawn at the **tool**, not the statement kind — `list_migrations` sails through, a `select count(*)` through `execute_sql` does not. And the rule is permission-first: *stating* a plan is not a yes. Committing a reviewed migration changes nothing live; it stays a pending claim until a human answers.
+Two things about the phrasing matter more than the list. The line is drawn at the **tool**, not the statement kind — a read-only introspection call sails through, a `select count(*)` through `execute_sql` does not. And the rule is permission-first: *stating* a plan is not a yes. Committing a reviewed migration changes nothing live; it stays a pending claim until a human answers.
 
 ### How the refusal is wired
 
-The gate is `.claude/settings.json`'s `permissions.deny`, paired with the Supabase MCP server registration in [`.mcp.json`](/.mcp.json) bound to the single hosted project `azywaivpyphhsblxjgtn`. The deny list names the eight MCP mutation tools **twice** — bare `mcp__supabase__*` and the instance-id-prefixed `mcp__bd43a5a2-…__*` — plus `db push`/`db reset`/`migration up` under both `supabase` and `npx supabase`, and `Bash(psql:*)`, which is the route no wrapper can sanity-check.
+The gate is `.claude/settings.json`'s `permissions.deny`, paired with the Supabase MCP server registration in [`.mcp.json`](../../.mcp.json) bound to the single hosted project `azywaivpyphhsblxjgtn`. The deny list names the eight MCP mutation tools **twice** — bare `mcp__supabase__*` and the instance-id-prefixed `mcp__bd43a5a2-…__*` — plus `db push`/`db reset`/`migration up` under both `supabase` and `npx supabase`, and `Bash(psql:*)`, which is the route no wrapper can sanity-check.
 
-Because `permissions.deny` is session-wide, an agent cannot request an exception in-session; lifting a deny means editing the file first. Three unrelated destructive shell commands and four work-discarding Git commands sit in the same file (`permissions.ask` for the Git ones), so "the deny list" protects uncommitted work generally and rule 36 is one section of it — the reason rule 37 lets reviewers keep `Bash` at all. [`docs/agents/issue-tracker.md`](/docs/agents/issue-tracker.md) carries the obligation into task filing: a `research` ticket that needs the live project is flagged and surfaced, not auto-fired.
+Because `permissions.deny` is session-wide, an agent cannot request an exception in-session; lifting a deny means editing the file first. Two unrelated destructive shell commands (`rm -rf`, `rm -fr`) and four work-discarding Git commands (`git reset --hard`, `git push --force`, `git push -f` denied; `git checkout --`, `git restore`, `git clean`, `git stash` under `permissions.ask`) sit in the same file, so the deny list protects uncommitted work generally and rule 36 is one section of it — the reason rule 37 lets reviewers keep `Bash` at all. [`docs/agents/issue-tracker.md`](../../docs/agents/issue-tracker.md) carries the obligation into task filing: a `research` ticket that needs the live project is flagged and surfaced, not auto-fired.
 
-<!-- openwiki: broken internal link [/docs/adr/ADR-008-recorded-batch-billing-deadline.md#L48-L53] heading anchor "L48-L53" does not exist in "/docs/adr/ADR-008-recorded-batch-billing-deadline.md". Fix the href or restore the target, then delete this comment. -->
-[`20261024110000`](/supabase/migrations/20261024110000_add_dashboard_operational_fields.sql) is the gate working as designed: written, reviewed under ADR-008, committed with `NOT APPLIED — RULES.md rule 36 requires explicit permission` on line 5, and [ADR-008's "Applying" section](/docs/adr/ADR-008-recorded-batch-billing-deadline.md#L48-L53) says the same — `apply_migration` only on a yes, then rename to the recorded version. State the statements verbatim, say which object and version they verify, say what you will do with the answer, then wait.
+[`20261024110000`](../../supabase/migrations/20261024110000_add_dashboard_operational_fields.sql) is the gate working as designed: written, reviewed under ADR-008, and committed with `NOT APPLIED — RULES.md rule 36 requires explicit permission` on line 5, while [ADR-008's "Applying" section](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) says the same — `apply_migration` only on a yes, then rename to the recorded version. State the statements verbatim, say which object and version they verify, say what you will do with the answer, then wait.
 
 ## Answering before asking
 
-Rule 36 names its own escape hatch, and the order matters: answer from the checked-in migrations and `lib/supabase/database.types.ts` **first**. Only then the read-only introspection tools (`list_tables`, `list_migrations`, `get_advisors`, `search_docs`) — and only for what those cannot answer. `supabase/migrations/README.md` shows the intended pre-push block: read the recorded versions, then the tables.
+Rule 36 names its own escape hatch, and the order matters: answer from the checked-in migrations and `lib/supabase/database.types.ts` **first**. Only then the read-only introspection tools (`list_tables`, `list_migrations`, `get_advisors`, `search_docs`) — and only for what those cannot answer. [`supabase/migrations/README.md`](../../supabase/migrations/README.md) shows the intended pre-push block: read the recorded versions, then the tables.
 
 Both useful tools lie in ways that have already cost this repo time. Use them as indexes, never as evidence.
 
@@ -100,27 +101,29 @@ Both useful tools lie in ways that have already cost this repo time. Use them as
 
 ## The ledger and the filename rule
 
-[`supabase/migrations/README.md`](/supabase/migrations/README.md) is the record, and it is mandatory: a file with no row is drift. It is a dated series of blocks (`State as of …`), one row per file, with Recorded / Objects present, plus the assertion table behind a verify. **The database wins over any row and the row wins over any file header** — so recording is the step that closes an apply, not optional bookkeeping.
+[`supabase/migrations/README.md`](../../supabase/migrations/README.md) is the record, and it is mandatory: a file with no row is drift. It is a dated series of blocks (`State as of …`), one row per file, with Recorded / Objects present, plus the assertion table behind a verify. **The database wins over any row and the row wins over any file header** — so recording is the step that closes an apply, not optional bookkeeping.
+
+The precedence has a history. The 2026-10-24 block says so in one line — "Re-verified first-hand this time, not inherited" — and the two `Recorded ✅` verdicts it carries for `20260904120000`/`20260910120000` are **repair-records**: applied by hand without being recorded, then an operator verified the object inventories live and wrote the rows. The ledger's 2026-11-11 block adds the second direction of the same repair, for `20261111120000`.
 
 Supabase keys its applied-migrations table on the **version string** — the numeric prefix of the filename — not on content. Everything awkward here follows from that:
 
 - **Renaming a file makes it look unapplied.** The recorded version matches no filename, so `db push` re-runs it against a database that already has its objects. The standing fix is to **record first, then name the file for the version actually recorded**; both surviving renames (`20260906114735`, `20261024071359`) exist for exactly that reason.
 - **`apply_migration` assigns its own version.** A file written with a guessed timestamp gets renamed by reality — check what it recorded and rename to match, or the next push replays the file.
-- **Hand-execution records nothing.** The objects exist and the table has no row; the database ends up *ahead* of its records and neither the directory nor the table can answer "what is deployed?". A `-- Active: <connection string>` header is the marker a SQL editor writes in that case — [`20260906114735`](/supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql) carries two, while its neighbours' `-- Active:` line was stripped when they were pasted without one.
+- **Hand-execution records nothing.** The objects exist and the table has no row; the database ends up *ahead* of its records and neither the directory nor the table can answer "what is deployed?". A `-- Active: <connection string>` header is the marker a SQL editor writes in that case — [`20260906114735`](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql) carries two, while its neighbours' `-- Active:` line was stripped when they were pasted without one.
 
-`20261111120000` shows the drift in the other direction, in its own words: applied *piecemeal* through the SQL editor, then the policies, trigger, grant and indexes (re)created with an idempotent script and the version inserted into `supabase_migrations.schema_migrations` by hand. That insertion — repair-recording — is the honest repair, and it records only that objects match. It does not record that the file reproduces them from scratch, and the ledger records the piecemeal route rather than hiding it.
+## The two entries that do not reproduce
 
-## The one standing hazard
+Repair-recording records only that the objects *match*. It does not record that the file reproduces them from scratch, and both repaired files show why. **A repaired row is not permission to re-run the file** — `list_migrations` plus the named objects is the only confirmation.
 
-`20261024110000` is recorded ❌ and only "partly checked": its `batches.billing_deadline` column is live, but the column comment and the partial index `batches_tenant_billing_deadline_idx` on `(tenant_id, billing_deadline)` in the same file were never checked — while its own header still says NOT APPLIED. A `db push` therefore tries to re-run it, and its header cannot settle the question. Verify the remaining objects by name and record it before any push.
+`20261111120000` says so in its own header: applied *piecemeal* through the SQL editor, then the policies, trigger, grant and indexes (re)created with an idempotent script and the version inserted into `supabase_migrations.schema_migrations` by hand. What is left in the file is not re-runnable — `create table public.learner_details`, its policies and trigger, and two bare `add constraint`s all fail on a second run. Worse, `learners_tenant_batch_uli_key` is a unique index with **no dedup**, so one duplicate `(tenant_id, batch_id, uli)` aborts the file and rolls back every statement. The file writes the duplicate-finding query next to the index for that reason; run it before applying, not after.
 
-Next to it, `20261111120000` is the cautionary shape rather than live drift: `create table public.learner_details`, its policies and trigger, and two bare `add constraint`s fail on a second run, and `learners_tenant_batch_uli_key` is a unique index with **no dedup**, so one duplicate `(tenant_id, batch_id, uli)` aborts the file and rolls back every statement. The file writes the duplicate-finding query next to the index for that reason; run it before applying, not after.
+`20261024110000` is the one still open. The ledger's last block records it ❌ and only "partly checked": its `batches.billing_deadline` column is live, but the column comment and the partial index `batches_tenant_billing_deadline_idx` on `(tenant_id, billing_deadline)` in the same file were never checked — while its own header still says NOT APPLIED. A `db push` therefore tries to re-run it, and its header cannot settle the question. Verify the remaining objects by name and record it before any push. (That file *is* guarded — `add column if not exists`, `create index if not exists` — so a replay there costs a redundant run, not an abort; the refusal that matters is the record.)
 
-Both are the same lesson: guarded statements are the second half of additive, and the files that skip the guard cannot be replayed.
+Guarded statements are the second half of additive, and the files that skip the guard cannot be replayed.
 
 ## Additive, and why it survives an unanswered question
 
-[`20260528160300_create_tenant_scoped_schema.sql`](/supabase/migrations/20260528160300_create_tenant_scoped_schema.sql) is canonical for schema and RLS. It is also **history**: recorded ✅ with objects ✅, so a body-only edit changes the repo and never the database. Everything since is a new file.
+[`20260528160300_create_tenant_scoped_schema.sql`](../../supabase/migrations/20260528160300_create_tenant_scoped_schema.sql) is canonical for schema and RLS. It is also **history**: recorded ✅ with objects ✅, so a body-only edit changes the repo and never the database. Everything since is a new file.
 
 Migrations run in **filename order**, so a new file that only adds or alters objects an existing file created is correct whether that file ran before or runs for the first time in the same push. That is what makes the additive rule (rule 20) safe against an *unanswered* applied/unapplied question — and it is how ADR-007 was re-cut. It was first written as an in-place edit of `20260910120000`; when that file turned out to be recorded, the edit moved into `20261024071359_adr007_attendance_dropout_rule.sql`, because a recorded file re-runs for nobody and the repo would have claimed `max_absence_percent` while the column stayed `max_absences`. `20261024071359` guards every statement (`add column if not exists`, `drop column if exists`), so re-running it is a no-op — belt and braces even against a replayed push.
 
@@ -130,9 +133,9 @@ Data preconditions belong in the file as comments next to the statement they gua
 
 ## Seeds are not migrations
 
-`supabase/seeds/` holds dev fixtures and verification scripts, and **nothing there runs automatically**. `supabase/config.toml` points `[db.seed]` at a placeholder [`../seed.sql`](/supabase/seed.sql) rather than a glob, precisely because these files are not idempotent reference data. Real reference data lives in the canonical migration.
+`supabase/seeds/` holds dev fixtures and verification scripts, and **nothing there runs automatically**. `supabase/config.toml` points `[db.seed]` at a placeholder [`../seed.sql`](../../supabase/seed.sql) rather than a glob, precisely because these files are not idempotent reference data — and that placeholder is two comment lines saying the initial schema migration does the seeding. Real reference data (tenants, programs, the document catalog, billing rules, the storage bucket) is inserted idempotently by the canonical migration, which is where it belongs.
 
-The reason is identity, not tidiness ([ADR-005](/docs/adr/ADR-005-demo-account-tenant-scoping.md)): the files hardcode Clerk user IDs, and a Clerk development instance and a production instance issue *different* IDs for the same person. A migration carrying them would insert dead identities into `public.profile_tenant_memberships`, the table RLS trusts most. `dev_profile_memberships.sql` is marked DRAFT and asks for a human check for the same reason.
+The reason is identity, not tidiness ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)): the files hardcode Clerk user IDs, and a Clerk development instance and a production instance issue *different* IDs for the same person. A migration carrying them would insert dead identities into `public.profile_tenant_memberships`, the table RLS trusts most (rule 1). `dev_profile_memberships.sql` is marked DRAFT and asks for a human check for the same reason.
 
 The cost of that split already landed: the dev fixture `20260831120000_seed_dev_operational_data.sql` sat in `migrations/` for a while, so `batches`, `learners` and `documents` hold fixture rows in the hosted project that no committed migration creates. Moving the file stopped a future push from re-doing it; it did not remove the rows (#230).
 
@@ -171,23 +174,29 @@ sequenceDiagram
 4. **Read the record, then the objects by name.** `list_migrations` and the `pg_policies`/`pg_proc` checks. The question is which objects exist, not whether a dump looks familiar.
 5. **Ask at the human-permission gate**, stating what will run and why. Wait for the yes, then — for `apply_migration` — read the version it assigned and **rename the file to that version**.
 6. **Record it** as a new dated block in the ledger: file name, Recorded, Objects present, verification used. Creating that row is mandatory.
-7. **Regenerate `lib/supabase/database.types.ts`, then update the affected mappers and domain types** (rule 20), including any total enum bridge a new variant breaks (rule 18). Regeneration is the *first* code step and the only generator output — the mapper half is on [Module Boundaries and the Data Pattern](/openwiki/architecture/module-boundaries-and-data-pattern.md).
-8. **Verify locally**: `pnpm exec tsc --noEmit` then `pnpm lint` — see [Verification and Test Strategy](/openwiki/operations/verification-and-test-strategy.md).
+7. **Regenerate `lib/supabase/database.types.ts`, then update the affected mappers and domain types** (rule 20), including any total enum bridge a new variant breaks (rule 18). Regeneration is the *first* code step and the only generator output — the mapper half is on [Module Boundaries and the Data Pattern](../architecture/module-boundaries-and-data-pattern.md).
+8. **Verify locally**: `pnpm exec tsc --noEmit` then `pnpm lint` — see [Verification and Test Strategy](verification-and-test-strategy.md).
 
-Four files in `lib/supabase/` import the `Database` type — `client.ts`, `server.ts`, `service.ts` and the type file itself — so a regeneration replaces their table, enum and function shapes all at once. Regenerating is therefore safe only against a database already holding every object the file describes, and it is a whole-file replacement, not a patch.
+Three files in `lib/supabase/` import the `Database` type — `client.ts`, `server.ts`, `service.ts` — and every one of them does it in a `createClient<Database>(…)` call, so a regeneration replaces the table, enum and function shapes seen by all three at once. Regenerating is therefore safe only against a database already holding every object the file describes, and it is a whole-file replacement, not a patch.
 
-### Where regeneration currently stops
+### Where the type file actually stands
 
-No such database exists yet, and the type file says so in its own header: it is hand-maintained, it carries `billing_deadline` (and the T2MIS shapes) by hand ahead of their records — `billing_deadline` even though the column is live — and it holds no `excused`, no `max_absence_percent` and none of the billing-domain tables. Regenerate today and the generator deletes the hand-carried halves. So the type is hand-carried and mirrored at the mapper; the step-7 goal is a full-inventory database, not a convenient one.
+The header of `database.types.ts` is the status, and it is not a pending queue any more: its hand-written work is **done and verified**, block by block. The registry shapes were checked field-by-field against `generate_typescript_types` run on the live project and match; the T2MIS shapes, `learner_details` table included, were checked the same way after `20261111120000` landed and match too. Two deliberate divergences from the generator are documented (`create_school`'s nullable text parameters typed `string | null`; an `Args` kept as `Record<string, never>`) and should survive a regeneration.
 
-`SUPABASE_SERVICE_ROLE_KEY` takes the same care: read only by `lib/supabase/service.ts`, never `NEXT_PUBLIC_`, so every other path carries the Clerk session token on the anon key and leaves authorization to RLS. `.env.example` documents only the Clerk `pk_test_*`/`sk_test_*` pair and the Playwright user; the Supabase pair is what `isSupabaseConfigured()` gates the data layer on.
+Two parts of the file are still hand-carried and would not survive one. `batches.billing_deadline` is present even though `20261024110000` is unrecorded, so regenerating today against the current database would drop a column that is live. And `attendance_records.excused` and the `max_absence_percent` columns are **absent** from the file though ADR-007's migration is recorded ✅ and verified, so a regenerated file would *gain* them. The step-7 goal is a full-inventory regeneration, not a patch.
+
+The other known defect is structural, not drift: **every table's `Relationships` is stubbed `[]`**. That stub is what makes supabase-js unable to infer embedded joins, which is the root of four long-standing TS2352 casts (`activity.ts`, `batches.ts`, `tenancy.ts`, `users.ts`). Adopting the generator's real `Relationships` arrays would likely retire all four, so a regeneration is worth doing deliberately rather than opportunistically.
+
+The casts also mean a hand-carried type is nearly free, so a mismatch costs nothing at the prompt. It stops being free where code names a table directly — `learnerImport.ts` calls `from('learner_details')` — because a rename in the database then compiles straight through. Regeneration is what puts those objects back in front of the compiler, which is why it is rule 20's first step and not a tidy-up.
+
+`SUPABASE_SERVICE_ROLE_KEY` takes the same care and lives in the same directory: read only by `lib/supabase/service.ts`, never `NEXT_PUBLIC_`, so every other path carries the Clerk session token on the anon key and leaves authorization to RLS. Both `client.ts` and `server.ts` build that session client and throw when Clerk issues no token rather than degrading to `anon`, because zero rows and no error is the dangerous failure mode for a compliance tool. `.env.example` documents only the Clerk `pk_test_*`/`sk_test_*` pair and the Playwright user; the Supabase pair is what `isSupabaseConfigured()` gates the data layer on.
 
 ## Reading drift defensively
 
 While the type layer and the database disagree, mappers must tolerate objects that are not there. Two mirrored patterns, one per direction:
 
-- **Absent column made safe on read.** `select('*')` yields `undefined`, never `null`, for a column the database lacks — so a bare `!== null` check reads a missing column as "no deadline recorded". `mapBatchRow` writes `row.billing_deadline ?? null` and comments that it is waiting on `20261024110000`.
-- **Absent table made safe on read.** `mapLearnerRow` defaults `learner_details` to `{}` and runs every field through `orEmpty` (`?? ''`, mirroring "null = not recorded"), so a roster with no details rows renders blank cells rather than erroring.
+- **Absent column made safe on read.** `select('*')` yields `undefined`, never `null` for a column the database lacks — so a bare `!== null` check reads a missing column as "no deadline recorded". `mapBatchRow` writes `row.billing_deadline ?? null` and comments that it is waiting on `20261024110000`.
+- **Absent table made safe on read.** `mapLearnerRow` defaults `learner_details` to `{}` and runs every field through `orEmpty` (`?? ''`, mirroring "null = not recorded"), so a roster with no details rows renders blank cells rather than erroring. `getTenantRosterSnapshot` still fails the whole snapshot when the *batch facts* query errors, because a blank qualification cell would otherwise be indistinguishable from "not recorded".
 
 The import half is still unhedged: `writeDetails` upserts straight into `learner_details` with no absence check, so the import fails at request time wherever that table is not deployed. Which half is guarded and which is not is the readable signal of what has actually landed.
 
