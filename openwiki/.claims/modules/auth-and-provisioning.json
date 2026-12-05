@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:093ae7601c4c1d2a27e84c3b2da255aebb575d71225087bb0c0d34513855d9c6",
+  "pageVersion": "sha256:62db63007826fd1fdd1ec41ea17834d2fd7f8f02604b96635f8cb3ac7c9eadbd",
   "claims": [
     {
       "id": "claim_22a949120d3740e686590c9a89a48a6c",
       "statement": "`app/api/webhooks/clerk/route.ts` has no session to check because Clerk is the caller, so it authenticates the request by verifying the body signature with Clerk's `verifyWebhook()` against `CLERK_WEBHOOK_SIGNING_SECRET` and answers 400 on failure; no `proxy.ts` exclusion is necessary because the middleware matcher already covers `/api(.*)` and only stamps `x-pathname`.",
       "evidence": [
         {
-          "resource": "repo://app/api/webhooks/clerk/route.ts#L8-L26",
-          "version": "repo-lines-v1:sha256:9a015db57e3bb0f19b955fffeb69e934b2f8a5a829e52246eb78dab2fe8b4bca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNmUwZTcwOWU3YzU1MjFjODM5NmEyYzg0Yjk3OWE0NDQyNzlhNTlmMDdkODBiMzdlYjVhOWJlMzQ4ZjgwMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMzZkYWM3YzMyNDAwMWE3N2ZkODNkZDI1ZWEyYjYwMTU3NjkyMDc2MTBiODg0ZGQyMDI4OGNiNDU2NmY0YjcifQ"
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L20-L26",
+          "version": "repo-lines-v1:sha256:1daa5ca1fa60a82b211117f80c49cef1f9993b1e5fe361b0f74f8cb12e2e479b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc0YmI2MGY0Njg2N2FiODU3Nzc1ZDFmZjBhYzJjNmE3ZWI2OTc2YTBiNTYxMzU0NWNkYmViMWEyYzBiMjczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjN2NiN2Y2Zjc1MWEzYjNhMGU1OGQyODFlNjFhYzU1NzgyNDM2ODRjODhiN2U5MWY3NjYwYjE4YzNkOWU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEzNmRhYzdjMzI0MDAxYTc3ZmQ4M2RkMjVlYTJiNjAxNTc2OTIwNzYxMGI4ODRkZDIwMjg4Y2I0NTY2ZjRiNyJ9"
         },
         {
           "resource": "repo://proxy.ts#L10-L16",
@@ -82,7 +82,7 @@
     },
     {
       "id": "claim_befb8d42937545848223107727fe030e",
-      "statement": "`app/sign-up/[[...sign-up]]/page.tsx` has no screen of its own: it redirects to `/sign-in?sign_up=1`, which opens the `SignUpModal` island from the sign-in card; the modal deliberately does not activate the new session because an administrator must still assign school and role.",
+      "statement": "`app/sign-up/[[...sign-up]]/page.tsx` has no screen of its own: it forwards to `/sign-in?sign_up=1`, which opens the `SignUpModal` island from the sign-in card; the modal deliberately does not activate the new session because an administrator must still assign school and role.",
       "evidence": [
         {
           "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L47-L47",
@@ -100,7 +100,7 @@
     },
     {
       "id": "claim_6c58a22185b94707a70c9ee141494d01",
-      "statement": "`sanitizeRedirectUrl` closes the open-redirect failure — signing in against the real app and then being handed to an attacker's site — by rejecting every form the browser resolves off-site: an absolute URL, a protocol-relative `//host`, a backslash after the leading slash, and a `javascript:`/`data:` scheme; the sanitized value is both the signed-in destination and the `redirectUrl` given to Clerk's OAuth start, so there is one place to get it right.",
+      "statement": "`sanitizeRedirectUrl` closes the open-redirect failure — signing in against the real app and then being handed to an attacker's site — by rejecting every form the browser resolves off-site (absolute URL, protocol-relative `//host`, a backslash after the leading slash, a `javascript:`/`data:` scheme); `SignInCard` applies it to one sanitized value that is used both for the signed-in destination and for the `redirectUrl` given to Clerk's OAuth start, so there is one place to get it right.",
       "evidence": [
         {
           "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L100-L100",
@@ -212,7 +212,7 @@
     },
     {
       "id": "claim_e0999735bf2c4f6ca850ee9ff9cbbfb5",
-      "statement": "A rendering page cannot own its own gate from a module: `modules/<domain>/data/` is private (rule 8) and only `app/` may fetch from it, so a `modules/x/ui` page stays ungated unless its `app/` route calls `requireAuthenticatedUser`, and the gate returning an id rather than a profile leaves the profile read separate and fallible.",
+      "statement": "A rendering page cannot own its own gate from a module: `modules/<domain>/data/` is private (rule 8) and only `app/` may fetch from it, so a `modules/x/ui` page stays ungated unless its `app/` route calls `requireAuthenticatedUser`, and the gate returning an id rather than a profile leaves the profile read separate and fallible — a failed read yields no role, an honest menu and nothing widened.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L37-L43",
@@ -453,10 +453,24 @@
           "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA3OTQ0YTBlNDMwMGEyNjVjNWU0YTlhOGMzOGZiMjdiYmFlMmE4YzhiMTk2ODVhN2RhMWVlODRjOWY4M2ZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MTA4YjRiYjU2Y2ZjMTI0YWNiMGVhNWMzYjI0YjU0MzNkZmQwN2Y3MjY0ODRmYjViMGFlYmVlMmFmODQyNiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_8fbf9181f5a946cb958322141a1467f4",
+      "statement": "`sanitizeRedirectUrl` accepts only a trimmed value that starts with a single slash, so a scheme-less host such as `evil.com` or `dashboard` also falls back to `/` alongside the scheme, protocol-relative and backslash traps; the same rejection rules are pinned by the unit test, including the whitespace trim and the `/batches?tab=2` pass-through.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
+          "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/redirect-url.test.ts#L11-L41",
+          "version": "repo-lines-v1:sha256:a979429bbfd9cb20efe7dc9032caecaee278593edcdb779d120fdb093eb8197b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NWQzZjA0ZmNhMGE2Mzc2MjBkN2M1ZmYyY2E0ZTlhNjFlYTY0MDRiMzNjOTNjOTNkNzRjZTFkMzZmYjFlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMTQxMDA2MTAxYmMyN2RjN2NjMWFlZDIzYzljN2JjNjA4ZmY2YmY4Yjk4NmFiZjdlZDViMmU5ZjdiYzRjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

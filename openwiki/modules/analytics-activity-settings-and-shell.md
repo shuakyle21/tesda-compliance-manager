@@ -2,10 +2,10 @@
 type: module-group
 title: Analytics, Activity Log, Settings and App Shell
 description: One scope for the supporting modules — analytics as props-only Tremor charts over the shared batch snapshot, the activity audit trail with its single best-effort writer, the toast-only settings overlay, and the shell chrome whose nav is curated from a trusted role.
-tags: [modules, analytics, activity-log, audit, settings, app-shell, navigation]
+tags: [modules, analytics, activity-log, audit, settings, app-shell, navigation, shared]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 sources:
   - id: openwiki-source-8b8ccbee2926d1d4e2880059
     resource: repo://app/(dashboard)/activity-log/page.tsx
@@ -19,6 +19,10 @@ sources:
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
   - id: openwiki-source-fac1d0830b5bfbb903fdd40f
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
+  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
+  - id: openwiki-source-20d1ca31256bf756f33f5462
+    resource: repo://app/(dashboard)/tenant-scope.ts
   - id: openwiki-source-f8cfb11c14504e1f5bffb66c
     resource: repo://app/(dashboard)/trainer/page.tsx
   - id: openwiki-source-6c5e30490a0c4602d7931405
@@ -53,10 +57,14 @@ sources:
     resource: repo://modules/settings/ui/SettingsModal.tsx
   - id: openwiki-source-ba13cf29306de2b7b8f8a402
     resource: repo://modules/shell/README.md
+  - id: openwiki-source-acb2b8116e598d468e5e7b0c
+    resource: repo://modules/shell/ui/AuthHeader.tsx
   - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
     resource: repo://modules/shell/ui/MetricsRow.tsx
   - id: openwiki-source-db7ba2f4f82647195d728010
     resource: repo://modules/shell/ui/MobileHeader.tsx
+  - id: openwiki-source-b555f591bc861d20d79832b8
+    resource: repo://modules/shell/ui/NavDrawerProvider.tsx
   - id: openwiki-source-7cb0b5f9c6ed9ed4128872a0
     resource: repo://modules/shell/ui/Sidebar.tsx
   - id: openwiki-source-a73ad3d1378cdffc9904678c
@@ -65,6 +73,8 @@ sources:
     resource: repo://modules/tenancy/domain/access.ts
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
+  - id: openwiki-source-a4e0261d1d83ecd919690ff7
+    resource: repo://shared/README.md
   - id: openwiki-source-03656dd9cbbc89345a506c19
     resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
   - id: openwiki-source-9db8826ef803807be7854211
@@ -77,7 +87,7 @@ sources:
     resource: repo://tests/unit/sidebar.test.ts
   - id: openwiki-source-bd488927017b83e124fb024a
     resource: repo://tests/unit/status-render.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
 
 # Analytics, Activity Log, Settings and App Shell
@@ -87,11 +97,19 @@ These four modules are grouped because each is thin and none owns a table of con
 no FR at all, and `activity` is the one place app code *writes* an audit row — so its
 failure mode is the mirror image of the other three: a write that never reaches it.
 
-`modules/settings/` is `ui/SettingsModal.tsx` and nothing else, `modules/analytics/` is `ui/`
-only, and `modules/shell/` is `ui/` only. `analytics` and `settings` are also README-only in
-part: each README still describes a planned `data/` layer that does not exist. The
-`notifications` module is a README-only stub, one line here because the Settings modal's
-dropped toggles and the Topbar bell both point at it.
+`modules/settings/` is `ui/SettingsModal.tsx` and nothing else, `modules/analytics/` is
+`ui/AnalyticsView.tsx` and nothing else, and `modules/shell/` is `ui/` only. `analytics` and
+`settings` are also README-only in part: each README still describes a planned `data/` layer that
+does not exist. `modules/activity/` holds a real `data/` layer plus one `ui/` panel; the
+`notifications` module is a README-only stub, one line here because the Settings modal's dropped
+toggles and the Topbar bell both point at it.
+
+`shared/` stays in scope as the layer these four must *not* drift into. `shared/` is leaf-level —
+it knows no module, page, or data source, and `import/no-restricted-paths` fails the build if it
+imports `modules/`, `app/`, or `lib/supabase/database.types.ts` (rule 9, rule 10). That is the
+whole reason `shell` is a module; see
+[Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md)
+for the direction itself.
 
 ## Analytics: a chart layer over someone else's snapshot
 
@@ -120,19 +138,32 @@ its own — the fields it plots (progress, NTP lag, scholars) are fields the tra
 see.
 
 Its guard ladder follows rule 19's ordering rather than a tidy `status !== 'ok'`: `sync-failed`
-renders the banner, `no-tenant-access` renders `NoTenantAccessState` — the "cannot be scored"
-panels would otherwise describe a school the caller has no membership for — and `AnalyticsView`
-is skipped only for a `sync-failed` snapshot that produced no rows. That last condition matters
-because `withTenantAccess` rewrites *only* an `ok` snapshot (`access === 'none' && status === 'ok'`),
-so "you belong to no school" can never bury a real fetch failure. Honest empties are
+renders the banner, `no-tenant-access` renders `NoTenantAccessState` — six "cannot be scored"
+panels would otherwise describe a school the caller has no membership for — and `AnalyticsView` is
+skipped for a `sync-failed` snapshot that produced no rows *and* for `no-tenant-access`. That
+`sync-failed` condition matters because `withTenantAccess` rewrites *only* an `ok` snapshot
+(`access === 'none' && status === 'ok'`), so "you belong to no school" can never bury a real fetch
+failure. The third state, `unconfigured`, has no arm of its own: it is neither banner nor
+no-access, so with zero rows it falls through to `AnalyticsView`, which renders its "No data to
+chart" empty state — honest, but without saying that no database is configured. Honest empties are
 <!-- openwiki: broken internal link [../concepts/error-snapshots-and-honest-empty-states.md] file "../concepts/error-snapshots-and-honest-empty-states.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 [Error Snapshots and Honest Empty States](../concepts/error-snapshots-and-honest-empty-states.md);
 the fold itself is [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
 
+The page also sits under the `/t/[tenantCode]` segment layout, which is the outer scope gate: it
+resolves the URL's code against the caller's own memberships and renders "School not available",
+`NoTenantAccessState`, or "Couldn't verify your school access" *in place of* the page. So the
+`no-tenant-access` branch above covers the same condition one level in, while a foreign code is
+normally answered by the layout and the page never runs. `requireScope` additionally bounces a
+trainer to `/trainer` before any fetch.
+
 The header's "Export" button is markup only — it wires no handler — so analytics export is a
-planned capability, not a working one. `AnalyticsView` has no unit test of its own — the
-`alertCategoryCounts`/`criticalRequirements` derivations it consumes are the tested surface, not
-the component.
+planned capability, not a working one, and the activity log's export button is the same. Neither
+`AnalyticsView` nor `SettingsModal` has a unit test of its own; the
+`alertCategoryCounts`/`criticalRequirements` derivations the chart layer consumes are the tested
+surface, and `tests/unit/sidebar.test.ts` renders the real `Sidebar` (with `SettingsModal` inside
+it), so the overlay props and the Escape ladder below are pinned there rather than in a component
+test.
 
 ## Activity Log: what is recorded, and what deliberately is not
 
@@ -188,23 +219,26 @@ ADR-001 X2 leans on this: attendance is mutable in place and every edit is suppo
 
 `getActivitySnapshot(limit, offset, tenantId)` mirrors the batches layer's shaping. The
 `tenant_id` filter only *selects* which of the caller's schools is shown on top of RLS (rule 2).
-Paging fetches `limit + 1` rows and derives `hasMore` from the overflow, so the page needs no
-count query and the subline can honestly say how many events are loaded rather than claim a
-total. `limit` is optional and an unbounded call returns the whole feed with `hasMore === false`.
-`ActivitySnapshot` is the full union and its own comment records the trap: RLS reports "you
-belong to no school" as a **successful empty feed**, which would read as "no activity yet", so
-the route folds `no-tenant-access` in with `withTenantAccess(…, tenantAccessOf(profile))`.
-Only the route can fold it; a data layer cannot see a profile.
+Paging fetches one row past the page (`range(offset, offset + limit)`) and derives `hasMore` from
+the overflow, so the page needs no count query. `limit` is optional and an unbounded call returns
+the whole feed with `hasMore === false`. `ActivitySnapshot` is the full union and its own comment
+records the trap: RLS reports "you belong to no school" as a **successful empty feed**, which
+would read as "no activity yet", so the route folds `no-tenant-access` in with
+`withTenantAccess(…, tenantAccessOf(profile))`. Only the route can fold it; a data layer cannot
+see a profile.
 
 The paged route reads `?page=N` (`PAGE_SIZE = 50`), labels the subline `Page N` only once past
-the first page, and offers "Load older events" only while `hasMore` holds. `Load older events`
-and the export button in its page head are the only two affordances; the export is again markup
-only. The dashboard's `RecentActivityPanel` is handed six events fetched bounded —
-`getActivitySnapshot(6, 0, scope.tenantId)` — rather than slicing a full feed, and renders its
-own empty sentence. The unscoped `/activity-log` route is only a `legacyRoute` forwarder. The
-Topbar's bell links here and stays inside the current school's scope; there is no read/seen
-column, so it carries no unread badge rather than a fabricated number, and it is hidden on
-`/trainer/*`, which has no activity-log nav row.
+the first page, and offers "Load older events" only while `hasMore` holds. The link carries
+`?page=N+1` and nothing else, so each older page is re-derived from the URL rather than
+accumulated client-side — which is why the subline is a page label, not a running event count.
+The dashboard's `RecentActivityPanel` is handed six events fetched bounded —
+`getActivitySnapshot(6, 0, scope.tenantId)` — rather than slicing a full feed, and renders its own
+empty sentence. Unlike the feed route, the dashboard does not fold access on the activity read, so
+a no-tenant snapshot simply shows as no events beneath a dashboard that has already explained
+why. The unscoped `/activity-log` route is only a `legacyRoute` forwarder. The Topbar's bell links
+here and stays inside the current school's scope; there is no read/seen column, so it carries no
+unread badge rather than a fabricated number, and it is hidden on `/trainer/*`, which has no
+activity-log nav row.
 
 ## Settings: a toast, not a write
 
@@ -213,9 +247,11 @@ inside `SidebarOverlays`. It shows the real signed-in name, role, school name an
 from the layout, so the Workspace section is truthful. Nothing else persists:
 
 - `tenant_settings` *is* migrated (ADR-001 §11: signatories, letterhead, `partial_billing_enabled`,
-  `max_absences`, `progress_threshold_percent`) but has no data layer and no UI here, so the modal
-  still has nothing to write. Only the two settings migrations reference it; no `modules/*/data/`
-  file does.
+  `max_absences`, `progress_threshold_percent`) with a `can_access_tenant` read policy and a
+  `can_manage_tenant` write policy — but it has no data layer and no UI here, so the modal still
+  has nothing to write. Only ADR-001's migration references it; no `modules/*/data/` file does.
+  The modal's own docblock still says the table is "not yet migrated", so the comment is the stale
+  part, not the behavior.
 - "Save changes" calls `onSaved`, which closes the modal and shows a `Settings saved` toast.
 - The one Preferences row, compact density, is local `useState` — a reload resets it; the `Switch`
   is wired to the flag and `.density-compact` is applied nowhere, because applying it would mean
@@ -223,11 +259,14 @@ from the layout, so the Workspace section is truthful. Nothing else persists:
 - The design's "Email notifications" and "Weekly digest" toggles are deliberately dropped: alerts
   are computed on read with no cron and no email, so the rows would promise a delivery mechanism
   that does not exist. That is also why the `notifications` stub stays empty.
+- The two control groups and the Save path are the whole surface: there is no program or RQM
+  configuration here despite the module README naming it (FR-14) — RQM codes are set per batch
+  through `setBatchRqmCodeAction` instead.
 
 Anyone changing this surface should assume no configuration is stored: a new setting is a data
 layer over `tenant_settings` plus a lifted flag, not a new row in this component.
-`sidebar.test.ts` pins the tenant and identity passed to the modal, the honest placeholders when
-nothing resolves, and the toast firing after save.
+`sidebar.test.ts` pins the props reaching the modal, the honest placeholders when nothing
+resolves, and that the toast is set only after a save.
 
 ## Shell: chrome with no FR
 
@@ -237,7 +276,17 @@ nothing resolves, and the toast firing after save.
 module instead (rule 15). All that enforcement runs off `eslint.config.mjs`'s `domains` array:
 every listed module's `data/` becomes a private zone for every other module (rule 8). The array
 is the only switch — `activity` is on it and its `activity_log` writes are readable only from
-`app/`; a module folder omitted from it has no enforced boundary at all.
+`app/`; a module folder omitted from it has no enforced boundary at all, while a listed folder
+with no `data/` (like `shell`) has an inert entry.
+
+The live surface is `Sidebar` (nav, school switcher, operation overlays), `Topbar`, `MobileHeader`,
+`MetricsRow` and the `NavDrawerProvider` context. Drawer and collapse state live in that provider
+rather than in `Sidebar` because the expand button must sit outside `<aside>` once
+`.sidebar.collapsed` sets it `visibility: hidden`; `useNavDrawer` throws outside the provider
+rather than defaulting, so a stray shell component fails loudly instead of rendering an inert
+control. `AuthHeader` (Clerk `SignInButton`/`SignUpButton`/`UserButton`) is in `ui/` but rendered
+by no layout here — the dashboard layout mounts the provider plus the four chrome components
+only — so treat it as available, not live.
 
 `Sidebar` decides its Operations group from three independent inputs — real `profiles.role` (via
 `isAdmin`), the platform-admin boolean, and `isTrainerRoute` — and a trainer route strips
@@ -266,21 +315,27 @@ rather than listing a fabricated catalog.
 
 The school switcher is links, not local state. Each active-school resolution reads the URL
 segment, so the switcher, the nav hrefs and the page data always name the same school; a script
-switcher that only changed a label was the audit-of-record bug (I1). Off a scoped page it falls
-back to the default membership, then the first; with fewer than two memberships it renders locked
-with no `aria-haspopup`, and `tenant === null` renders `School not set`/`Tenant setup pending`
-rather than a plausible name. A URL naming a school the caller does not belong to falls back<|place_holder_mm_span_0442|>
-back to the default rather than to a phantom school.
+switcher that only changed a label was the audit-of-record bug (I1). Off a scoped page the
+resolution falls back to the default membership and then the first; with fewer than two
+memberships the control renders locked with no `aria-haspopup`, and `tenant === null` renders
+`School not set` / `Tenant setup pending` rather than a plausible name. A URL naming a school the
+caller does not belong to resolves the same way instead of inventing a phantom school, so the
+switcher names the default school while the segment layout renders its not-available state beside
+it. Hrefs keep the current section, so switching school keeps the reader on the same screen.
 
 Three components share one Escape ladder held by `Sidebar`'s own listener: the school dropdown
 first, then the drawer, and nothing while an operations modal is open (the modal owns it). The
 op overlays and their completion toast live in `SidebarOverlays`, inside the same subtree, because
-the toast has to outlive the modal that set it.
+the toast has to outlive the modal that set it — and because `onSaved` closes the modal and sets
+the toast in one callback, so neither can be stranded by a failed close.
 
 `Topbar` keeps only what the Sidebar cannot own — the sidebar-expand button and the bell —
 because the Sidebar holds all branding, and the expand button has to live outside `<aside>` once
-collapse sets it `visibility: hidden`. `MobileHeader` is the phone-only counterpart and adds only
-the drawer hamburger below 800px.
+collapse sets it `visibility: hidden`. The expand button renders only while `collapsed`, so the
+toggle is one-way from each surface. `MobileHeader` is the phone-only counterpart and adds only
+the drawer hamburger below 800px. Neither has coverage in `sidebar.test.ts` — the provider is only
+exercised indirectly there — so changes to the collapse or drawer entry points are verified by
+hand or not at all.
 
 **Why the KPI row is not in the layout.** A root layout does not re-render on client-side
 navigation, so a metric row placed there kept the *previous* school's numbers after a school
@@ -318,7 +373,9 @@ recorded" instead of `Infinity` or a zero.
 Anything that starts reading data or encoding a rule belongs to its owning module — and
 analytics/settings show the corollary: a screen composition whose data is another module's truth
 stays a thin consumer, because the alternative is a second fetch of the same rows and a count that
-can drift. Import direction and the `data/` privacy zones that enforce it are
+can drift. A component that needs a profile, a tenant, or a fetch has already left `shared/`
+(rule 15); a new chrome affordance reuses the shell primitives rather than forking them (rule 25).
+Import direction and the `data/` privacy zones that enforce it are
 [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md);
 the route tree and the `(sections)` segment layout are
 [Routing, Layout Gates and the Request Path](../architecture/nextjs-routing-and-request-path.md).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:56daf9d11c238b6a775851d65c58baf9cf80f7d9fae4353c9d322fe9cb11f940",
+  "pageVersion": "sha256:e7e54f54343eec405bf536fa07f28072096a74bcb96e1b2ef3739bb7c0beecb9",
   "claims": [
     {
       "id": "claim_989cf53fa86c46e3a2f936984aa0acee",
@@ -196,7 +196,7 @@
     },
     {
       "id": "claim_8ed4bd1aa45a4a63bee2516ce15491bc",
-      "statement": "Green CI still proves nothing about authorization: there is no `tests/integration/` or `tests/security/` directory, so every RLS and tenant-isolation claim rests on reading the migration (RULES rule 35). The loop also proves little about authentication — the Supabase client test mocks `createClient` and Clerk's `auth`, pinning how the client is called rather than that Supabase accepts the call — and about the real schema, because unit tests run against the generated `database.types.ts`, which can disagree with the live database.",
+      "statement": "Green CI still proves nothing about authorization: there is no `tests/integration/` or `tests/security/` directory, so rule 35's real-Supabase requirement for RLS tests is fulfilled by nothing and every RLS/tenant-isolation claim rests on reading the migration. The loop also proves little about the schema, because unit tests run against the generated `database.types.ts`, which can disagree with the live database.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L1-L4",
@@ -232,7 +232,7 @@
     },
     {
       "id": "claim_c07692eba19141a5af1654e775fb81d1",
-      "statement": "Checked-in docs drift from the tree in ways that mislead a change: RULES rule 34 says there is no test runner while `tests/unit/` holds 32 specs, and README's Status table still lists CSV import as Planned while `modules/import-export/` is built with no screen, so the ADR chain and application source outrank both (rules 30–31).",
+      "statement": "Checked-in docs drift from the tree in ways that mislead a change: RULES rule 34 and its \"Testing (when the runner exists)\" heading say there is no test runner while `tests/unit/` holds 32 specs, README's Status table still lists CSV import as Planned while `modules/import-export/` is built with no screen, and docs/DATA_MODEL.md predates ADR-006/007/008 — so the ADR chain and application source outrank all of them (rules 30–31).",
       "evidence": [
         {
           "resource": "repo://README.md#L63-L83",
@@ -254,12 +254,8 @@
     },
     {
       "id": "claim_8f73fa2743864c9188a3c1f25db411ab",
-      "statement": "The task-routing table assigns each change type to an owning page and to the invariants the diff must satisfy, and routes across the whole hierarchy rather than a handful of pages: a new route goes to the routing page (rule 26, and a new route group stays unguarded until it calls the gate itself), a module data function to the data-pattern page (7–10, 17, 19), an import move to the same page (7–10 lint-enforced, 13), schema to data-model then the data pattern (1, 20, 30, 36), a new unit test to verification (34 stale, 35), a cross-school leak to tenant isolation (1–3), and cross-cutting chrome/analytics/settings to their module page (15, 25).",
+      "statement": "The task-routing table assigns each change type to an owning page and to the invariants the diff must satisfy, and covers all twenty-three pages of the set: a new route or route move to the routing page (rule 26, and a new route group stays unguarded until it calls the gate itself), a module data function or entity contract to the data-pattern page (7–10, 14, 17, 18, 19), an import move to the same page (7–10 lint-enforced, 13), schema or policy to data-model plus live-Supabase (1, 20, 30, 36), a new unit test to verification (34 stale, 35), a cross-school leak to tenant isolation (1–3), cross-cutting chrome/analytics/settings to their module page (15, 25), and documents or billing to their workflow and module pages with ADR-004 / ADR-001+003+008.",
       "evidence": [
-        {
-          "resource": "repo://.github/workflows/ci.yml#L1-L43",
-          "version": "repo-lines-v1:sha256:344ac071ac6f32b5812eff267f1d05f8a1cf4c339d67299f771938eb0764ddfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjNhZDEyYjIyOWNmYWNiZWI5M2QwYjZjMjcxNzhhYjA2ZWRkYmEwM2EyN2IxMGE0OWIyMzczYmQ5ODE0ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
         {
           "resource": "repo://CLAUDE.md#L43-L53",
           "version": "repo-lines-v1:sha256:6766c038fba54eb78c99be37845efd0f1a025f5d449772b0d4aa9c09270ecac1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlM2E4NWRhMmQ3ZWY2YzdhMmYyMDRhMWI2YjIzNjVlNDQzZWVlMDE0MDI2NmQ3NzQ3Nzg5YmZjY2Y1ZGNjY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjODlkODgzNzM0YmMzNjNhZTlmZjA3ZWE2MTA2MWY1NDJjYTNkYmE5ZmRjOTE5YjcyMTZlZmQ1N2FmMWY5NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNDhiNGRjNDgwNDNhYjcxZDM5Yzg3MWQzNDZiMGJjODcxODhmNGRhOTdlZjI4YjgyMzZmYzQ3OTU5Nzk1NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZDI1ZDE2NWU4ZjIyZTQ5NWVjOTFiMmMwZDJhOGFkMjAwM2QyYmU0OTc1MDc2ZTNiN2VmYzY3YzMxZWEzMmIifQ"
@@ -276,15 +272,11 @@
     },
     {
       "id": "claim_d235b7626ba94017af51f392e852e1bd",
-      "statement": "Server Actions on the write path carry the same role duty as screens: `setBatchRqmCodeAction` re-resolves the route scope, returns `denied` without writing for a non-member and for a viewer, and returns an error (not a denial) when the profile could not be loaded, pinned in tests/unit/rqm-action.test.ts.",
+      "statement": "Server Actions on the write path carry the same role duty as screens: `setBatchRqmCodeAction` re-resolves the route scope, denies a non-member and a viewer before any write, and keeps \"could not load the profile\" (an error state) distinct from \"not a member\" (a denial).",
       "evidence": [
         {
           "resource": "repo://RULES.md#L32-L34",
           "version": "repo-lines-v1:sha256:f7705330c42035ddd5c54cb312f08593af7cd74d24f09fd9047571f4841307ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM2NmU4NDYwZjE1OWFkYWUwOWY5NjBjYTZmZTEzNGYzNTY2ZTYwMzI0MDViN2NhZmQ3ZWVhNmVkZWJlZWZiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwMzU3Yzc1ODNiYTU5Y2IwMDQ3YWUzODE3MjdjOThlNDE0NmUwZGZhYmI1NzMxZDUyOGY3MGVmYjBlZWIyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFkMjMxODlmN2MxYTIwMTk3ODMwOThmNzEwYzgwZmM2MzVmNjllMzlkNzlhZmY2ZjYyNTMzMmY0MGZkY2JhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDliZjg2YmJhYzlkNTIyMmQyYjllNjk2ODNhZDY3Zjc3NzY0YzY2YWQxYzhmMzUzYzcyMTZmNDQzY2ZmNGE0NCJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L29-L29",
-          "version": "repo-lines-v1:sha256:7d97db1bdf4f90ef3e48dbf779b6141cc90316875d1fcc7e021ae86d386ef070:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5N2RiMWJkZjRmOTBlZjNlNDhkYmY3NzliNjE0MWNjOTAzMTY4NzVkMWZjYzdlMDIxYWU4NmQzODZlZjA3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5N2RiMWJkZjRmOTBlZjNlNDhkYmY3NzliNjE0MWNjOTAzMTY4NzVkMWZjYzdlMDIxYWU4NmQzODZlZjA3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRlMjczZjgwYjk4NzBmMjZiNDdlM2RhOWFhNDgzNjM5NzJmYjRhNTE5YmE3MjcwMjc1YmJjMzliNGEzNDBkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY3M2JhZDA5MGJiMDIzZjQ0MmM1NWY2YzliYzE2ZjM1NDRjZWVjOGI2YjI3NmMyZDExYmIxODc1Njc4NTIyNCJ9"
         },
         {
           "resource": "repo://tests/unit/rqm-action.test.ts#L43-L59",
@@ -294,7 +286,7 @@
     },
     {
       "id": "claim_ef492cf1cca8483db6990e9cb9986e82",
-      "statement": "Beyond RLS, mocks and schema drift, the unit suite also cannot prove route wiring: rqm-action.test.ts mocks resolveRouteScope and resolveTrustedRole outright, so it pins the action's own policy rather than that a page hands it a real scope.",
+      "statement": "<|place_holder_mm_span_0442|>The unit suite also cannot prove route wiring: `rqm-action.test.ts` mocks `resolveRouteScope` outright, so it pins the action's own policy rather than that a page hands it a real scope — and the test file never mocks `resolveTrustedRole`.",
       "evidence": [
         {
           "resource": "repo://tests/unit/rqm-action.test.ts#L4-L25",
@@ -304,7 +296,7 @@
     },
     {
       "id": "claim_14bc7434da2c4f41a2a58034466848c6",
-      "statement": "RULES.md §4 (rules 21–26) is the only UI-rules home: the repo has no design-system.md and the wiki has no design-system page, so a UI question routes to RULES.md §4 rather than to a missing file.",
+      "statement": "RULES.md §4 (rules 21–26) is the only UI-rules home: the repo has no design-system.md and the wiki has no design-system page, so a UI question routes to RULES.md §4 for the rules and docs/DESIGN.md §18 for token and component amendments, rather than to a missing file.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L75-L81",
@@ -318,7 +310,7 @@
     },
     {
       "id": "claim_33283bbb8d5d4709899c22510e3cf8eb",
-      "statement": "`pnpm test` is `vitest run` (include `tests/unit/**/*.test.ts`) and `tests/unit/` holds 32 specs, so rule 34's \"no test runner yet\" prose is stale. Time-dependent behavior is frozen with vi.setSystemTime on a fixed as-of date (`batches.test.ts` uses `2026-06-01`) and new specs should copy the nearest `fixtureRow`/`fixtureBatch` helper's shape.",
+      "statement": "`pnpm test` is `vitest run` whose include glob `tests/unit/**/*.test.ts` is the only guard against a spec placed elsewhere, and `tests/unit/` holds 32 specs, so rule 34's \"no test runner yet\" prose (and its section heading) is stale. Time-dependent behavior is frozen with `vi.setSystemTime` on a fixed as-of date (`batches.test.ts` uses `2026-06-01`) and new specs should copy the nearest `fixtureRow`/`fixtureBatch` helper's shape.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L123-L128",
@@ -354,7 +346,7 @@
     },
     {
       "id": "claim_407df52102ec4f059a64a205ae93a02f",
-      "statement": "The verification loop is the ordered gate `pnpm exec tsc --noEmit` → `pnpm lint` → `pnpm test` → `pnpm build`, where tsc alone catches an incomplete `DB_TO_UI_STAGE` map (rule 18), lint alone catches an import-direction breach via `import/no-restricted-paths` (rules 7–10), test pins behavioural rules, and only build compiles Server Components.",
+      "statement": "The verification loop is the ordered gate `pnpm exec tsc --noEmit` → `pnpm lint` → `pnpm test` → `pnpm build`, where tsc alone catches an incomplete `DB_TO_UI_STAGE` map (rule 18), the `import/no-restricted-paths` zones in `eslint.config.mjs` catch an import-direction breach (rules 7–10), test pins behavioural rules, and only build compiles Server Components.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L17-L24",
@@ -411,10 +403,112 @@
           "version": "repo-lines-v1:sha256:f7be9caa1928d88e2f568b38de2551001335b658ec92d9e9fdd995a0aa4f9787:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZhNDY1ZTcxMDEwNTNlZTQ5NjM0NDIxYTZiYjhlNDQ0NWI4MWM0ZWZjZTY0NjlkYTFhZTkwYWEzNjU2NjUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFlMDQ1MzYxODlmZmU0ZjY2Y2U4ZThiYzIwZjM0NWYxM2ZhYTE1MzM5MTQ0YmI3NjlkNDllZGI4ZDE3YWU5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkYTEzZGYyNTIwYzFjMmQxOGU4NGYyN2ViNjUyYzliYmU0NzRhMDZiNzMzOTg2YjYzZDNlNTU1Yjg0Y2Y0NCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_5a945ebd8e9d4474a860efd150df129e",
+      "statement": "The static/handoff directories `assets/`, `preview/`, `screenshots/`, `ui_kits/` and `uploads/` are blocked by the Edit|Write PreToolUse hook `.claude/hooks/protect-static-dirs.sh`, so an agent cannot edit them at all, while `public/assets/` is explicitly excluded from that match and remains ordinary runtime static edited by feature commits.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/hooks/protect-static-dirs.sh#L1-L26",
+          "version": "repo-lines-v1:sha256:586729bf6bfa8685f58ceef0623e561bed52b72a3479b633fed8c9c14d3e1760:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDNiOWU4ODBhNzc5NzU0OTNkYzdlMzU5MTQ0YzAyOTVhNGY2OTRjZmUwYWY0ZjkyOGMyMjMwN2JjNWMzMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.claude/settings.json#L60-L72",
+          "version": "repo-lines-v1:sha256:e589d893260295799563800b0e639ac2310b50aec119983ee49b76020c7e77e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmOGExOGE4ZmJlMjIyMzdlMTg1OGRkZWNiODc3NzI2NWYwYTgwYzlhN2RiYTY4Y2Y5Y2Q1NjMwMjZkMGM2OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NDRjMzI0M2NhNzc5YzkzMmVkM2U5NDY4MjI5MTJiYmI4OTZmZjRmODg5YjQ1MzQ0YzUyZTc4YTUxMWEzODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwYTllMTIyNmNiOWVkYjFjN2Q0YzFjYTJiNmFmYjZjMTViYmFiNTQzNzE4MTJlMmExMmUxNmIxNzMyNTk0ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmMmI1MTUwNTQ1Y2U2ZTE3ZmU4Nzc2NjMyNWU4NmMzMjhmZjgwMjRjNzQ0YmQxNGEyYmE3MjJiZDBhYjUxZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b235a449e3e5423ab4758dea0e887eee",
+      "statement": "Five invariant clusters gate every diff, cited by rule number and enforcement level: rules 1–2 ([rls]/[review]) make Postgres RLS the boundary and forbid a JS tenant check as access control, rule 3 ([review]) forbids auth logic in JS and requires a thrown `NO_CLERK_TOKEN_MESSAGE` on a missing token, rule 18 ([types]) makes the enum bridge live in the mapper, rule 19 ([review]) fixes snapshot guard ordering, and rules 25/15 ([review]) treat shell and data-aware shared components as cross-cutting work rather than free components.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L14-L70",
+          "version": "repo-lines-v1:sha256:cbdbf1c1e54c4331312b73fff4b5940df3af9a3c510e0d250ac728003ad1a7c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyOTRiMDU4MWRiNTg3ODk4NzdiMDhmNDQ5OTgzNmU5MTQ2OGYxYzc2ODllODZhYjg3OWI4MjZiYWZjMzI3NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1M2NkMjgxZjQ4ZjJlYWM3NjcyZmQ3MTA3MTUyYTIxNjZjODEyZDkzMzIxZmQ0OTYxNmY2OWVmZDExZDUwZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZmI4ODI5NjFkYWI2ZDQ0ZWUyN2VhNTgyYTMyNmEzZmJlMjFkMTdjNzFiMzA0ZDE1ZjNlMGQ5NmEyNWY4YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMTIzYTI1YmM5NWFjNzk2YWY4OWU5ZjQwZGE1NTA5ZWQ4ZGM2OWRiZTdmNzViZGE4NmE0YWEyZjVlYzM2NzAifQ"
+        },
+        {
+          "resource": "repo://lib/supabase/server.ts#L10-L10",
+          "version": "repo-lines-v1:sha256:fd9fae313a8dc2ae3cc5cf6a002be40bd5fc044b1e92da6510e50c938a441c43:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ZmFlMzEzYThkYzJhZTNjYzVjZjZhMDAyYmU0MGJkNWZjMDQ0YjFlOTJkYTY1MTBlNTBjOTM4YTQ0MWM0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ZmFlMzEzYThkYzJhZTNjYzVjZjZhMDAyYmU0MGJkNWZjMDQ0YjFlOTJkYTY1MTBlNTBjOTM4YTQ0MWM0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTVmMWVjNzhkNDdjM2IyMDdhNmI5ZDJkYWUzZWQzNmMxMGI3NWY3OTBkMDBlOGQ2MDJmNDFlNjc5NzUyZDdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVkZjgxZjVmZmIwZWI0Njk4NTI4MDViYWZmMDE1MWMxNjJlMGNjODgyM2RlNDhlYThhM2JmZDRkNDE0OGFlYSJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/server.ts#L40-L67",
+          "version": "repo-lines-v1:sha256:c9e325b42f3a054130bbc0c885d3c3a6391a73227e99f395d5b72fa7b49af726:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZjAzNThkY2Q5ZjgyMjNkNWVjMWYxNGUzY2MxMDIzODNmODI0OTMzNWNjMmYzZDhjYjU3NWEyZWFiZGY5NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNjA4NDBmZDRmOTMwYjk3ZDI1ZjE4YmE1NmVlYmEyZjNlZDVkZDQwZjM4NDliNmEyZDU0MGZmMmQ0MzI3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c6ff09f327e462ea8728955b7bafaed",
+      "statement": "`data/` privacy is lint-enforced per module rather than globally: `eslint.config.mjs` maps each of the 14 domain modules to a restricted-path zone closing its `data/**` to every other module, with `app/` still allowed to fetch from any module's `data/`.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L36-L44",
+          "version": "repo-lines-v1:sha256:961d81da9b98c63331fbade83940243434c70c9796ef929733b440554f2cf452:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5ZjYxMDY5YmU4ZDU3ZTg3YTEzM2MyNmRiZmQ1MjQ4OWQxMWJkYWQ4NjYzNmQ1N2VkMTNjOTk4ZTg1MGIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1N2RlYmE4YzlhZmMyY2JiZmM0ZTExNWMzMzk3ZDJlZmIzMzBmYzhiNDIyMmNjODcxZmUxYzlhNTAwNjNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVkOGIxM2YzMTFhY2VmOWFhZTUyNTY0OTQyY2VhYmRiMzFjZTBkYjk1M2RhNDUxNTViYzU4MWIwNmEwY2ZkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ2ODU4YjBiNzMxMTgxY2IzNTk1N2VlYWIwOTc3ZWE1YzA2YjIzMDJjNWJjNTI0YmMzN2RiMWRhODE4YTBkOCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L6-L11",
+          "version": "repo-lines-v1:sha256:c2a47e9682766a72e044d13103a23c17a172ce533c99725869d3ea84d7230803:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjRhNDAxOGNjZmY3OGFhZTRkNDc5N2FlMWJmYTBmOGE0M2Y2ZTI1MDU4ZGFlZGZhNDdlMTUxODIzMDQ4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRkMmQyNGZjZGMzMWE3OWYyYTNlNmI2OTM1MTlhMTkyNjQxNmU2NGE2ZDBlMTMzMWJjNThiODZkNDg5YmI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0de215a1e7e54be989be1bf1b5e45206",
+      "statement": "Reviewers are read-only agents committed under `.claude/agents/` whose `tools:` list omits Edit/Write (rule 37), and they keep `Bash` deliberately so they can run the verification loop and reproduce a claim rather than accept the author's word for it.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L146-L162",
+          "version": "repo-lines-v1:sha256:19e450d0c1449c930b6ee1fb1d642a76681ccd5ec05da5990ce208321d911b40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZGMxMDRhNGE0OGMzM2Q5M2Q4YTkwNjIzZmJhODc2NDAwNjQzZDMyZjVlOWFiMmMxYWFmODVhMjA3N2RiNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NWRlN2MyMWNlOTc0M2Y2Y2VkY2IyNGU4NmU2Y2FhZDA5MTlmZTg0ZTUwM2VjZTBlOWY0MzU3OGEzOTZlZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNWZmNDk4MzY4ZGJmZGUwZWYxNjg0YTIyZGMxZGEzNGJlMTg5OTcxZGU2YzkyNTllOWMxN2ZkOGQ5ZjRiYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YjI4YjJmODM4Y2ViYWFhNDRmYTNlY2MyMTBiYWFhNGMxMDFhZjBiN2QwZDE4NDU5ZmY0NGE3MWRlZDRiMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a25a50aaac2a470ebe6c82ebdf3ffbed",
+      "statement": "The page's own scope is knowingly over the 200-line ceiling at about 245 body lines; it absorbs that by delegating every mechanism to a neighbour page and keeping only the routing map plus the gates, rather than by dropping any routing row or invariant.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L1-L8",
+          "version": "repo-lines-v1:sha256:62a22e8a83db474c73d055128462b6e19c341ab47fc81319e41a1b325734c78e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxMjJiZjJiYzYyZDQ5ZmVjNGVhMGYzNTViYjAwMGNhYmVmMmUzOTY4Nzc4YjUwYzA1ZWMyM2M5NzhhNjk1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzM2QwYTNiYzFkNjhhMTIzYTNhY2JiNGM5OTc3Y2NkMTEwZmQ3NzdhYjYzZTYwMDJhZWYzNTNjNmZkZGFmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZmMjZjZTdlODEyZjEzNTAyNWRjYmRhODZhZGMxYmQ2MzUxZmFhMjliYjk2ZDFmYTViMDA2ZTEyNDk4YmRlYyJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L1-L12",
+          "version": "repo-lines-v1:sha256:91c840513435f4fdc372562b9c12c0784a15bcdf3f1aa2f84240cd8e7232a102:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZDY5Njg0ZGJiN2ZkMjU1ODc0MDg0MjZkNjk4Yjc3NWQzZmIzMzBlMjIxZWFjMjJiNDNmYzYxZDBlM2JhMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZjFlNDFkODhmNGFlYmY4ZmI2NzBhNjFjOWU2YTY3OGY0YmE2MzlmYmIyMzEyMjgxMjIxMWQ4NmM4NDE1NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YjJkYzk3ZWIwNDcwZDhhMzAxZjIwMzc5Mzc4MDg5MGU4MjAwZWE0NmQ1YmM2MzYwZjIwNTczNzllODVkNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31df07590a194b7b889d09f8dc6000af",
+      "statement": "Issues are created on the Linear team `TES` only, because that team two-way syncs with this GitHub repo and creating on both sides duplicates the pair (rule 32); branch names follow `klynejoshua13/tes-NN-…` (rule 33).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L118-L121",
+          "version": "repo-lines-v1:sha256:8142741ced63b8c1b8225e8ca78881400537ceb62c55831cab00ece6ce28fafe:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBmMGUwODg0YjAxMzdhM2VlODZiOWM3YzBlZTczNGRhMDZjMGVhMTgxNWZmZGYyYzZlNWY3MTVmMjY2Zjc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdjYWIzNDRiZTdhNjZlNTkwYzQ2OGI1NWMwNzlhYzk2MDAxMjZiOTI1OTBiODhkNGNjM2M1MzY5MGM0OWYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViYzRmODU4N2Q1ZGI1MWI0NGM2YWRhNDY5M2Y1MjMzZmU1NDNjN2ZiMzY5ZTgyMjEzOWIzMzdiOWFmOWMxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c38ffb4f7e142228ba0b96eb2349a5c",
+      "statement": "A migration header is a claim, not evidence: `supabase/migrations/README.md` records that Supabase keys applied migrations on the version string so a renamed file looks unapplied and hand-run SQL records nothing, that two already-recorded files were renamed to match the version Supabase assigned, and that regression is cheap to repeat — which is why the quickstart sends the reader to `list_migrations` plus the named objects before any push file looks unapplied and hand-run SQL records nothing, that two already-recorded files were renamed to match the version Supabase assigned, and that regression is cheap to repeat — which is why the quickstart sends the reader to `list_migrations` plus the named objects before any push.\"}], \"retractedClaimIds\": [\"claim_29d1a376833542548d12f8bbb9e8a002\", \"claim_9970a007496b4376b33382e28a3f6b58\", \"claim_8bbf016e6b8749609c8c5af4be395685\", \"claim_176b6ce060c64b9d801e7b5c20d0521c\", \"claim_c8eb12a571754ae1b7ddf9b2bd6bcebf\", \"claim_6b31b24d814942859b6f406faaa15223\", \"claim_6a789e8b17a4450ca16e48e7128bd062\"]}",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql#L1-L11",
+          "version": "repo-lines-v1:sha256:1143d5e53513a65a87f14cfee7c97819c63988741b9b63657b66086dd2c8423d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTJjY2QzNDE0M2YyYTZiYzA5Y2QyZWE1MGI5M2JiY2U1YTQyMGVmNzk0YTM4MDRhMzA1MzIzZmMxMTE3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ODg1YzA0MjQyZTI3NWNlOGJmYjY2ZDc5Y2M4NjliZDYyOTM5YTAxMjUxMGJiM2NlYjRjYzgyNTY0YjVhN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMzM1MjQ2NDM4YjIyMmQxNWZlMWE1ODNmMWJlNGQ3ZTM4NjJjYTc5NzY4YmVkNDFkMDY0YWYxN2UzMzU0ZjgifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:47917d6bb5996eeeacca6b36080920bc9af88fb7bed238496f6832c26b7dfc27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2E4ZTg2YjAyMTllNThjOGMyZjIzMjg4NGM5Yzg3NzczMWMwZWNiYWZiOTdjN2UwZjcxZWNkZWY3NTk4YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDMyNzA5NzdjMmI0ZTQ4MTIwMTRiZTY4ZTZhZjk5Yjk5YjY4Y2NlODJmMmRkNTc5YzI1NjZhNWM4ZjliZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzZjNkODE1ZDFlM2M0MjllYjk0ZWNiZTZlNjI0ZDUwOWQ0NjQ5ZWNjYzdiNTQwMjUzZGY3NTMyNWVjMGZiNWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L1-L43",
+          "version": "repo-lines-v1:sha256:785b30b5a34ffa0e8a579d58eeda1d0aa652a10bea15949bec35080c18fc2f6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNjkxY2JkMTg5YjUyZDZlMjIyZTA1YTdkMWE0MzI0YWJkYTY5YzMwNzlhOWNmZTkwYjNhNDgyZTAwYmU0ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYzljYTUwZmMwYmI3ZWNkYTNlODAwMjJiMjNjNDU5NGUwMGVmNGE2MjgyNzg5MWQ0NmQ3MGMyNjI0Y2YwZjYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L44-L66",
+          "version": "repo-lines-v1:sha256:7a4468c1f3c8c22eea7a3170fbee4c82f3da26030529e74e302539d895f4ec56:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MWMzMGQ4N2MzY2Q3MmQzNjZjZTIzN2FiNmEyNTg5NjY4ZjhmZTZiM2I3OTA4OTQ3NTUxNzcyZTI3N2FmM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZjQ2ZTMyNWJmNWE2YTY3NDE3MWQwZTMyYTQ0YmJiZTgxMzIzMTg1ZmIwMTVjMGZhOTc1NDA5YmVkOGE2NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNDUyNDgxY2MzMjYyZTI5MzJmMzMyZTA5ZDg5MWEzZTIyMzFkOWU1YjJiNmI4ZmE4YzI3NjRmYjM4MjE3ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZTk1NThkZjJkODNhMzMyODIwOTM3N2UyOTNlODQ1MDk4N2JjYjc4Y2U0ZWQ0Nzc0ZDg0NGIxNDIzZjA1OTEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

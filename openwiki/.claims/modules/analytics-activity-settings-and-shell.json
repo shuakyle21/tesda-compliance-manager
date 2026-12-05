@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b32d260074679c861b7ba58fd1802ec47a52489fcf798f36901a2e4cba2690f0",
+  "pageVersion": "sha256:84f2be5677d8863b384d7ef638d5d9301e908101593f6cc1cf77590649680801",
   "claims": [
     {
       "id": "claim_aa666939cb5145cab6c67242e475bbe9",
@@ -741,10 +741,194 @@
           "version": "repo-lines-v1:sha256:3f3decc16c625b936776797260226eb7545f9ebeb1e8059dcf1dd7b4fde4ba24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NTlkM2UyZTk5MmMyYjdiZWRjNjJhMjM4NzU1N2EzNjJjOTQyYmFlNDU0M2E4YjQ4NDVkYTEzYzgxOWM1ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZDJlN2Q0YmZkODUzZGQ2YjgwZDM5N2JjZWYyYzc4YzIxZDFkZDc5NDE3ZDFkNTI1OWViYmUzMzVlY2JhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjVmOWJkMjIyZjQ4OTYxNTMzNWIyYmI4MWI3MGEzYTBkMGZjNWNjZmYzYzQ1MGU1NGFjZjE2ZTJiY2EwYjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3a945a7f4d5b42faabce7f414cafffeb",
+      "statement": "`shared/` is leaf-level and cannot import `modules/`, `app/`, or `lib/supabase/database.types.ts`; `import/no-restricted-paths` fails the lint build on any of the three, which is why shell chrome carrying tenant context is a module and not a `shared/` component.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L40-L52",
+          "version": "repo-lines-v1:sha256:86e66ff61329edb6d901e58e733a09b455a2e235db5c9fdd54b327f38073107b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZjc5NDBlMDYxNmQyZmNiYWE5MWJjM2FhZjVmY2Y4N2IzZjc1OTBjMjRmOGJmZThlMWRhNmRhNDFjMmIxZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjFiYjBhZWQ0MDVhNDlkOTFkOTEwMTU2ZjA1MTIyOTFjOTUzZWYzODlmMzVhODlhMDU5MDVhNjdkNDY5YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMTI3OTQwOTk3OTEyNTM5NmEzNWFhMWQ1MzU0MjViNWFiOWQzM2Q1ZGY4NzhjNTExNTg4ZDQyOGFjMmIxM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTZlNjFiMTBmN2ZiYzcwODA4OTY3YzdiNGNhNDIzMTcyODg4MTFlYzY1YWU1OGUyMDBkYTQ3OTgxY2FmMzIifQ"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L12-L44",
+          "version": "repo-lines-v1:sha256:2056f6bec56875fbe3d9b4225b10162a499159ca78a1a2906ce3ab255cc2df66:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTdkZWJhOGM5YWZjMmNiYmZjNGUxMTVjMzM5N2QyZWZiMzMwZmM4YjQyMjJjYzg3MWZlMWM5YTUwMDYzYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3OTI5MmNhOGE5OTQxNWVhMjM2MTE4YjFlYmI4YjBhZWNkZmRjODA5YTYwYjc0NDdkZDg5YWQ3MmZkODU3YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNjg1OGIwYjczMTE4MWNiMzU5NTdlZWFiMDk3N2VhNWMwNmIyMzAyYzViYzUyNGJjMzdkYjFkYTgxOGEwZDgifQ"
+        },
+        {
+          "resource": "repo://shared/README.md",
+          "version": "repo-file-v1:sha256:caccef4a298dad4a4764cb92966f9796ece55fe6ea90eb99db701bd7f5c5e28d"
+        }
+      ]
+    },
+    {
+      "id": "claim_daec588c81074d488c9e52a07a372b73",
+      "statement": "The analytics guard ladder renders the sync-failed banner, renders `NoTenantAccessState` for `no-tenant-access`, and skips `AnalyticsView` for both `no-tenant-access` and a rowless `sync-failed` snapshot; the `unconfigured` state has no arm, so it falls through to the component's own \"No data to chart\" empty state without saying no database is configured.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx#L34-L48",
+          "version": "repo-lines-v1:sha256:6166a0f54a497e9412b44b427283209c5e5140d80629f9b923c8e444f7c8f80e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NjY1ZTFhZTY4OTJkMDViNjMwZDViMTU1MDVlYzRhNmJlMGI4NWYwMDUxYmY3MDUzYmQ4YmIxZDkwNGNiZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMzcxN2U0YzM1MGUzZWU1YTUxMjNjYzdlNzg5YjA3NTExY2ZkZmJmMDZmMTEwZGIzMzYwN2JiNzFjN2Q1ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMjE3YmVmMzc2NDM5N2Y4ZTI3YWQ5Nzg3NDVmZTVhNDk3NWRiNWY0YjQxMGU5YWJkY2M1N2JjOTJlNWZhNTEifQ"
+        },
+        {
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L31-L33",
+          "version": "repo-lines-v1:sha256:582f296dbe82b242f981f5789804c1ff9143de93e505640e9fd40d7c39cfd375:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUwOTUxYTM5NDdmZmQwM2E5M2QxOTI0Mzg2MjU5NTc1NTEzNDY3NjFkZTg4YWNiZjJiYzU3NjUwZTcwYzdhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRiZGEzNTBkZTM0MzM3YjM0MmIxZTg1ZTdmZWEzMDcwNWRhYTZjMzRiNjgyMzY4NDhlZmZkZThmNGM0NzZkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg4ZDBiYzAwODkzZjE4NDZkMDEwMmQ3NmQwMTAzZDNlNzlhOTQ2NjRkYjg0YmZjMDkxZjk5ZjM1ZTRlNzIxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c1de3aacbdb45f7bcbee1c2032ec223",
+      "statement": "`/t/[tenantCode]` pages sit under a segment layout that resolves the URL code against the caller's memberships and renders school-not-available, no-tenant-access or could-not-verify states in place of the page, so a foreign code is answered one level above the page; `requireScope` additionally redirects trainers to `/trainer` before any fetch.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L25-L49",
+          "version": "repo-lines-v1:sha256:ed9e4ee285c483d94aae0422a9c3cb0450eb6697202e1980e3380d2c4c320850:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNjZlNTY0NTliODFiN2QxOGJiMzc2ODIzYmJiZjg0OGRlOGUxNzkwNjI4OWY0ZGM3MWI1YWFiNDcyYmUwM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNDI5ZDZlNjBlMzFiNDE5MDA1ZTBmMTljMjljNGI4Y2M5NWQzZGIxYmE4YTM2MzAzMWU3YmZiYjczYTA0YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L57-L76",
+          "version": "repo-lines-v1:sha256:a69766ef07ff72a98d951d990ef35514005bfb3ba86dbb55fc56875d348c3429:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ODk4ZjMxMWFjY2NlMDk2YWUyYTkwMmZmZDlkMGQyNjZmOWYxYjdhOWQ4ZWJlMTgxMWNjOTQyYTQzODg2NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwMDY0MzRiNzBhMmVlYzM0ZTVjNTgzMjkxNTA4MTE4YmQzNDI4N2VmOTA4N2EwMzY4MTEzZDIxN2JhMGIxMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NDgzOThiZTU1Njk0NTI5ZjE3ZGQ5MmFjMzU1MzNkYWQ2YjgyODc5ZWY1M2UzZjExMDA2NGFhODkyNzhlMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e7679ffc44f4423bb51105c03694bc9",
+      "statement": "`getActivitySnapshot` pages with `range(offset, offset + limit)` and derives `hasMore` from the one-row overflow; the feed route passes `?page=N+1` in its link so each page is re-derived from the URL, while the dashboard's `RecentActivityPanel` gets six bounded events and no access fold.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx#L27-L58",
+          "version": "repo-lines-v1:sha256:bf6b8b4368946221e2fb03fb0e9d4606ae236b9659519590c75981163e172048:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMDljMDNhZGFhYmY4ZmYwMjk1MzliYzg2MWFlZjMwNTIyOTBhNDlmMjQ0NWUwZGZhYjk5NTRlYzU4NGI3MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmODUxMDFlOWE4NTk3NGViMDgyOTE2NTk0MjM1NjkyMmJmNTQzZmQ1N2VkYTI4ZTRkMjY2ZmMxNzE2YWJlMTIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L107-L110",
+          "version": "repo-lines-v1:sha256:bf17d4fb06a98524b75a05da9961d36d601bd2da7d1888b8e293b13adcd07fe7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE2MGMwODViNjRkN2ZmMzJkNDZkYjdiMTBkOTNlOTMxNjBiMjQ3YWM0MGI2MjVhZGZkYWFjNmIxNWI1NmQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFkMDY0Njk4ZDkyYjJmZDRhNWQ4YmEyMDZiOWE3NGMwNDgxNWU0ZDM2OWI3MmEyYWI1ZTY4NTViYjM1NjM5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWIzMGZmZWRlODZlOTI4YmI0M2JkMTkyNWNkNjZjZGNlZGE0NGNiMDU0ZjI2MDlkNDk1MTQ0NzQ5NTA3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMyMmU4MTZiMDczNzAzYmI5MDQ4YTNkZmUxY2NjYzk5M2QxMDZjNjJlZjJiMThlZDFkYmVkY2ExMDg1ZDQ2ZSJ9"
+        },
+        {
+          "resource": "repo://modules/activity/data/activity.ts#L104-L140",
+          "version": "repo-lines-v1:sha256:7f37f8b987444f457392cbb4cb2d6cf863769ba685f3a7615a32e1cb8170b732:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTQxNzc2OTlmZTk0YjFkYzQ5ODBkY2UxZjFjYWM2NmJjYzJiZTcwOGE3ODMyYmNmZTJkOGRkZmNmZDgxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMzkyY2EyM2MwMzg0NmJmZTI4YTYwODVkNTlhN2UxYTVlMTE3YTM0ZDNhMzY1MWNkYjlhZThhYWQ5MjA2NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZTQzZDJmYjM1YmQ4ZGZhNDViMjc4MDk1NGIwZDM5ODk3YTI5ZThjN2VjYmU0Y2MxZjM2NmIzZjYxOTQwZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYjM4YTIyZDUxODcxNjQxZGM1ODk2YTI5YjAzNWVjMGI0ODA5NjdiY2E3MDlhZDljZjg5ZWNjMjMwZDU4MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_498ea95cbf2f4d589cfff61e0d489017",
+      "statement": "`tenant_settings` already exists in the ADR-001 migration with a `can_access_tenant` read policy and a `can_manage_tenant` write policy, but no data layer or UI reads it, so the Settings overlay's own docblock claim that the table is \"not yet migrated\" is stale while the toast-only behavior is accurate.",
+      "evidence": [
+        {
+          "resource": "repo://modules/settings/ui/SettingsModal.tsx#L4-L10",
+          "version": "repo-lines-v1:sha256:618e642f162dc8c7074c3a46c520356de6693fc8860c625fbb911659d4eadb5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RhYjc0MGUxMjBjODJkNzdhZmIwM2JjZDM3MzI1ZmEwNGY1M2M5NDIyNjdkNDc2ZDhmYjgzYzE0MzE3M2RhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFjMDJlY2QyOTVlMzM4ZTZhMDNkZTdkNTAwZTI0MGJlZThkZDFjZDZhOTI5MzkwYTY1OWE1MTgxZDE4NGQ3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JhNDc1ODY4Yzk2OWNhZWIwMmNiM2I5M2I1Yjk1OGY5ZDEyMDg0NmM0MmU3MjM4OTA3MWNhZDQyMmUzYWI5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBlZTgyNmIwYWUxYWMxYzhhZTdhMjk0M2JkMmE3NTk2NGUzMTgyZDZmOGVkODQ2ZWRiNjA3ODU4ODZlZTEwZCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L261-L278",
+          "version": "repo-lines-v1:sha256:2deebf74f217cc4cad1d0c078bb4af1045c1cb1f493abd59efd3466fb0541fc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMTVlMTNjZTNjMjgzMjA5YmQ0OWM2MmRkN2I2YWY5NTNhZTlhMjRmOTcwZTJhN2Y5ODZjOThjZjUyN2FmNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYzliY2JmZmYxZDVkMzcxMGJiZjU3Zjc1YWQ0MGNjNzg5NjY1MzY1ZGNjZWJlNWQwNzNiY2FiMzJkZDM3NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZTI5ZTY5OGYxYzNiMjRlZmJjM2VkODA5OTEzNWU4ZWNmYjJhNDNhODZlMzc0MzE2M2E3YmViN2QzMmIzODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkM2Y0NjRlNWU0YjQ1N2Q4MGQ5NTNhYzcxZjM2Y2U2NWI0YmQyOTgxOWIxZDBlZDA4YzEzZGRjNTM0OTFlY2UifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L549-L560",
+          "version": "repo-lines-v1:sha256:641e18f83d6306b91e062e1b1518709d05c8cfcb16395a836671bfc9014d70a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Mzk2M2VjZWI3NjM1Njg1N2I0MWNjYjNmYmNjZmRjYTdhNjNlMzJjMjgwMDk3MWVhYTdjMDYxZDA2YmQxNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDlhYmZkYjQ3ZWEzYjEyMTJhMGI4YzFlYjJkNjZjYjgxYjMzZDRkM2Q2OGU4ZTRmMGVmMzVmYWI4ZjA2NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNGVhMzZkZjQxZDk4MjMzYTg5ZWNmNTk3MDFkOWFjMDlmMDBiOWYyYzExODVhNjgzN2FiNjcyNjc5Yzk1YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOTE5YWZlMmYxODY0MzViZGFmMTE4MDEwNGMwZDhlYTg0MzA0YTJhNzA4YzE3YjMxNGE5YjA4ZmEzZmUzYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52f01b54258c4f4689d4664943d41dc6",
+      "statement": "The Settings overlay offers no program or RQM configuration despite the module README naming it as FR-14 scope; routing and letterhead settings are unrendered and RQM codes are set per batch through `setBatchRqmCodeAction` instead.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L108-L137",
+          "version": "repo-lines-v1:sha256:504fa47f9c475669b7273bb953872bd7b4ae9408860c36f1bb44bdbc584b4dba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNDE3MmFjM2M3ZDhiYmE2Mjc0ZWQ2ZTczOGE5NTQ4MTM4OWFmOTA5ZDcxOWRjYWRjODFhZDlkZWZmOTBhMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1N2ExYWQ3MTg3ZWJiOTk5NGNjYWQ5MjJmMWYyODRiYzYwM2MyNjgzZWEzZTBjZWQ2NmU5MmE4NjE4ZTNjM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/settings/README.md",
+          "version": "repo-file-v1:sha256:cb9122e08ea1c22a7ba3e538da3785155088c7691ee6863fd25d542acc68e91c"
+        },
+        {
+          "resource": "repo://modules/settings/ui/SettingsModal.tsx#L74-L100",
+          "version": "repo-lines-v1:sha256:b46f54cfc7c3e197d2b814d15622d4f7274f4893b1e57adb5306ee8ef17b61e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YTE1MGNhY2ExMzJlZDJjNzlkN2YzNmJmZTA3ZmFlODUwMGY0NjM4Zjk1N2I4ZjgyYmVjN2JkMDRlMTNiNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMDA2Mzk5NzZmYTc2MzFhNWRiZDI3ZTNlNGNjMjI3YmI0YzM3MWM3NTVlNjVlNzlkNDlkZDMwMGVkOGY0M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMjNkMGMyNDMxYzdkZGU3M2RhZTVjMmY1ZGI5OWM4OTk5YjM3NTI2YTg2MGIwNjQ0NWNlMTZkNjQxNjc4MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNzQyYjk5ZGQzN2Y4M2IyMzc0MTYxOTExYTgzY2YwOGVkNDM2NDQ4N2U3YjIwMTFkODBlNjgyOTUyMjllNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5b1ca7a86d54f85978f6039b745b3a4",
+      "statement": "Drawer and sidebar-collapse state live in `NavDrawerProvider` rather than in `Sidebar` because the expand button must render outside `<aside>` once collapse sets it `visibility: hidden`, and `useNavDrawer` throws outside the provider instead of defaulting.",
+      "evidence": [
+        {
+          "resource": "repo://modules/shell/ui/NavDrawerProvider.tsx#L9-L43",
+          "version": "repo-lines-v1:sha256:78a4ab131c143bbcb247dee72d2f2db43bd22145386746fc468c743d23d5f551:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZjA2MmI4OTE1YThiZjkzYzg3ZTJjODljZWQ2NDc5Yjc0N2Q3NWUyMGRlNTZlYjhiN2Q2NmZjNmQxYzE2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZDY5NDAzMDAxNDc0NjBmMGI1ZWQ4YjcyZGQxMDNiMzdlM2Q5ZWRmNjczMTU5MzUxZGY5MDI4NTg2OWE0OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNDA1NTY4MGJiYjMyZjU4YTNkMzVjNGM1YzIyOTJhYWNkMzRjYWYzM2U4M2RmNGQ1N2Y2NGNhNzNjYTFkZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3N2RkMWMxMmIxOGVjMjU2YjNhZGYzZDE3NzEyMDg3MmI5ZjFiOGI5YWM4MzlmNDJlYmQ3ZTBmY2UzMDJiZmYifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Topbar.tsx#L36-L42",
+          "version": "repo-lines-v1:sha256:fa3c98f41a637d12ae63d4893d6883e56f7fa92944d125580dfaad71f502b0a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDljOTgxZGM0YzYzMTI0YWQ1ZWQ3ZDRhZDliMDk1NDQ3NzQyYWE5NTRiYjIxYWFhMzBiMGI0MGYzZThkOGY0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRhZWY0YjVjNDZkZWViZjE1M2E4MDU5YzE0YzgzNjNmZjc5N2QxZDJlNmE3MzFiMzJhOTQyOTgxMzQyMjEzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzNzA4MWE5MWRjZWM3NjFmMWM4YmY1Y2I0MDYwM2Q0YWM0NTRkYjVlMTk2YjRhNmY5ZGU1MGY1ZDFkOGJlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_01ae3c2294154773bc945a6e19339fb3",
+      "statement": "`AuthHeader` (the Clerk sign-in/sign-up/user-button strip) is exported from `modules/shell/ui` but rendered by no layout in the repository; the dashboard layout mounts only `NavDrawerProvider`, `Sidebar`, `MobileHeader` and `Topbar`.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L49-L70",
+          "version": "repo-lines-v1:sha256:5aff9f4cbf3cbea83a6ed3cde227e791f427c1262946ad27523cf3c29e529328:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZGJmNzI3NGRjZmE2MjhhNDBlMDVkNzFiNGZkN2Y0YTM2OTA1YWU4YjA5NDMxMDE3ZTZiYjg3NTBjZGYyNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzOGRlNzRiZTk3YmYzYWJhNzg3MmE2MWJhMGU0MjA4NDAwOGM4MWU4YTIwMmE2MTIxMzRjNzU1YWFmN2ZhMDYifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/AuthHeader.tsx",
+          "version": "repo-file-v1:sha256:9320a2e5ad0065b6c915b4dd180e75c23301f7ada2d79ff89657d462243b8910"
+        }
+      ]
+    },
+    {
+      "id": "claim_0483f7511c3a42bc80b88905911d2ad7",
+      "statement": "The school switcher resolves a URL naming a school the caller does not belong to onto the default membership (a plain miss in its `tenants.find`) rather than a phantom school, and its hrefs preserve the current section, so switching school keeps the reader on the same screen.",
+      "evidence": [
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L215-L224",
+          "version": "repo-lines-v1:sha256:8bd426c011d298bea67298701c6947b032995ac270d4d579322e4f3a3af08db6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYmMyYTY2MDUwODAyYzM2NzM4ZTFiNTMzNzkzOTYyM2VhY2I2OTI0YmExODMzNTQyOTAwNThhZWMzNGE4YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OGMzYWU2MTYxODc3M2NlOGE3MjBjNjAyN2IyZWNlODQ3N2RkYjYwMjkxNTFlNTY3ODRmNmIyZWVkM2ZlOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZWViYjI0MjJhZjBkN2NhMjAyMjU0NDYwYjYxYzkyODUwOTQ4NWRiY2EzOTA2MzEyYzg4OWI4NzEyYWJkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MjMyMzczYTc3ZTg3Y2JkN2NlMDAzNjU5M2RhYWNiNGNhN2MzZjRkYzMzZGJlMTA0NTk0ZjIxNjJlNjllMzEifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L46-L62",
+          "version": "repo-lines-v1:sha256:6103aac73b5bb0b65992f727d372155aae79a7be336f2fc544e728f3ba845a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiOWRiOGRlM2FiN2IxYmJmOGUyZGRmMWZiYjdhYjE2NzgyZjc1MmRhZmJmNDE1YmRkMTAyOGI1ZTkzYTRlZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MjQ1ZTM5ZmVkNGI3NzQyMDNiYmIwZjhhZGJiYmZlZjFkZDFmYmYwMmEwZjk2MTAwYjIxM2FhMjkyZDQyZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMzdkODQ1ZTBhY2NjODJjZTFhNGZkM2EwNDk4ZDdjZGI4YTJlODdlNTU3NGI1Y2M1NTM5OTBjYmE4ZGQ3MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afb361c8e6894ff3ac57da245163e072",
+      "statement": "`SettingsModal`'s save path is deliberately structured so `onSaved` closes the modal and sets the toast in a single callback, which is why the operation overlays and their toast share `SidebarOverlays` rather than being siblings of `Sidebar`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L391-L412",
+          "version": "repo-lines-v1:sha256:e2443bdb61a45401296cb404249d21673e3d419e83167e3ca4a6b70be3550c2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZTZkNGQ4ZmIzZWQ0NTE3OTVhYjUyMDRmNjQ1Y2Y5NWU5ODRhN2FjNDZkOTM0YjMxODU3OWNmYTM4ZDdkN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwYzZkMmM1NWIxZmU5ODZiYjMwOGMwMGY5ODNhMjM0NjUyNDg1NGQ0NzYxNTk2Njk4YzljNTNjMWFlNjUyYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZGY0YjI1MWI1MjFjYzZhNGU2MTBhNWU2MjdmNjI2NTUyODBlOGFlYTA2YTBmM2Y2MWY0M2Y5NGE3ZDQwNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_703f9097421640f489fd8bb5fd27e7c1",
+      "statement": "`Topbar` and `MobileHeader` have no coverage in `sidebar.test.ts`, which exercises shell context only indirectly, so changes to the collapse and drawer entry points are not regression-tested.",
+      "evidence": [
+        {
+          "resource": "repo://modules/shell/ui/MobileHeader.tsx",
+          "version": "repo-file-v1:sha256:be0c62cabb3f119df71ec436679de1e620d92b4aa876a42ac0c3c5cb9e6b9c44"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Topbar.tsx",
+          "version": "repo-file-v1:sha256:8e8b4cf39c67068ff9ed2bf5582c4d247d75742ed345ee490b6ec694752c0344"
+        },
+        {
+          "resource": "repo://tests/unit/sidebar.test.ts#L172-L230",
+          "version": "repo-lines-v1:sha256:c8f3af899bcfdb3f8395a7c7383eec7f76cffb8c42aad902847d0ac8fe3c4bd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MzViMzU3NDlkZDc4YWFmNmMwYzIzODU2MDI4NjFiOGRjMjA2YWY0MjAxYWQ0ZmI4Y2RkOTBiNDRkNmY5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NDNiZmQ0MmJhNjNmMThkOGQ3NTA0MTcyYzI3MmZhNzMyN2I5NTJmNWUxMWRiZGIxMGI5OTU5ODI4YjBiN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZDdiMmQwZmQ0MjA4Yzg0NDhjZGM0NjRlZTQ5YmIwYzE1OGYwYjQ0OTkwZjA2ZmIwMWQ3YWM3YjRiOTg0Y2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2bd4bc49f3b425391839a71c06bbae5",
+      "statement": "Neither the analytics page head nor the activity-log page head wires an export handler, so export is planned rather than working on both screens, and neither `AnalyticsView` nor `SettingsModal` has a component test of its own.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx#L47-L53",
+          "version": "repo-lines-v1:sha256:935a58fcfaacfdc3a5ca68598f940fbedda497c3427a21786e2038fb1a0f6883:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY0YzkxNDUwYmVlMTdmYjRjMGIxZWFiOWQzNGU4ODFiNjZlYTVjNjFlYWRhN2Q0MDIyZWYzY2IxOTQwNWQyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JkYTkzMzU5Y2I5NDQ4MjBmZWVhNTU1ZWRlNDcyYWZmMTJhOWVjZGE3YjU3ZjNkNTdjN2M1NjE4NjZkMzg0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk2Y2ZkNmE3NTMwZWNiZmNhYzExNTQ5MjkyNjBhOTY0ZmU3OGU2OWRjOGY0YTMyZjI2Y2FkYzQyMDY0Zjk0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUyMDYwZDM4YmY2MTFkZGY0YmE5MjEwN2NiNmEwYTg2YTg2ZTRlMGI3YTg5YWQ4MjUwMmVlNjc5YmQ3NDFlYSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx#L52-L61",
+          "version": "repo-lines-v1:sha256:10b9c986aa2909550a2cfb07b8406d39d62127412e57133ada23fb83c6e442a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNTYzMDRiMGVlYWJkODhhZDRjYmRkNjBiZGY0NjY1MWFkODU3YWQxZTAxMDRlNDJhYmZmNmIwNDNhZThlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMjE3YmVmMzc2NDM5N2Y4ZTI3YWQ5Nzg3NDVmZTVhNDk3NWRiNWY0YjQxMGU5YWJkY2M1N2JjOTJlNWZhNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiOGI2MDBhNWI0NDhiMWU0ZDAyZGYwOTc0NmVkM2NhMzE3MmY3NWM0YWFiYjAxZGRlMDgwZTM2Y2FiMDc0YjQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

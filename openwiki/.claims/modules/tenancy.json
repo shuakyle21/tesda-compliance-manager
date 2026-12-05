@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5e42357fde546c4780c3537239aa13ef40b4530cd54fb7f9c90848ba52f2566a",
+  "pageVersion": "sha256:8881ea5e9e9a6dfc0d755278296faf27a1d26ca35223e84ea7c61357cc3f8a31",
   "claims": [
     {
       "id": "claim_9a83964e1a614b02a8ab689d0d75af0a",
@@ -671,10 +671,136 @@
           "version": "repo-lines-v1:sha256:feb1f128e37181fd17464ced558bc684b94a657ca718cffeb909651e761bb862:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmYzRhZDA3MzFmMDZlZDg2OWM5NzI5OWM0OTRlMjI2OWM0MjEyYmRjMmYyZTEyM2Y1YTNiZTJkMzBmOWQxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUyYzEyNGI3NDBjODA3MGY5MjdlYjYzNGRiODM1Yjc5NGI1Yzc3N2MxZTY3YTE3YjczNWI5NGJmYWU5MTFjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmMjEyOThhMzJkNzljZjVlMjFhYmMxYTIxMzJlZjE0YzMxOGI1NzcyMzc4YmI2NGQ5NWI1OGQ1YWU0ODExNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzcxZGQwYjJiNWNiZDc0MGE4MGNiZmMwMDFlZjYxODMyNGRhY2VmZjlhMThhNGRkYTY2YTE0ZDFmNGIyYWMwNyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_c67034a7a1aa4472b11d1522e6d17265",
+      "statement": "Tenancy publishes exactly two things across its module boundary — the `domain/access.ts` verdict (`TenantAccess`, `tenantAccessOf`, `withTenantAccess`) and the `domain/scope.ts` `TenantScope`/helpers — because rule 8 makes another module's `data/` private; `getProfileSnapshot` and the two write files are reached only from `app/`.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L1-L45",
+          "version": "repo-lines-v1:sha256:015eaf46e3d3b78ec143c1fb07828793a5bc416e0b2f79f21ab3502651dd6f02:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NDI0NWM3ZDdiOTg2OTE1NWIwMWE4NzI4ODA0Yjg5YjQ0YTRmNDI1N2U0YjhhYWZkZGRlMzZiN2Y1NjEyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzllMTZkY2I1YTAyODlmMTQ0MGJiMGNmOGQ1MmRiZTU4MWQyYWI2N2IzNmIzNDQwZWRmZjRmMWRmOGFlNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYTdjZmQ2ZmQ4NjlkZjg5MTM5ZDVjM2Q5OTQ1MDYyNzU1ZWI3NzU2ZTliMTM5NTE1OTViMzg5Y2NhODkxNzUifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/access.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:2d7f03968e89fd6b25d368ce14eca6fd2e058b386ff110ce43545006d0670388:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NzEyYjk3ZTgzNTVhMzg2NTdiNWE3MGVkNjAwN2Q4ZTE0MDA5MDRlNjg4MTRmNzkyMjdiYzY4OGZhZGQyNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1OTBmYjM2ZWE1YWFlNGYyZGZmNjhhM2FkNDIzMTAwMTE1ODdmMzdiNWMwYWYwMjhiZTQyZTE4MDA1Yzg0YjAifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/scope.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:f73b1f570d7edbae5fd6732c0d42cf2f0ba9e90adac12af32589dccd0986b150:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NTAwM2M0NDAyNmMyNGFhODExYzdlNzgxZDFmZDA3NTM0OGI4ZmMzNDNlMzBiZThkMmIzNjgwZTI3ODIxN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MjMwNzAyMTExOGVkODBhN2VkMWNiNzVjYWZiNTI3NzMyNWRjYmMxYmQzNTc0YmI4MTllOTljMDZmYzkzYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9860f0ccf3d4341b2535b690ab87e26",
+      "statement": "`app/(dashboard)/tenant-scope.ts` returns `not-a-member` with a `fallback` default scope for a foreign code, used only for the layout's \"Go to <school>\" link, and `redirectToDefaultScope` forwards only from a legacy unscoped path — never an all-schools scope.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L20-L50",
+          "version": "repo-lines-v1:sha256:7b1001358bbc81abf19aad7b16697c33dc363c9f39723a008fc1a73e9c6f2ee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMTliMTFkMmNjMjg5MWM4OGYxM2IyYWExMjVkMjJhYzY2NTY2MjMxYmVhYTNjMDJiMjIyMDk1NTBiZThiYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYmIxZmZhYTkyYmZmZTEwZWM2ZjkzMjhmOWFjOTQ1MGUyNDk1MGE1N2Q2MDAxZDM2MDQzYzg0ODY4OWQxNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L46-L100",
+          "version": "repo-lines-v1:sha256:1fb3c99d4649d7d7236c7b6ec2266778df247eb28ca5f74691a37c328de90814:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMWEzODU3YjAyODk4MTgxNTMyZjZhYmEzYTQ0NWRhM2Q1ZWU0YTUwN2M5NDRhNDdkODdiMzAwZmUxMGYwNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmYmI3OTdkOTY1OTVhNmY5MDU5NGQzYzQxZThkYjc5ODlkZTQ1NDZiNTVkOTdjZTM0NTJmNjUzYTFkZDE0MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdf445f7b4424adba0a5798dfe62376d",
+      "statement": "The tenant-access fold lives at the routes: nine office pages under `/t/<code>/(sections)` compose `withTenantAccess` around their own batch snapshot, and `/billing` and `/report` derive the verdict from a snapshot they already hold, so under a scope the `no-tenant-access` branch is reached most plausibly through legacy unscoped paths.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L68-L75",
+          "version": "repo-lines-v1:sha256:6e87b69d3a6eccc8cd4757dac1a4f9cd3766513504815ea37e741bb2e04c6ff7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY3Y2RmMzU3ZTNlZGJlYWQzMWQ3ZWUxNmE0ZDZhNzBkMDdjZTI2ODgyYjUyMGM0ZTJiZGVkMWMyY2Q1NjcyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JiMTRiNDVkOGVkYjJjZmM0NmZiNmI4OWE5YjM0ZTU0Yjg3NDA3ZWY2OGQ5YzkwODcwNjk0NDc2Y2RkMGM0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE4Zjc4MjU5ZWZlNjBhMDUxZWEzM2FmMjcwN2Y5ZDQ3NjIyN2YyMTdjYzcyZTdmZGQ4NWY2MTNmYTExY2M2ZiJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L20-L27",
+          "version": "repo-lines-v1:sha256:6ebb23c6068889f0a1cde1a1fd48c1a1f735f7a6126f69c57b28f204646f65c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlhZTU5MDZmMjQ2ODMyYWQ0ZDAzNDQ1MGU0YTNiODk1ZDYzOGYzMjYxYWI1MGQxOGIxNTgxMjQ0YzlhOTlkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFlMGUyNzc4OGUwOTk1NWFiZjZkMTgzMDk2YmIzMGZhZTMyOTA1ZDYwMzQwZDM2N2E1YmM5OWQyNTFiOTBiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFhMWQ2NzY3ZThkMTU2NDAwNjdiZmNhMDUxMTg0MTZkODEyZjg5OWM4ZTgxYTBjY2M4NjU4OWVhZDEwMmFmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNhZTQ2NjIyMjNjMTcxZDZhYjRhZmFjYjJiZTc4OTYzZTc5ZjIwMDkzMGNhYzhiNjMyOGJiMGEzZTU2NDQ2NSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-access.ts#L25-L36",
+          "version": "repo-lines-v1:sha256:d3826bb79e63f10c715211ae8838a3802ed22a488d71115a17f08728b5f35a3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjVhYTAwNmM1ZDg4MWI5YTMxN2I1NzBiYWMxN2U0MDljMmY4YjU1MTk1NmViOTViZmI0NDI1MDZmN2RiM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlOGQ3NDZjZGYyN2QxMTg5MzA4YjZkNTMwNmNiMjU0YmMxMmU4MTZmOTdmODBiNDA3OTg5Y2I4NTRmOTBjNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e82a97df5fa47aaab0e4cd806e8ffef",
+      "statement": "`/users/new` is gated on `resolveTrustedRole` rather than `resolveRouteRole` because the Server Action's Clerk-invitation branch has no RLS beneath it, and the page renders honest states both for a signed-in non-admin and for an admin who belongs to no school.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L1-L25",
+          "version": "repo-lines-v1:sha256:16c68a8d2dd8f1c6f08a3d3e54c81b2ac928e188442912b65d155561ef3ba51c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTI3YjI4MjZmNmIwZDJlMDZiODYxMDc5N2JiYmVmZTQwZGE1ZTQ1NGMwNmI0Y2IyYWVhOGNhNDBlMGVmNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MWJlNjNhNGUyNzVhMTQ0YTdlMDZjNDk3YTY5MzZjYTFlNTQ2YWM3MWM5NzgwM2Q1YmMxNjNiOTg4YzU3YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OTM4ZjRiMzMxMDEyN2U1ZWFhMDMwYjEzN2NiMzU3M2QxZDNjYTkwYjM1YTIwNmQ1MzJlMmIxZTJlZGQ3N2IifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L89-L133",
+          "version": "repo-lines-v1:sha256:f16c54b132938e38ab1a7bd8948a690e79c39e0fe84893e8047f2f1fa9ff7466:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxOWYwM2UzYTc2YjIxYjQwZGJkZmI2MTdjZDcyNjAxNWY2NjRiM2EzZTBjOTUxNGU0NjdiNWI2NmQxZWEwYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZjgyMmFjNDVlMzcyZGViNTE2MTYwNTNmZDhkZDcyODRjOTdlODQ2NjVhNDc4ZWM2OGY2MTg3NDY3OWY4YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_540788ce94024d3494a7f4117bab1183",
+      "statement": "The invitation path writes `is_default: true` through `ensure_profile_tenant_membership`, which is `security invoker` but granted to `service_role` only; `assignUserAccess` always writes `false` so the two never contend over the landing default.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L280-L300",
+          "version": "repo-lines-v1:sha256:0ff81bc2248c9f362b6bfde9776ac2845aa17c7a20cd48c96c0e47c34da65b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTNhMmNjYTNkNDRjYjM3NWY4OTA5ZmU0NzMwZTJkMjFmZjE3YWY0NThlMzQ2ZWYzMTUyNjg4OGQxNjY5OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNGFjZGFiZmFlYjM3NjMxMmFjNzhhMTg0NjAyZjk4Yjk1MzIwZGI2Nzc5MmNlZGFlZWVmZDk4NDVkNDIwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyOGMzZDdhMzFkZjExZGZmODhkZmJjNzI5NzIzZDNiNTlhZTcxMjI5YTgwODlkNjYwZDE1NjQwNWFmMWU1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxN2QyMmUxMDMyNDE4NWI1NTE2OGZlM2ZkNDM2NDEwNThmMTFjZDNiMmQ5OWM2ZGM1M2JkMjM2YzA5MWQ1ODEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L1-L35",
+          "version": "repo-lines-v1:sha256:72216c81345415f2209ff8c03894adc7c05a8cfd4727798058c485444846e353:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjZhOGU0ZDFjY2M5NGZkMWNjMTQyZDcxNTUzNTNlMzJmZTAzNmYwYTQ4MGEyNzQyNTc2NzRjYmJmMGZhMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NGE3MTRlZmUyMDY0OGEwYjEyNTAwYjdjZDk2ZTJkYzYxYWZmOGVkYTU2NmNlYzkwYzkzMmY2OTM4ZTA5MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93ab2f71f1b441b38a8dbda9990f3649",
+      "statement": "The dashboard layout resolves the platform flag with the boolean-only `isPlatformAdmin` in `Promise.all` alongside the profile read and passes it to the Sidebar's `PLATFORM_OPERATIONS` row, because there a failed check should hide a link rather than render one into a denial.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L17-L45",
+          "version": "repo-lines-v1:sha256:3a6d5071f07b378abddb5ead20a7b052ec44372fa7f3ffe74b23e7deba0d0d0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2JmNDU0NjcyZGMwOGE1MDM1OTNmNmRkMjkzZTExN2Q0MTQzMTUxMmRjNWNlMzI0MjEyNDc4NjVhNDIyYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwODEwZDRmN2U5Yzg2OWZlMTk1Y2YzMzY4YzIwYjY2OWYzMjdkYmM4M2QyMDM3MGViYzE2MTM3ZmY0OTU3MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZGJmNzI3NGRjZmE2MjhhNDBlMDVkNzFiNGZkN2Y0YTM2OTA1YWU4YjA5NDMxMDE3ZTZiYjg3NTBjZGYyNzUifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L108-L127",
+          "version": "repo-lines-v1:sha256:3c2bd4917860839a06a5620faf3f0f9739044b9512ac00e804edf9fd101b031d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwODk5N2EyZWViNTEyMTJjZDlkNWFjYjMzODg1ZjNlODcyYzUzY2EwMzc1YmMwZGMzOTM1MjkxMzU0MTI1NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMjE1YjQ5Y2NhM2Q2NzEyYmRhYmQyZmE0ZjJhNDNhOTM1YzM5OWFlMjljOWMxZWJjYzQ4YzhkYzk4NTMxZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiODEzNTQ5ZTg2NGNlNDBjNjc3ZWZiZThlMjMyMDk0MDBhNjcxZDVkNWVhYmFlOTJjMDFlNWYzZTEzNGFiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYzRiYThjZjhiMzczODc3OGU5N2QyOTVhMjY0NThlYWRhMzhiODhiMDZiNzEwYzc3OGU5NDU5NzdlZGFlMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a313146525cd4e86b157b0a321a52464",
+      "statement": "`grep is_platform_admin` currently returns hits in migration `20260906114735` only, so an `is_platform_admin()` reference in any other migration file is a boundary change under rule 30.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L105-L114",
+          "version": "repo-lines-v1:sha256:bbdcbe07d84bb378894221472c7a7d06a4498b8ab451877ae209bb55c29c2e08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYmNiNGY3M2ZiZDJkNmE2MzVkYThjYjA3NWRhZDdlYzhlMGRlYWYzNjE3YzE2NGI4ZjQ2NGUzMmY0YTVmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjYyNDQ0OGI2ODNlYjhlZTQ5NzI1ZWVkM2IxNWRjNGJjNjUyMWYxZTBjZDczNzJjOTg4NDljNDNkMjNiOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2MjQ5OTM2YzBhODRkOWNjYzQ4NjFjMGJlNzVjNTkxYzBjMmIxNjBiNGJlZTgzNDk5NGVlYzY3ZDg5ZDc0NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3Y2FiMzQ0YmU3YTY2ZTU5MGM0NjhiNTVjMDc5YWM5NjAwMTI2YjkyNTkwYjg4ZDRjYzNjNTM2OTBjNDlmMTIifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L216-L330",
+          "version": "repo-lines-v1:sha256:f29ce5c1b5ce11fbc27a761cd2fe52cc6c3b04acbbde0970557cd2b7b1eb7659:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMzYyYzkyY2FiYTY4NGVmYjI1MGUxOWQyYjRlZmJkMjI0YmQyMWM5NDEwZTQ2YjMwYjg2Nzg5NDkyYjAzMGIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkODA4OGQ0OTI0Y2UyN2ZjNjM3NGZjYzQ5NWZmYTEzNTFmZDE5NTcyMmQzYWMzZDg0ZGNmMjg5MDlmZmVlY2VhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MTAyNzVhZjA2YTQ5YTE1YjlkZDM3NzAwMzk2ZTk2ZTQ5OTBiZGE0MjVmMmJmNmUxZDNhMDhjYjI4NGNjNTEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YmEzYTk5M2I2NjI0YTY1ZjJhMTVjZTQ1Y2QzMzFkMzFlOWEyMTE3YTQ4OGRlZTIwZGEyODg1ODExNGNjODIzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_44faedd17aa140d4884419c882ea7e36",
+      "statement": "`/schools/new` enforces the empty-registry case at the page, rendering a \"No qualifications are registered yet\" state instead of a form whose select would have nothing in it.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L128-L138",
+          "version": "repo-lines-v1:sha256:f17e829d86ccebe12e53ccad5d174b17e4f66a93f918663cbf751331a2098c8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGFiZmU3YzcxMTdiM2M3MDUxZTlhODVhYzI3ZTBkNTRhYjNhYmMyOTkyMDBlNGE0ZWI0ODA2YmVlZDdhMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTA5YWZkYjg5MDcwNWQ4NTAyMjJiYTQzMzA3OWU1OGRiYjhiMTM4NWI3YjVhOWIyOGE5NTlhODgzYjhiNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MmRlOGY5ZDIzNTE4NTAxZWE5ZjEwNGUxOWQxOWY1YWZhN2RlNmZhOTI5NzQ5ZTU3YTE0N2IwOGQ0ZGRiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e69198f5ba0848ec860f2c62de5cb6f5",
+      "statement": "The school-provisioning ADR records three deliberate omissions — no `/schools` list, no edit or deactivate flow, and no way to enrol a new program at an existing school — so P7's school-admin-maintained program list remains the one open decision.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L163-L175",
+          "version": "repo-lines-v1:sha256:a511d2496e8c3fce01ba33610e510e892bbba7c2a5ac0827f3a468497594beba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWRjNGYwZWM4ZjM1Yzk2YzNmNGY0NmNhZmNhNmZiN2Q3MmM3OTc4OTg5ZGU1OTQ5MDExN2E0MzRmZTcwNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Yjc2MzdmYzY4NTg0YjY5MTk0NzhkNjYzMjdkMWU0YWY0NDUxOWEwZTkwMWRjYTBkMGQ4MmUyZWE2ZGNiM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5Y2ZiZjZlMTdlNTUzMDMxNjc0OGZhNzUzZjA1NTdjODBiZWY3MjVmM2VmNTQxNTk4Yjk5OWFhOGRmYjBlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMmJiYjExYTQzYTY3ZjdmM2ViMzA0MWI0MmIxN2UwNDkyNTU3ODU3N2JmY2Q5NTQ1Y2MxMzNkYzk4OGM2MGIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }
