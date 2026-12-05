@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:552bc6a76f1feb7887433d4cd77e9d4e29ae5e20456f641a051c6afd3c657cdb",
+  "pageVersion": "sha256:47a9011b1af11cb5542763badbf992d6fa65562a8edaa78c1ae321665d989489",
   "claims": [
     {
       "id": "claim_7e8daf7605864d5c808732ab13c33bfb",
@@ -555,10 +555,178 @@
           "version": "repo-lines-v1:sha256:5fe2add2b8bbad85e1c17fdca5b829387fa766435ddab6250a7768d05f26fb76:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI5ZjRmYTVlZTZkNmJlZDlhMTkzNTIxNDA1MGEyOTAyZTA3NjA4NzUxZjIyNGFhZjVmMTYzMjE3NzFhMjFiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE0MzY2OWUwNjhhMTA4MDNhZmE0NDg1MjRkNTFmNTY2N2M1M2U3ZTk3YjM0NTk5NGY3ZDQyOWY3MjIxMjUzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdjMzMwMDA2YzI2YTBiNDk3NzM4NmU2MzViODhkY2U2NzIyNWIxNjU4N2I0ZjRiODgyOGZkMGRjYjllMGFiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2NjODdkNTY0NzdjYmZjMGE3OWY0N2FkMzExNzAxODUyYjQ2MDZjOTVhOGU4NDFlOGY3Nzk0M2QzNTFkMGNhNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_fe53c9e6ff034218a984fa2d7724b8a3",
+      "statement": "Untracked measurement loss is structural, not incidental: at both counting surfaces that consume the rule — the dashboard KPI via summarizeOwnCatalogCompliance and the attention queue's documents-missing filter — an untracked requirement is<|place_holder_mm_span_0442|> dropped rather than counted, so the headline number and the queue both under-report blocking by exactly the untracked count.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/domain/attention.ts#L48-L55",
+          "version": "repo-lines-v1:sha256:a613c5589320c4d6e83714f36438af1e15c7dcd2dd2ee9c1489729124b8086e8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI5Yjk2OGJlOTA0OTYyNGUyMTQ2YTgxN2ZhNWZiNzYzNWQxNDRiMzU3NmI5NGMwN2NlMjkzOThjYTM3MjVlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk1ZGFkYmE3NzMzODM2OWRiNjJiYzNjYjRjODYzZjg3ZjQyNzllNjViZDU4Mjg3ZWQ3YzcyOWViZTc4MDc2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L59-L59",
+          "version": "repo-lines-v1:sha256:0b2c6e7cb61620133278ddd4af374dfd8c260184247b36335b6d7ec884ded620:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIyYzZlN2NiNjE2MjAxMzMyNzhkZGQ0YWYzNzRkZmQ4YzI2MDE4NDI0N2IzNjMzNWI2ZDdlYzg4NGRlZDYyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIyYzZlN2NiNjE2MjAxMzMyNzhkZGQ0YWYzNzRkZmQ4YzI2MDE4NDI0N2IzNjMzNWI2ZDdlYzg4NGRlZDYyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAyOGFmMjUwYjk1NmZmMmM2NGRiZmUwNmI4YTY4NGJmNTQwZTFkMTBmZTE5MDhiOTczNDFhMzVjNTBhNDhmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdhY2I2MTI2NGNiZjNlMTVmMzI4YmFhZDhlNjAzODY5ZTNhYjEzNTQ3YzFhNDZiNDYwNmVhNmUxZTljM2Q3YyJ9"
+        },
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L93-L131",
+          "version": "repo-lines-v1:sha256:30588e763b37b0c9002cc48ea0bd46e6dd46c29a1415c3464a935542f19fd7e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYzEyM2VkZmUwMjdjOWY0YTcyMTBlZjBjYWUwNGU3YmZmZDhiMjQyZjMzZDFlMWZkYmYxYWMxNmQzNTA0OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmY2FjNTNhOWRhYmUyZDZmNmI2NWQ3YmViMDZhMmQzNmU3MjZmYzc4ZWU1NmYzMWM4ZmFkZDUzN2E5YTJlNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YWYxOTJhNzM3NDhkYmJhMDczNjY4NmE3YTA1ODUyNWMwMDFjY2Q5ODIyMDdkOGEzZDBmYjQwOTFiN2YxOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6427f0fb3634900a0eb06013a68e279",
+      "statement": "uploadEvidence validates the file before the path, so a file-side problem is reported as a file rejection rather than a path rejection and an invalid request never reaches Storage; buildEvidencePath alone validates tenant, batch, key and filename in that fixed order.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/data/evidence.ts#L134-L160",
+          "version": "repo-lines-v1:sha256:a43191599791c5ef6fcb0924720c9a4d58a5369a475d9aeac153046295d78bee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYmM4ZjM5ODU2ZjdiNWZlOGM3ZjhhZWFiNDI1MGNmZDZiZjIyZmRlMzFkNDViNGVjZjE1M2Q3NTg3MzhjMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwYjI3NDI1OWRiOWJhZDU5YzQ5YzM3MzEwNjAzMDM0NTYzNjY3OWZiMzRkYjNmYWRhYzY3ODkxY2FhNGJiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhYTFhNTRjZDE1MWMwNDdmNjVjOTI5NGY4NjI4ODU4M2QzNGMzMmZkODNiOGVjNjhhMDI5YjdhNzA0MGQ0ZGMifQ"
+        },
+        {
+          "resource": "repo://modules/documents/domain/evidencePath.ts#L152-L178",
+          "version": "repo-lines-v1:sha256:b8f97501984c94bdb6a715ed5a563a5ca6347017879211decb3df9e7a194f0c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYzMzNzM3OTIzM2YyOGIwMWViNTk4MzExMjhmYzMyNTlhZmRkMGZmNmU2Mjk4ZGY0MDNhMDQ0OWUzYmUyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ODlmYjU4YTYxMjhhMmNhZDNhOWZlODBlNThjMDQ3ZjRkY2ZhYmNkZDlhYjdlZmFjNzU5ODQ1YWQyODJjNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMWVlODVmNjJjNjMyYjExNzg0YjBhNWYyYmRkODYzMzNiMWEyM2UzY2Y1NmMzNDVhMDJiMTczYTRkYTg3NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwOWZiN2JlMmRmZGYyYzYyM2VmOWVkZDU0ZmFiN2Q1NjFiODMwOTU3YjViOWRhNzAyMDUyYWJmZDI5ZDk2MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cdf26d93a234745af422a11bd8e8b76",
+      "statement": "documents.ts's header claims storage.objects has no DELETE policy and gives that as the reason no deleteEvidence ships, but 20260910120000 has already added a can_manage_tenant-gated DELETE policy — so the seam is open and only the function is missing.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/data/evidence.ts#L28-L34",
+          "version": "repo-lines-v1:sha256:2e4cf4c5cb625f464e3ec9f07fd9dbf9e9f24d5ae35df752c146f1e0c01c3ab1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkMDZhMDQ4NjQ0OTUyMjA1MzM3MzFhNzVmZjJkYmRiN2VlY2U1Nzg5YzU4Nzg5ZWMxMTUwYmJkNTcyNzUyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNhNWY2NGRjNGQ2YzFmZDlkNThiOTRmOTVhYWIzYTBiMGQ1ZmM0MWI2MmU1NTA2MTlmOTUwZWMwZDI4NzQ1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2Y2EyYjgxNmZhODAzYzZjYzg3MGE4NDQ2NjM1ZmM3NjQyMzEwNmExOTYxMWY1ODFmNzRiYzAyMGYwMWI3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNiNDg2MTk0YzY1ZWVlNTgyZmNlZjhiYWQ1MGY0YmQ1ZmVjZTEyYzRhOTBlZDRmNDUxZDQzN2UzMmQ5MjU5ZCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L603-L623",
+          "version": "repo-lines-v1:sha256:f0f09ff1030b4c0e8d18b8bbd821e06661452d8a6bc14800148a2259d3f90245:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzM2ZDIwN2I2YmE0NWJjYjljMzMyYjc2YTg4YTM3ODU4MjM5YzM0ZGYxZmM4MzIyNWI4NDkwMDdmNmU4ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzM2ZDIwN2I2YmE0NWJjYjljMzMyYjc2YTg4YTM3ODU4MjM5YzM0ZGYxZmM4MzIyNWI4NDkwMDdmNmU4ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMjEzNTI0OWE1ZTJjZWQ5MjAwNDhmMzQyYWMzYmUwMWQ1NTQ0ZmFhNjU3NjA3NzFlZDZlYWI2MTQwNTg2YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwZWYxYjhhNmIyZDdlNDYzNjNkNzI0YjE4NDA4ZTk5ODUzNWVhYTMyZjQ5MTg4MzY4MjdkMDRlMzlhNzY1YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a0ed54cfb942f18102d8bccf02001b",
+      "statement": "The data half of evidence storage is uncovered and unexercised: no test calls uploadEvidence or getSignedEvidenceUrl, no component imports either, and only ntpPdfText.ts mentions anything in the domain file (the size constant).",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/ui/ntpPdfText.ts#L2-L2",
+          "version": "repo-lines-v1:sha256:cb0b0a9b9e1095f7cddb219d62fbe334f130386ddfe55be2030af3c34728dede:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IwYjBhOWI5ZTEwOTVmN2NkZGIyMTlkNjJmYmUzMzRmMTMwMzg2ZGRmZTU1YmUyMDMwYWYzYzM0NzI4ZGVkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IwYjBhOWI5ZTEwOTVmN2NkZGIyMTlkNjJmYmUzMzRmMTMwMzg2ZGRmZTU1YmUyMDMwYWYzYzM0NzI4ZGVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzMWQ2M2JjZjhjMTFiZTg5MmU1NmU5YjIzZDg2MTU1YWJjNzU1NzZlYjVkYjI5ZThkMTg1ZTIwODkzZWNhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNjOWRiZjQ3OGRiMGUwOTRlM2Y3ZDUyMzMyZTJjNzlhYWZiNTEzODY1Zjg0N2I2ZGMzMzEwMjM4MDhmZTZmMiJ9"
+        },
+        {
+          "resource": "repo://modules/documents/data/evidence.ts#L134-L200",
+          "version": "repo-lines-v1:sha256:ba236cce969f31a8c53a13db5d83b2dd0a287fcd6d999ead70713a0348e7894f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYmM4ZjM5ODU2ZjdiNWZlOGM3ZjhhZWFiNDI1MGNmZDZiZjIyZmRlMzFkNDViNGVjZjE1M2Q3NTg3MzhjMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwYjI3NDI1OWRiOWJhZDU5YzQ5YzM3MzEwNjAzMDM0NTYzNjY3OWZiMzRkYjNmYWRhYzY3ODkxY2FhNGJiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_53dc4612d2694dda910865d967eb7e86",
+      "statement": "docRecordFor, isDocTracked and isDocOnFile are the only public readers of the untracked rule, and both predicates re-derive from docRecordFor so the rule cannot be re-decided at a call site.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L60-L85",
+          "version": "repo-lines-v1:sha256:9cdbe47060b267f352b6efa6fbcb7f0d4d986117acfe90ba9266f0d9e3082fb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMjBiMzRhYTY5YTBhZjBlYWE4ZjNiM2RkZTVhOTk0YmVmNDEwNGVjMmE1NGI0MGJiYjIxY2M4NDFjMWM1ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3YjgwYmQ2M2JlMzk3NTE0ZWJhNTI1ZDBkMzA4ZTZmMjU2MWVjNTBkNGY0YmQwZWRiNzg0YzQ3ZDQ3NjNjOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNmZhMWY1YmMzMGFiZTgxN2Y3YmJjNzMyNjIxMWZhNzBlZmFiNDM5Y2VmODdjYjY5Mzg5Mjc3YmM0NDA2ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ff76eb8befa464a86ca05858cdee089",
+      "statement": "No test calls isDocOnFile or isDocTracked directly; the gate direction is exercised only through summarizeBatchDocCompliance, billing-readiness and the blocker tests.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/doc-blockers.test.ts#L14-L21",
+          "version": "repo-lines-v1:sha256:a1b2a7bcdde94a0f71e49ad1153157214eba8094cd8382c4eb7cf546177634e8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZTQ2OTFiYTY1MzE0ODhiZmUxMzM5NjNlMmNjMjU5OTMwYjQxZjBmNTVhYjVlNWNlYTJhZDYxMWQ4NDE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI1NGYzYWI2Yjc2NzQ1NTQ4ZGNiOTQ2NTdjOTc3MzhlNDlhZWVhNGYzM2YyNjUyOWU4NTA3NjFkNGUxMTM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTViYmZmZmY0NGUxODVhZWRlZmYxZWRjNWIwY2U2NjBmZjRiNTA2OTNjYzk4YzQwY2I4ZmEyOTYzMGY5MWQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQwODg3ZTJmMzQ3N2Q4M2JlZDU5YzE4YzQyMDlkYjFkNmE2MGQ2YWY3OTU2MGVmMzkzM2JlMzMzZDQyNzI5MSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/doc-compliance.test.ts#L12-L18",
+          "version": "repo-lines-v1:sha256:b7fda06614a503168f8c0889d23225917b5e671feb11d40a5fd2cebb7442ab4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZlZDYyODY4ZjZhMzA5NWI4ZjE4ZGJjYTZhODczNWYzOThlMmY4NzkzZDk4OTc5NTE0NjVmMjZhNmZiZThmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI1NGYzYWI2Yjc2NzQ1NTQ4ZGNiOTQ2NTdjOTc3MzhlNDlhZWVhNGYzM2YyNjUyOWU4NTA3NjFkNGUxMTM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFiZmExYjJiODUxMzdjZDNiODVmZjY4ZmQwM2NiMDJmMGIxMWJjYTk5MGFhMmVhNjAwYjBhZjc0MTk3Mzg1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk1MzQ2NDA5N2U4NGM4NTYzZGIzOTJhMDkyMmRjNGFjYmM2ZGQxMWNjMjdkMDJjNTIwN2FkYzRhNTM4ZDI2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9e5ff67385a4d8a8b4399e620baf74c",
+      "statement": "The requirement catalog is per-program reference data whose snapshot type deliberately omits a no-tenant-access member, so an empty catalog means unseeded rather than no access, while documents rows are audience-scoped by RLS and never re-filtered in JS.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/data/documents.ts#L128-L148",
+          "version": "repo-lines-v1:sha256:c9c2ec87520a02c9996947066347bef48b3a52f661a549771a9a7e633390c305:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NGQ0N2JmNmQzMGQ4OTgyYTIzMjIwYTlmY2FhMmUxZDk3Y2FlYjVmMDZlYjk5NWNjOTMyNzEzYTI1MmEyYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNWU3NjZjMDUzNmNkNWFkMmM2ZjMwZGZjZTkwMzU0ZWEwZDJmYTdlMTg5M2M0NmUxOWIzYTU1MTQ4YThhZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyYjViOTk0NTllMDJiYzYwMjQwNmU2MTRjNWMzYjIyOTZlNjhlMGUzZjY4OWE0NzUwYjU0NzU0ODc3YTM5OGUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L577-L613",
+          "version": "repo-lines-v1:sha256:dd8d1b49a37e42f348c3f2dc6269e1a1ee3f63310715dd2233ca7e8eecd23420:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWU3NDQ5MjE0OWRhY2I3MzQzZmIyNjEyNDg1ODJjNTNjZjQxZjczNGE5NThhYjQwZDhmMzgxNjUyZWI2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDAyNGE4YjZmYjhjZTczZDlmMDgxODMzZDUzYjI5YTJjMDAwY2FlNDhhY2QyNWQwOGZkY2ZmMzY4YjhmNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkOTE5YWZlMmYxODY0MzViZGFmMTE4MDEwNGMwZDhlYTg0MzA0YTJhNzA4YzE3YjMxNGE5YjA4ZmEzZmUzYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzY2ZkOWZjM2RiYTQ1ODEzODUxZjk2ZDVmNzhlNWI5ZjY4NGE4M2ZmZTI2ZDU2ZjBkNTA5NzU2YTQzMDE5ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c42546a0c80b4d6190d51dc0bda02425",
+      "statement": "Both producers of Batch.documents backfill the batch's own catalog keys to MISSING_DOC before overlaying rows, so untracked is decided at the data layer and the duplicated mapper, icon table and backfill are a standing hand-sync obligation between batches.ts and documents.ts.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L44-L84",
+          "version": "repo-lines-v1:sha256:9b9c50ff5cdf65d8c6291f822601b498b3386cbec06d0c619e22fd77d17d6787:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZTZmODFhZmM2ZDhlYWI3ZDhmZmFhNDRhZjNmMjI5N2RiMWZkNjUyZTgxYjE0N2Q3MDk2OTM5YmI0MTU0ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZjlkN2YwNDg2MjQ1OGQ2YTkzMjA1ZjZjNmJiM2U5ODhjMzJkYzA0N2Y0ZmIyNDdmZGViMDJhMWFmMTI3ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyN2M3YWMyMGRjODhkZTQ2OWYzZGUzNjA0NjhlMDIwZGQ5OTJjOTdiYTc3ZGFhZDdiODEzOTMzNjljNmE3OTcifQ"
+        },
+        {
+          "resource": "repo://modules/documents/data/documents.ts#L110-L128",
+          "version": "repo-lines-v1:sha256:be2a0c817562b37de1a5aaf2fdc7659990096426395e009f905e937e058db513:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MzE2OTNiZDYyMTc1YzdiMGYzNzkzOGZmYTNkNDQxNGYzMTFiYWFiZGQwYWUyYzYxNWVjZjNmNzVkMGFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyYzAxODkyYjc2YzI4MmFhNjNlMWZjZTQ2ZjdmMjkyMTgxZTQyYzQ2ZGNjYWNmYTc3NzIxMmYyOTkyODBhNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bbdf414aee1426284c15478bae8038d",
+      "statement": "Evidence path validation is defence in depth on top of RLS, not the control: storage policies authorize on storage.foldername(name)[1], so a separator in the filename shifts segment 1 and an escape into another of the caller's tenants is not denied at all.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/domain/evidencePath.ts#L8-L29",
+          "version": "repo-lines-v1:sha256:4671c950e08244608c2c612b27e7055319831202b1b46f9b8754d1ec08ba1a79:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZDY0ODBmNjdlMjU4MTBlNWM1OGM1MGRmYmMwY2FhMmNlNGU1ODQ5ZWE3MGU2NzYyYTE2MmM2MzllOTdmYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwY2UxM2IwZDkyMDUyZGQxMzVhMDg5OGIxMWYyZmEzZjgzMDg1NWIyZDQyZDhjMTM4N2UzMjA0MzEyY2NkZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZDVmMjEzYmUxM2RkMzZhZTk0ZTVlMzRhZTdjMDAyMGJlZDgzMGZhMTg2MGQ4ZDg3MTA2MWNiZDUxZmFlNjgifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L841-L872",
+          "version": "repo-lines-v1:sha256:ed594b5c66ed7f97e94447b946b0d92075cacd7c9274c740e34fc6a0d06fa959:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMTU3ZTBkNTI4NzYxNmFlMjY3NTMxMjU1MWQ4NDUyOTFiOThmN2E5ZDNhODVkYzliMjUwMDcyM2VjNDRkNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYzJkZjZlYTk3NzFiYjVkZmM4YWRjOGVhM2RiMjc0MDcwODUwYjMzMzViMzgxNTA4Yjc4NjVhMmZjZTE0OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b000a2ed7154a7d80242adfb1f21b67",
+      "statement": "The documents route and island re-narrow every cell on the batch's own catalog before calling docRecordFor, so a leftover row for an out-of-catalog key still renders as untracked rather than as a live status.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L28-L36",
+          "version": "repo-lines-v1:sha256:7fea4a128d06dc0096c5013869ac0af8b77faba877ca094cddaf32f14acef4f3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiNThlNzBkZDg3MGMyMTE4OGQ1MGQyNWNjMTgwODMxMmQ2NmFjZDExNzE4YzUwNjg3NTNmMjkxNmY4YTlmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNmY2MzYzFjZTY2Y2U5YTE5NjQ3NjBjYjExZGNkZWQ5ZDQwZDhiMjA2MzY3MmI3Njg5YmQ2MTJmNGU1YzExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI1MTYyZjJmODJjYzZhNTMxNzU2ZmIwYWFkZTJkNDZkMjlkNWQwYzg5N2U2ZWFlYzJhZTRkZjRhYTJmOTY2MyJ9"
+        },
+        {
+          "resource": "repo://modules/documents/ui/DocumentsView.tsx#L117-L126",
+          "version": "repo-lines-v1:sha256:e2172d2a5a7b2cb93d83442285192aa27eb2e4a96ddaab66cfaa02bdfb7c84d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjU4YjE4ZDdmYTIwODQ5MGNhZTU1YjUyMzNhZDYxMTk0ZGIwYjc3OTY4NjA0YWQ1MjJiNmVjYzhjZDIzN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYzU4YTc0OTgxZjkzNGIwOGE0NGU4MWQyOTZlNDQ5NTFhYjhjOTRiZmY3OTY4ZDk5YWZjYTg0NTM4YTkyODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYzQ3NWZkZDU4NDg0NTk1ODA5NzA3NDQ5ZDg1ODQ3OWQ4Y2RjZWU4MTc0YmQ0ZjM4YmUzMjAzMjI0NmM1Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZTcyZmExZGNiMzRmN2ViOWNhMmI4NGMyNTQ4YmVlOGFkNzE4YjYxMTkwOGIxMDljYWFlYzgwYjM1YjY3ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e79d720d6137447a95fc71c7dfdef0df",
+      "statement": "The blocking strip (blockingDocuments, blockerCount, blockingDocumentNames) is fully written and tested but has no importer outside compliance.ts and its spec, so the named blocker list never reaches a screen.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L255-L321",
+          "version": "repo-lines-v1:sha256:a6c440f9e5e2941acb45ae33392269ef0c942f25383ec3a3e096c3702e2e17a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZTU3ODA0ZDIxZmRhNGE2ZjU4MTUwMjFlMTQxODQ1MDBkYWE3N2EzMTQ1NWY5MDI4NGFiYmFmNmM2OTE3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NjgxMGZlZWY5YjFlNmI5NGM0NzY0N2NhOGIwZWI4ZWQ4ZGRiN2ZkMTMzOTVmYTU2N2JlMTNiMDdmYzE5NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/doc-blockers.test.ts#L1-L21",
+          "version": "repo-lines-v1:sha256:5e72c128acf226b5bd587d222f56165611fbaec390db9c6f273364797668481d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNTRmM2FiNmI3Njc0NTU0OGRjYjk0NjU3Yzk3NzM4ZTQ5YWVlYTRmMzNmMjY1MjllODUwNzYxZDRlMTEzODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MDg4N2UyZjM0NzdkODNiZWQ1OWMxOGM0MjA5ZGIxZDZhNjBkNmFmNzk1NjBlZjM5MzNiZTMzM2Q0MjcyOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6685c9bedb5f4c9ea26be62e3bf7262d",
+      "statement": "Verification on the matrix is an admin-only override held in local client state, refused when the profile has no display name, and never written to the database.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/ui/DocumentsView.tsx#L186-L207",
+          "version": "repo-lines-v1:sha256:af02ccbd27d0e4175e2ae0706952bbfc31a9415316b2181b4c7ed12dcda743bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTYyNDE5YmM2ODU0NjUzZjY2M2UxYmQzOTBhMTdmYzYwYmE4ZjE1NjQ3MThmYTQ0NGEzNjZlNDJmZGQ0MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzODQ4MDlmYTAzNTg3YzA4NWFhZGUyNDU4OWU1MWQ1OWViZDkyNDVlYjA1ZmViOThmMzhhNzExM2I0NzI1YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlMDJlNjRlY2RkODhkNTU3NjNiNjBiYjZlNDVlNDgxNDIzZDJjZGEwNWE5NzU3YTI2ZTMzYTc0NjU2ZTJiOGYifQ"
+        },
+        {
+          "resource": "repo://modules/documents/ui/DocumentsView.tsx#L56-L70",
+          "version": "repo-lines-v1:sha256:938e19c8b0572ed173dbc78f3b5fe15b2b3efa5ab4ddb76a5a6631b684100f47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYjc0ZTMxNzdjZDAyMzNhNDUyMjgxNjcwMjM4M2JhNzcxN2E1YWUzYmI4NzdiNWE2MWJlYzMyMGMxZjc1OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYWE1ZTEyZDA0M2Y0MmIzN2MzYTllYjcyYThiMDdkOTU1YjQ0NWI2MWMzZTllNWZjMGU4NTEyMDlkYzJiYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZDRhYTYzZDcwYzhlYzFjZjZlZTg1ZGZkYTU3NTIwY2IxODhjZGRkYjg2ZTg0ZGFhNWJiNDRhYjlkMmFjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxOGM0YjIyM2MwMDA1ZTU0YTliOGMzZGU2MWMwMmUwMjk2NDViNzhmOGQ2MWViY2I5NTdjMjJlZTQ1YTRjNWIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

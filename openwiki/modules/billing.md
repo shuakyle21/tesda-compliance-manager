@@ -1,11 +1,11 @@
 ---
 type: module
 title: Billing — Document Engine, Rates and the Packet Queue
-description: Billing as a document-generating engine under ADR-001 and its ADR-003 packet-queue amendment — rate inputs, TSF/Allowance, Training Cost and Entrepreneurship packets, the readiness gate, derived packet identity and due dates, the draft → ready → generated → submitted → settled lifecycle, and what is out of scope.
+description: Billing as a document-generating engine under ADR-001 and its ADR-003 packet-queue amendment — the rate reference, statement builder, readiness gate, derived packet identity and due dates, the draft → ready → generated → submitted → settled lifecycle, and what is still unbuilt.
 tags: [billing, packets, readiness-gate, statements, adr-001, adr-003, adr-008, fr-09]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 sources:
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
@@ -59,14 +59,15 @@ sources:
     resource: repo://tests/unit/bill-tone.test.ts
   - id: openwiki-source-9fbefbe8f4ad257f300bdc09
     resource: repo://tests/unit/billing-readiness.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
 # Billing — Document Engine, Rates and the Packet Queue
 
-<!-- openwiki: broken internal link [/supabase/migrations/20260910120000_add_adr001_billing_domain.sql] link "/supabase/migrations/20260910120000_add_adr001_billing_domain.sql" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Billing is the only workflow where a wrong number reaches a signed document. ADR-001 (**V2**/**W1**/**AA2**) made billing a **document-generating engine**: the app populates the school's own `.docx` templates for Training Cost, TSF/Allowance and Entrepreneurship. The Assessment Center bills the Assessment Fee separately, so it is out of scope and deliberately absent from the `billing_type` enum ([migration](/supabase/migrations/20260910120000_add_adr001_billing_domain.sql)). Every status on this screen is internal only — TESDA SIS/T2MIS/BSRS stay authoritative (ADR-003 **P3**, `RULES.md` rule 27).
+Billing is the only workflow where a wrong number reaches a signed document. ADR-001 (**V2**/**W1**/**AA2**) made billing a **document-generating engine**: the app populates the school's own `.docx` templates for Training Cost, TSF/Allowance and Entrepreneurship. The Assessment Center bills the Assessment Fee separately, so it is out of scope and deliberately absent from the `billing_type` enum ([migration](../../supabase/migrations/20260910120000_add_adr001_billing_domain.sql)). Every status on this screen is internal only — TESDA SIS/T2MIS/BSRS stay authoritative (ADR-003 **P3**, `RULES.md` rule 27).
 
-ADR-003 amends ADR-001 §4 (`RULES.md` rule 30) by adding a *packet queue* over the engine — a tracking surface only — while explicitly upholding **NoLedger** (no envelope, no balance, no over-billing guard; the TESDA Provincial Office reconciles) and **JJ1** (alerts computed on read; no cron, no email). Neither the queue nor the statements it opens get a store of their own.
+ADR-003 (Accepted) amends ADR-001 §4 (`RULES.md` rule 30) by adding a *packet queue* over the engine — a tracking surface only — while explicitly upholding **NoLedger** (no envelope, no balance, no over-billing guard; the TESDA Provincial Office reconciles) and **JJ1** (alerts computed on read; no cron, no email). Neither the queue nor the statements it opens get a store of their own. Where ADR-003 could not keep the Figma wording, it deviated in the open and the code keeps the deviation: "invoice" → "packet", "Send reminder" → "Flag for follow-up" (P4), "Paid this cycle" → "Recorded as paid" (P3/P6). Do not re-sync the design's labels back over them.
+
+Identifiers inside the module still say "packet" (P1's word for the projection) and "statement" (what ADR-001 V2 generates); the row is not an invoice and the modal does not produce a file.
 
 `modules/billing/` splits into pure `domain/` rules (rates, tracks, statement, amount-in-words, readiness, packets), a `data/` projection, and `ui/` (the queue and the statement modal). Everything is a deterministic function of a batch plus its documents, so any of it can be unit-tested against a fixed fixture without a database.
 
@@ -83,14 +84,16 @@ Merging them fails in both directions: folding documents into `isBillingReady` s
 
 Where the halves meet: `isBillingReady` re-requires `status === 'ongoing'`, so a **completed** batch has `ready: false` even at 100 % with a full document set. `buildBillingCards` filters completed batches out, so only a caller building a card directly meets that.
 
+The 80 here is a module constant, not the settings knob: the `tenant_settings` table exists and carries `progress_threshold_percent` (the schema guide's default is 80) and `program_billing_rules` carries a matching `progress_threshold_percent`, and no code reads either. A tenant-configured threshold would need `BILLING_READY_THRESHOLD`, `PACKET_READY_THRESHOLD` and the dashboard's metric to come from the same source together, or the numbers disagree for that tenant.
+
 ## The rate reference and its fallbacks
 
-`domain/rates.ts` is ADR-001 **BB1**'s component table flattened to constants (TSF ₱160/day, New Normal ₱1,000, Insurance ₱100.80, Entrepreneurship ₱800, ₱8 nominal session hours, plus per-qualification nominal hours and training cost). Per **BB1-prune** it holds current rates only — no `circular_no`, no `effectivity_date`. Version safety lives in the batch snapshot, so a rate change must never be made by editing history.
+`domain/rates.ts` is ADR-001 **BB1**'s component table flattened to constants (TSF ₱160/day, New Normal ₱1,000, Insurance ₱100.80, Entrepreneurship ₱800, ₱8 nominal session hours, plus per-qualification nominal hours and training cost). Per **BB1-prune** it holds current rates only — no `circular_no`, no `effectivity_date` (the `scholarship_cost_schedule` table is likewise current-rates-only). Version safety lives in the batch snapshot, so a rate change must never be made by editing history.
 
 Two lookups carry silent fallbacks, and both matter for a new qualification:
 
 - `nominalHoursFor` falls back to `DEFAULT_NOMINAL_HOURS` (360) and `trainingCostFor` to `DEFAULT_TRAINING_COST` (15,000), so an unmapped qualification bills **without complaint** at a stand-in rate.
-- Only the Agricultural Crops ₱15,390 figure is verbatim from the source template; the other per-qualification costs (and Cookery's hours) are representative until a real `program_qualification_rates` source lands.
+- Only the Agricultural Crops ₱15,390 figure is verbatim from the source template; the other per-qualification costs (and Cookery's hours) are representative until the data catches up, and singular-fixed. The real rate source the migration already creates is `scholarship_cost_schedule` (`training_hours`, `training_days`, `training_cost`, `tsf_day_rate`, `new_normal`, `insurance_fee`, `entrepreneurship_fee`, keyed program + qualification); nothing reads it yet, and `rates.ts` keeps one qualification table where the schema keeps a program axis too.
 
 ## Tracks: Entrepreneurship is CFSP-only
 
@@ -100,7 +103,9 @@ One `docTitle` is program-aware at build time: on TWSP the TSF cover reads "Trai
 
 ## The statement builder
 
-`domain/statement.ts` — `buildStatement(batch, trackId, tenant)` — is the whole document engine, kept pure so the preview and the eventual `.docx` share one source of truth. It builds the cover header (school, region, uppercased program banner, docTitle, `batch.rqmCode` or `null`, a `${hours} hrs` training period), dispatches on the track, and finalizes with `totalLabel`, `grandTotal` and `grandWords`. `BillingStatementModal` is its only consumer and re-derives on every render, so nothing is memoized across track tabs.
+`domain/statement.ts` — `buildStatement(batch, trackId, tenant)` — is the whole document engine, kept pure so the preview and the eventual `.docx` share one source of truth. It builds the cover header (school, region, uppercased program banner, docTitle, `batch.rqmCode` or `null`, a `${hours} hrs` training period), dispatches on the track, and finalizes with `totalLabel`, `grandTotal` and `grandWords`. `BillingStatementModal` is its only consumer: it re-derives through a `useMemo` keyed on batch, tenant and track, so nothing is memoized across track tabs.
+
+Scholars are printed `LAST, First MI` via a local `scholarName`, uppercasing the surname and leaving the given name as provided — a cousin of the roster ordering rule, not a substitute for it.
 
 Math per track, all per scholar:
 
@@ -110,48 +115,46 @@ Math per track, all per scholar:
 | `tsf_allowance` | `tsfDaysFor(qualification) × ₱160` plus, **CFSP only**, `₱1,000` New Normal and `₱100.80` Insurance |
 | `entrepreneurship` | `₱800` flat |
 
-`tsfDaysFor` is `Math.round(nominalHoursFor(q) / 8)`, so 360 hours → 45 days → ₱7,200, ADR-001 §BB1's worked example.
+`tsfDaysFor` is `Math.round(nominalHoursFor(q) / 8)`, so 360 hours → 45 days → ₱7,200, ADR-001 §BB1's worked example. Each per-scholar figure is then multiplied by the roster length for the grand total, so a malformed roster is the only thing that zeroes the money.
 
-The builder is honest about a missing roster: `batch.scholars_list ?? []` yields a zero-row table and grand total 0 rather than an error, and the modal says so in words. `scholars_list` is **not** part of the batches snapshot — only the report route attaches it via `attachRoster`, and that fetch is already ordered `last_name`, `first_name`, `id`, satisfying ADR-001 **Order**. The billing route never attaches it, so today every statement on this screen previews with an empty roster.
+The modal survives the empty roster with its own sentence — "No scholar roster available for this batch." — and the RQM cell falls back to "Not recorded" rather than a synthesized code. `batch.scholars_list ?? []` yields a zero-row table and grand total 0 rather than an error. `scholars_list` is **not** part of the batches snapshot — only the report route attaches it via `attachRoster`, and that fetch is already ordered `last_name`, `first_name`, `id`, satisfying ADR-001 **Order**. The billing route never attaches it, so today every statement on this screen previews with an empty roster.
 
-Not implemented, and a change must not assume them: ADR-001 **FF2**'s absence deduction on the final tranche (no per-scholar absence count is passed in), **Flag-3x**'s exclusion of dual-trained scholars from the ₱800, tranche percentages, and signatories/letterhead/addressee from `tenant_settings`. The "60 training-day split" and "calendar-duration split" captions on the tracks portray the ADR's tranche schedules; they are not a computed ladder.
+Not implemented, and a change must not assume them: ADR-001 **FF2**'s absence deduction on the final tranche (no per-scholar absence count is passed in), **Flag-3x**'s exclusion of dual-trained scholars from the ₱800, tranche percentages, and signatories/letterhead/addressee from `tenant_settings` (the columns exist — `prepared_by`, `approved_by`, `letterhead_ref`, `addressee` — but `buildStatement` never reads them, and the tenant record it does take carries only name and region). The "60 training-day split" and "calendar-duration split" captions on the tracks portray the ADR's tranche schedules; they are not a computed ladder, and each names only one band of it.
 
 `domain/amountInWords.ts` renders `grandWords` (**AmtWords**): "… Pesos and NN/100 only", centavos padded to two digits. A negative or non-finite amount collapses to "Zero Pesos only" rather than emitting a malformed string.
 
 ## The packet projection
 
-`domain/packets.ts` implements ADR-003 **P1**: a packet is a **projection** of `(batch_id, billing_type, tranche_no)`, not an entity and not an invoice — which is why NoLedger survives intact. `buildPackets` emits one packet per batch and numbers the display-only `ref` as `PKT-NNN`; every identity field is derived, and the table stores none of them.
+`domain/packets.ts` implements ADR-003 **P1**: a packet is a **projection** of `(batch_id, billing_type, tranche_no)`, not an entity and not an invoice — which is why NoLedger survives intact. `buildPackets` emits one packet per batch and numbers the display-only `ref` as `PKT-NNN`; every identity field is derived, and the table stores none of them. `batchName` additionally strips a trailing " · Batch N" so the row does not repeat the section the ref already implies.
+
+It also restates the TSF rate: `packets.ts` exports its own `TSF_DAY_RATE = 160` alongside the one in `rates.ts`. Both are the same figure today and the row amount is built from the local copy, so a rate change made in one file alone splits the queue total from the statement total.
 
 Two consequences of the derivation being incomplete:
 
 - **One packet per batch.** The type and tranche axes are named in the key but not in the projection, so a batch that will eventually bill three documents bills one row.
-- **The ref is positional.** It is stable only by position, so `filterPackets` matches a number that means nothing outside the screen; searching `INV-042` (the design's label) finds nothing. The search box really matches ref, batch name, qualification, school code and program.
+- **The ref is positional.** It is stable only by position, so `filterPackets` matches a number that means nothing outside the screen — and renumbering on the next load means a ref copied out of one session can point at a different batch. Searching `INV-042` (the design's label) finds nothing. The search box really matches ref, batch name, qualification, school code and program; the school code is `"—"` for every row because the route passes an empty map.
 
-The row's `amount` is the **TSF component only** — `totalDays × ₱160 × scholars`, via the local `tsfAmount` and its own copy of the day-rate constant. Training Cost is deliberately not summed, so on a TWSP batch the "TSF amount" column and all four tiles understate what will be billed. `totalDays` is itself a compatibility alias for `total_sessions`, defaulted to `0` when absent, so an unrecorded session count bills ₱0.
+The row's `amount` is the **TSF component only** — `totalDays × ₱160 × scholars`, via the module's own `tsfAmount` and its own copy of the day-rate constant. Training Cost is deliberately not summed (the per-qualification cost schedule the batch would have to snapshot is not on the `Batch` contract), so on a TWSP batch the "TSF amount" column and all four tiles understate what will be billed. `totalDays` is itself a compatibility alias for `total_sessions`, defaulted to `0` when absent, so an unrecorded session count bills ₱0.
 
-`state` is derived, never read:
+`state` is derived, never read. In order: `settled` when `batch.status === 'completed'` (the due label then becomes "Settled") — an ADR-002 prototype portrayal, since no state store exists; the queue filters completed batches out anyway, so in practice `settled` only shows on a caller that builds a packet directly. Otherwise `ready` when `blockers` is empty, `draft` when it is not.
 
-- `settled` when `batch.status === 'completed'` (the due label then becomes "Settled") — an ADR-002 prototype portrayal, since no state store exists;
-- `ready` when `blockers` is empty;
-- `draft` otherwise.
+Blockers are human sentences assembled from progress below `PACKET_READY_THRESHOLD` (80, the same number as the gate threshold, declared separately) and unsatisfied supporting documents. If the requirement list is empty the blocker is "catalog unavailable" instead — an unevaluated checklist must never look satisfied. The detail panel prints `blockers.join(' ')` and is the only place a reader learns why a packet is stuck. Blockers do not depend on status, so a completed batch is `settled` and still lists them.
 
-Blockers are human sentences assembled from progress below `PACKET_READY_THRESHOLD` (80, the same number as the gate threshold, declared separately) and unsatisfied supporting documents. If the requirement list is empty the blocker is "catalog unavailable" instead — an unevaluated checklist must never look satisfied. The detail panel prints `blockers.join(' ')` and is the only place a reader learns why a packet is stuck.
-
-`summarizePackets` sums over the projection into four tiles and excludes overdue packets from the ready and pending buckets. "Recorded as paid" is an **observation** total (§P3/§P6), labelled with where it comes from and never a reconciliation.
+`summarizePackets` sums over the projection into four tiles and excludes overdue packets from the ready and pending buckets — a deliberate bucketing, so the overdue figure and its count are not a subset double-count. "Recorded as paid" is an **observation** total (P3/P6): the tile's sub-line says "from batches marked completed" because that is what the derivation reads, not a mark a person made.
 
 ### Pre-billing document scope
 
 `PRE_BILLING_STAGES = ['aou', 'ntp', 'tip', 'train']` deliberately excludes `assess` and `bill` stage documents, because billing *produces* those and requiring them would make readiness circular and leave Generate permanently dead. `data/billing.ts` holds the same set as `SUPPORTING_DOC_STAGES` and additionally requires `r.critical`, so only critical pre-billing requirements reach the denominator.
 
-Both surfaces route through `isDocOnFile` (`modules/documents/domain/compliance.ts`), the single document-compliance rule — see [document compliance and evidence](../workflows/document-compliance-and-evidence.md) for the state machine. Under ADR-004 **D4** gating inverts the measurement rule: an **untracked** requirement reads as not on file, never satisfied, and so does `pending`. `submitted` **is** satisfied — ADR-001 §7.2.4 accepts an uploaded manual attendance sheet as billing evidence, so verification is not a release blocker. A packet doc keeps `'untracked'` as its own status and renders "not tracked" rather than flattening into `missing`, which would assert a document is absent that nobody ever recorded.
+Both surfaces route through `isDocOnFile` (`modules/documents/domain/compliance.ts`), the single document-compliance rule — see [document compliance and evidence](../workflows/document-compliance-and-evidence.md) for the state machine. That predicate is `record !== null && status ∈ {verified, submitted}`. Under ADR-004 **D4** gating inverts the measurement rule: an **untracked** requirement reads as not on file, never satisfied, and so does `pending`. `submitted` **is** satisfied — ADR-001 §7.2.4 accepts an uploaded manual attendance sheet as billing evidence, so verification is not a release blocker. A packet doc keeps `'untracked'` as its own status and renders "not tracked" rather than flattening into `missing`, which would assert a document is absent that nobody ever recorded.
 
 Note the double scope closure: the queue filters by stage inside `buildPacket` while `deriveDocReadiness` filters the same list again. An empty list closes both gates independently — neither opens on an unloaded catalog.
 
 ### Due dates and overdue are derived (P5)
 
-`daysToDue` is `batch.daysToBilling`; the label is "Nd past due" / "Due today" / "Due tomorrow" / "Due in Nd". Nothing stores a packet due date; `isOverdue` is `state !== 'settled' && daysToDue < 0`, so the screen inherits the route's "Data as of" stamp instead of drifting. What is derived is the *countdown*, not what P5 specifies: P5 derives a `due_date` from the tranche schedules, while this derives it from the recorded `batches.billing_deadline`. ADR-008 **BD5** sanctions the arrangement (Proposed status stands) — the recorded deadline is the coordinator's batch-level commitment, the packet stays derived, and reconciling the two is a future ADR.
+`daysToDue` is `batch.daysToBilling`; the label is "Nd past due" / "Due today" / "Due tomorrow" / "Due in Nd". Nothing stores a packet due date; `isOverdue` is `state !== 'settled' && daysToDue < 0`, so the screen inherits the route's "Data as of" stamp instead of drifting. What is derived is the *countdown*, not what P5 specifies: P5 derives a `due_date` from the tranche schedules, while this derives it from the recorded `batches.billing_deadline` that ADR-008 BD1 adds. ADR-008 **BD5** sanctions the arrangement — but ADR-008 is still **Proposed**, awaiting product sign-off, so treat BD5 as the working position rather than settled law, and note the migration `20261024110000` carries `NOT APPLIED` in its own header. The recorded deadline is the coordinator's batch-level commitment, the packet stays derived, and reconciling the two is a future ADR.
 
-`daysToBilling` comes from the mapper's `daysUntil(row.billing_deadline ?? null)`, which returns an `Infinity` sentinel for a null *or unparseable* date. A batch with **no recorded deadline** therefore carries `daysToDue: Infinity` and renders the literal label "Due in Infinityd" while counting as neither ready-pending nor overdue (BD2 asks for an explicit unavailable state). The sibling pastel tone at `modules/batches/ui/billTone.ts` gets it right — `muted` is the neutral info tone, never red — and `tests/unit/bill-tone.test.ts` pins exactly that; the packet formatter does not. How `urgencyTier` and the deadline itself behave elsewhere belongs to [batches and lifecycle](batches-and-lifecycle.md).
+`daysToBilling` comes from the mapper's `daysUntil(row.billing_deadline ?? null)`, which returns an `Infinity` sentinel for a null *or unparseable* date. A batch with **no recorded deadline** therefore carries `daysToDue: Infinity` and renders the literal label "Due in Infinityd" while counting as neither ready-pending nor overdue (BD2 asks for an explicit unavailable state). The sibling pastel tone at `modules/batches/ui/billTone.ts` gets it right — `muted` is the neutral info tone, never red — and `tests/unit/bill-tone.test.ts` pins exactly that; the packet formatter does not. How `urgencyTier`, BD4's `hasOpenBillingObligation` and the deadline itself behave elsewhere belong to [batches and lifecycle](batches-and-lifecycle.md).
 
 ### Packet lifecycle
 
@@ -176,29 +179,33 @@ stateDiagram-v2
 
 Solid arrows are what `buildPacket` can actually produce; the others are ADR-003 **P2**/**P3** targets with no writer in the module. Because the state is re-derived on each read, the draft ⇄ ready edge is a gain or loss of blockers, not a stored transition — and jumping straight to `settled` is the only way a packet ever leaves `ready` today.
 
+The screen labels the states to match: `draft` prints "Awaiting docs", `settled` prints "Recorded paid", and an overdue packet overrides both with "Overdue" plus the `missing` tone.
+
 ## The data projection
 
 `data/billing.ts` is the only place the screen's inputs are assembled: `deriveDocReadiness` (critical pre-billing requirements only, via `isDocOnFile`), then `billingGate`, `tracksForProgram` and `resolveTenant`. `BillingCard` carries the whole `Batch` precisely because the statement modal needs it.
 
 `resolveTenant(batch.tenantId, [])` is called with an **empty tenant list**, so the statement header prints the raw tenant UUID as the school name and leaves the region blank. Rule 6 forbids leaking internal IDs to the UI; this is a known breach on a document-shaped surface, not a design choice — passing the route's `resolved.profile.tenants` is the fix.
 
-`buildBillingCards` drops completed batches (their billing is history) and sorts ready-first, then by descending progress.
+`buildBillingCards` drops completed batches (their billing is history) and sorts ready-first, then by descending progress. It maps `visible`, not `batches`, so a forced-empty preview empties the queue *and* the gate lookups together — one array, no chance of a card whose packet is missing.
 
 **The catalog gap is mostly vestigial.** The route still passes `const documentRequirements = []` (and an empty `schoolCodes` map) while `Batch` now carries `documentRequirements` from the embedded `scholarship_programs.program_document_requirements` select, and the documents route builds its catalog with `requirementCatalogOf(batches)` over the same field. Until billing reads it, the gate and every packet blocker stay closed for every batch on a live database; the closed gate is what disables both generate actions, so a live queue merely *looks* calm.
 
 ## Route and access
 
-`app/(dashboard)/t/[tenantCode]/(sections)/billing/page.tsx` is a thin Server Component — sequence: `requireScope`, profile snapshot, the trusted-role redirect, tenant-access fold-in, `getBatchesSnapshot`, then packets and cards. `/(dashboard)/billing` is only a `legacyRoute('billing')` forwarder to the caller's default school.
+`app/(dashboard)/t/[tenantCode]/(sections)/billing/page.tsx` is a thin Server Component — sequence: `requireScope`, profile snapshot, the trusted-role redirect, tenant-access fold-in, `getBatchesSnapshot`, then packets and cards. Packets are built from `selectBatchesForDisplay(snapshot)` (which is `[]` on any non-`ok` snapshot) and cards from the same array, so the queue and the gate lookups can never disagree about which batches exist. `/(dashboard)/billing` is only a `legacyRoute('billing')` forwarder to the caller's default school.
 
 **The trainer denial** runs on `resolveTrustedRole(dbRole)` — `profiles.role` only — and `redirect('/trainer')` fires **before** the batch fetch, so no billing figure is ever serialized into a trainer's payload (rule 5, the omission half; see [tenant scoping and role authority](../workflows/tenant-scoping-and-role-authority.md)). `?role=` is presentation only: `toOfficeRole(await resolveRouteRole(params, dbRole))` runs *after* the redirect and picks the render variant, so a real trainer adding `?role=admin` still lands on `/trainer`. `toOfficeRole` narrows anything that is not an office role — including a previewed `trainer`, for which the view has no variant — to read-only `viewer`.
 
-The view is a thin client island over these two projections. It owns selection (packet `ref`), the search box and the open preview, but no rule. Its one join is `cards` to packets on `batchId`, and it gates both the header's "Generate packet" and the detail panel's "Preview statement" on `gate.ready` — the header falling back to the first generable card. Choosing from either therefore means the same thing; neither action trusts the packet state chip. Missing `cards` disables Generate outright.
+The view is a thin client island over these two projections. It owns selection (packet `ref`), the search box and the open preview, but no rule. Its default selection is the first *filtered* row, so changing the query silently changes which packet the detail panel describes. Its one join is `cards` to packets on `batchId`, and it gates both the header's "Generate packet" and the detail panel's "Preview statement" on `gate.ready` — the header falling back to the first generable card. Choosing from either therefore means the same thing; neither action trusts the packet state chip. Missing `cards` disables Generate outright.
 
-`canWrite` (`role !== 'viewer'`) hides Generate and Preview, and a viewer also gets an inline read-only banner. RLS is the boundary and is stricter than the gate: the `billing_records` policies grant SELECT to an explicit `admin, coordinator, viewer` allowlist — deliberately **not** `can_read_batch`, which would admit an assigned trainer — and INSERT only to `can_manage_tenant`, with no UPDATE or DELETE policy, so append-only is enforced by the database rather than convention.
+Both actions land on the same modal, and the modal's footer offers only "Close preview" — there is no save or generate step behind it. The header's "Export summary" button is wired to the same preview opener with no explicit selection fallback and does not download anything (the download path is [reporting and export](../workflows/reporting-and-export.md)); the panel's "Review documents" and "Flag for follow-up" have no handler either, so P4's in-app follow-up is copy today, not behaviour.
+
+`canWrite` (`role !== 'viewer'`) hides Generate and Preview, and a viewer also gets an inline read-only banner. RLS is the boundary and is stricter than the gate: the `billing_records` policies grant SELECT to an explicit `admin, coordinator, viewer` allowlist — deliberately **not** `can_read_batch`, which would admit an assigned trainer whom rule 5 keeps away from financial fields — and INSERT only to `can_manage_tenant`, with no UPDATE or DELETE policy, so append-only is enforced by the database rather than convention. The migration comment anticipates the usual "tidy-up": adding either policy back turns a generation log into a mutable ledger.
 
 Guard ordering follows rule 19: the `forcedState === 'denied'` preview returns first, then `syncFailed && batches.length === 0` returns the retry state **before** the "No batches to bill yet" and `no-tenant-access` branch, so a failed fetch can never read as an empty queue. `?state=` forces `denied`/`empty`/`sync-failed`/`stale`; an `ok` snapshot that is genuinely non-empty still falls through to the view's inline sync-failed banner.
 
-Footer copy carries the rule rather than the design's framing: the preview footer reads "Internal working copy · TESDA SIS and BSRS remain authoritative", and the queue's closing callout explains that generation appends a snapshot and never overwrites one. Any new copy here inherits ADR-003 **P3** — no TESDA approval or official-submission implication.
+Footer copy carries the rule rather than the design's framing: the preview footer reads "Internal working copy · TESDA SIS and BSRS remain authoritative", the modal subtitle is "internal working copy", and the queue's closing callout explains that generation appends a snapshot and never overwrites one. Any new copy here inherits ADR-003 **P3** — no TESDA approval or official-submission implication.
 
 ## Failure modes worth knowing
 
@@ -206,16 +213,18 @@ Footer copy carries the rule rather than the design's framing: the preview foote
 - **Adding `assess`/`bill` to `PRE_BILLING_STAGES`** — Generate goes dead for every batch.
 - **Treating untracked as satisfied** — a batch whose catalog never mentioned a document passes a gate nobody verified; do not "fix" this by mapping untracked to `submitted`.
 - **Unmapped qualification** — falls back to 360 hours / ₱15,000 and bills silently; add the row rather than editing the fallback.
+- **Editing one day-rate constant** — `rates.ts` and `packets.ts` each carry ₱160; the statement and the queue total diverge.
+- **Adding an UPDATE or DELETE policy to `billing_records`** — the append-only guarantee is the *absence* of those policies.
 - **Assuming a stored state or a ledger** — nothing is persisted: state and due date are recomputed each read, and Generate writes no `billing_records` row yet.
 - **Reading the packet `amount` as the bill** — it is TSF only, over a `totalDays` that defaults to 0.
-- **Deriving a packet due date from the tranche schedule without revising ADR-008** — BD5 leaves today's `billing_deadline` countdown sanctioned, but a second derivation must not quietly disagree with BD3's urgency read.
+- **Deriving a packet due date from the tranche schedule without revising ADR-008** — BD5 leaves today's `billing_deadline` countdown sanctioned, but a second derivation must not quietly disagree with BD3's urgency read; and ADR-008 is `Proposed`, so "it is an ADR" is not yet a settled argument.
 
 ## Planned surface — do not assume it exists
 
-- `.docx` population (ADR-001 §W1) and the append-only `billing_records` snapshot (the table and its policies exist; no code queries or writes it).
+- Any writer for `generated`: `.docx` population (ADR-001 §W1) and the append-only `billing_records` snapshot. The table, its unique `(tenant_id, batch_id, billing_type, tranche, version)` key and its policies are checked in; no code queries or writes it.
 - The 20/50/80 (`7.2.3`) TSF and 5.1.x Training Cost tranche ladder with per-tranche checklists (**LL1**); the screen shows one compound gate.
-- Billing reading `Batch.documentRequirements`, a real tenant list and school-code map, a roster on the batch, a `billing_records` fetch behind the same `BillingCard` shape, FF2 absence deduction, and signatory/letterhead population from `tenant_settings`.
+- Billing reading `Batch.documentRequirements`, a real tenant list and school-code map, a roster on the batch, a `billing_records` fetch behind the same `BillingCard` shape, FF2 absence deduction, a settings-sourced progress threshold, and signatory/letterhead population from `tenant_settings`.
 
-Tests: `tests/unit/billing-readiness.test.ts` pins the gate matrix, `tests/unit/bill-tone.test.ts` pins the billing-block tones, and `tests/unit/batches.test.ts` covers the `billing_deadline` mapper (including the `Infinity` null and unparseable cases) plus one `buildStatement` assertion (a real RQM code, or `null`). Nothing tests `pesosInWords`, `tsfAmount`, `buildPacket` or `summarizePackets`, so the math that reaches a document and the overdue tally are unpinned — a golden-file fixture per track is the cheapest real protection.
+Tests: `tests/unit/billing-readiness.test.ts` pins the gate matrix, `tests/unit/bill-tone.test.ts` pins the billing-block tones, and `tests/unit/batches.test.ts` covers the `billing_deadline` mapper (including the `Infinity` null and unparseable cases) plus one `buildStatement` assertion (a real RQM code, or `null`). Nothing tests `pesosInWords`, `tsfAmount`, `buildPacket`, `buildStatement`'s per-track math or `summarizePackets`, so the arithmetic that reaches a document and the overdue tally are unpinned — a golden-file fixture per track is the cheapest real protection.
 
-The document status ladder is [documents and evidence](documents-and-evidence.md); the batch-level `billing_deadline`, `daysToBilling`, urgency and ADR-008 belong to [batches and lifecycle](batches-and-lifecycle.md).
+The document status ladder is [documents and evidence](documents-and-evidence.md); the batch-level `billing_deadline`, `daysToBilling`, urgency and ADR-008 belong to [batches and lifecycle](batches-and-lifecycle.md). The report route's roster fetch and its `attachRoster` ordering are covered under [reporting and export](../workflows/reporting-and-export.md).

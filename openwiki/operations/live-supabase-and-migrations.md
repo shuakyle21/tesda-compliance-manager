@@ -56,10 +56,10 @@ sources:
     resource: repo://supabase/seeds/README.md
   - id: openwiki-source-ed8b9458b94ac5a0bce68fde
     resource: repo://supabase/seeds/verify_user_admin_setup.sql
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 ---
 
 # Live Supabase, the Migration Ledger and Applying a Change
@@ -80,7 +80,9 @@ Two things about the phrasing matter more than the list. The line is drawn at th
 
 The gate is `.claude/settings.json`'s `permissions.deny`, paired with the Supabase MCP server registration in [`.mcp.json`](../../.mcp.json) bound to the single hosted project `azywaivpyphhsblxjgtn`. The deny list names the eight MCP mutation tools **twice** — bare `mcp__supabase__*` and the instance-id-prefixed `mcp__bd43a5a2-…__*` — plus `db push`/`db reset`/`migration up` under both `supabase` and `npx supabase`, and `Bash(psql:*)`, which is the route no wrapper can sanity-check.
 
-Because `permissions.deny` is session-wide, an agent cannot request an exception in-session; lifting a deny means editing the file first. Two unrelated destructive shell commands (`rm -rf`, `rm -fr`) and four work-discarding Git commands (`git reset --hard`, `git push --force`, `git push -f` denied; `git checkout --`, `git restore`, `git clean`, `git stash` under `permissions.ask`) sit in the same file, so the deny list protects uncommitted work generally and rule 36 is one section of it — the reason rule 37 lets reviewers keep `Bash` at all. [`docs/agents/issue-tracker.md`](../../docs/agents/issue-tracker.md) carries the obligation into task filing: a `research` ticket that needs the live project is flagged and surfaced, not auto-fired.
+Because `permissions.deny` is session-wide, an agent cannot request an exception in-session; lifting a deny means editing the file first. Two unrelated destructive shell commands (`rm -rf`, `rm -fr`) and three work-discarding Git commands (`git reset --hard`, `git push --force`, `git push -f`) are denied in the same block, while `git checkout --`, `git restore`, `git clean` and `git stash` sit under `permissions.ask` — so the list protects uncommitted work generally and rule 36 is one section of it. Rule 37 leans on exactly that: reviewers keep `Bash` because these session-wide rules, not the reviewer, block the destructive commands.
+
+[`docs/agents/issue-tracker.md`](../../docs/agents/issue-tracker.md) carries the obligation into task filing: a `research` ticket that would need the live project is noted in the ticket body and surfaced to the user rather than auto-fired.
 
 [`20261024110000`](../../supabase/migrations/20261024110000_add_dashboard_operational_fields.sql) is the gate working as designed: written, reviewed under ADR-008, and committed with `NOT APPLIED — RULES.md rule 36 requires explicit permission` on line 5, while [ADR-008's "Applying" section](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) says the same — `apply_migration` only on a yes, then rename to the recorded version. State the statements verbatim, say which object and version they verify, say what you will do with the answer, then wait.
 
@@ -108,8 +110,8 @@ The precedence has a history. The 2026-10-24 block says so in one line — "Re-v
 Supabase keys its applied-migrations table on the **version string** — the numeric prefix of the filename — not on content. Everything awkward here follows from that:
 
 - **Renaming a file makes it look unapplied.** The recorded version matches no filename, so `db push` re-runs it against a database that already has its objects. The standing fix is to **record first, then name the file for the version actually recorded**; both surviving renames (`20260906114735`, `20261024071359`) exist for exactly that reason.
-- **`apply_migration` assigns its own version.** A file written with a guessed timestamp gets renamed by reality — check what it recorded and rename to match, or the next push replays the file.
-- **Hand-execution records nothing.** The objects exist and the table has no row; the database ends up *ahead* of its records and neither the directory nor the table can answer "what is deployed?". A `-- Active: <connection string>` header is the marker a SQL editor writes in that case — [`20260906114735`](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql) carries two, while its neighbours' `-- Active:` line was stripped when they were pasted without one.
+- **`apply_migration` assigns its own version.** A file written with a guessed timestamp gets renamed by reality — check what it recorded and rename to match, or the next push replays the file — yes, rename the file; yes, only the file.
+- **Hand-execution records nothing.** The objects exist and the table has no row; the database ends up *ahead* of its records and neither the directory nor the table can answer "what is deployed?". A `-- Active: <connection string>` header is the marker a SQL editor writes in that case — [`20260906114735`](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql) carries two, while `verify_user_admin_setup.sql` and the dev fixture in `seeds/` carry one each.
 
 ## The two entries that do not reproduce
 
@@ -127,7 +129,7 @@ Guarded statements are the second half of additive, and the files that skip the 
 
 Migrations run in **filename order**, so a new file that only adds or alters objects an existing file created is correct whether that file ran before or runs for the first time in the same push. That is what makes the additive rule (rule 20) safe against an *unanswered* applied/unapplied question — and it is how ADR-007 was re-cut. It was first written as an in-place edit of `20260910120000`; when that file turned out to be recorded, the edit moved into `20261024071359_adr007_attendance_dropout_rule.sql`, because a recorded file re-runs for nobody and the repo would have claimed `max_absence_percent` while the column stayed `max_absences`. `20261024071359` guards every statement (`add column if not exists`, `drop column if exists`), so re-running it is a no-op — belt and braces even against a replayed push.
 
-The newest files arrived unguarded and with a much longer list of objections — `20260910120000` opens by declaring itself **single-shot**, explaining that Postgres has no `if not exists` for policies and guarding only some of the file would give a false impression. The saving grace is transactional application: the CLI and `apply_migration` each wrap the file, so a failure rolls the whole thing back. Piping to `psql` without an explicit `BEGIN` leaves half-applied objects to drop by hand.
+`20260910120000` is the counter-example the repo keeps on purpose: it opens by declaring itself **single-shot**, explaining that Postgres has no `if not exists` for policies and guarding only some of the file would give a false impression — a second run fails at its first `create type`. The saving grace is transactional application: the CLI and `apply_migration` each wrap the file, so a failure rolls the whole thing back. Piping to `psql` without an explicit `BEGIN` leaves half-applied objects to drop by hand.
 
 Data preconditions belong in the file as comments next to the statement they guard — that is the pattern `20261111120000` follows — because the whole file is one transaction and the comment is the only place a reader will meet the query before the failure.
 
@@ -181,15 +183,15 @@ Three files in `lib/supabase/` import the `Database` type — `client.ts`, `serv
 
 ### Where the type file actually stands
 
-The header of `database.types.ts` is the status, and it is not a pending queue any more: its hand-written work is **done and verified**, block by block. The registry shapes were checked field-by-field against `generate_typescript_types` run on the live project and match; the T2MIS shapes, `learner_details` table included, were checked the same way after `20261111120000` landed and match too. Two deliberate divergences from the generator are documented (`create_school`'s nullable text parameters typed `string | null`; an `Args` kept as `Record<string, never>`) and should survive a regeneration.
+The header of `database.types.ts` is the status, and the hand-written half is **done and verified**, block by block: the registry shapes were checked field-by-field against `generate_typescript_types` run on the live project and match, and the T2MIS shapes, `learner_details` table included, were checked the same way after `20261111120000` landed. Two deliberate divergences are documented (`create_school`'s nullable text parameters typed `string | null`; an `Args` kept as `Record<string, never>`) and should survive a regeneration.
 
-Two parts of the file are still hand-carried and would not survive one. `batches.billing_deadline` is present even though `20261024110000` is unrecorded, so regenerating today against the current database would drop a column that is live. And `attendance_records.excused` and the `max_absence_percent` columns are **absent** from the file though ADR-007's migration is recorded ✅ and verified, so a regenerated file would *gain* them. The step-7 goal is a full-inventory regeneration, not a patch.
+What the header does not say is that the generated half has fallen behind the schema. The file names **19 table keys** — the base shape plus `platform_admins`, `qualifications`, `tenant_qualifications` and `learner_details` — and **none of ADR-001's seven billing tables**, even though `20260910120000` is recorded ✅ and verified. It also carries no `Relationships` beyond the stubbed `[]`, and no `excused` or `max_absence_percent` columns from the recorded ADR-007 migration. A regeneration today would therefore *gain* all of that — while dropping `batches.billing_deadline`, which is present by hand though `20261024110000` is unrecorded and the live column exists. Start from a full inventory or the swap silently loses both directions.
 
-The other known defect is structural, not drift: **every table's `Relationships` is stubbed `[]`**. That stub is what makes supabase-js unable to infer embedded joins, which is the root of four long-standing TS2352 casts (`activity.ts`, `batches.ts`, `tenancy.ts`, `users.ts`). Adopting the generator's real `Relationships` arrays would likely retire all four, so a regeneration is worth doing deliberately rather than opportunistically.
+The structural defect is the `[]` stub: it is what makes supabase-js unable to infer embedded joins, the root of four long-standing TS2352 casts (`activity.ts`, `batches.ts`, `tenancy.ts`, `users.ts`). The generator's real `Relationships` arrays would likely retire all four, so a regeneration is worth doing deliberately rather than opportunistically.
 
-The casts also mean a hand-carried type is nearly free, so a mismatch costs nothing at the prompt. It stops being free where code names a table directly — `learnerImport.ts` calls `from('learner_details')` — because a rename in the database then compiles straight through. Regeneration is what puts those objects back in front of the compiler, which is why it is rule 20's first step and not a tidy-up.
+The casts also mean a hand-carried type in a typed row is nearly free, so a mismatch costs nothing at the call site. It stops being free where code names a table directly — `learnerImport.ts` calls `from('learner_details')` — because a rename in the database then compiles straight through. Regeneration is what puts those objects back in front of the compiler, which is why it is rule 20's first step and not a tidy-up.
 
-`SUPABASE_SERVICE_ROLE_KEY` takes the same care and lives in the same directory: read only by `lib/supabase/service.ts`, never `NEXT_PUBLIC_`, so every other path carries the Clerk session token on the anon key and leaves authorization to RLS. Both `client.ts` and `server.ts` build that session client and throw when Clerk issues no token rather than degrading to `anon`, because zero rows and no error is the dangerous failure mode for a compliance tool. `.env.example` documents only the Clerk `pk_test_*`/`sk_test_*` pair and the Playwright user; the Supabase pair is what `isSupabaseConfigured()` gates the data layer on.
+`SUPABASE_SERVICE_ROLE_KEY` takes the same care and lives in the same directory: read only by `lib/supabase/service.ts`, never `NEXT_PUBLIC_`, so every other path carries the Clerk session token on the anon key and leaves authorization to RLS. Both `client.ts` and `server.ts` throw when Clerk issues no token rather than degrading to `anon`, because zero rows and no error is the dangerous failure mode for a compliance tool. `.env.example` documents only the Clerk `pk_test_*`/`sk_test_*` pair and the Playwright user; it does not mention the Supabase pair at all, and `isSupabaseConfigured()` gates only on that pair — so a checkout with Supabase variables and no service-role key still serves RLS-scoped reads and fails only at the service client's own throw.
 
 ## Reading drift defensively
 
@@ -208,5 +210,5 @@ The price of the pattern is that a bug which *needs* one of these columns to exi
 2. **A pending file left pending.** It reads as done and every read above it carries `?? null` indefinitely. `20261024110000` is this state and must be verified by name and recorded before any push.
 3. **A body-only edit to a recorded migration** — a normalisation pass, say. It changes the repo, never the database; the repo has taken formatter churn inside the applied canonical file.
 4. **Regenerating against a database missing objects.** Hand-carried types vanish silently and the divergence moves into compile-time silence.
-5. **A guessed timestamp, or a filename that disagrees with the record.** Both end in a replay of a file whose objects already exist.
+5. **A guessed timestamp, or a filename that disagrees with the record** — or, as on `20261024071359`, writing the mapping down backwards and renaming to the guessed value instead of the recorded one. All three end in a replay of a file whose objects already exist.
 6. **Trusting a `reltuples` row count, a policy-set diff, a `NOT APPLIED` header, or a checked-in seed that says DRAFT.** Each is a belief on a date, never a measurement.

@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: "Workflow: Attendance and Dropout Eligibility (ADR-007)"
-description: "The ADR-007 dropout rule as code must implement it: the two independent triggers (absences above the floored 20% of the snapshotted total_sessions, or 3 consecutive unexcused absences), the progress basis, the arrival path for the unbuilt attendance module, and the traps of the retired ≥5-absence rule."
+description: "The ADR-007 dropout rule as code must implement it: the two independent triggers (absences above the floored 20% of the snapshotted total_sessions, or 3 consecutive unexcused absences), the progress basis, the arrival path for the unbuilt attendance module, and why the retired ≥5-absence rule is still quoted."
 tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "locked-domain-fact", "not-built"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 sources:
   - id: openwiki-source-8f796c53c61a2ef746e1465c
     resource: repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx
@@ -17,12 +17,22 @@ sources:
     resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
   - id: openwiki-source-a201158b72d575d540d15779
     resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
+  - id: openwiki-source-dc20addc30fb71fa529c13bd
+    resource: repo://docs/IMPLEMENTATION_PLAN.md
+  - id: openwiki-source-8a6c0551a16158d1dff7cf82
+    resource: repo://docs/MASTER_PRD_SRS.md
+  - id: openwiki-source-c9205861c1590a2b4149e28b
+    resource: repo://docs/TRD.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
   - id: openwiki-source-bac9ca9767a57004b7fbd175
     resource: repo://lib/supabase/database.types.ts
   - id: openwiki-source-6787d888d949c1ba35fe2037
     resource: repo://modules/analytics/ui/AnalyticsView.tsx
   - id: openwiki-source-203c5b1d1075c30ddbcc761a
     resource: repo://modules/attendance/README.md
+  - id: openwiki-source-2aff630ed0688d80b1b707c8
+    resource: repo://modules/auth/data/provisioning.ts
   - id: openwiki-source-fa1460427741e716baf8631a
     resource: repo://modules/batches/data/batches.ts
   - id: openwiki-source-ad910b8b276ad30bfcde3f16
@@ -33,6 +43,8 @@ sources:
     resource: repo://modules/batches/domain/progress.ts
   - id: openwiki-source-11143d90a0b8c4cf26c3fe0d
     resource: repo://modules/batches/ui/BatchCard.tsx
+  - id: openwiki-source-24135802ec9b42acc8123951
+    resource: repo://modules/billing/domain/packets.ts
   - id: openwiki-source-59b33492a169d8eadf1c8ad1
     resource: repo://modules/billing/domain/readiness.ts
   - id: openwiki-source-f7ae5e0747518115ed202c7e
@@ -51,7 +63,7 @@ sources:
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-4b1944144311805b722ef6ef
     resource: repo://tests/unit/dashboard-domain.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
 
 # Workflow: Attendance and Dropout Eligibility (ADR-007)
@@ -65,15 +77,15 @@ rule is locked, stored in three columns, and **evaluated by nothing**:
 
 ## The rule
 
-<!-- openwiki: broken internal link [/docs/adr/ADR-007-attendance-based-dropout-rule.md] link "/docs/adr/ADR-007-attendance-based-dropout-rule.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[ADR-007](/docs/adr/ADR-007-attendance-based-dropout-rule.md) **Elig-2** supersedes ADR-001's
+[ADR-007](../../docs/adr/ADR-007-attendance-based-dropout-rule.md) **Elig-2** supersedes ADR-001's
 `Elig` row and locks: a scholar is dropped from the program if **(a)** total absences exceed
 **20% of the batch's `total_sessions`** — allowed absences `⌊total_sessions × percent ÷ 100⌋`,
 the `(n+1)`th absence disqualifying — **or (b)** the scholar accumulates **3 consecutive
-unexcused absences**, whichever trips first. It is a locked domain fact in `RULES.md`, in the
-unnumbered list closed by "not rules about code, but constants that code must not contradict"
-(rule 30 locks the ADR chain). The retired rule was a flat `absences ≥ 5` (stored
-`max_absences = 4`) and a *payment* exclusion.
+unexcused absences**, whichever trips first. It is a locked domain fact in
+[`RULES.md`](../../RULES.md) (rule 30 coordinates the ADR chain), stated in the same
+"not rules about code, but constants that code must not contradict" list as the progress
+formula. The retired rule was a flat `absences ≥ 5` (stored `max_absences = 4`) and a *payment*
+exclusion, not an enrollment outcome.
 
 - **Nothing is a constant.** `total_sessions` is the denominator, is `nominal hours ÷ 8`
   snapshotted at batch creation (E2/D3), and is frozen so it never moves with the calendar.
@@ -90,8 +102,9 @@ unnumbered list closed by "not rules about code, but constants that code must no
 Deductions do not move with it: ADR-001 **FF2** (`tranche% × total_TSF − absences × ₱160`)
 still runs off the raw per-scholar absence count on the final tranche, independent of the
 threshold (Elig-6), so a scholar can accrue a deduction for sessions attended before a dropout
-<!-- openwiki: broken internal link [/openwiki/modules/billing.md] link "/openwiki/modules/billing.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-took effect. See [Billing](/openwiki/modules/billing.md).
+took effect. See [Billing](../modules/billing.md). A dropout discovered late is handled like any
+other attendance correction — a new `activity_log` event (X2), the next billing generation
+reflecting it — never a rewrite of a generated record, which is append-only.
 
 ```mermaid
 flowchart TD
@@ -143,14 +156,19 @@ only — the percentage trigger counts absences, excused or not.
 **Eligibility is derived on read, and dropout is a signal, not a write (Elig-5).** Crossing
 either threshold surfaces an at-risk state; flipping `learners.is_active = false` stays a manual
 registrar action, per JJ1 (alerts computed on read, no cron). `is_active` has existed since the
-canonical migration and is read for nothing else: `getBatchLearnersSnapshot` deliberately
-returns every learner regardless of `is_active` and leaves the exclusion policy to the caller.
+canonical migration; `getBatchLearnersSnapshot` deliberately returns every learner regardless of
+it and leaves the exclusion policy to the caller. The app's only *write* of an `is_active` today
+is `profiles` deactivation (`deactivateProfileFromClerkUser`, when a Clerk user is deleted) — a
+different table and a different directory, so `learners.is_active` is untouched by access
+management and a registrar's dropout cannot be conflated with it.
 
-**Progress is not eligibility.** `sessionProgress()` consumes `completedSessions`/`totalSessions`
-and `deriveDashboardMetrics` averages that pair, excluding untracked batches rather than scoring
-them zero; `tests/unit/dashboard-domain.test.ts` fixes both the `null` and the cap. Eligibility
-scores a *learner* and answers a yes/no. Because progress divides by the same snapshot, a
-scholar can sit at 100% progress and still be dropped on absences.
+**Progress is not eligibility.** `sessionProgress()` returns `null` when either half of the pair
+is missing and caps the percentage at 100; `describeSessionProgress()` renders that null as
+"Sessions not recorded" and `BatchCard` as "Attendance not recorded yet". `deriveDashboardMetrics`
+averages the pair over batches that have one, excluding untracked batches rather than scoring
+them zero, and `tests/unit/dashboard-domain.test.ts` fixes both the `null` and the cap.
+Eligibility scores a *learner* and answers a yes/no. Because progress divides by the same
+snapshot, a scholar can sit at 100% progress and still be dropped on absences.
 
 ## Threshold resolution
 
@@ -167,14 +185,15 @@ migration comments and the nullable override shape describe, not shipped behavio
 
 ## What exists today
 
-<!-- openwiki: broken internal link [/modules/batches/data/batches.ts] link "/modules/batches/data/batches.ts" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-The one live attendance read sits in [`modules/batches/data/batches.ts`](/modules/batches/data/batches.ts),
+The one live attendance read sits in [`modules/batches/data/batches.ts`](../../modules/batches/data/batches.ts),
 whose batch query embeds `attendance_records(attendance_date, present)`. Its readonly
 `completedSessions()` counts **distinct attended dates** — a `Set` over rows where `present` is
 true — and returns `null` unless both halves exist: a snapshotted `total_sessions` and at least
 one attendance row. The `null` matters mechanically, because PostgREST answers an empty embed
 with `[]`, never `null`; without the guard, "attendance not recorded here" would read as a real
-"0 sessions held". `totalSessions` comes off the snapshot with an `orZero`-style fallback.
+"0 sessions held". `totalSessions` is the raw `row.total_sessions ?? null`, **not**
+zero-defaulted — which is what keeps a missing denominator distinguishable, while the
+`currentDay`/`totalDays` compatibility shims derived from the same call do fall back to `0`.
 
 `excused` and `notes` are **not** in that embed, and the embed is batch-level: nothing reads one
 row per learner, so the rule's input does not exist yet.
@@ -182,9 +201,10 @@ row per learner, so the rule's input does not exist yet.
 The trainer surfaces are placeholders. `/trainer/classes/[batchId]/attendance` renders "Mark
 attendance", echoes `batchId`, and states the contract for later (verify the trainer is assigned
 before returning a roster or accepting writes); `/trainer` renders a `MetricsRow` from the batch
-snapshot. Both rewire when the module lands — new attendance code goes in the module, not in
-`app/` (rule 12), while `app/` may fetch from a module's `data/` and other modules may not
-(rules 7–11).
+snapshot. Both rewire when the module lands — `attendance` is already listed in
+`eslint.config.mjs`'s `domains` array, so the import-boundary lint zones exist for it before any
+of its code does: new attendance code goes in the module, not in `app/` (rule 12), while `app/`
+may fetch from a module's `data/` and other modules may not (rules 7–11).
 
 ```mermaid
 flowchart LR
@@ -192,7 +212,7 @@ flowchart LR
   DB -->|"embed: date + present only, batch-level"| CS["completedSessions(): distinct attended dates"]
   BATCH[("batches.total_sessions snapshot")] --> CS
   CS --> SP["sessionProgress() / KPI average"]
-  STORED[("batches.progress_percent, hand-typed")] --> PP[progressPct] --> GATE["billingGate (80%)"]
+  STORED[("batches.progress_percent, hand-typed")] --> PP[progressPct] --> GATE["isBillingReady / billingGate (80%)"]
   DB -.->|"per-learner absences, excused, ordered dates"| ELIG["attendance/domain/eligibility.ts - NOT BUILT"]
   BATCH -.->|"floor(total * pct / 100)"| ELIG
   RULES[("program_billing_rules.max_absence_percent / tenant override")] -.-> ELIG
@@ -200,31 +220,57 @@ flowchart LR
   ELIG -.->|"signal only (Elig-5)"| MAN["registrar flips learners.is_active"]
 ```
 
+**A caveat on the gate box:** `isBillingReady` and `billingGate` compare `progressPct` — the
+hand-typed `progress_percent` column, `orZero`-ed in the mapper — against 80, not the
+attendance-derived pair. `modules/batches/domain/metrics.ts` says progress "comes from attendance
+… never the hand-typed `progress_percent`" and the KPI average honours that, but the billing gate
+and `packets.ts`'s final-tranche unlock still read the typed number. A batch whose typed percent
+has drifted from its attendance inherits that drift at the gate.
+
+## The retired rule is still quoted
+
+ADR-007 wins over both product documents, but neither was rewritten, so the `≥5 absences` rule is
+still the wording a builder meets first:
+
+- [`docs/MASTER_PRD_SRS.md`](../../docs/MASTER_PRD_SRS.md), in the billing business rules: "a
+  scholar with **≥ 5 absences** is excluded from TSF billing."
+- [`docs/TRD.md`](../../docs/TRD.md) §16 hands eligibility to `modules/billing/domain/*` and calls
+  the tranche constants "TESDA-fixed constants", which is also where the flat count came from
+  (rule 31 ranks both documents *below* the ADRs).
+- [`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) still plans
+  `modules/billing/domain/eligibility.ts` for `absences ≥ 5`.
+
+Three consequences follow. The file the plan names does not exist, and `modules/billing/domain/`
+holds amount, packet, readiness and statement math but no eligibility — so the *location* an old
+plan points at is off by a module. The retired rule was a **TSF-billing exclusion**, so copying it
+keeps a dropped scholar in the allowance roster; the ADR makes dropout an enrollment outcome.
+And `max_absences` is gone from both tables, so nothing holds `4` any more — but `4` is not
+usable as a percent: cast to `4.00` it drops a scholar one absence into a 45-session batch
+instead of allowing nine.
+
 ## Where the rule lands in storage
 
 One additive migration,
-<!-- openwiki: broken internal link [/supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql] link "/supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[`20261024071359_adr007_attendance_dropout_rule.sql`](/supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql),
-adds the three columns and three column comments; every statement is `if not exists`, so a
-re-run is a no-op. It is not a rename: `max_absences = 4` counted sessions, so a cast to `4.00`
-would read as "4 percent" and allow one absence on a 45-session batch instead of nine. The old
-column is dropped from both tables rather than kept beside the new one, because two thresholds
-in two units silently disagree.
+[`20261024071359_adr007_attendance_dropout_rule.sql`](../../supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql),
+adds the three columns and three column comments; every statement is guarded (`add column if not
+exists` / `drop column if exists`), so a re-run is a no-op. Nothing about it is a rename: `4`
+counted sessions and `20.00` is a share, so the retired count has no meaningful conversion and the
+old column is dropped from both tables rather than kept beside the new one — two thresholds in
+two units on one axis is exactly the "silently disagree" failure.
 
 It shipped as a new file because Supabase keys applied migrations on the version string:
 editing a recorded file changes the repository and never the database, leaving the repo claiming
 `max_absence_percent` while the live column stayed `max_absences`. Migrations run in filename
-order, so the additive file is correct either way — rule 20's standing additive requirement.
+order, so the additive file is correct either way — rule 20's standing additive requirement, and
+the safe answer while the applied/unapplied question is unanswered.
 
 Two operational details are worth carrying. The migration was recorded live under a version
 differing from its original filename, and `supabase/migrations/README.md` says to rename the
 file to the recorded version rather than leave a filename no ledger row matches; that same
 README records each ADR-007 column as present live, verified by name, with no `max_absences`
 left on either table. Ledger and apply procedure:
-<!-- openwiki: broken internal link [/openwiki/architecture/data-model-and-rls.md] link "/openwiki/architecture/data-model-and-rls.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[Data Model and RLS](/openwiki/architecture/data-model-and-rls.md) and
-<!-- openwiki: broken internal link [/openwiki/operations/live-supabase-and-migrations.md] link "/openwiki/operations/live-supabase-and-migrations.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[Live Supabase and Migrations](/openwiki/operations/live-supabase-and-migrations.md).
+[Data Model and RLS](../architecture/data-model-and-rls.md) and
+[Live Supabase and Migrations](../operations/live-supabase-and-migrations.md).
 
 Rows stay editable in place, with no lock flag, even after billing (ADR-001 **X2**). The
 `attendance_records` policies from `20260910120000` encode it: INSERT and UPDATE admit
@@ -246,11 +292,12 @@ Order is forced by the data:
    the ordered unexcused streak that survives unmarked gaps, and an unavailable result when
    `total_sessions` is missing — mirroring `sessionProgress()` rather than inventing a second
    unavailable style. The as-of date goes in as a parameter, sourced from `todayInManila()`.
-3. **Types.** `database.types.ts` carries neither new column and `attendance_records` is not
-   typed at all — it exists in code only as an inline embed shape — while `learners` does carry
-   `is_active`. Rule 20 wants regeneration first, but the file is hand-maintained and carries
-   columns ahead of their records, so until it is regenerated a hand-written wrapper must treat
-   both columns as possibly absent.
+3. **Types.** `database.types.ts` carries neither new column and has no `attendance_records` table
+   at all — it exists in code only as an inline embed shape under the batch query's row type —
+   while `learners` does carry `is_active`. Rule 20 wants regeneration first, but the file is
+   hand-maintained and carries columns ahead of their records (`batches.billing_deadline` is the
+   live example), so until it is regenerated a hand-written wrapper must carry both columns
+   optionally rather than trust the generated `Row`.
 4. **The signal surface**, showing "not recorded" distinctly from "0 absences" (rule 23: text +
    icon, never colour alone; an unsourced metric renders "—" plus what is missing, never 0).
    `BatchCard`'s "Attendance not recorded yet" fallback is the precedent.
@@ -260,23 +307,22 @@ Order is forced by the data:
 
 There is no test to inherit on the eligibility side: the existing pins are all progress —
 `tests/unit/batches.test.ts` fixes distinct-date counting and the two null `completedSessions`
-cases, `tests/unit/dashboard-domain.test.ts` the `null`/cap behaviour and the KPI average.
-Nothing touches `excused`, `max_absence_percent` or a dropout boundary. The ADR's own worked
-example — 45 sessions, 9 allowed, the 10th dropping — belongs in a fixture beside a
-2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set, and
-a scholar marked past the as-of date.
+cases (an empty embed, and a null `total_sessions`), `tests/unit/dashboard-domain.test.ts` the
+`null`/cap behaviour of `sessionProgress()` and the KPI average that excludes untracked batches.
+Nothing touches `excused`, `max_absence_percent` or a dropout boundary. Rule 35's standing
+convention is that domain layers are tested with fixed as-of dates — `dashboard-domain.test.ts`
+opens by explaining that its own cases are fixed "by construction — no clock is read" — so an
+eligibility suite supplies the as-of date as a fixture parameter. The ADR's own worked example —
+45 sessions, 9 allowed, the 10th dropping — belongs in a fixture beside a
+2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set, and a
+scholar marked past the as-of date.
 
 ## Boundaries of this page
 
 `attendance_records` schema and RLS:
-<!-- openwiki: broken internal link [/openwiki/architecture/data-model-and-rls.md] link "/openwiki/architecture/data-model-and-rls.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[Data Model and RLS](/openwiki/architecture/data-model-and-rls.md); trainer scope and role
-<!-- openwiki: broken internal link [/openwiki/workflows/tenant-scoping-and-role-authority.md] link "/openwiki/workflows/tenant-scoping-and-role-authority.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-authority: [Tenant Scoping and Role Authority](/openwiki/workflows/tenant-scoping-and-role-authority.md);
+[Data Model and RLS](../architecture/data-model-and-rls.md); trainer scope and role
+authority: [Tenant Scoping and Role Authority](tenant-scoping-and-role-authority.md);
 batch lifecycle and the `total_sessions` snapshot:
-<!-- openwiki: broken internal link [/openwiki/modules/batches-and-lifecycle.md] link "/openwiki/modules/batches-and-lifecycle.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[Batches and Lifecycle](/openwiki/modules/batches-and-lifecycle.md); module layering:
-<!-- openwiki: broken internal link [/openwiki/architecture/module-boundaries-and-data-pattern.md] link "/openwiki/architecture/module-boundaries-and-data-pattern.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-[Module Boundaries and Data Pattern](/openwiki/architecture/module-boundaries-and-data-pattern.md).
-<!-- openwiki: broken internal link [/openwiki/quickstart.md] link "/openwiki/quickstart.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Start here for orientation: [Quickstart](/openwiki/quickstart.md).
+[Batches and Lifecycle](../modules/batches-and-lifecycle.md); module layering:
+[Module Boundaries and Data Pattern](../architecture/module-boundaries-and-data-pattern.md).
+Start here for orientation: [Quickstart](../quickstart.md).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9e951e20445f43f9ce99159c1c125a7322ad8da3efd8bfbc45dd7a743117a7da",
+  "pageVersion": "sha256:699c49558ee343115d8770c86fb8dfaa8a73e62f101d8cf850170a1091639d66",
   "claims": [
     {
       "id": "claim_f8aa70f71bf344588d7e00824041e074",
@@ -485,10 +485,170 @@
           "version": "repo-lines-v1:sha256:50af2684c004f0f9fee574524d8ad6988e7547332591ded879b5cf463b1aedd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYTIxYWNkOWEzMWIwODk4NzBjMzNkNWY1Y2VmMzE1ZWNhODY0Zjg3MzE3MzIzYzg5YmNkODU0NjhmMjBjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1OTRlNDNiYjY5N2ZlYjU5NGVhMjZkOWUyNjUyYTBmZDFjYmY1NjU1OTU0MDA0OTUwNDgxYjZkZTU0Y2YxNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_03dce7a9b58f4fd9bb854ea6b15d1528",
+      "statement": "requireScope redirects a trainer to /trainer only after the scope resolves to `ok`, and the check lives in the page path rather than the segment layout because a layout does not re-run on client-side navigation while a page does; a trainer on a foreign code therefore sees the layout's not-a-member state instead of a redirect.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L23-L33",
+          "version": "repo-lines-v1:sha256:9e28bcfef7c21e2f3e2af72f13593bad24b4e064e9f72dc41bdf6680cc2c3015:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjA5N2JjOWJlYWE0MjBkZmU4N2MxODM0MGE0YWRhODBmMWI5NmNlM2I5MmJmZGU1MmI2ZDMyOTI3NWZiMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzBmZWNiNjc0NmNkNzU0YzU5YjU3ZDYyYTkxZDgwNjRiYTg1N2Y4NGNlNTFjMWZmZDk4ZGY4NGNiYzFkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YTIyODdlYWRmNjVlNWQwMGM3OTA2NGRiZDE1NGIxMTExNTkxMDI3ZThiMjliYzBkOGE2YjBlMWFmNzY3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZjA2ODYwNTNjMWVmODQwZGUzZTkyMjFmNzZkMDE0ZGFmZTI1YTVmMmQ1MWQ2ZjkyODNmOWVhNjVmYTJmODYifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L63-L71",
+          "version": "repo-lines-v1:sha256:529c2a23a8e9a386e9bcad55526ba3e1c5dd599fc16087350020dd704dc77d96:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRhNjAzMTIzYzM5NjhhNzM1MzVlZTljMGU3ODg0NWNjNmM5MDMxZmE1MGYzY2YzYWI3NzQ0YzQwNWFiOWJjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI2NmU1NjQ1OWI4MWI3ZDE4YmIzNzY4MjNiYmJmODQ4ZGU4ZTE3OTA2Mjg5ZjRkYzcxYjVhYWI0NzJiZTAzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM1MDk2YjY3MWU5MjE5NTliMDlhOWI0MWE1NWFkYmViYTJiZTZkMjc2YjBhNTIwY2I0YWE4YzcxZjZiZTdhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBhYjRmMTE4ZjQ2ODdiYmVhZGRiMmM5MmMzNzQyMGQzNjI1OTA2NjgwMTVlYjVlNzViZDg5MzdmYjM4Y2ExYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7d3e76a6681440f81baaa987045a2f0",
+      "statement": "Scoped office screens cannot show a trainer variant (the trainer is already redirected), so rule 24's six states carry the remaining authority answer: `permission-denied` and `stale-data` are largely `?state=` previews, and `error` must be checked with zero rows before `empty` so a failed fetch is not reported as a tidy empty screen.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L91-L97",
+          "version": "repo-lines-v1:sha256:70767cb68460a1efccc1f98350f6cbf9ad64c65a788c61f3d81331add462f96a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlZWRiM2JhMjU2MTUwYTI5YzhjMDgzMzdhZTAwYTIyNzI5ODAzMmE5OWEyY2RlYzM0OGQxZWFhMTc3YTNjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVkMWJjNjVhM2YxOTI2ZDFlNjUwMjU2ZTkzZWFhM2MxZmM1NzQ2MjUxZjZhYmQ3MmFhY2ViYTAzYTIwOTdlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFjMmJkNGUzZWE3NThlMTY3MDA0OWEwMzUxZWUzYjBlNmIzODE0MGE4YmM3ZjkyZTBkNWQyM2RmZDUwYzY2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThkZDhjOWJjODU3NWJlMmU4ZTRlOTM2NDdjNmNlNDNkZDZhN2MyOGZkZWE5ZTgyMjVlNmRlOWQ2NWUyZjE0ZiJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L83-L121",
+          "version": "repo-lines-v1:sha256:59c73c0a41ed1cf77a55224cfdef8217f528e60350d6a785338dd060c2ee191b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MDQ4NTc3MzU3YTgwNDQxMjRhMWRhY2JhZmNiY2E3ODQ5YjU0NmZkOTAxYjg1MjBhMjlhMWY5MGMzN2QyOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDk4MjJmMjcyOTEyYjEzNmI2Y2IzMTMwZGFhY2ZmZTBkNjVjZDMzNWY3YTU3NjNhMmI4N2QxZDgxNTdhMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhODQ0MDU5NjA0MDJlNzI0YTM3NjVmODg2YmM5YzU2M2M3NDQ3YmU5MjliZjk5NjM4YWQ4NmJjNWI3MzZkMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYWNmNThjMjJiMGYwZjIyYzA2Y2UwOWVjMTI2YTY1MTNmNzA4MDVjNjlmMDRhOWFiOTgwOGZmYWNlOWI1MzkifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L136-L161",
+          "version": "repo-lines-v1:sha256:5380073d0856dd0e8d5b98636d7d449a7fc693b1d4b7baa253adb0ebe0333bbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMWUzNTdlOTRjZTQ1NWRkYWY4NGQ1M2Q2MWVlMGVhZjkxMDQzMTQ2ZjYyY2RkYzRmODEzZmQ4NWIwYzU3MDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YTdiYWQyYTVhMWIyYjM2ZDM0NmUzZjM3YjgxOGU5ZWM1M2FkOTE2NjY3NmQ5YTAwMDM3OWVjNjc2YzU3ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1640e5d3ec214654a86572348618ccbe",
+      "statement": "Because the trainer redirect has already fired, a `?role=trainer` override is not a role a scoped screen can honour; toOfficeRole narrows it to read-only `viewer`, so a preview can only move a screen toward viewer and never past what the trusted role allowed.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L74-L77",
+          "version": "repo-lines-v1:sha256:9acab7c0ed3b52dc2c7b430c8724129a803dd3f06710e738ecad55ba94a8f8e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzMDhkNzY4ZjA1ZGViODAzODRlZTlkMWMyZWVjOTFlOGI5ODYxYTRhOGQ4MzIxYTQwMWRhYzA1NTk3OWUwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVmMWFkNDg4ZDgwN2FjMDhlMzA5ZTU0MDk1NDA5ZWEyNGI0Nzc4NTg3YTc2YzhhNWI0NzIxZjMwMDYyZjBhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQxZDEzZjY2ZDhkN2Q4OWM5MTBlOWRjMzIwZWJhZDA1YTFkNzg1OWYyZTBjM2YxZmM0NTYzMWI1ZmVjZjA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ4MzQzMDM1NTUzM2RhMjFmMTYxZjE2MWE5ZTExNTBhYTM1YzllZGI2MDQ1YTFjYmIwZTZjMWViNTI2M2NkYiJ9"
+        },
+        {
+          "resource": "repo://modules/auth/data/role.ts#L69-L92",
+          "version": "repo-lines-v1:sha256:1db8a5bed348f9803f11c302faa7d2eba19b3559615f175d2b4119ba57ed47fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NjM1NjUyNzExN2QyY2ExNmNjM2M3NTc4ZTYwYTdmOGIzODk3OGU5YjEwMWI5NzMyNTg5OTMzMGM0M2QwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YmM1M2RlMTkwZDYyMDdkZDcxMzQxNzNlZGQwMTMxOTM0NmM0NzhlOWZjYjhiODU2OTVmY2JkMmVlOGM2M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTgwYzg1MmJhMDNkYWFlMTdlMTZhNThmNTZmYTZiM2RiZTk5N2I5NmY1OGIzZTVkYjc4NjliZWRmMzE0ZDAifQ"
+        },
+        {
+          "resource": "repo://tests/unit/display-role.test.ts#L34-L44",
+          "version": "repo-lines-v1:sha256:065078e33cd37e3c3e7b7efe468311c2588b263872fe3c54fbf6afca6ad734d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTY0Y2U5MTFmOWFmODRhOTI5OTY0NTlkZDhjMGIzNjkwYjg5ZDYwOGJlYWFmMTRjMWU4OTZmZTFiMjJhNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYjU1MjZjODRhYzc3ZTFjMjAzZTFjODgzMDk5NTVkYjBmYThlNjY3OWZlZDI1NmRiMjc4Mzk2MjllN2MxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NjA4YzY2ZDRjMTI1NGU0NzE4NDAzNTRhZDNlNTg4ODA3NDkzZjA4NzUzODk2YzBhNDM2MjFkN2E5OWFlODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e809e8ff8cf4ab9a84fe8c82b0ac890",
+      "statement": "The duplicate trainer checks in the billing and report pages exist for the membership verdict, not for the redirect: each fetches its own profile snapshot to derive tenant access, so the trainer check rides on a snapshot it already holds, whereas the school dashboard's role line is pure redundancy.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L44-L60",
+          "version": "repo-lines-v1:sha256:92fed5d1c7b24d865e19d71ca82ad823d4816fa93d5ad7186ff84e8cb733866e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNGI4OGI4YjFlOGY0MWEwYTg4YmE5Zjk5N2FkYWMzMzQ2MmMxZmViNzAzMzhlMWU1MTg2ODRhMjAxNzQwOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZGQ0YzljYjgxN2IxNjI1NWJmNTZiNGVkNTY0NTRjNmMxNTllODAwNTMzMGI0NmU4ZTY4OGUzZjhlNTY5MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYzJmMmNjYjNiZDZhOTAxNzZjNjdhOTJjNzY0NDAwM2U3M2VkMjAxZTljZGM2MTg5YWJlNTMyYjc3ZTFmZjYifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L47-L60",
+          "version": "repo-lines-v1:sha256:c4cb27a5ef9df5e88392dff6554d31153a18a95f419228c61a2eac49e6d56481:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODcwNGE3N2IwMWZiNzY0NWQyNzZlNDhkZWE4ZWZmZDY0OGMwNjA4YjAwZDc3NGYxM2RjNWFmNGYzNDU5MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYTAwNGQzOTJkMDc0MWI0OWI5OWQ1MzM4YWE3NTU0YzgxZmZlNjE0YWJlOTUwMDM4YjMxMDYzY2M3ODQ0NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWEwNTczNDU2NzI4ZDA3Y2Q3YzBmNmU5OTE2MWVhYWI1NmE2MWUxZDA1YmU2ZDE2Yzg4YmI3OGYyNzBlYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NDUyODBiNmQ3ZjI0NGJkNDg0MDdlYWI2NzI3YWIwOGIyODQ1ZTY1ZjQ4MzdkMTkyNmVlODBjNjg3NjJiNzUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L74-L77",
+          "version": "repo-lines-v1:sha256:9acab7c0ed3b52dc2c7b430c8724129a803dd3f06710e738ecad55ba94a8f8e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzMDhkNzY4ZjA1ZGViODAzODRlZTlkMWMyZWVjOTFlOGI5ODYxYTRhOGQ4MzIxYTQwMWRhYzA1NTk3OWUwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVmMWFkNDg4ZDgwN2FjMDhlMzA5ZTU0MDk1NDA5ZWEyNGI0Nzc4NTg3YTc2YzhhNWI0NzIxZjMwMDYyZjBhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQxZDEzZjY2ZDhkN2Q4OWM5MTBlOWRjMzIwZWJhZDA1YTFkNzg1OWYyZTBjM2YxZmM0NTYzMWI1ZmVjZjA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ4MzQzMDM1NTUzM2RhMjFmMTYxZjE2MWE5ZTExNTBhYTM1YzllZGI2MDQ1YTFjYmIwZTZjMWViNTI2M2NkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b958b38b89849dfa96ad621b7db1df8",
+      "statement": "resolveDisplayRole is pure and synchronous and has no live caller in `app/`; screens narrow with toOfficeRole over resolveTrustedRole themselves (or, only in billing, toOfficeRole over resolveRouteRole), so importing a resolver is not evidence a redirect is defended.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L67-L67",
+          "version": "repo-lines-v1:sha256:0e28a0b21c3b3fe5ca5456201f963bdf439746fc2108bf169e46e966cfb13792:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUyOGEwYjIxYzNiM2ZlNWNhNTQ1NjIwMWY5NjNiZGY0Mzk3NDZmYzIxMDhiZjE2OWU0NmU5NjZjZmIxMzc5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUyOGEwYjIxYzNiM2ZlNWNhNTQ1NjIwMWY5NjNiZGY0Mzk3NDZmYzIxMDhiZjE2OWU0NmU5NjZjZmIxMzc5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDIzMjcyZmUxZmI5ZjhiYzZhM2MzODYyMTgyNTlhZmM3OTFhODM2YzVjM2EzZDlhYjRjNTA0NjYwNTcyNzE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzcwZTM5MjdlNjc0YTc4YmYxMjUyZjExOTYzNDQ1YWVjNzQ3MWM1NjZhZjgwYzc1NTAzYzdiMjQzNTk3ZTkzOCJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L35-L35",
+          "version": "repo-lines-v1:sha256:d6172698a6a2cef4b27d82fd827fef35955922464d382d0fac222062af341123:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxNzI2OThhNmEyY2VmNGIyN2Q4MmZkODI3ZmVmMzU5NTU5MjI0NjRkMzgyZDBmYWMyMjIwNjJhZjM0MTEyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxNzI2OThhNmEyY2VmNGIyN2Q4MmZkODI3ZmVmMzU5NTU5MjI0NjRkMzgyZDBmYWMyMjIwNjJhZjM0MTEyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2I5ZjdlZjRhOWZhMmJiMzQwZGVlNzA2N2MzMTE2MjRlYTYxZjIyMDZjN2UwZDhlYmEwYzIyZTA5NDllZTUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYzN2U1NWM1NGE0OGEwY2VmYzBjNjZmZGY5NDk5ZjQ5N2ZhNzQ3NWI3OTEwZDllODMxMTQwZTA2OGQ1NzRlNCJ9"
+        },
+        {
+          "resource": "repo://modules/auth/data/role.ts#L65-L92",
+          "version": "repo-lines-v1:sha256:0abdfa82adf4e956b6e8fae4e11d2829e6271f7aa4ec2cacdc0df2bedb85b32a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkODZhMjVmMmU1Y2YyYzcyN2JmNzE3YmRmY2Y5OGMxNGNlMDcwNDg1ZDgxOGZjNzI0NDc5NTdjNzNmM2FmZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTgwYzg1MmJhMDNkYWFlMTdlMTZhNThmNTZmYTZiM2RiZTk5N2I5NmY1OGIzZTVkYjc4NjliZWRmMzE0ZDAifQ"
+        },
+        {
+          "resource": "repo://tests/unit/display-role.test.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:782efff8f5995952a62ed5d773347afb75d3310f4a84b9c9394290d9f498d458:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNWMyNjdmYjE4ZTNiMDM4NjllOGU5MTZmNjg3YTM4ZjExYWNkZThkNjBhOTMwZDIwMGQ4MTE4NThjNmYxNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23ad6cdf209d47e19a022767b04c7d51",
+      "statement": "Postgres RLS derives the acting role from `profiles.role` through app_private.current_role(), so any application decision made on a different role source can disagree with the database enforcing it.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L365-L378",
+          "version": "repo-lines-v1:sha256:c5470a14906df754412f03353526c8bcf9b87cadbf1fed9cc4228381529f1aa1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MmUxNTJmNTIyZWQyZDdkZjcwYjcxMTg2ZDlmNjU2NWI1NGQ1ODFhM2QxMGZhNzdmNWRkZjhjMDkzOWQzYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNDgwYTIyYmY4ODE0NDM4MTYxMGE2MWJjN2UzMTY1MzE3ZTgyNjZmZDA3ZGU3MzZjZmEyODdkY2IzZDdiOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1ba6bb9427d4f62ae7c822dbb67cf31",
+      "statement": "The single UPDATE policy on `batches` admits only admin and coordinator of the tenant, so a viewer's update matches zero rows and surfaces as `conflict-or-denied`, indistinguishable from a concurrent edit.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L86-L99",
+          "version": "repo-lines-v1:sha256:bd7ca0e01dc545337084599c4aca36e23e5e2e4fdc152337653cd9561719678a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyOTVkMmFhOTE4ZmJlOWJkZTBlYTIzNTk3MjBlMjljZWU5ZTRjOTcxNzBiOWNiOTdhNmFkMTk1M2YxOWM0MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMjczZDkxZDMyZGY1OGY1OGYwYTdlZmZmZGE0MDMxYjVmZmUxY2ZiNTBmY2YxYzk0NWE2YmMwNzA2MGUzMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljNjE1NzIxNTIwYWJmNDM3YTNmNjQzYWM3MjZjZGI0MDU4YzJhMGJmYmVlYTU2MTA2NDI3MGQ0NTQ3ODBjNTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L397-L406",
+          "version": "repo-lines-v1:sha256:2921075255308028e6d40e63d1b029ca0ae4856264ab37493bf3dca7056c5e40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZWNlZDg0ZWQzMGViZjUyZDUzMzk1MGExNmQ0YzQ5NjJhNzQ1MDhkNjhhZWM4OGZlODNkZTJiMDk4NTk0NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzU2Mjc0ZGRkZjc3ZGNlNzlmMjA0NWZhYTQ5ODUxZjBlMDNiMjNhNDRjYzNhOTU3Mjk0YzMxZGI1YTYyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjYTJmZmEwN2VjNjkyMmM5MjkxYmFjM2JmMzYwMzVlYTUzNWNhYTc3YWNjNjJiZGEwMTE4Zjk1YTc0MDlkMzkifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L551-L556",
+          "version": "repo-lines-v1:sha256:4881ed1cf9b17200e5880ddcef18219f0af9e94c6aca18db615b89b0132a63d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc5ZDY0MTI5MDU1MDE1MDJiMzg1NmQ1ZDM4NzU2Y2YwY2M5YmQ1NzdlYTM0MTc3YmQyMDU5MDI2YWQ3MDFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY2ZjliZTU2NTA4MmI4ODRlYWIxZDRlODZlMjQwOTU1YTQ2NGY3NzNjOWUwZTAwY2M0YTBmZDYxOGVmODIxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY0ZWEzNmRmNDFkOTgyMzNhODllY2Y1OTcwMWQ5YWMwOWYwMGI5ZjJjMTE4NWE2ODM3YWI2NzI2NzljOTViZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyYTFiNmJhN2UyYjZmZGUzNjI1NDhhZjA0ZTgwM2M1OWFlNWY4NWQ2NTUxMGVkODUzOWRlOTM2ZjFkMDE3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c635ef8331a4502b8372b6d91385ae2",
+      "statement": "`users/new`'s Server Action prefers resolveTrustedRole because its Clerk-invitation branch has no RLS beneath it, while `/schools/new` uses neither resolver because platform admin is a separate axis.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L69-L75",
+          "version": "repo-lines-v1:sha256:a54af7dbd8b3ad6c061292695926e0869afb740c8848e2fa92081340e706ad59:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRhZTBlMjRjZTA5ZjMwYzM0ZmJhYjExYjU3ZGY0NzE4NzA3NjY0YTc1ZWYyYmRiNDljY2NiMTYxODU0ZmYxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAyODU4NzM3MWE3OTQ5Yzk4ZmVhMjNkNGE2NTQ3Njc5YjJiNjIyZGViZjkwZGJhM2VmMWI1ZDI4ODhlMmZjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTMwYjZkZDNiNjhiZjYxOGEzNzllNzdjYmUwMTE5NDhlNjllMzU2ZGUxNWU5NWUyMTlhZmQ2MGNiY2NjMzhkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJhMTRkODVlZDVlMGE2NDhjMzA2YjVkOTI3ODg4MTVkNjMwYWJkMDhiYzFjZjBmNTZlNzM2MzliOWQ3MmZkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6909b267fbb1482fabf2def80c292e59",
+      "statement": "The role vocabulary is kept single: Profile.role is the shared UserRole and the DB enum is mapped into it once, totally, so a new DB role variant fails compilation until someone chooses its UI treatment (rule 18), preventing a second authority.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L62-L64",
+          "version": "repo-lines-v1:sha256:d40494dcee05c3aa3c6a35a8b9fe2f50868a863c9c10f4892ce8050f7e447511:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZhNDY1ZTcxMDEwNTNlZTQ5NjM0NDIxYTZiYjhlNDQ0NWI4MWM0ZWZjZTY0NjlkYTFhZTkwYWEzNjU2NjUyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3OTM1OWYzZWQwNjc3OGM3ZDk4MGI4OGZhZWQwODQ0ZDU0NGFkNjM3NzllYWY0MzNjYzkwYmZmMGVmNWE4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAzMWM2NzE3ZmUxZWNiZDViMjU2MDcyNGQyNWQyMTYwM2UzZTliN2Q4ODFhOGZkZGU1MmVmMThhOGUzMjRiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJkZGZhYWIxMTk1NzMwZmVlMjE5MTBlZjQ3NzUzZjdkNmI0ZjBkOTUxZWUxN2FjMDMxN2U0NjE3YWJkMTE3NiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L34-L40",
+          "version": "repo-lines-v1:sha256:05c541c1b16803cf5d2c01edebff6dd22b1ed1ca78bb1d5488e9cfbe724ce3d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAyZWM1ZDJhNTZkYzRjMmFmMTAyZDFjODhkYWRiYTgyYjFlOTIyZDE5NWI0MWIxOTc1ZWYyOWNlZDZmMTJlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRmNjJjOWIzM2MyNGJjMTE5YWJjZjhmZTA3MjZiMDVhNjgzZjdhNzNiOWE4NjEyMDk4OTA1MjdkYjEyMjYwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNhYmM3NTc2MmY4YWYxYmU1YTc2NGU1YzQ2Y2U4ODZmYzg5NWM2YWFmZmZjZjUxMGJmYTkyODUzY2E1YjM2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGE1ODZmNTdjZTkxODIwYmUzNDI0MWM5NWQyYTkzMjg4ZGRjOTU0MjJkMDNiMTg5N2M1MjQ5MTcyNjZjZDkxNiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/profile.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:24863be9890885ee6fa8a20a1e8660292880ad400d03469cdbf86af364281bbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NTc0NmQyZWM4ZTdiZjEyNTIwMGFlOGQxMDZlY2I3MTQ5YjkxMzM0ZTJjOWYxM2I4NzM0ZjExNjJkM2QwMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzI4MDIxZWQ4ZDQ2YWFmMWRlYjE5ZWQ3NTdjOTVmNDY5ZDQyMmNkNDc2YTBkNmRhMmIxYmUzYjA4MjA2MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ODZlNTczODRmMDA3MTM1NmExYjU4NGUyY2I1YjBiY2RiYjcwZTE2ZjBmZWYxODllMmQxZmYwYmViODVkZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca876932d6a440a5b31018475fea9e18",
+      "statement": "deriveTrainerMetrics removes the billing keys from the summary object itself, and the unscoped trainer dashboard relies on `can_read_batch` to limit rows — rule 5's omission done in a domain function rather than in CSS.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/trainer/page.tsx#L17-L17",
+          "version": "repo-lines-v1:sha256:f8b463ced1482019a3fa89dcfa5cb8b135611eb76d816aa045cee71ff6f70eaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiNDYzY2VkMTQ4MjAxOWEzZmE4OWRjZmE1Y2I4YjEzNTYxMWViNzZkODE2YWEwNDVjZWU3MWZmNmY3MGVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiNDYzY2VkMTQ4MjAxOWEzZmE4OWRjZmE1Y2I4YjEzNTYxMWViNzZkODE2YWEwNDVjZWU3MWZmNmY3MGVhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU5MDgyNTk2Njc4MDQzNjU1NzI5NWMzZTdmZTZmY2IyZWE3OTljZjU0ZmQ5ZDY1OGFjNTg2YjNhMDliOGYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjUyOTgyOTczM2E2NTk0MzE0ZGM4MzY1M2FlOGE2ZDI4Zjk1YzJmNzQzZmYyMDU0OTA5NWQ5YmJjNWRjNjEzNiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L66-L82",
+          "version": "repo-lines-v1:sha256:87aa1a6a5676d8d36038f2e7191293320ecdebd9b65ecc0511aab2daa5dc5e0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYzUxZDkwYjUyNmYzYWQ2YzMwOWYwY2IzMTVmZDdiMTU0NDc0NWI0YzgxYjhlNGFlYTI2ODA1NzRlZWY1ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkODVlZGY2NTNmNDJiNzIyZDhiYzRlODFmNDc5NzFlMjYyNzYzN2Y4ZjRkYWVmNGQ1ZGUzMDg0YjE4MzIyNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMDFiZDI0YjJlM2RkMDI1NzRiN2UxNTg0NTRkOTNkNTFhYmFkNmYyMDJiNjkyZjRjMDA1NDRiN2M2MTFiYTgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b9611e7f3e670bc87f5fb90c6780da68b10222d9aab37830cbd6860628716804",
+  "pageVersion": "sha256:32ac904382f68af8d9a1d55f12679e589762a79e9e7d74117ad52c07d405bdfb",
   "claims": [
     {
       "id": "claim_1090f681b531453080e48d31ee2a12d2",
@@ -152,7 +152,7 @@
     },
     {
       "id": "claim_4aec962175284c199f7645e8b4777595",
-      "statement": "Regenerating `lib/supabase/database.types.ts` is safe only against a database already holding every object the file describes, and no such database exists: the file's own header calls it hand-maintained, it carries `billing_deadline` (live, unrecorded) and the T2MIS shapes by hand, and it holds no `excused`, no `max_absence_percent` and none of the billing-domain tables — so a regeneration today deletes the hand-carried halves.",
+      "statement": "Regenerating `lib/supabase/database.types.ts` is safe only against a database already holding every object the file describes, and the hand-maintained file disagrees with the schema in both directions: it carries `billing_deadline` (live, unrecorded) and the T2MIS shapes by hand, while it names 19 table keys with none of ADR-001's seven recorded billing tables, no `excused`/`max_absence_percent` from the recorded ADR-007 migration, and only stubbed `[]` Relationships — so a regeneration today both gains the missing objects and deletes the hand-carried halves.",
       "evidence": [
         {
           "resource": "repo://lib/supabase/database.types.ts#L1-L36",
@@ -165,6 +165,10 @@
         {
           "resource": "repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql#L5-L16",
           "version": "repo-lines-v1:sha256:4e70b866839b8e8ad0c0cf1a96ef94554eca1fa91dbe2fe03e08ccefe2a0ca31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMWNiNGY3ZTNlNTA5MGNkOTJiOWJmZTE5MmQwZGM1Y2E3MTMzNmNiYjQ2OWI5MjJmYjgyODdjMDExOGMxNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NWFiNGVkMTE4NjUyM2ZhMWE2Y2JmNmE4YmRmNjQ4NmI4MDFmY2E1MjMyNDE2ODViNzI3MDU2ODlkMzJiYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZGEzNWJhM2YxMDhjMzU3M2MyYzQyZTFlODM2MjQ0ODBkMTYwMDQ3MDU2YmFiZDEwNjMwN2MzYTRmM2Q4ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ODhlMTRhYzhiN2MzZmNhMzcwZWE5MzdkNTQxZjMzMmU4YWRiMzEzNTc0ZWQwMDM4ODAyNWM5NWU0NTI3NzMifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L92-L108",
+          "version": "repo-lines-v1:sha256:0f0302de89d2751108992a83189c99256a20e06c0e591f35e5f172b7ce1ba09b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YzY0OGQ1N2MzZDAyOGJmOGNmMTk4NmQxZDA5Mzc3MjI4OGNhZmZjMTY0N2ZmNThjYmFhZTcwMGZlNjE0ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOTY5MmU2NGI2ZTMzZjg5NWM3OWU1ZmI3NjI1YzI4YzM1MjYwMzZjZTFkMjM4Nzc0Zjg5NzcxZWY2MTk2MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyMWQ5NGJhOTVhMTYzY2Q2YjdhYjQ3MmQyZGM2NWY4ZTYxY2Y1MzIyNjE5YjdkNTU5NjcxMmU4MzU0ZWJiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMWU5NmUyOWY1NjA2NTFhMDRjZDdhNDViMjQ0ZWJhYmViMzRjYjg4MjA2ZGI1YzdkYWNhMThmMDg1NTNmNjYifQ"
         }
       ]
     },
@@ -210,8 +214,12 @@
     },
     {
       "id": "claim_556e7f0d243844999b4904649467b5f1",
-      "statement": "`isSupabaseConfigured()` checks only the public `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` pair, so a host missing `SUPABASE_SERVICE_ROLE_KEY` still serves RLS-scoped reads and returns `unconfigured` snapshots, while service-client callers fail at request time with the client's own missing-env throw.",
+      "statement": "`isSupabaseConfigured()` checks only the public `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` pair and `.env.example` documents only the Clerk test pair and the Playwright user — so a checkout with Supabase variables but no service-role key still serves RLS-scoped reads and returns `unconfigured` snapshots, failing only at the service client's own missing-env throw.",
       "evidence": [
+        {
+          "resource": "repo://.env.example#L1-L9",
+          "version": "repo-lines-v1:sha256:999832ddfbab819fea46e4a0fcadd71da941f150cf52d6b92707c54a9b70fc0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFiN2ZlOWRkYWNkNGFiNzY4YTBlM2JhZDRjZjY3NTg4YTg0YmJjZjRlMGRmOTk1YmEwMWM5MjZjNjA1MmVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FjYjBhMjg1MmQ0NmMyYzZhMmI2ODcyNzZkZWFhZTYxMmFiODhlOGU5Y2E4YTQzZWQ4MjliNDc0ZWYyNmE4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
         {
           "resource": "repo://lib/supabase/server.ts#L12-L22",
           "version": "repo-lines-v1:sha256:49aad6b80388564ce998cfe8d65a5024e2b7d662aa5eb980f064e275c102aaaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjM2U2MmFhMjY5NTFhZmUyMjNmMzFiMjYzMTQ4MGRjNTY1YzZkOTRiNDM3MmE3NDVmZmY4MzU3YzgxMDIxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NGFhZWM4MjdhZWY2ODQ2MGQ5YmFhYTlkNDZiNmRhMjgxN2EzNjhjZTMzNDM5OTNkNjNhOWIyMjc5ZmMzNGIifQ"
@@ -527,10 +535,32 @@
           "version": "repo-lines-v1:sha256:77844ea52ebd36bdea5e78278ce0b939ab1c33c0c2363adc755a12bec0ce9197:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiM2U3Y2QwYzNhNjIzMDQ3NjY4MTYxZDEwNGU5OWQ4NjIwOWNhM2U3NzU0YTI1YjExOWE0OTA3ODc4MDQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUwYzJiN2MyNWEyYWRkNGUyMTRmZjgzYzk3MTM4MTI1NjRkY2JkZDk1OTg1OGNjOTgwOWI5NTc4YjA1NzY3NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_6333c8474b5445dda128fa39ed31a94b",
+      "statement": "Because three Supabase client modules import the shared `Database` type and every one of them instantiates it, regenerating `database.types.ts` reshapes all clients at once as a whole-file replacement — which is why it is the pipeline's first and only generator step, the mapper (not a manual type edit) is where DB↔UI differences are absorbed, and only code that names a table directly stays unguarded by the boundary casts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/client.ts#L25-L25",
+          "version": "repo-lines-v1:sha256:3b64e84c16a31243481f8595023f6d572438d98db21d31d29a6fe6f8a1a680c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2NGU4NGMxNmEzMTI0MzQ4MWY4NTk1MDIzZjZkNTcyNDM4ZDk4ZGIyMWQzMWQyOWE2ZmU2ZjhhMWE2ODBjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2NGU4NGMxNmEzMTI0MzQ4MWY4NTk1MDIzZjZkNTcyNDM4ZDk4ZGIyMWQzMWQyOWE2ZmU2ZjhhMWE2ODBjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY5YTk3ZWE1MjM5NDYxZGVlMWMxNDIzMzQyY2RhY2Y5ZmZmZTBjODRjODExMThiZTdhODcwNWJjODM2NzYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJjNjdmMjUxNGE4ZTE3NTU2ZTFjN2I1NTE4NDFkMjFhMDg0OTMxMzNkYzE4M2FlZjA0NzVhMzRiNGRlZDM1OSJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/server.ts#L43-L43",
+          "version": "repo-lines-v1:sha256:660ee82e6e4d66d681533a67ae713d5533826b7ff6f72a99e94b5648f99ceb46:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwZWU4MmU2ZTRkNjZkNjgxNTMzYTY3YWU3MTNkNTUzMzgyNmI3ZmY2ZjcyYTk5ZTk0YjU2NDhmOTljZWI0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwZWU4MmU2ZTRkNjZkNjgxNTMzYTY3YWU3MTNkNTUzMzgyNmI3ZmY2ZjcyYTk5ZTk0YjU2NDhmOTljZWI0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVkYWRkNjcxMjAwZjI0YmU0MTM5OTBmZjViMDU3ZDhjN2E2MWExY2NiN2ViMTAzODhhOTY2MDkzNjE4ZWI3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTYyZWM0ZDAzZWMwNDZlMjdhODMzNThmNjdlOThhMTU4Nzg0YmNkY2E0M2ViNTExYjlkYmIwOGY5MmI1N2YwZCJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/service.ts#L26-L26",
+          "version": "repo-lines-v1:sha256:77844ea52ebd36bdea5e78278ce0b939ab1c33c0c2363adc755a12bec0ce9197:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NDRlYTUyZWJkMzZiZGVhNWU3ODI3OGNlMGI5MzlhYjFjMzNjMGMyMzYzYWRjNzU1YTEyYmVjMGNlOTE5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiM2U3Y2QwYzNhNjIzMDQ3NjY4MTYxZDEwNGU5OWQ4NjIwOWNhM2U3NzU0YTI1YjExOWE0OTA3ODc4MDQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUwYzJiN2MyNWEyYWRkNGUyMTRmZjgzYzk3MTM4MTI1NjRkY2JkZDk1OTg1OGNjOTgwOWI5NTc4YjA1NzY3NSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L91-L91",
+          "version": "repo-lines-v1:sha256:1929304d8036546690a7f49fb6b881baea317f91513a6035c08c6a746628b2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyOTMwNGQ4MDM2NTQ2NjkwYTdmNDlmYjZiODgxYmFlYTMxN2Y5MTUxM2E2MDM1YzA4YzZhNzQ2NjI4YjJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyOTMwNGQ4MDM2NTQ2NjkwYTdmNDlmYjZiODgxYmFlYTMxN2Y5MTUxM2E2MDM1YzA4YzZhNzQ2NjI4YjJlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQzM2FkMjQyMGYzMGVkMDBiMjI0ZDIyMmJhZGI5OTBmMGNkNGE5NjRhYjhkZWJlMWIwODgxMjIxZjQ2M2NkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U0MTk2YzhhOTE3ZjQxODgzMWQ3NGFjOTQ4YjI3YzRkNzE4OTMxNzQyOTFlN2M5NjhkYjNjYWUwYjI3ZGExNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

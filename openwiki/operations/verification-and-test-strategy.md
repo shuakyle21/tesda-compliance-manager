@@ -1,10 +1,11 @@
 ---
 type: "Reference"
 title: "Verification Loop and Test Strategy"
-openwiki_generated: true
+description: "The ordered verification loop, what each step uniquely proves, the sum-type fixture helpers to copy, why Node 22 is mandatory, what CI runs and omits, and the four things the loop structurally cannot prove — RLS coverage first."
+tags: ["testing", "ci", "verification", "vitest", "playwright", "rls"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -68,18 +69,17 @@ sources:
     resource: repo://tsconfig.json
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
-
 
 # Verification Loop and Test Strategy
 
 `RULES.md` §9 is headed "Testing (when the runner exists)" and its first rule is stale. Rule 34 still
 says there is "no test runner yet" and that `pnpm test` is a placeholder; [`package.json`](../../package.json)
 defines `pnpm test` as `vitest run` over 31 specs in `tests/unit/`, and rules 7–10 are already
-enforced by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). Rule 35's
-substance — fixed as-of dates, no mocks for RLS — is the governing rule and is what this page
-documents; rule 34 describes an earlier state.
+enforced by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). Read rule
+34 as history, not status. Rule 35's substance — fixed as-of dates, no mocks for RLS — is the
+governing rule and is what this page documents.
 
 ## The loop, in order, and what each step defends
 
@@ -91,7 +91,7 @@ is not spent on a diff that lint would reject.
    `modules/batches/data/batches.ts` is a *total* map, so a new DB enum variant fails compilation
    until someone chooses its UI treatment. The typecheck is also the only thing standing behind
    every "typed against real Supabase" claim in the data layer, since no test resolves a live schema.
-   **There is deliberately no npm script for it** ([`CLAUDE.md`](../../CLAUDE.md) lists it as `pnpm
+   **There is deliberately no npm script for it** ([`CLAUDE.md`](../../CLAUDE.md#L22) lists it as `pnpm
    exec`): typecheck is a step in a sequence, not a product command, and a `typecheck` alias would
    read like a build. `tsconfig.json` is `strict`, `noEmit`, and includes `**/*.mts`, so the Vitest
    config is typechecked too.
@@ -104,10 +104,10 @@ is not spent on a diff that lint would reject.
    The config also carries a `complexity: ["warn", 15]` audit — a warn-only prompt, never a red.
 3. **`pnpm test`** — rules 19 and 35. `vitest run` over `tests/unit/**/*.test.ts` in a `node`
    environment, aliasing `@/` so specs import application source directly
-   ([`vitest.config.mts`](../../vitest.config.mts)). The suite is mostly fixture-in/function-out: it
-   covers `domain/` layers, mappers, `shared/ui` render output, and the pure fast-fail halves of
-   `data/` functions. Rule 19's guard ordering is pinned where it lives —
-   [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L89-L96) asserts that
+   ([`vitest.config.mts`](../../vitest.config.mts)). The suite is<|place_holder_mm_span_0442|> mostly fixture-in/function-out: it
+   covers `domain/` layers, mappers, `shared/ui` render output, and the pure halves of `data/`
+   functions. Rule 19's guard ordering is pinned where it lives —
+   [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L91-L97) asserts that
    `withTenantAccess` never overwrites a `sync-failed` or `unconfigured` snapshot with the tidier
    `no-tenant-access` story, so a refactor to `status === 'ok' ? … : …` goes red instead of
    silently swallowing the banner.
@@ -118,8 +118,7 @@ is not spent on a diff that lint would reject.
 
 ## What CI does and does not run
 
-[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) is the only workflow that gates code,
-added after a broken build and a broken component both reached `main` with every other check green. It
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) is the only workflow that gates code. It
 fires on every `pull_request` and every push to `main`, holds a `concurrency` group of
 `ci-${{ github.ref }}` with `cancel-in-progress: true` so superseded runs die with the old commit,
 and runs one `check` job under a 15-minute timeout with `permissions: contents: read`:
@@ -172,14 +171,14 @@ just edited. If `pnpm test` dies with no summary at all, check `node -v` first.
 A domain rule that compares a deadline to *now* reads the real clock if the spec lets it, so the
 spec turns red on an unrelated Tuesday and green again on Wednesday. Rule 35 (`[review]`) names
 fixed as-of dates as the pin, and the shape to copy is
-[`tests/unit/dashboard-domain.test.ts`](../../tests/unit/dashboard-domain.test.ts#L10-L43):
-it says outright that `daysToBilling` is precomputed by the mapper, then builds every case from a
+[`tests/unit/dashboard-domain.test.ts`](../../tests/unit/dashboard-domain.test.ts#L9-L45): it says
+outright that `daysToBilling` is precomputed by the mapper, then builds every case from a
 `dated(days)` helper with `daysToBilling` baked in — `-5` for overdue, `BILLING_DUE_WINDOW_DAYS + 1`
 for just past the window. No clock is read anywhere in that file.
 
 The mapper is the one place a real clock *is* read (`daysUntil` calls `Date.now()` downstream), so
 the spec that exercises it freezes time instead of accepting it:
-[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L143-L159) calls
+[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L145-L160) calls
 `vi.setSystemTime(new Date('2026-06-01T00:00:00.000Z'))` in `beforeEach` — with no
 `vi.useFakeTimers()`, which would throw on its own — and restores with `vi.useRealTimers()` in
 `afterEach`. Its assertion is a day count (`19`) derived from two fixed calendar dates, never from
@@ -188,45 +187,66 @@ measure of how much of the code takes its as-of date as input instead.
 
 Two habits follow. **Prefer the domain shape to the timer shape**: if a function can take the
 as-of date as input, fixtures become literals with no setup to forget. **Pin holiday and boundary
-dates, not today's**: `status-render.test.ts` asserts `-313` renders `313D OVERDUE` and `0` renders
-`TODAY` — calendar truths that stay true.
+dates, not today's**: [`tests/unit/status-render.test.ts`](../../tests/unit/status-render.test.ts#L23-L26)
+asserts `-313` renders `313D OVERDUE` and `0` renders `TODAY` — calendar truths that stay true.
 
-The same rule covers fixture *shape*. Copy the nearest `fixtureRow` helper
-([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L45)) or `fixtureBatch`/`batch` builder
-rather than inventing a sparse object literal: a sparse invent type-asserts its way past fields the
-mapper reads, so the spec passes against a row shape the database never returns. `fixtureRow` also
-derives its return type from `Parameters<typeof mapBatchRow>[0]`, so a change to the mapper's private
-join type breaks the fixture instead of drifting from it.
+## Fixtures: derive the shape, do not invent one
+
+Rule 35 covers fixture *shape* as much as the clock. Copy the nearest `fixtureRow` helper
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L45)) or the `batch`/`dated`
+builders in `dashboard-domain.test.ts` rather than inventing a sparse object literal: a sparse
+invent type-asserts its way past fields the mapper reads, so the spec passes against a row shape the
+database never returns.
+
+`fixtureRow` is worth copying for two mechanical reasons, both visible in its header comment. Its
+return type is derived from `Parameters<typeof mapBatchRow>[0]` — the mapper keeps its join-row
+type module-private, so deriving beats duplicating and a change to the mapper's private type breaks
+the fixture instead of drifting from it. And it is populated with every column the mapper touches,
+so an override names the one field the case is about (`fixtureRow({ billing_deadline: null })`)
+instead of omitting the other thirty.
+
+The same derive-don't-invent instinct makes a deliberate omission legible. One case deletes a column
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L227-L231)):
+
+```ts
+const row = fixtureRow();
+delete (row as Partial<BatchRowWithProgram>).billing_deadline;
+```
+
+An *absent* key and a key set to `null` reach the mapper differently, and the case pins the
+pre-migration state where the column does not exist yet. A fresh literal cannot express that
+distinction at all.
 
 ## What the unit suite does and does not prove
 
 It proves pure logic and the *decision* a function makes. It does not prove the database, and it
-does not prove a call chain. [`tests/unit/supabase-server.test.ts`](../../tests/unit/supabase-server.test.ts#L1-L19)
-mocks `createClient` and Clerk's `auth` outright and says so in its header: it is a test of how
+does not prove a call chain.
+[`tests/unit/supabase-server.test.ts`](../../tests/unit/supabase-server.test.ts#L1-L19) mocks
+`createClient` and Clerk's `auth` outright and says so in its header: it is a test of how
 [`lib/supabase/server.ts`](../../lib/supabase/server.ts) chooses to call them — the `accessToken`
-callback receives no template argument, and a missing token rejects with `NO_CLERK_TOKEN_MESSAGE`
-instead of degrading to an `anon` client (the assertions start around
-[`line 100`](../../tests/unit/supabase-server.test.ts#L100-L112)) — "not an integration test against
-real Supabase/Clerk". The same holds for
-`auth-provisioning` (service client mocked), `sign-in-verification` (Clerk widgets mocked), and
-`sidebar` (React hooks mocked).
+callback receives no template argument
+([`line 81`](../../tests/unit/supabase-server.test.ts#L72-L81)), and a missing token rejects with
+`NO_CLERK_TOKEN_MESSAGE` instead of degrading to an `anon` client
+([`lines 93-112`](../../tests/unit/supabase-server.test.ts#L93-L112)) — "not an integration test
+against real Supabase/Clerk". The same holds for `auth-provisioning` (service client mocked),
+`sign-in-verification` (Clerk widgets mocked), and `sidebar` (React hooks mocked).
 
-[`tests/unit/rqm-action.test.ts`](../../tests/unit/rqm-action.test.ts#L8-L20) is the sharpest example
-because it mocks the whole *environment* of a Server Action: `next/cache`, `resolveRouteScope`,
-`resolveTrustedRole`, `appendActivity` and both batch data functions. What it proves is the action's
-own policy — a non-member gets `denied` and a `viewer` is refused before any write, while an
-unreadable profile is `error` rather than `denied` because the two mean opposite things. It cannot
-prove that the page passes the action a real scope, or that the mocked batch module's real
-`setBatchRqmCode` behaves the same. Read a green mock spec as "this branch is written correctly",
-never as "the chain works".
+[`tests/unit/rqm-action.test.ts`](../../tests/unit/rqm-action.test.ts#L4-L19) is the sharpest
+example because it mocks the whole *environment* of a Server Action: `next/cache`,
+`resolveRouteScope`, `resolveTrustedRole`, `appendActivity` and both batch data functions. What it
+proves is the action's own policy — a non-member gets `denied` and a `viewer` is refused before any
+write, while an unreadable profile is `error` rather than `denied` because the two mean opposite
+things. It cannot prove that the page passes the action a real scope, or that the mocked batch
+module's real `setBatchRqmCode` behaves the same. Read a green mock spec as "this branch is written
+correctly", never as "the chain works".
 
 Some `data/` functions are only partly covered, and the uncovered half is exactly the I/O half:
 `importLearnersCsv` has no test at all — nothing exercises its client construction, its re-read of
 the batch's tenant, its inserts and updates, or the catch that turns a thrown
 `NO_CLERK_TOKEN_MESSAGE` into `sync-failed`. Its `domain/` half (parse, validate, reconcile) and its
 pure `summariseWrites` do
-([`tests/unit/learner-import.test.ts`](../../tests/unit/learner-import.test.ts#L118-L137)). Where a suite
-looks thin, check whether the missing coverage is I/O before assuming regression.
+([`tests/unit/learner-import.test.ts`](../../tests/unit/learner-import.test.ts#L117-L136)). Where a
+suite looks thin, check whether the missing coverage is I/O before assuming regression.
 
 ## The one e2e spec, and the permission it needs
 
@@ -238,14 +258,15 @@ prior project and calls `clerkSetup()` once to obtain a Clerk Testing Token; the
 
 [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) does one thing: `page.goto('/dashboard')`, then
 `waitForURL(/\/sign-in/)`. **What it proves is the gate's location.** `proxy.ts` only copies the
-pathname into an `x-pathname` header; the redirect comes from `requireAuthenticatedUser()` as the
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-first statement of [`app/(dashboard)/layout.tsx`](../../app/(dashboard)/layout.tsx#L12-L13), and the spec's
-own header comment names both. A move back to middleware gating — or a route group accidentally
-placed outside `(dashboard)` — is exactly what this catches: rule 1 makes RLS the boundary, and this
+pathname into an `x-pathname` header and redirects nothing; the redirect comes from
+`requireAuthenticatedUser()` as the first statement of
+<!-- openwiki: broken internal link [../../app/%28dashboard%29/layout.tsx#L12-L13] file "../../app/%28dashboard%29/layout.tsx" does not exist. Fix the href or restore the target, then delete this comment. -->
+[`app/(dashboard)/layout.tsx`](../../app/%28dashboard%29/layout.tsx#L12-L13), and the spec's own
+header comment names both. A move back to middleware gating — or a route group accidentally placed
+outside `(dashboard)` — is exactly what this catches: rule 1 makes RLS the boundary, and this
 iteration's `requireAuthenticatedUser()` is what keeps an unauthenticated caller away from a query
-in the first place. It is *not* a journey suite: no signed-in role variant, no upload, no modal focus
-trap, and no `tenantCode` segment, so `/t/<school>/…` scoping is untested end to end.
+in the first place. It is *not* a journey suite: no signed-in role variant, no upload, no modal
+focus trap, and no `tenantCode` segment, so `/t/<school>/…` scoping is untested end to end.
 `E2E_CLERK_USER_EMAIL`/`_PASSWORD` are documented in [`.env.example`](../../.env.example) for the
 signed-in cases still to be written.
 
@@ -253,53 +274,53 @@ It needs Supabase env plus a Clerk **test** instance, so it is permission-gated:
 environment with the operator before running it. [`.env.example`](../../.env.example) documents the
 `pk_test_*`/`sk_test_*` pair and says to use nothing else. **Never point it at production Clerk
 keys** — the global setup registers real testing tokens, and dev-instance user IDs do not exist in
-the production instance ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)). Because no CI
-job supplies the secrets, an e2e run is always a local, announced act, never something a PR check
-will do for you.
+the production instance ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)). Because
+no CI job supplies the secrets, an e2e run is always a local, announced act, never something a PR
+check will do for you.
 
-## Three gaps to know before trusting green
+## Four things the loop structurally cannot prove
 
-**RLS has no automated coverage at all.** Rule 35 requires real-Supabase RLS and tenant-isolation
+Each is a property of the loop's reach, not a missing assertion someone forgot to write.
+
+**1. RLS has no automated coverage at all.** Rule 35 requires real-Supabase RLS and tenant-isolation
 tests with **no mocks** — two tenants, two users, prove user A cannot read tenant B.
 `docs/IMPLEMENTATION_PLAN.md` §5.3 reserves `tests/integration/` and `tests/security/` for them
-("security tests prove isolation", with the suite in CI as the acceptance criterion), but `tests/`
+("security tests prove isolation", with the suite in CI as the acceptance criterion — §0.4 adds the
+cross-tenant, unassigned-batch and viewer-write refusals as its own acceptance bullets), but `tests/`
 holds only `unit/`, so every authorization claim in the wiki rests on reading migrations. Green
 means domain and mapper correctness only; **a tenant leak ships green.**
 [`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the closest thing to a
 tenant test and it is pure — it pins the JS selection layer, not the policies underneath it. The
-storage path spec ([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11))
-is nearer the boundary, because the first path segment *is* the tenant check
-`can_access_tenant` reads — but it proves the string the app builds, not that the policy accepts it.
-Concretely, whatever eventually lands in those directories has to cover: a cross-tenant read
-(tenant A's session, tenant B's row), a role a policy should refuse, a storage path outside the
-caller's folder, and a service-key client used where no RLS sits above it.
+storage path spec is nearer the boundary, because the first path segment *is* the tenant check
+`can_access_tenant` reads ([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11))
+— but it proves the string the app builds, not that the policy accepts it. Concretely, whatever
+eventually lands in those directories has to cover: a cross-tenant read (tenant A's session, tenant
+B's row), a role a policy should refuse, a storage path outside the caller's folder, and a
+service-key client used where no RLS sits above it.
 
-Two things follow, one practical and one structural.
+Two things follow. Any test that does call the hosted project walks through rule 36 (`[deny]`): no
+statement against live Supabase without explicit permission, read-only `select` included. And
+because there is no staging and one hosted project, the tests that would prove the security
+boundary are the ones with the highest setup cost — the honest reason the gap persists. The
+policies themselves live in [Data Model and RLS](../architecture/data-model-and-rls.md); setup
+costs are in [Live Supabase and Migrations](live-supabase-and-migrations.md), where missing
+variables make an RLS test fail in a way that reads like a policy bug.
 
-- Any test that does call the hosted project walks through rule 36 (`[deny]`): no statement against
-  live Supabase without explicit permission, read-only `select` included. Set the environment up
-  first and ask — see [Live Supabase and Migrations](live-supabase-and-migrations.md),
-  where missing variables make an RLS test fail in a way that reads like a policy bug.
-- Because there is no staging and one hosted project, the tests that would prove the security
-  boundary are the ones with the highest setup cost and the most to lose. That is the honest reason
-  the gap persists; the policies themselves live in [Data Model and RLS](../architecture/data-model-and-rls.md).
-  Closing a CI gap above changed nothing here: a green check still says nothing about a policy.
+**2. Every mock boundary is a place a test can pass while the feature is broken.** See the mock
+list above. When you touch a mocked dependency the spec still tells you the code calls the mock the
+same way; it never tells you the real client behaves as the mock pretends.
 
-**Every mock boundary is a place a test can pass while the feature is broken.** See the mock list
-above. When you touch a mocked dependency, the spec still tells you the code calls the mock the same
-way — it never tells you the real client behaves as the mock pretends.
-
-**The file tree is part of the proof.** Owners and extension points read these directories, and an
-empty `tests/integration/` is a visible promise, kept or broken. The two test classes above have
-obvious homes — `tests/integration/<module>.test.ts` (real client, seeded tenants, no mocks) and
-`tests/security/<area>.test.ts` (RLS refusals) — and most of what they would prove needs no app
+**3. The file tree is part of the proof.** Owners and extension points read these directories, and
+the absent `tests/integration/` is a visible promise, broken. The reserved homes are
+`tests/integration/<module>.test.ts` (real client, seeded tenants, no mocks) and
+`tests/security/<area>.test.ts` (RLS refusals), and most of what they would prove needs no app
 change. A PR that adds the first one against the hosted project should say so in its description.
 
-**The generated types you compile against can disagree with the live database.** Every green test
-resolves imports through `tsconfig.json`, so `database.types.ts` is assumed true. After a migration
-the file is stale until regenerated (rule 20), and a *hand-copied fixture* containing a column that
-does not exist is invisible to `tsc`; it only shows up as a `sync-failed` in a real run. That is the
-third reason the mock and fixture habits above matter.
+**4. The generated types you compile against can disagree with the live database.** Every green
+test resolves imports through `tsconfig.json`, so `database.types.ts` is assumed true. After a
+migration the file is stale until regenerated (rule 20), and a *hand-copied fixture* containing a
+column that does not exist is invisible to `tsc`; it only shows up as a `sync-failed` in a real run.
+That is the third reason the fixture habits above matter.
 
 ## Writing a spec that will hold
 
@@ -310,12 +331,11 @@ third reason the mock and fixture habits above matter.
   test that matters asserts the banner survives, not that the page renders.
 - **Write the header comment for the next reader.** Several specs open with the failure mode they
   exist to prevent; keep it, and update it when the reason changes.
-- **Prefer a literal fixture over a builder that reads the clock**, and copy the nearest existing
-  fixture helper rather than inventing a narrow literal (`fixtureRow`/`fixtureBatch` above).
-- **Test the refusal, not the happy path.** `user-access.test.ts` says outright that its
-  `parseInvitationGrant` assertions are load-bearing because the webhook runs with the service-role
-  client and no RLS above it; `evidence-path.test.ts` exists mostly for separator injection. A
-  fixture that only proves a good input passes proves the least interesting thing.
+- **Test the refusal, not the happy path.** [`tests/unit/user-access.test.ts`](../../tests/unit/user-access.test.ts#L1-L12)
+  says outright that its `parseInvitationGrant` assertions are load-bearing because the webhook runs
+  with the service-role client and no RLS above it; `evidence-path.test.ts` exists mostly for
+  separator injection. A fixture that only proves a good input passes proves the least interesting
+  thing.
 
 ## What a diff must pass before review
 

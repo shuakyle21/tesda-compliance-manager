@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d37e36741fe57e7b698e73db0d3d9c31229f9e67e92c544b480617a5d47b2d23",
+  "pageVersion": "sha256:16d3316d30a21eb44dc590767184e0b036d1f7aa5eed69feff1db5c6473521ab",
   "claims": [
     {
       "id": "claim_064644ff33bb49e58ae20d72de85efc0",
@@ -675,10 +675,110 @@
           "version": "repo-lines-v1:sha256:e78eb0895d731a69a684ffd1bfea5fb8ec6748452625407cd56e3b046c3f9f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNWI3NzNiOWJmY2Q3NDkxNTEwYzQ4NjAzN2ZjMzZmYTg0NzMwYTk2NGY4MTc0NDI0ZGIwOTdiNGYwYWVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViNDQ3MzAxMmQ0OWI0MWQwMDU1OWIzMDNjMmEzNzhlYmZjMDBmMGZiYjkyYzc0OGMxN2YwZWNlMTRhOGU3NyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_2407f04335694454993bf36588875481",
+      "statement": "The app's only `is_active` write is `profiles` deactivation (`deactivateProfileFromClerkUser` on Clerk user deletion), a different table and module from `learners`, so a registrar's manual `learners.is_active = false` dropout cannot be conflated with access management.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L149-L167",
+          "version": "repo-lines-v1:sha256:8069a9f86310084f6ea4a43bfcc08eb9ca7cf19f4ec50e915813f6d9898c53d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOTVmYzk5N2FiMWI5ODkzNzhhN2M0ZWNmNmU1MThmMjI3ZmU3ZmQwMjRiNmIwMjYxNGE0M2JhN2QyNjMxNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L124-L137",
+          "version": "repo-lines-v1:sha256:89fee26f5220e54fbda6f3427a7e0ef70340ccaeeb89e52e044e591d772139c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYWEzYmFkNDhjN2Y0ODc1MDNkZDk0MTY1MWU5N2MwZWNiODRlNjIyYjc5YzE1NzZjMDgxYWNjYjQ3NzZmMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a4464d100714be3b49285e9978d29a5",
+      "statement": "Both product documents still teach the retired rule: `docs/MASTER_PRD_SRS.md` states \"a scholar with ≥ 5 absences is excluded from TSF billing\", `docs/TRD.md` §16 assigns eligibility to `modules/billing/domain/*` and its TESDA-fixed constants, and `docs/IMPLEMENTATION_PLAN.md` still plans `absences ≥ 5` — while `modules/billing/domain/` contains amount, packet, readiness and statement math but no eligibility file. Rule 31 ranks both documents below the ADRs.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L143-L145",
+          "version": "repo-lines-v1:sha256:fd5ff498368dbfde0ef1684a22dc1da34be189971de6c9259e9c17fd8d9f4ba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NWY4ZjY5NWVhNDQ2MmUyYTMwODZiYWMwZWFjNzU0YWMyNzU3ZDJjNDJhMmYzMGEzMzljYTM2MGI1Y2QzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5OWE4OGQyZjg2NGUxYzI0MDE5ZmY5N2VhZjdkZGI0NWFmOGZhYjU1MWE3MTYwN2RlMDVmYTIyMGZlMjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU1MDM4MjQ1ODE0ODMyNTYwNzQzMDk2ODM0NDBkMDFjYmQxOTYwYTdhOGRhZTQxMTdiMmI1OTkyYWI5Nzg5OCJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L398-L409",
+          "version": "repo-lines-v1:sha256:b65a6d63b6583ca1d20d5601f8a9602c1898c7b984c6035debe5a442c8ddbadb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZDllMjM3YzJmNDFhNDk2Y2U1MDcxMmJlZTEwZTRhNTFmMDkyMWZkYjYyMjFhZDVhMzE2NTM2ODEzMzhmNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YmNlNWUwY2IyMGU0ZGIwZmIxMmQzOWM4YjI1YjczZDFhMWY1ZjZmNWU3YzY5MWNmZTYzZmRlMWY3OTdjMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZmFkYzE5OGNjN2EzNzZkMmU4ZjM2MDgxMmYyYTYyNzdmYmRiNDdlZDU1MGVhNmUyOWZhMjRjOTU3NWFjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDdkZTAyMzQ1NDczYzA1YjY5MGE5MDczZjEyMWI4ODUzMDA4ODMzOTE1NjUwMGUzZjBjMTliMmU5MDkwNDYifQ"
+        },
+        {
+          "resource": "repo://docs/MASTER_PRD_SRS.md#L570-L570",
+          "version": "repo-lines-v1:sha256:a6b9d711e68e080f414a5f3e35e1ffaba5d021131dd30bd89507a2d11b08db1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZiOWQ3MTFlNjhlMDgwZjQxNGE1ZjNlMzVlMWZmYWJhNWQwMjExMzFkZDMwYmQ4OTUwN2EyZDExYjA4ZGIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZiOWQ3MTFlNjhlMDgwZjQxNGE1ZjNlMzVlMWZmYWJhNWQwMjExMzFkZDMwYmQ4OTUwN2EyZDExYjA4ZGIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZiOTRiYWY0YjFkMTI0NWVkNGIxYjE3Mjg2NTU4ZTczYjJhZDlhYzc2YmZhODBhZGI4YTY5NWFhNmRlYjRhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU5NDM3MTdhMjFjN2U3MzE2Nzk4YWI1Yjc1MDUwNDdlZmZjNmQyOGY1MjU0NWM4N2Y4ZGM2MjlkNjdlYWRmNSJ9"
+        },
+        {
+          "resource": "repo://docs/TRD.md#L634-L641",
+          "version": "repo-lines-v1:sha256:f3f20f536f2af2bb2463eaeaee934313eb00f1b06433362aafdeb6037b284a81:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE4OTkyNTg3NmVmNThjMDE4Y2MxN2I4ZWY5MzdiMDM1YTE0ZTIzYTNlNTI1NGY2ZDBlOGYyYmQxMzJjZDRlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmY2Q0YWRhMzQ3YzQ1Njg0Y2MxMTM1ODRlMzE5M2E5ZTYxZDhjYTBiMjEyN2Q3MmQzODRhNzI0ZDUzNWE5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZiMTU5YWNlODdkMjkzMTg1MmY0MDY0MGM4ZTkzYjMzZWQ0MDk4NzA0MWY4MmQ3ZTk0ZTIwZWE5MDhiM2ViMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIxMjdiYWRlZmYxN2MwNjgyNzIxNmU4NDE4YzExOTBkNjVjODZlNjZjNTM0OWZlYjBhMGViMTk4MjE1ZjUxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d8ef2ae029b45dda35e5eb969df1007",
+      "statement": "As shipped, billing readiness reads the hand-typed progress rather than attendance: `mapBatchRow` fills `progressPct` from the `progress_percent` column with an `orZero` default, and `isBillingReady` / the packet final-tranche unlock compare that number against 80 — a drift the KPI average avoids because `metrics.ts` takes the attendance-derived pair instead.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L245-L245",
+          "version": "repo-lines-v1:sha256:e945e7c19965fc502bc724cc3aa1faa39774d53666cbebd69bb44351f03fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRhNDJmYzdkODhmMGFlYWY0Mzc1YmM2YjRkN2VlMDFlYzFkYWIzZjdmNmY5ZWJiMTVlZjUxYTJiMDg2MTMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NGFjMmMwZjBlYTAwNDkwNmU2YWM3MDc4ODljMGQ0NjVmMGZlN2U5ZTc3YjIxNTQyYzM4YzM0OWRkNDhlNyJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:c2c7805bf4e6b85b1cc476a1f44cdff4ad071f8669ce618bdc078018dc601d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzY2E2YzUzMGViNTlkYzcxNDRkYjllZmU2NDM2YmM4ZGUwNGQ5NGY5ZWZmOGQ5MWNmNDhkNDg4NmYzN2MyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0MWExZjQ0ZjZjYmVhYWRkMWJhMzQyYTlmMjBjZmQ2ZjZkYzAyYTM5OGJiMmYyM2NlYmNiYzcyZGE5N2ViMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxYWM3ZDg5MWJlODExNTZlNzUyYWU2YzkxNTE2YTc2MjJiNTQ1NmY4MzU3OWMwZDM4MzI2YjAwZjNkZjAxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRlMjFlNWU4OTA2MmNkYzQzMWNjNDgzNmI1Yjg3YzJhZTAyYmU3YjRkNzA5NmFlYzMyMTdlM2I5MDYxOTgwMiJ9"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L140-L152",
+          "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L24-L24",
+          "version": "repo-lines-v1:sha256:f54bc53226438e7da13aee7c0abbbc3ec8c9fcde25f4acec52904706ae3bd5f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5MDgyMmE0Nzc4OGU4MzI5OTk3Zjk1YmUyNDUwMTkyMWRmYjRiYmUyODlhODc2OGZhNWRhNWUyZjcxN2M2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_37cd1297872946b8919d33ed907a88c5",
+      "statement": "`totalSessions` is mapped with `?? null` rather than zero-defaulted (so a missing denominator stays distinguishable), while the `currentDay`/`totalDays` compatibility shims derived from the same `completedSessions()` call do fall back to 0.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L276-L284",
+          "version": "repo-lines-v1:sha256:ae4019c3deaf239dc4ec76d3d283bbf1e647761b9fa5d423ab7ad5db7f4909a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwODgyZmQzZjYxYTM1NGMwZmMyZDFiYmMyMDcyMTM0NTk0NmRkOTg5NTQ3ZDhlZDc5MDIyNzJhNjliMDFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAwYzM4NDkxMGJlMTlhNjNjYzU5OTU3YjAxMmQ5YTc4OTIwZTU1NmQ0OGZhNjZiMDYzNjEzMWVmODgzMTc4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM0YjQ1NDUwMjhjMDg3NTIyOGYxZjViODcyZTdjN2U5Y2M4ZjU3MjEzZjQ2MjM4YTU5MTY0YTgyY2VkMGM5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBhYjNiZWUxMjAyZTY0NzA4N2E5OTIwMmJhZmU3YWIyOWFjOTdiMmQ1MGFkZmFlYmE1MTQzY2Y2YmQ5NjYwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4defe8ddca9e433dadba628e12609b3b",
+      "statement": "The `attendance` module is already registered in `eslint.config.mjs`'s `domains` array, so the import-boundary zones that make its `data/` private to other modules exist before any of its code does.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L35-L43",
+          "version": "repo-lines-v1:sha256:b3109562c8d5a61acf6ac729e773a9be8132f62e7bb1b6159e4eb48fbaef397b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxZDZmOGI0ZWRkMjdkZmQzYzQ3OWIxOTE5ZmE0MTU5YjczMWNlYWY3YTMzOGRmNjFkN2IzZDI1M2M4ZGQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFlYjI5ZjhkMjIwYmJjZTBmOTdkMjc3MDA1MmEwY2M1ZjQwNjZiNjE2MTcxZGM0ZWE4Yzg4NDg4ODI5YmRhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFhZjU2OTEyZGE1MDU5Y2Q1MTEyZjA0Y2Q3ZDI5NTlhYWRiOGJlMTdiM2MyYjBmNTY4ZmRlMGU1MmQzYWJiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYxZDNiMTlmZGM2N2NlMmEzNzc1MGUzZDY5MTA5YTgzMzg5OTQwMDQ2NTA3ZjViYmJlZjhmMDEyYTNkNTg1YSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L6-L11",
+          "version": "repo-lines-v1:sha256:c2a47e9682766a72e044d13103a23c17a172ce533c99725869d3ea84d7230803:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjRhNDAxOGNjZmY3OGFhZTRkNDc5N2FlMWJmYTBmOGE0M2Y2ZTI1MDU4ZGFlZGZhNDdlMTUxODIzMDQ4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRkMmQyNGZjZGMzMWE3OWYyYTNlNmI2OTM1MTlhMTkyNjQxNmU2NGE2ZDBlMTMzMWJjNThiODZkNDg5YmI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_70ce50355dd347a287a28a6f8f1619c6",
+      "statement": "`database.types.ts` has no `attendance_records` table at all — the table exists in code only as an inline embed shape on the batch query's row type — while it does carry `learners.is_active`, and it hand-carries `batches.billing_deadline` ahead of its record, so a new attendance wrapper must carry `excused` and `max_absence_percent` as possibly absent rather than trust the generated `Row`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L308-L312",
+          "version": "repo-lines-v1:sha256:7621c37974c2dc5e537ff833fd56ecfc6cbaca5161ad28876b4b15db149a3403:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgzZDRjYTI0YzYzMTRlNWMyMmJhNTI0YjM1MjgxM2EyMWI0YjMwN2UzODNmNjQ4YTJkNWM2ZjE0YjUxZmJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIwNmZmZGFmZjIzNjBlNzI0NjdiNjBkMTVhY2YzMDIwNTgwNmY5NTIzYTdhYWY1Y2Y3ZDlkMjEwNGJkYmUyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk4ZDQwNWE1OTVjZjkwYjRhZWU4MGM5NGVkMDllOGZiNzVkYzJmMTEzN2M3OGY5NjA5YTU4NDY0ODA5ZmJmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhjMDMxNjljMDUwOWI2ZmJiODI0Nzk3YTRhNzdiODk2Zjk0ODU3OGM4MDllYmRhODA2ZDk5MTM3ZGU3YTI0ZiJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L367-L367",
+          "version": "repo-lines-v1:sha256:e6a589bc0ca9e8f8918efddcfe517e7092140ca560766113f08aa6771a9d3714:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNTg5YmMwY2E5ZThmODkxOGVmZGRjZmU1MTdlNzA5MjE0MGNhNTYwNzY2MTEzZjA4YWE2NzcxYTlkMzcxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNTg5YmMwY2E5ZThmODkxOGVmZGRjZmU1MTdlNzA5MjE0MGNhNTYwNzY2MTEzZjA4YWE2NzcxYTlkMzcxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUwOWI3Y2JkMWQyOWFiNjEwOGExYmQ2NTE3NWJmMDE3OTEzOWQxODVkNzgzYWE2ZmNiMmVmNzExNzI2MzNkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjMxNzRhMmEwNDI2MzI0MTVhMmI1YTZmZTA5ZWJiMWI0Njg1MmRhNGUyN2IzOWIwZDU0MDVmZTQ0MWNhYjg5NiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L40-L46",
+          "version": "repo-lines-v1:sha256:0928d63c16a32b537273e5debe8ad87be469f16812eaa3693d66893198976593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjEwNjU3ZjM5NzM3NzFmZDk0Y2U2Zjg1YzIzMmExYzIwNTlmZTE0YWNkMjBhMGYzNzExY2U4NTIyNTNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MWJmNzIyYzRlZjQ1MDUyMWQ2Nzc3YWNiNThkNWY4MzQ3YTZiMDRmMjA3YTg4M2ZiOGUxM2JmMzZkOGE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI4NmFhNDFkNWFjNmU0ODMzNWY4Y2YxMzUyNTg1OWNiYWI4ZjM2NmIwY2ZjYWU2ZDhhODg2NzZhNzg1ZDYyYiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-05T03:58:21.008Z"
   }
 }

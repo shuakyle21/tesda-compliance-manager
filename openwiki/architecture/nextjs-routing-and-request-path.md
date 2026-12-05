@@ -1,9 +1,9 @@
 ---
 type: architecture
 title: Routing, Layout Gates and the Request Path
-description: The App Router tree as the authorization map — proxy.ts as a non-gating header stamper, the (dashboard) layout as the only authentication gate, the route groups outside it that must gate themselves, the /t/[tenantCode] segment layout's four scope outcomes, Server Actions' own authority check, and the ?state= guard-state preview against the presentation-only ?role= override.
+description: The App Router tree as the authorization map — proxy.ts as a non-gating header stamper, the (dashboard) layout as the only authentication gate, the route groups outside it that must gate themselves, the /t/[tenantCode] segment layout's four scope outcomes and the non-throwing requireScope(), the trainer→/trainer redirect, the legacy-redirect factory, and loading.tsx placement.
 tags: [routing, app-router, middleware, auth-gate, tenant-scope, server-actions, failure-modes]
-generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 sources:
   - id: openwiki-source-4ddc2be5b2adc07e50368090
     resource: repo://app/(dashboard)/batch-cards/page.tsx
@@ -21,6 +21,8 @@ sources:
     resource: repo://app/(dashboard)/schools/new/page.tsx
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
+  - id: openwiki-source-b6f11838a613d9a90141b89e
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/loading.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
   - id: openwiki-source-ce194fb513f902915fafa99b
@@ -49,6 +51,8 @@ sources:
     resource: repo://app/api/openapi.json/route.ts
   - id: openwiki-source-c0ad955c03733d7d70ef6ec6
     resource: repo://app/api/webhooks/clerk/route.ts
+  - id: openwiki-source-f63ba5482783f8aa31cd7fbd
+    resource: repo://app/page.tsx
   - id: openwiki-source-d9ee1df1a1fa6105c9c562bf
     resource: repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx
   - id: openwiki-source-a2371d6362e5db4bc834ad03
@@ -101,7 +105,7 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-05T03:58:21.008Z
 ---
 
 # Routing, Layout Gates and the Request Path
@@ -113,19 +117,21 @@ fetch through `requireScope()` and never render a scope state themselves. Which 
 is decided by *where a file sits* in `app/`, so the tree is the authorization map, not decoration.
 
 This page owns the route tree and the request path. RLS as the boundary under all of it is on
-[Supabase Data Model and RLS Policies](data-model-and-rls.md); the end-to-end scoping/role workflow
-is on [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md); the
-machine-facing API routes are on [Auth and Provisioning](../modules/auth-and-provisioning.md).
+[Tenant Isolation](tenant-isolation-and-rls.md); the end-to-end scoping/role workflow and the
+`?state=`/`?role=` overrides are on
+[Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md); the
+identity helpers and the machine-facing routes are on
+[Auth and Provisioning](../modules/auth-and-provisioning.md).
 
 ## The tree, and where the gates are
 
 ```mermaid
 flowchart TD
     Req["Browser request"] --> Proxy["proxy.ts — clerkMiddleware<br/>stamps x-pathname, gates nothing"]
-    Proxy --> Stamp["stamp x-pathname, NextResponse.next()"]
+    Proxy --> Stamp["NextResponse.next() with the header"]
     Stamp --> Where{"where does the route live?"}
 
-    Where -->|"/sign-in, /api*, /api-docs"| Open["outside (dashboard)<br/>own gate, or open by necessity"]
+    Where -->|"/sign-in, /sign-up, /api*, /api-docs"| Open["outside (dashboard)<br/>own gate, or open by necessity"]
     Where -->|"inside (dashboard) group"| Gate["(dashboard)/layout.tsx<br/>requireAuthenticatedUser()"]
 
     Gate -->|no session| SignIn["redirect /sign-in"]
@@ -134,13 +140,14 @@ flowchart TD
     Seg -->|yes| Scope["t/tenantCode/layout.tsx<br/>resolveRouteScope(code)"]
     Seg -->|no| Page["page, or Server Action POST"]
 
-    Scope -->|ok| Page
+    Scope -->|ok| Scoped["page: requireScope()<br/>trainer → redirect /trainer"]
+    Scoped -->|"scope + profile"| Page
     Scope -->|"not-a-member / no-tenant-access / unknown"| State["layout renders it;<br/>page returns null"]
 
     Page --> Action["action: re-resolve code,<br/>resolveTrustedRole, then write"]
 ```
 
-*One gate, one scope decision, and one re-check inside the action — never in the middleware.*
+*One gate, one scope decision, one re-check inside the action — and no gate in the middleware.*
 
 The gate is a layout, not the middleware, because Clerk deprecated `createRouteMatcher` in favour
 of checking in the component that renders protected data. That choice carries the whole guard
@@ -152,19 +159,19 @@ layout — `proxy.ts` supplies a header, not a matcher (`CLAUDE.md` §Auth chain
 
 The handler's entire body copies `request.nextUrl.pathname` into an `x-pathname` forwarded header
 and returns `NextResponse.next()`: no session check, no redirect, no per-path matcher. Its
-`matcher` list does real work of a different kind — besides excluding `_next` and static extensions
-it *names* `/__clerk/(.*)` and `/(api|trpc)(.*)`, so Clerk's inbound webhook reaches the app
-through the middleware rather than being short-circuited.
+`matcher` list does work of a different kind — besides excluding `_next` and static extensions it
+*names* `/__clerk/(.*)` and `/(api|trpc)(.*)`, so Clerk's inbound webhook reaches the app through
+the middleware rather than being short-circuited.
 
 The header is presentation plumbing with exactly one server consumer: the `(dashboard)` layout reads
-it to derive `isTrainerRoute`.
+it to derive `isTrainerRoute` and hands that boolean to `Sidebar` and `Topbar`.
 
 **Failure modes.** `clerkMiddleware` sounds like route protection, so anything "relying on the
 middleware" protects nothing. That consumer reads `headers().get('x-pathname') ?? ''`; a blank value
-silently means "office route", so the trainer-only nav omissions lapse — and the server shell cannot
-see the current path the way the `usePathname()` island in
-[`modules/shell/ui/Sidebar.tsx`](../../modules/shell/ui/Sidebar.tsx) can, so the two can disagree.
-The header is a hint, never an authority.
+silently means "office route", so the trainer-only nav omissions lapse. The shell is also
+inconsistent about path source on purpose: the layout's server read feeds `isTrainerRoute`, while
+`Sidebar` and `Topbar` derive the *current school* from their own `usePathname()` island, so the two
+views of the path can disagree mid-navigation. The header is a hint, never an authority.
 
 ## The `(dashboard)` gate and the groups outside it
 
@@ -172,20 +179,20 @@ The header is a hint, never an authority.
 That layout's first statement is `requireAuthenticatedUser()`, which redirects `/sign-in` when
 [`auth().userId`](../../modules/auth/data/auth.ts) is absent and otherwise returns the id as a
 `string` (never nullable, so a caller cannot continue with `null`).
-[`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) asserts exactly this and records that the redirect
-belongs to the layout, not `proxy.ts`.
+[`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) asserts exactly this and records in its header that the
+redirect belongs to the layout, not `proxy.ts`.
 
 **Everything outside the group is unguarded until the route adds a gate, and each does it its own
 way:**
 
 - [`app/api-docs/page.tsx`](../../app/api-docs/page.tsx) calls `requireAuthenticatedUser()` itself.
 - `/sign-in` and `/sign-up` stay open by necessity — which makes their inputs attacker-controlled;
-  the catch-all passes `redirect_url` through
+  the flow sanitizes its redirect target through
   [`sanitizeRedirectUrl`](../../modules/auth/domain/redirectUrl.ts), pinned by
   [`tests/unit/redirect-url.test.ts`](../../tests/unit/redirect-url.test.ts).
 - `app/api/*` is reached by machines, where a redirect is the wrong gate: `/api/openapi.json`
   checks `getAuthUserId()` and answers `401`, the Clerk webhook authenticates by `verifyWebhook`
-  signature, and `/api/health` is open for probes.
+  signature and is *unauthorized by design*, and `/api/health` is open for probes.
 
 A Server Action needs its own authority check — it is a separate POST target and inherits nothing
 from the page that rendered the form. `t/[tenantCode]/actions.ts` re-resolves the school from the
@@ -193,17 +200,17 @@ URL code carried in the `FormData` (never a tenant id from the form), resolves t
 `resolveTrustedRole`, rejects anything but admin/coordinator as `denied`, and then states that both
 checks are "defence in depth and usability; the boundary is the `batches` UPDATE policy", which for
 anyone else matches zero rows and surfaces as `conflict-or-denied`. `users/new/actions.ts` and
-`schools/new/actions.ts` share the shape, gated on `resolveTrustedRole` and `isPlatformAdmin()`
-respectively. The protocol POST target is the reason a page's own `requireScope` gate cannot cover
-it: nothing about the rendering request is replayed.
+`schools/new/actions.ts` share the shape, gated on `resolveTrustedRole` and the platform-admin
+snapshot respectively. The protocol POST target is the reason a page's own `requireScope` gate
+cannot cover it: nothing about the rendering request is replayed.
 
 The layout itself resolves identity once and hands it down: one `Promise.all` of
-`getProfileSnapshot()` and `isPlatformAdmin()` supplies the admin row, user card and switcher. A
-failed profile read yields `null` role and empty tenant list, so the shell renders a smaller,
-honest menu — hiding, not denying, which is why the route and the action re-check. `isPlatformAdmin`
-is a separate axis read through a `security definer` RPC because the anon client cannot read
-`platform_admins` (ADR-006 P2), and `schools/new` tells `sync-failed` apart from a real denial
-rather than trusting the nav.
+`getProfileSnapshot()` and the platform-admin check supplies the admin row, user card and switcher.
+A failed profile read yields `null` role and an empty tenant list, so the shell renders a smaller,
+honest menu — hiding, not denying, which is why the route and the action re-check. The
+platform-admin flag is a separate axis read through a `security definer` RPC because the anon client
+cannot read `platform_admins` (ADR-006 P2), and `schools/new` tells `sync-failed` apart from a real
+denial rather than trusting the nav.
 
 `/schools/new` and `/users/new` are unscoped but not ungated — both sit directly under
 `(dashboard)/` and resolve their authority server-side. The layout renders **no KPI row**: a root
@@ -229,23 +236,40 @@ sends the caller to a school they do belong to, so the URL always ends up naming
 scope exists only for a school in `profile.tenants`, so it is *selection, not authorization*
 (RULES rule 2); RLS still decides.
 
-**Why `requireScope` returns `null` rather than throwing `notFound()`.** Layouts and pages render in
-parallel, so a thrown 404 could beat the layout's friendlier explanation to the response; security
-does not rest on the choice, since with no scope there is no tenant id to query with. The same
-reasoning makes the layout, not a page, the owner of every non-`ok` arm.
+`(sections)` is a group, not a URL segment, so the eight scoped screens share one `loading.tsx` and
+gain no path depth from it.
 
-`requireScope` is also where a trainer is turned away: once the scope is `ok` it redirects
+### Why `requireScope()` returns `null` instead of throwing
+
+The constraint is structural: **a layout and its page render in parallel**, so a `notFound()` thrown
+from the page races the layout's explanation of *which* of the four states applies and can win the
+response. Returning `null` defers every render decision to the layout that already made it. Security
+does not rest on the choice either way — with no scope there is no tenant id to query with — which
+is exactly why the readable outcome is preferred over a 404 that flattens four different situations
+into one.
+
+Two consequences follow for anything new under the segment:
+
+- A page's only obligation for the non-`ok` arms is `if (!resolved) return null;` as the first
+  statement after `await requireScope(params)`. A page that renders its own state for an arm now
+  duplicates the layout and can drift from it; a page that *forgets* the guard runs its fetch with
+  an undefined tenant id.
+- The layout, not any page, owns every non-`ok` arm. Adding a variant means editing
+  `t/[tenantCode]/layout.tsx` once.
+
+`requireScope` is also the end of the line for a trainer: once the scope is `ok` it redirects
 `/trainer` before the page fetches, because these screens hand full batch DTOs (billing, BSRS) to
 client components, which RULES rule 5 forbids. It sits in the page path, not the layout, because a
 layout does not re-run on every client-side navigation. Both helpers are `cache()`-wrapped, so the
 layout and the page share one profile read.
 
-**Failure modes.** A cheap navigation reads as broken access unless `t/loading.tsx` stays *above*
-`[tenantCode]/layout.tsx` — a loading file does not cover its own folder's layout, and one placed
-inside the segment leaves the school switch blank. A page that handles the arms itself can diverge
-from the layout; a page that forgets `if (!resolved) return null` runs with an undefined tenant id.
-Naming `unknown` as `none` tells a provisioned coordinator they were never assigned a school — the
-distinction `withTenantAccess` keeps.
+**Loading placement.** `t/loading.tsx` sits *above* `[tenantCode]/layout.tsx` because a loading file
+does not cover its own folder's layout, and that layout awaits the scope. Moving it inside the
+segment leaves a school switch blank; this is the one placement in the tree that is load-bearing
+rather than cosmetic.
+
+**Naming.** `unknown` folded into `none` tells a provisioned coordinator they were never assigned a
+school — the distinction `withTenantAccess` exists to keep.
 
 ### The legacy unscoped paths
 
@@ -256,74 +280,46 @@ repeated keys included, through `URLSearchParams` — onto `/t/<default school>/
 what keeps `?batch=`/`?state=`/`?role=` intact across the hop; a bare-path redirect would silently
 drop the caller's context. Only "no school" and "could not verify" render. `/dashboard` is the same
 machinery behind a dispatch from `profile.role` — trainers to `/trainer`, admins to `/overview`,
-everyone else falling through.
+everyone else falling through — and `/` is a bare `redirect('/dashboard')`.
 
-## `?state=` and `?role=`: two overrides, two different powers
+## `/trainer`, unscoped by design
 
-**`?state=` previews a *guard state*, not a role.** Any caller can force `sync-failed`, `stale`,
-`denied`, `empty` or `no-tenant-access` to see a screen's state without breaking data. The
-precedence rule is the load-bearing part: a forced failure must not be masked by a tidier
-explanation, so `denied` wins first, then a real failure with zero rows, then empty — RULES rule 19's
-guard ordering, spelled out in the dashboard's `guardState()` and in `billing`'s
-`syncFailed && batches.length === 0` branch. A forced `sync-failed` on a non-empty snapshot falls
-through to the inline banner instead.
+`/trainer/**` is unscoped (ADR-001 K1-redirect): trainer routes address by batch and the assignment
+row carries the tenant, so a trainer never picks a school. The two lists are kept apart at the
+shell: `resolveOperations` matches `o.op === 'settings'` on a trainer route, and the admin and
+platform operation lists carry explicit `!isTrainerRoute` conditions so they cannot drift; `Topbar`
+hides the activity bell the same way.
 
-**`?role=` changes presentation only and never authority.** `resolveTrustedRole(dbRole)` reads
-`profiles.role` — the column RLS reads — and nothing else; a user with no profile row resolves
-`null`, not a default (the retired `publicMetadata` fallback once showed one admin as ADMIN and
-VIEWER on the same screen). `resolveRouteRole`/`resolveDisplayRole` let `?role=` win, so:
+A trainer must also never land *inside* the office tree, and `requireScope` plus the `/dashboard`
+dispatch are the two places that send them back.
 
-| Decision | Source |
-|---|---|
-| `/dashboard` dispatch, trainer refusal in `requireScope`, `billing`/`report` re-check, every action gate, `/overview` admin-only, `users/new`, `schools/new` | `profiles.role` |
-| rendered variant (`toOfficeRole`, `resolveDisplayRole`) | `?role=`, then `profiles.role` |
-
-`toOfficeRole` collapses everything that is not `admin`/`coordinator`/`viewer` — trainer, `null`,
-`'superuser'` — to read-only `viewer`; `tests/unit/display-role.test.ts` pins that least-privilege
-fallback and the ignoring of an unrecognized value.
-
-The trap: **`?role=admin` does not make a trainer an admin.** A real trainer adding it to a scoped
-screen is still redirected — by `requireScope`, and again by `billing`, which re-derives the trusted
-role and redirects *before* the fetch so the preview cannot leak financials. The mirror trap is the
-other direction: because `resolveRouteRole` falls through to `profiles.role`, a working `?role=`
-build still looks correct while every gate reads the DB, and only fails when someone gates a
-redirect on the preview value.
-
-## `/trainer`, and the Next 16 / React 19 conventions
-
-`/trainer/**` is unscoped by design (ADR-001 K1-redirect): trainer routes address by batch and the
-assignment row carries the tenant, so a trainer never picks a school. `isScopedSection` keeps the
-two lists apart; `Sidebar.resolveOperations` keeps only Settings and `Topbar` hides the activity
-bell on a trainer route, both as explicit `!isTrainerRoute` conditions so they cannot drift.
-
-The settings carry routing consequences rather than preferences:
+## Next 16 / React 19 conventions that bite
 
 - **`params` and `searchParams` are Promises** (`next ^16.4.6`, `react 19.2.4`). Every route here
   `await`s them; a synchronous read type-checks only if the type is wrong, then yields `undefined`
   at runtime — the failure mode is an undefined tenant id, not a crash. Server Actions are the
   exception: they take a `FormData` argument because a form post has no route context.
-- **Server Components by default, client islands on demand** (RULES rule 26) — the layouts and
-  pages are server components, which is why the gate can run per request; `Sidebar.tsx` is the
-  `'use client'` island inside it.
+- **Server Components by default, client islands on demand** (RULES rule 26) — layouts and pages are
+  server components, which is why the gate can run per request; `Sidebar`/`Topbar` are the
+  `'use client'` islands inside.
 - **`cache()` is request-scoped dedupe, not persistent caching** — `resolveRouteScope`,
-  `getSignedInProfile` and `getPlatformAdminSnapshot` rely on it so a layout and its page pay one
-  read.
+  `getSignedInProfile` and the profile snapshot rely on it so a layout and its page pay one read.
 - **`next.config.ts` deliberately holds almost nothing** — `turbopack.root` and
   `experimental.agentUpgrade` only, with no `redirects()`, `rewrites()` or `basePath`. Every legacy
   path is a real route file, so a new screen is a directory rather than a config line. `pnpm dev`
   runs `next dev --webpack` while the build is Turbopack; check the build before blaming routing.
-- **Client islands bind actions with `useActionState`, not `useState` + `onSubmit`.** `RqmCodeEditor`,
-  `CreateUserForm` and `CreateSchoolForm` destructure `[state, formAction, pending]` and derive their
-  state during render; a hand-rolled handler loses pending state and the re-render after
-  `revalidatePath`. `CLAUDE.md` says not to assume the Next.js you know and to read
-  `node_modules/next/dist/docs/` first.
+- **Client islands bind actions with `useActionState`, not `useState` + `onSubmit`.**
+  `RqmCodeEditor`, `CreateUserForm` and `CreateSchoolForm` destructure
+  `[state, formAction, pending]` and derive their state during render; a hand-rolled handler loses
+  pending state and the re-render after `revalidatePath`. `CLAUDE.md` says not to assume the Next.js
+  you know and to read `node_modules/next/dist/docs/` first.
 
 ## Extension rules
 
-- A **new scoped screen** is a directory under `t/[tenantCode]/(sections)/` plus a
-  `SCOPED_SECTIONS` entry; a **new unscoped office screen** goes under `(dashboard)/` and carries its
-  own authority check unless everyone in the tenant may read it. Anything decided outside
-  `(dashboard)` gates itself.
+- A **new scoped screen** is a directory under `t/[tenantCode]/(sections)/` plus a `SCOPED_SECTIONS`
+  entry; a **new unscoped office screen** goes under `(dashboard)/` and carries its own authority
+  check unless everyone in the tenant may read it. Anything decided outside `(dashboard)` — a page,
+  an API route, a Server Action — gates itself.
 - The segment layout is the only place that renders a scope state; everything else returns `null`.
 - A redirect target a caller can influence needs sanitizing, and a legacy stub carries params
   through `URLSearchParams` rather than splicing them.
@@ -331,8 +327,8 @@ The settings carry routing consequences rather than preferences:
 
 ## What the tests cover
 
-[`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) pins scope construction, the
-`scopedPath`/`parseScopedPath` round trip, and — through a Clerk-metadata-bearing mock — that
+[`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) pins scope construction,
+the `scopedPath`/`parseScopedPath` round trip, and — through a Clerk-metadata-bearing mock — that
 `resolveTrustedRole` answers from `profiles.role`;
 [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts) pins `unknown`-is-not-`none`.
 `tests/unit/rqm-action.test.ts` is the only direct test of the action re-check, and the assertions
@@ -342,6 +338,6 @@ they lack access. Nothing it asserts reaches RLS — the write layer is mocked �
 cheap checks are ordered ahead of the write, not that the policy fires.
 
 The e2e suite proves the gate and nothing behind it, so arm outcomes rest on the pure
-`scopeForCode`/`defaultScope` cases; the segment arms, the `/trainer` redirect and both overrides
-have no direct coverage. The rest of the loop is on
-[Verification and Test Strategy](../operations/verification-and-test-strategy.md).
+`scopeForCode`/`defaultScope` cases; the segment arms, the `/trainer` redirect, the layout/page
+parallelism argument and the legacy-preserving param re-encode have no direct coverage. The rest of
+the loop is on [Verification and Test Strategy](../operations/verification-and-test-strategy.md).
