@@ -1,125 +1,79 @@
 ---
 type: module
-title: Reports Module — EGACE/Employment Helpers and the XLSX Export
-description: The `{domain,ui}`-only report module — its deliberate lack of a `data/` layer, the EGACE and employment helpers that keep "not recorded" distinct from zero, the T2MIS layout it borrows from `import-export`, the hand-rolled XLSX writer, and the one export unit that new report tooling should copy.
+title: Reports Module — EGACE/Employment Derivations and the XLSX Export
+description: How `modules/reports` works as code — the `{domain,ui}`-only shape with no `data/` layer, the EGACE and employment helpers that keep "not recorded" distinct from zero, the browser-side `exportXlsx` trigger, and the hand-rolled XLSX writer — plus which domain and UI unit each change belongs to.
 tags: [reports, egace, employment, t2mis, xlsx, export, trainer-boundary, fr-15, rule-27]
-sources:
-  - id: openwiki-source-c30669730475f4aa9f33c2b1
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
-  - id: openwiki-source-79e2020a0930b43798845956
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
-  - id: openwiki-source-2fda883e9b76745f69f487f7
-    resource: repo://eslint.config.mjs
-  - id: openwiki-source-3da0446fc6c5da744a43e0a3
-    resource: repo://modules/auth/data/role.ts
-  - id: openwiki-source-fa1460427741e716baf8631a
-    resource: repo://modules/batches/data/batches.ts
-  - id: openwiki-source-ad910b8b276ad30bfcde3f16
-    resource: repo://modules/batches/data/learners.ts
-  - id: openwiki-source-4bbff9da266e44025f34a633
-    resource: repo://modules/import-export/domain/learnerImport.ts
-  - id: openwiki-source-db11994fd3a6b99fac496ccf
-    resource: repo://modules/import-export/domain/t2mis.ts
-  - id: openwiki-source-c032e4e9fbbcfed20df0ba5e
-    resource: repo://modules/reports/domain/egace.ts
-  - id: openwiki-source-b5b5aeb3092bd9dc7d152cfb
-    resource: repo://modules/reports/domain/employment.ts
-  - id: openwiki-source-31c2b748e4e101720403cc64
-    resource: repo://modules/reports/domain/xlsx.ts
-  - id: openwiki-source-b65321b43647f8e93e80e002
-    resource: repo://modules/reports/README.md
-  - id: openwiki-source-7a177804d85d11583b343f07
-    resource: repo://modules/reports/ui/EgaceOutcomesTable.tsx
-  - id: openwiki-source-03079d557e33e02db9dc42c0
-    resource: repo://modules/reports/ui/EgaceSummaryStrip.tsx
-  - id: openwiki-source-ce0e2b2279de233be11f1468
-    resource: repo://modules/reports/ui/EmploymentCohortList.tsx
-  - id: openwiki-source-29c54b3fdfcf88464464229f
-    resource: repo://modules/reports/ui/EmploymentReportTable.tsx
-  - id: openwiki-source-1b98d4470d88d5f67c6f9e45
-    resource: repo://modules/reports/ui/exportXlsx.ts
-  - id: openwiki-source-978845925045f9be68119339
-    resource: repo://modules/reports/ui/ReportView.tsx
-  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
-    resource: repo://modules/tenancy/domain/access.ts
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-2e8379a4bf1745c859be64a8
-    resource: repo://shared/dates.ts
-  - id: openwiki-source-d9a6154810528b0710445f92
-    resource: repo://shared/types.ts
-  - id: openwiki-source-eb30361b2d93d2c44af8dc85
-    resource: repo://shared/vocab.ts
-  - id: openwiki-source-10f9f8c998debff047489862
-    resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
-  - id: openwiki-source-2f2a720146c933f535328706
-    resource: repo://tests/unit/report-xlsx.test.ts
-  - id: openwiki-source-f74f903bb060be835aa57c10
-    resource: repo://tests/unit/reports-domain.test.ts
-  - id: openwiki-source-9643403557bfc8e75aa7f9e4
-    resource: repo://tests/unit/t2mis.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+    at: 2026-12-06T03:37:14.155Z
 ---
 
-# Reports Module — EGACE/Employment Helpers and the XLSX Export
+# Reports Module — EGACE/Employment Derivations and the XLSX Export
 
-`modules/reports` is FR-15, and it is the only place in this app where a file leaves the system. Two
-framings govern everything here:
+`modules/reports` is FR-15, and it is the only place in this app where a file leaves the system. The
+module is small enough to read in one sitting, and its shape is the whole design: two pure derivation
+files, a zero-dependency workbook writer, and an eight-file client view. The
+[end-to-end reporting workflow](../workflows/reporting-and-export.md) takes the composition — request,
+fetch, workbook, download, failure grading — and the T2MIS field-by-field conventions; this page is
+the module.
+
+Two framings govern everything here:
 
 - **Producing the file is not a submission.** TESDA SIS/T2MIS/BSRS stay authoritative, so no copy may
   say a report was *filed* or *sent* (rule 27). The screen builds a working `.xlsx` and the browser
   downloads it; the employment footnote says schools "must file" with TESDA, not that this app does.
-- **The workbook is split across two modules on purpose.** The 48-column **layout**
-  (`T2MIS_HEADERS`, `buildT2misRows`) lives in
-  [`import-export/domain/t2mis.ts`](import-export.md) — the same
-  header contract the import side parses — while the **writer** is `domain/xlsx.ts` and the
-  **download** is `ui/exportXlsx.ts` here. Reaching a sibling module's `domain/` is the direction rule
-  8 permits.
+- **The workbook is split across two modules on purpose.** The 48-column layout
+  (`T2MIS_HEADERS`, `T2MIS_COLUMNS`, `buildT2misRows`) lives in
+  [`import-export/domain/t2mis.ts`](import-export.md) — the same header contract the CSV import
+  parses — while the writer is `domain/xlsx.ts` and the download is `ui/exportXlsx.ts` here. Reaching a
+  sibling module's `domain/` is the direction rule 8 permits.
 
-The end-to-end composition — request, fetch, workbook, download and every failure point along it —
-belongs to [the reporting and export workflow](../workflows/reporting-and-export.md). This page is the
-module itself: its shape, its two domain helpers, the writer, and the export unit new tooling copies.
+## The module's shape: `domain` and `ui`, no `data/` layer
 
-## No `data/` layer, and that is the decision
+| Layer | Files | Why there |
+| --- | --- | --- |
+| `domain/` | `egace.ts`, `employment.ts`, `xlsx.ts` | Pure and unit-tested, so rule 35's test duty and rule 8's importable surface both land here |
+| `ui/` | `ReportView.tsx`, `ReportToolbar.tsx`, `EgaceSummaryStrip.tsx`, `EgaceOutcomesTable.tsx`, `EmploymentSummaryTiles.tsx`, `EmploymentCohortList.tsx`, `EmploymentReportTable.tsx`, `exportXlsx.ts` | Client islands and the one DOM adapter |
 
-The module holds only `domain/` (`xlsx.ts`, `egace.ts`, `employment.ts`) and eight `ui/` files. There
-is no report-scoped snapshot type and nothing here that follows the fetch → map → derive contract of
-rule 17. Rate "no report data layer" as a decision, not drift: every number derives from the shared
-batch snapshot plus the roster `modules/batches/data` fetches and maps, and
-`modules/reports/README.md` lists `data/` under **Planned** — "if report-specific aggregation needs its
-own fetch layer".
+There is no `data/` layer and no report-scoped snapshot type, so the module never follows the
+fetch → map → derive contract. `modules/reports/README.md` opens by saying so and lists `data/` under
+**Planned** — "report-scoped queries, if report-specific aggregation needs its own fetch layer". (The
+README's claim that `app/(dashboard)/report/page.tsx` does that fetching is stale: that path is a
+four-line `legacyRoute('report')` forwarder, and the real fetch sits in the tenant-scoped route below.)
+Rate the absence as a decision, not drift.
 
-Two reasons it holds. `getBatchesSnapshot` is `cache()`-wrapped precisely so a layout and its page
-share one query per request; the report route is nested under that layout, so it already issues no
-duplicate batch read. A report-scoped `data/` would have to re-fetch and would either miss the
-`cache()` or duplicate it. And the roster it needs is not report-scoped at all — see below.
+**Check it against rule 8's exception before treating it as permanent.** Rule 8 makes another
+module's `data/` private and adds: *only `app/` may fetch from any module's `data/`*. The report's
+reads are all in `app/` — `app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx` imports
+`getBatchesSnapshot`/`selectBatchesForDisplay` from `modules/batches/data/batches` and
+`getTenantRosterSnapshot`/`attachRoster` from `modules/batches/data/learners` — so the design is the
+sanctioned shape, not a workaround. `eslint.config.mjs` lists `reports` in the `domains` array that
+builds the `import/no-restricted-paths` zones, so a future `modules/reports/data/**` would be private
+to every other module and `modules/reports/` itself could never import it from `domain/` or `ui/`.
 
-`eslint.config.mjs` lists `reports` in the `domains` array that builds the
-`import/no-restricted-paths` zones, so `modules/reports/data/**` would be private to every other
-module and its public surface is `domain/` + `ui/`. That is exactly what makes importing
-`import-export/domain/t2mis.ts` legal and a `data/`-to-`data/` import illegal; the zone mechanics are
-on [module boundaries and the data pattern](../architecture/module-boundaries-and-data-pattern.md).
-The zone implementation has one caveat worth carrying: `target: './modules/!(${d})/**'` for the entry
-`d = reports` also matches `modules/reports/data/**` itself, so a future `reports/data/` layer must
-not import its *own* `data/` either — the concrete form is to import `modules/batches/domain` or to
-fetch in `app/`.
+Two reasons the fetch stays where it is. `getBatchesSnapshot` is `cache()`-wrapped so a layout and its
+page share one query per request, and the report route is already nested under that layout. And the
+roster it needs is not report-scoped at all — see [the roster section](#the-roster-and-why-only-this-route-loads-it).
+
+**What a future `data/` layer would change.** It would move the fetch and the `deriveTenantAccess` /
+`withTenantAccess` / `syncFailed` composition out of the route into a mapper, and it would have to: keep
+the `cache()` behaviour rather than adding a second batch read; re-fetch the whole `learners` +
+`learner_details` + facts join, because `learner_details` is trainer-unreadable under RLS and
+`learners` alone is a different roster; import `modules/batches/domain` (never `modules/batches/data`)
+rather than fetching; and keep building `syncFailed` from both halves. Until then rule 11's "routes are
+thin" is bent only by composition, not by logic — every calculation stays in `domain/`.
 
 ### Where a new export goes
 
 `ui/exportXlsx.ts` is the first real-tooling export in the repo and the unit the import side can
 reuse. It got that way by extraction, in this order: the writer was moved verbatim out of `ReportView`
-into `domain/xlsx.ts` first, because rule 35 wants `domain/` unit-tested and rule 8 makes `domain/` the
-importable direction; only the DOM adapter stayed in `ui/`. Repeating that order — extract the pure
-part to `domain/`, keep DOM work in one `ui/` function — is the template. A second export *function* in
-`ui/` is right; a second writer is not.
+into `domain/xlsx.ts` first — its header comment cites rules 35 and 8 — and only the DOM adapter
+stayed in `ui/`. Repeating that order, extract the pure part to `domain/` and keep DOM work in one
+`ui/` function, is the template. A second export *function* in `ui/` is right; a second writer is not.
 
 ## The report route
 
-`app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx` is the only caller (the unscoped
-`app/(dashboard)/report/page.tsx` is a four-line `legacyRoute('report')` forwarder). The order the page
+`app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx` is the only caller. The order the page
 does things in is the contract:
 
 ```mermaid
@@ -142,8 +96,7 @@ flowchart TD
 
 1. **`requireScope()`** (`app/(dashboard)/tenant-scope.ts`) validates the URL's school against the
    caller's memberships and returns the cached profile with it; null means the segment layout already
-   renders the not-a-member / no-school state. It has its own trainer redirect, but the page re-checks
-   anyway: `requireScope` only returns an `ok` scope and the page's gate must hold regardless.
+   renders the not-a-member / no-school state.
 2. **Trainer redirect, before any fetch,** on `resolveTrustedRole(profiles.role)` — never
    `resolveRouteRole`, which honours a `?role=` preview override a real trainer could request as
    `?role=admin`. The route comment records there was no redirect while the screen rendered mock data;
@@ -154,8 +107,8 @@ flowchart TD
    hand and is folded in with `withTenantAccess`, which rewrites only an `ok` batch snapshot, so "you
    belong to no school" can never mask a real fetch failure.
 4. **A separate roster fetch,** awaited after the batch snapshot and hung on the batches with
-   `attachRoster`. `syncFailed` combines both statuses and renders an `InfoCallout` above *both* the
-   empty branch and the populated report (rule 19's ordering warning). `rosterFailed` also reaches
+   `attachRoster`. `syncFailed` combines both statuses and renders the callout above *both* the empty
+   branch and the populated report (rule 19's ordering warning). `rosterFailed` also reaches
    `ReportView`, because a near-empty roster produces a near-empty workbook.
 
 `asOf` is `formatDateTime(snapshot.fetchedAt)` and only when the snapshot is `ok`, so the toolbar
@@ -166,28 +119,24 @@ read.
 Supabase environment looks empty and normal with no callout — the one state this screen does not
 announce.
 
-## The roster carries what no other screen should load
+## The roster, and why only this route loads it
 
 The roster is fetched here and nowhere else because it carries **contact, address and employment** data
 that lives in `learner_details`, a one-to-one table that exists precisely because RLS filters rows and
-not columns (`20261111120000`, whose own comment cites rules 1 and 5). Its read policy names `admin`,
-`coordinator` and `viewer` and omits `trainer`, so **RLS returns no `learner_details` row to a
-trainer** and `mapLearnerRow` blanks every detail cell through `orEmpty`. That is the second reason for
-the redirect, and why rule 5's trainer DTO trim and this screen agree: a trainer who reached the page
-would find the cells they came for empty.
+not columns. Its read policy names `admin`, `coordinator` and `viewer` and omits `trainer`, so **RLS
+returns no `learner_details` row to a trainer** and `mapLearnerRow` blanks every detail cell through
+`orEmpty`. That is the second reason for the redirect, and why rule 5's trainer DTO trim and this screen
+agree: a trainer who reached the page would find the cells they came for empty.
 
-The blocking constraint is structural, not a TODO. Because `learners` *is* readable by a trainer, and
-RLS filters rows rather than columns, a report-scoped `data/` layer would have to repeat the whole
-`learners` + `learner_details` + facts join before it could hand `attachRoster` a roster. What the
-module reads of the personal, training and pre-training employment blocks is
-[the data model](../architecture/data-model-and-rls.md)'s subject, as are the migration's own limits —
-coded values are plain text with no CHECK (only `sex` is constrained) because TESDA's value lists are
-unconfirmed, and the file is **not re-runnable** (no `if not exists` on the `create table` or the two
-`add constraint` statements).
+Because `learners` *is* readable by a trainer while `learner_details` is not, any report-scoped `data/`
+layer would have to repeat the whole join before it could hand `attachRoster` a roster — the structural
+constraint behind the section above. The personal, training and pre-training employment blocks
+themselves are [the data model](../architecture/data-model-and-rls.md)'s subject, as is the
+`20261111120000` migration's own limits.
 
 ## EGACE as rates over an enrolled base
 
-`domain/egace.ts` is pure (rule 14) and has no `EgaceCounts` source anywhere: `mapBatchRow` never sets
+`domain/egace.ts` is pure and has no `EgaceCounts` source anywhere: `mapBatchRow` never sets
 `Batch.egace`, so on live data every batch reads as untracked. The helpers are written for the day a
 mapper does.
 
@@ -198,14 +147,16 @@ mapper does.
   batch, but `egaceRate` is fed `outcomeEnrolledBase(rows)` — enrolled over only the batches that record
   outcomes — so batches with no outcome data cannot dilute a rate. `ReportView` builds it as
   `egaceRate({ ...totals, enrolled: outcomeEnrolledBase(rows) }, v)`.
-- **Zero denominators give `0`, not `NaN%`.**
+- **Zero denominators give `0`, not `NaN%`**, the guard that keeps an empty portfolio from reading as
+  data corruption in a compliance report.
 
 **A `—` is not a zero.** Rule 23 says a metric with no source renders an em dash plus what is missing,
-never `0`. Three levels decide it, and each keys off something different:
+never `0` ([the `—` convention](../architecture/design-system.md) belongs to the design system). Three
+UI levels decide it, and each keys off something different:
 
-- **Per row** the dash keys off the batch: any stage but `enrolled` renders `—` plus `sr-only`
-  "Not recorded yet" while that batch has no `egace` block. A recorded real `0` still prints `0`,
-  greyed — the distinction comes from the block, not the value.
+- **Per row** the dash keys off the batch: any stage but `enrolled` renders `—` plus `sr-only` "Not
+  recorded yet" while that batch has no `egace` block. A recorded real `0` still prints `0`, greyed —
+  the distinction comes from the block, not the value.
 - **The TOTAL row and the summary tiles** are gated by a *portfolio-wide* `hasOutcomes`
   (`hasEgaceOutcomes`, built once in `ReportView` and passed to both), so a mixed portfolio prints a
   real summed total beside per-row dashes; only with no recorded batch anywhere do totals and tiles go
@@ -213,19 +164,18 @@ never `0`. Three levels decide it, and each keys off something different:
 - **The footnote is conditional rather than replaced.** When `hasOutcomes` it states the three
   conversion rates and appends "Batches without recorded outcomes show a dash and are left out of the
   rates" off `rows.some(b => !b.egace)`, printing the reason for the dash and the narrowed denominator
-  on the same screen. Only when nothing is recorded does it say the stages "aren't recorded in
-  TVI-CAMS yet."
+  on the same screen. Only when nothing is recorded does it say the stages "aren't recorded in TVI-CAMS
+  yet."
 
 `tests/unit/reports-domain.test.ts` pins the limit of the value-level approach: `egaceVal` alone
-returns `0` for both "0 employed" and "employment not tracked". Adding a live `egace` mapper means
-deciding which stages are *blank* versus genuinely zero — do not just point the mapper at a column.
-
-The table is also where the only dates on this screen are printed, start and end through
-`formatDate(...) ?? '—'`, which always carry the year (rule 23).
+returns `0` for both "0 employed" and "employment not tracked" — "a caller cannot tell" the two apart,
+as the test's own comment puts it. Adding a live `egace` mapper means deciding which stages are *blank*
+versus genuinely zero; do not just point the mapper at a column. The table is also where the only dates
+on this screen are printed, start and end through `formatDate(...) ?? '—'`, which always carry the year.
 
 ## Employment follow-up
 
-`domain/employment.ts` selects the same three ways:
+`domain/employment.ts` selects three ways, and each is a rule the UI depends on:
 
 - **Cohorts** are batches with an `employmentFollowUp` record. Like `egace`, nothing live sets it, so
   the section falls back to the table's empty line rather than failing (the cohort strip renders `null`
@@ -241,25 +191,26 @@ The table is also where the only dates on this screen are printed, start and end
 
 Live data hits that bucket because the mapped `ScholarRow.employmentStatus` is a hardcoded `''`
 (`TODO(contract)` — post-training outcome has no column). So today every certified scholar appears as
-certified-but-unclassified: `employmentRate` is `0`, the table prints `—` for the empty status badge
-(`r.s.employmentStatus || '—'`) and dashes occupation/employer for anyone not wage- or self-employed,
-with salary dashed on a falsy value. Only the employed branch prints the occupation/employer pair, so
-an uncaptured row cannot show a stale occupation.
+certified-but-unclassified: `employmentRate` is `0`, the tile set prints `0` in every bucket, the table
+prints `—` for the empty status badge (`r.s.employmentStatus || '—'`) and dashes occupation/employer
+for anyone not wage- or self-employed, with salary dashed on a falsy value. Only the employed branch
+prints the occupation/employer pair, so an uncaptured row cannot show a stale occupation.
 
 The live employment cells are therefore all the *pre-training* and *date* side:
 `employment_status_before`, `date_employed`, `occupation`, `employer_name`, `salary_range` from
 `learner_details`. The post-training classification the follow-up is about has no column at all — the
 single biggest data gap behind this module.
 
-## The XLSX writer
+## The XLSX writer and its download trigger
 
 `domain/xlsx.ts` ships **no dependency** and is a hand-rolled zip-*store* archive — no compression, so
-the XML parts are readable in the bytes — over the five minimal OOXML parts
-(`[Content_Types].xml`, `_rels/.rels`, `xl/workbook.xml`, `xl/_rels/workbook.xml.rels`,
-`xl/worksheets/sheet1.xml`). `buildXlsx(headers, rows, sheetName)` returns a `Blob` typed
+the XML parts are readable in the bytes — over the five minimal OOXML parts (`[Content_Types].xml`,
+`_rels/.rels`, `xl/workbook.xml`, `xl/_rels/workbook.xml.rels`, `xl/worksheets/sheet1.xml`).
+`buildXlsx(headers, rows, sheetName)` returns a `Blob` typed
 `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, row 1 the header, data from row 2,
 all cells `inlineStr` with `xml:space="preserve"` (no shared-strings part), the sheet name escaped then
-truncated to Excel's 28-character limit.
+truncated to Excel's 28-character limit. `crc32` writes the checksums the zip structures need and
+`colRef` derives cell letters past `Z`.
 
 What a hand-rolled writer can get wrong, and what `tests/unit/report-xlsx.test.ts` pins instead:
 
@@ -278,83 +229,61 @@ stringified, so a numeric cell will not be typed as a number in Excel. An inline
 trap beyond the tests: a cell beginning `=`, `+`, `-` or `@` stays a string, because `t="inlineStr"` and
 the `<is><t>` wrapper override any formula intent.
 
-`ui/exportXlsx.ts` is the whole DOM adapter: `buildT2misRows(rows, tenantOf)`, `buildXlsx` on
-`T2MIS_HEADERS` into a sheet named `EGACE-Employment`, an object URL, an `<a download>` named
+`ui/exportXlsx.ts` is the whole DOM adapter and the only caller of `buildXlsx`:
+`buildT2misRows(rows, tenantOf)` first, then `buildXlsx` on `T2MIS_HEADERS` into a sheet named
+`EGACE-Employment`, an object URL, an `<a download>` named
 `TESDA-T2MIS-EGACE-Employment-Report.xlsx`, and a 40-second revoke delay because revoking immediately
 cancels the download in some browsers. It reports through a toast in every branch, including
-`Export failed` when the build throws. A zero-row workbook is graded by `rosterFailed`: "Export
+`Export failed` when the build throws. A zero-row result is graded by `rosterFailed`: "Export
 unavailable" with a retry, not "Nothing to export". It has no unit test of its own — the two
-rows-to-file seams it calls are what is pinned.
+rows-to-file seams it calls are what is pinned. `ReportView` wires it to the toolbar's
+`Export to Excel (T2MIS)` button as `exportXlsx(rows, tenantOf, setToast, rosterFailed)`, passing the
+same sorted rows and the same `tenantOf` the table rendered with so sheet and screen cannot disagree.
 
-## Who fills the cells, and where they go blank
+One detail the workflow page does not need to carry: the writer's escaping differs per sink. `xmlEsc`
+covers `&`, `<`, `>`, `"` in cell values, but the sheet name is escaped and then sliced to 28
+characters — a name whose escape sequence straddles the cut can end up half an entity, which is a
+writer-side limit no current caller hits because `'EGACE-Employment'` is 16 characters.
 
-`T2MIS_COLUMNS` carries a value function per header. The export renders the provider columns from the
-**tenant catalog passed down by the route** (`resolved.profile.tenants`), the qualification-registration
-columns from `Batch.t2mis` (attached from the roster's facts query), and the learner columns from
-`ScholarRow`. `ReportView`'s `tenantOf` falls back to a `{ code: '—', name: '—', region: '' }`
-placeholder, and `buildT2misRows` `?? ''`s whatever the cell cannot find — so a batch from a school the
-caller is not a member of blanks its provider block instead of throwing. The catalog is the caller's
-own membership list, and the prop comment records that no live tenant-listing source exists yet
-(blocked on TES-34), so `tests/unit/t2mis.test.ts` fills `Congressional District` from a hand-built
-fixture where the live route has nothing.
+**Column mapping is a value function per header.** `T2MIS_COLUMNS` in the sibling module pairs each
+`header` with a `value`; the provider columns are rendered from the **tenant catalog passed down by the
+route** (`resolved.profile.tenants`), the qualification-registration columns from `Batch.t2mis`
+(attached from the roster's facts query), and the learner columns from `ScholarRow`. `ReportView`'s
+`tenantOf` falls back to a `{ code: '—', name: '—', region: '' }` placeholder and `buildT2misRows`
+`?? ''`s whatever a cell cannot find, so a batch from a school the caller is not a member of blanks its
+provider block instead of throwing. The catalog is the caller's own membership list, and the prop
+comment records that no live tenant-listing source exists yet (blocked on TES-34). The field-by-field
+conventions — ULI as the re-import key, `MM/DD/YYYY` dates, the `ageOn` as-of boundary, the
+`'Province '` trailing space — are the [workflow page's](../workflows/reporting-and-export.md) material.
 
-So **the top rows of every exported line, and every learner cell, arrive from the roster fetch, not
-from `getBatchesSnapshot`**. A near-empty roster yields a near-empty file, which is why the route
-passes `rosterFailed` through and the toast upgrades a zero-row result to a failure.
+## How the `—` convention reaches the export
 
-### Export-legibility rules that are locked
-
-Three rules make the file readable outside this app, and each one has a matching failure:
-
-- **Dates always print the year and the sheet's own order.** Every date cell goes through
-  `isoToT2misDate` to `MM/DD/YYYY`; the worksheet body is `date_of_birth` and the roster derives `age`
-  from an as-of date given at map time. `ageOn` is passed `todayInManila()` so a UTC date cannot
-  back-date a birthday, and `mapLearnerRow` treats age `0` as unknown so the Age cell blanks.
-- **A metric with no source renders `—` plus what is missing, never `0`.** Where a cell has no format
-  to dash into, the value function emits `''` — never a guess: a missing sector is blank "until the
-  batch is linked to its `tenant_qualifications` row". The round-trip test's third case proves a
-  missing detail row and a missing qualification link both blank.
-- **ULI is the permanent learner key.** The ULI column is what makes the file re-importable: on the way
-  back in, `learnerImport.ts` requires a `uli` header, rejects a row without a valid one and reconciles
-  by ULI (`reconcileWithExisting`), because `learner_no` is only unique per batch. An export keyed on
-  anything else degrades on re-import, so the layout must keep ULI even if another column looks like a
-  better identifier.
-
-`tests/unit/t2mis.test.ts` is the pin: the header list matches the TESDA sample row exactly (48 columns,
-trailing-space `'Province '` included), provider/qualification/learner/training/employment cells all
-fill, and an exported row **round-trips** through `parseLearnerCsv` + `validateRows` back to the same
-learner columns with zero errors.
-
-### The untracked/blank discipline that has to stay
-
-There is **no error-code predicate left in the source** (`grep 42703` matches nothing under `modules/`
-or `app/`), so both roster queries fail the whole snapshot and `42703`, `PGRST200`, `PGRST204` are the
-*historical* tolerance, not code. The discipline moved to the cell level and must stay:
-
-- A blank cell only means "not recorded" if the query succeeded, which is why `syncFailed` shows a
-  warning while still rendering.
-- Every learner cell goes through `orEmpty`, so a **`null`** and an **absent** `learner_details` row
-  (RLS, no details row yet, or a pre-migration schema) both blank.
-- So any change that *swallows* a roster error into an `ok` snapshot with blanks makes "not recorded"
-  hide "the read broke". Any change that *fails* on a merely missing detail column makes the whole
-  report disappear. Picking either is a decision, not a cleanup.
+The screen's dashes never travel at all. The workbook carries **no EGACE or employment column**, and
+every cell it writes is a string, so the EGACE funnel and the follow-up classification simply do not
+appear in the file: a reader gets the terminal-report roster, not the funnel. Any future EGACE-based
+export unit must build the `—` distinction itself, because `egaceVal` alone hands back `0` for an
+untracked stage and writing that number would state a measurement the screen reports as missing. The
+roster-side convention does travel one step: a blank learner cell only means "not recorded" while the
+reads succeeded, which is why the route passes `rosterFailed` and why a zero-row workbook is graded as a
+failure rather than as an empty report.
 
 ## Tests and what hangs only on types
 
-The three pins are `tests/unit/reports-domain.test.ts` (non-mutation of the batches it sums, the
-0-instead-of-`NaN` guards, the bucket sum staying below `certified`, `empTone` falling to `neutral`),
-`tests/unit/t2mis.test.ts` (layout order, the 48 count, the round trip, date and age rules) and
-`tests/unit/report-xlsx.test.ts` (the writer's failure modes). None touches the route: the redirect, the
-ordering, the `withTenantAccess` fold and the combined `syncFailed` are asserted only by types.
+The two pins are `tests/unit/reports-domain.test.ts` (non-mutation of the batches it sums, the
+0-instead-of-`NaN` guards, the rates using the outcome-only base, the bucket sum staying below
+`certified`, `empTone` falling to `neutral`) and `tests/unit/report-xlsx.test.ts` (the writer's failure
+modes). Both `domain/` files are pure over fixture batches, so nothing here touches I/O or the clock.
+None touches the route or the DOM adapter: the redirect, the ordering, the `withTenantAccess` fold, the
+combined `syncFailed` and the toast branches are asserted only by types.
 
 - Keep `—` and `0` distinct. Dropping the `hasOutcomes` gate, or defaulting employment to
   `unemployed`, is a copy change with compliance consequences (rule 23).
 - Keep the redirect on `resolveTrustedRole`; switching to `resolveRouteRole` silently re-opens the
-  `?role=admin` bypass.
-- Keep the redirect *before* both fetches — it is the only thing stopping `learner_details` work nobody
-  can read.
+  `?role=admin` bypass. Keep it *before* both fetches — it is the only thing stopping
+  `learner_details` work nobody can read.
+- Keep DOM out of `domain/`. The writer is pure only in the sense of touching no network, clock or DOM;
+  the first `URL.createObjectURL` or `document.*` moved into `xlsx.ts` collapses the split.
 - Change the layout in `import-export/domain/t2mis.ts`, not here, and only against the header test.
-  Touch `20261111120000` knowing it is additive and nullable throughout but not re-runnable.
 - The dataset is unfiltered by `status`, so completed cohorts stay in the report and the workbook.
   Filtering to active batches would drop the very graduates EGACE and the employment follow-up are
   about.

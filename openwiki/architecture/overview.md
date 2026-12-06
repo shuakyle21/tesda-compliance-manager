@@ -5,7 +5,7 @@ description: The TVI-CAMS map — what the system is and is not, the stack, the 
 tags: [architecture, overview, nextjs, supabase, clerk, rls, routing, module-boundaries, adr]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-06T03:37:14.155Z
 generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 sources:
   - id: openwiki-source-10906e03e3f3530d2d51e5ab
@@ -156,7 +156,7 @@ This page is only the map. Depth lives with the neighbours, and each section bel
 | Framework | Next.js 16 App Router (`next ^16.4.6`) | Server Components by default; client islands only for interactivity (rule 26) — and the layout gate below only works because Server Components render per request |
 | Dev / build | `next dev --webpack`; `next build` for production | Dev pins webpack even though [`next.config.ts`](../../next.config.ts) sets a Turbopack `root`; the config also sets `experimental.agentUpgrade: "security"`, so a Next upgrade is a security-relevant change, not a version bump to wave through |
 | UI / language | React `19.2.4`, TypeScript `strict` | checked by `pnpm exec tsc --noEmit`; there is no dedicated script |
-| Styling | Tailwind v4 | UI rules are [`RULES.md` §4](../../RULES.md), rules 21–26 — there is no `design-system.md` in the repo, so do not go looking for one |
+| Styling | Tailwind v4 | UI rules are [`RULES.md` §4](../../RULES.md), rules 21–26 — the one invariant this page cites; the rest of the contract is on [Design System](design-system.md) |
 | Identity | Clerk `@clerk/nextjs ^7.4.1` | `ClerkProvider` sits in the root `app/layout.tsx`; Clerk is identity only, never role authority |
 | Data | hosted Supabase (Postgres + Storage) | RLS on that database is the security boundary |
 | Tests | Vitest 4 (`tests/unit/`) and Playwright (`e2e/`) | two suites, two harnesses — [`vitest.config.mts`](../../vitest.config.mts) and [`playwright.config.ts`](../../playwright.config.ts), the latter booting its own `pnpm dev` server and needing Clerk's testing token |
@@ -197,13 +197,11 @@ Full routing depth — every branch of the tree, the `loading.tsx` placement, th
 
 **RLS makes every authorization decision** from that identity — RLS is the boundary, hiding a button is usability only (rule 1). RLS is read on two pages: the policy map and helper-chain mechanics on [Supabase Data Model and RLS Policies](data-model-and-rls.md), and [Tenant Isolation and RLS](tenant-isolation-and-rls.md) for what the boundary means at runtime once someone is already signed in.
 
-Two routes sit outside the gate by design: `/api/openapi.json` checks `getAuthUserId()` itself and answers `401`, and `POST /api/webhooks/clerk` is unauthenticated because it verifies Clerk's body signature with `verifyWebhook` — no session exists to scope it. That webhook is also the only `service_role` path: route → `modules/auth/data/provisioning.ts`, which creates profiles as `viewer` and flips `is_active = false` on delete; `SUPABASE_SERVICE_ROLE_KEY` is never `NEXT_PUBLIC_`-prefixed and never read outside [`lib/supabase/service.ts`](../../lib/supabase/service.ts) (rule 3).
+Two routes sit outside the gate by design: `/api/openapi.json` checks `getAuthUserId()` itself and answers `401`, and `POST /api/webhooks/clerk` is unauthenticated because it verifies Clerk's body signature with `verifyWebhook` — no session exists to scope it. That webhook is also the only `service_role` path: route → `modules/auth/data/provisioning.ts`, which creates profiles as `viewer` and flips `is_active = false` on delete; `SUPABASE_SERVICE_ROLE_KEY` is never `NEXT_PUBLIC_`-prefixed and never read outside [`lib/supabase/service.ts`](../../lib/supabase/service.ts) (rule 3). The webhook's event set, Clerk's invitation metadata, the Supabase project and any third-party fetch are on [External APIs and Integrations](../integrations/external-apis.md) — this page stops at the boundary.
 
 ## Scoped routing — `/t/<tenantCode>`, and the registry outside it
 
-<!-- openwiki: broken internal link [../../app/%28dashboard%29/tenant-scope.ts] file "../../app/%28dashboard%29/tenant-scope.ts" does not exist. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [../../app/%28dashboard%29/t/%5BtenantCode%5D/layout.tsx] file "../../app/%28dashboard%29/t/%5BtenantCode%5D/layout.tsx" does not exist. Fix the href or restore the target, then delete this comment. -->
-Tenant context lives in the URL path segment. `/t/<school>/<section>` is a **selection, not an authorization** (rule 2): `scopeForCode` builds a scope only from `profile.tenants`, an RLS-scoped read, and queries then add `tenant_id = scope.tenantId` on top of RLS. [`resolveRouteScope`](../../app/%28dashboard%29/tenant-scope.ts) is `cache()`-wrapped and four-way — `ok`, `no-tenant-access`, `unknown`, `not-a-member` with a fallback — and [`t/[tenantCode]/layout.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/layout.tsx) renders every non-`ok` arm, because it is the only place in the segment that owns a state.
+Tenant context lives in the URL path segment. `/t/<school>/<section>` is a **selection, not an authorization** (rule 2): `scopeForCode` builds a scope only from `profile.tenants`, an RLS-scoped read, and queries then add `tenant_id = scope.tenantId` on top of RLS. `resolveRouteScope` in [`app/(dashboard)/tenant-scope.ts`](../../app/(dashboard)/tenant-scope.ts) is `cache()`-wrapped and four-way — `ok`, `no-tenant-access`, `unknown`, `not-a-member` with a fallback — and [`t/[tenantCode]/layout.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/layout.tsx) renders every non-`ok` arm, because it is the only place in the segment that owns a state.
 
 `requireScope()` is the pages' step, and it does two things rather than one. It returns `{ scope, profile }` or `null` (the layout already owns the state; it deliberately does not `throw notFound()`, because layout and page render in parallel and a thrown 404 could race the layout's friendlier arm — and without a scope there is no tenant id to query with, so security does not rest on it either way). **Past that, a trainer is redirected to `/trainer`** — and since this step is inside the per-page call, every office page inherits the refusal even though the layout does not re-run on client-side navigation; a page that skips `requireScope()` and resolves the profile itself (the report page) repeats the `resolveTrustedRole` redirect by hand. Office pages hand full batch records to client components — billing deadline, BSRS — which rule 5 forbids a trainer to see.
 
@@ -266,7 +264,7 @@ One module per PRD FR plus `shell` for chrome — 14 modules, the same set as th
 
 [`RULES.md`](../../RULES.md) is the checklist of non-negotiable *what*, each rule tagged with its enforcement level (`hook`, `deny`, `lint`, `types`, `rls`, `review`); [`CLAUDE.md`](../../CLAUDE.md) explains the *why*. **Where they disagree, `RULES.md` wins** and the drift gets fixed — rule 34 still claims no test runner exists while `tests/unit/` is substantial.
 
-Below the rules the order is fixed and each layer outranks the one beneath. **The ADRs are read first and override the rest** (rule 31), and must be read before touching schema or billing math (rule 30):
+Below the rules the order is fixed and each layer outranks the one beneath. **The ADRs are read first and override the rest** (rule 31), and must be read before touching schema or billing math (rule 30). Concretely: **an ADR wins over `docs/MASTER_PRD_SRS.md` and `docs/TRD.md`** — so where the PRD still says billing is a preparation signal, or that no platform admin exists, or that five absences drop a scholar, the ADR is the answer.
 
 ```
 docs/adr/  >  docs/MASTER_PRD_SRS.md  >  docs/TRD.md  >  docs/IMPLEMENTATION_PLAN.md
@@ -279,9 +277,9 @@ Read the ADR files directly — each carries its own status line:
 - [ADR-004](../../docs/adr/ADR-004-untracked-document-semantics.md) — fixes `untracked` as a third document state.
 - [ADR-006](../../docs/adr/ADR-006-platform-admin-and-school-registry.md) — supersedes FR-02's "Super Admin is not implemented".
 - [ADR-007](../../docs/adr/ADR-007-attendance-based-dropout-rule.md) — replaced the fixed ≥5-absence rule.
-- [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) — still `Proposed`; do not code against it as settled.
+- [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) — still `Proposed`; do not code against it as settled. It amends ADR-003 P5 for the **batch-level** deadline only (a nullable, **recorded** `batches.billing_deadline`; packet `due_date` stays derived). Null means "not recorded", never "no deadline", and never inferred from the training end date.
 
-Never quote the superseded PRD wording for eligibility or billing.
+Never quote the superseded PRD wording for eligibility or billing. The locked domain facts are reproduced here verbatim so a reader cannot leave with the retired rule: progress is `sessions_held / total_sessions`; dropout is **absences above 20% of `total_sessions` or 3 consecutive unexcused absences** (ADR-007 — *not* the old ≥5); one RQM code = one batch; ULI is the permanent learner key; tenant context is the URL segment; alerts are computed on read; billing generates `.docx` documents (Assessment Fee out of scope); packet lifecycle is `draft → ready → generated → submitted → settled` (ADR-003).
 
 ## Verification
 
@@ -299,6 +297,10 @@ Never quote the superseded PRD wording for eligibility or billing.
 ## Related pages
 
 - [Routing, Layout Gates and the Request Path](nextjs-routing-and-request-path.md) — the route tree in full, the scope arms, why `requireScope` returns `null`
-- [Tenant Isolation and RLS](tenant-isolation-and-rls.md) — the runtime boundary once signed in
 - [Supabase Data Model and RLS Policies](data-model-and-rls.md) — tables, enums, `app_private.*`, migration ledger
+- [Tenant Isolation and RLS](tenant-isolation-and-rls.md) — the runtime boundary once signed in
 - [Module Boundaries and the Data Layer Pattern](module-boundaries-and-data-pattern.md) — fetch → map → derive, snapshots, enum bridge
+- [Design System](design-system.md) — the rule-level UI contract and the six required states
+- [External APIs and Integrations](../integrations/external-apis.md) — Clerk webhook events, Supabase, third-party fetch
+- [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md) — the flow end to end
+- [Quickstart](../quickstart.md) — commands and the invariant index

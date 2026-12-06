@@ -1,51 +1,11 @@
 ---
 type: module
-title: Import-Export — CSV Parsing, ULI Reconciliation and the T2MIS Layout
-description: The import-export module's pure domain layer (RFC 4180 scanner, header aliasing, row validation, ULI-keyed reconciliation), the T2MIS column layout the export builds from, and the honest state of the half-built CSV import — a full pipeline and data layer behind a modal with no file input.
+title: Import and Export — the CSV Import Pipeline, ULI Reconciliation, and the T2MIS Layout
+description: How the CSV import parses, validates and writes learners against ULI as the permanent learner key, every way a file is refused, the partial-accept policy, and the pipeline behind a modal that is still unbuilt.
 tags: [import-export, csv, learner-intake, reconciliation, uli, write-path, validation, fr-10]
-sources:
-  - id: openwiki-source-ce194fb513f902915fafa99b
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
-  - id: openwiki-source-6c5e30490a0c4602d7931405
-    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
-  - id: openwiki-source-bac9ca9767a57004b7fbd175
-    resource: repo://lib/supabase/database.types.ts
-  - id: openwiki-source-ad910b8b276ad30bfcde3f16
-    resource: repo://modules/batches/data/learners.ts
-  - id: openwiki-source-927476d5ce1369bdfbff408b
-    resource: repo://modules/import-export/data/learnerImport.ts
-  - id: openwiki-source-1a10f8eecf05684edce45bb8
-    resource: repo://modules/import-export/domain/csv.ts
-  - id: openwiki-source-4bbff9da266e44025f34a633
-    resource: repo://modules/import-export/domain/learnerImport.ts
-  - id: openwiki-source-db11994fd3a6b99fac496ccf
-    resource: repo://modules/import-export/domain/t2mis.ts
-  - id: openwiki-source-58478215433a32dbc8ee2b3e
-    resource: repo://modules/import-export/README.md
-  - id: openwiki-source-96569cd493431d4555cdd1d9
-    resource: repo://modules/import-export/ui/ImportCsvModal.tsx
-  - id: openwiki-source-1b98d4470d88d5f67c6f9e45
-    resource: repo://modules/reports/ui/exportXlsx.ts
-  - id: openwiki-source-7cb0b5f9c6ed9ed4128872a0
-    resource: repo://modules/shell/ui/Sidebar.tsx
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-03656dd9cbbc89345a506c19
-    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
-  - id: openwiki-source-9db8826ef803807be7854211
-    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
-  - id: openwiki-source-10f9f8c998debff047489862
-    resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
-  - id: openwiki-source-d779956f2a715b2e3f40cf22
-    resource: repo://tests/unit/learner-import.test.ts
-  - id: openwiki-source-0a5743f3b49f658216da5228
-    resource: repo://tests/unit/sidebar.test.ts
-  - id: openwiki-source-9643403557bfc8e75aa7f9e4
-    resource: repo://tests/unit/t2mis.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-06T03:37:14.155Z
 ---
 
 # Import and Export
@@ -53,57 +13,37 @@ verified:
 This module holds both halves of FR-10 that are not a report screen. **Export** is real and live:
 [reports](reports-and-t2mis-export.md) consumes the `T2MIS_COLUMNS` layout from `domain/t2mis.ts`
 and writes the workbook, and `modules/batches/data/learners.ts` imports `ageOn` from the same file
-to derive age. **Import** is the mirror image: a complete, pure domain layer — scanner, header
-aliasing, validation, reconciliation — and a `data/` pipeline, behind a modal that only says the
-feature does not exist. Land it through a Server Action — [module boundaries and the data
-pattern](../architecture/module-boundaries-and-data-pattern.md) explains why `app/` owns that seam.
+to derive age. **Import** is the mirror image: parser, row validation and ULI-keyed reconciliation
+in `domain/`, a Supabase write pipeline in `data/` — and, at the end of it, a modal that says the
+feature does not exist.
 
-**Status, stated plainly.** `ui/ImportCsvModal.tsx` is the module's only UI file. It renders a
-fixed "isn't available yet" panel: no file input, no column list, no preview, no result summary, no
-`unconfigured` branch. Nothing in `app/` calls `importLearnersCsv` either — the export's triggers
-live in `modules/reports/ui/`, the import's Server Action does not exist — and no write has ever run
-against tenant data, so the write path is typechecked only. The module's own `README.md` is the
-authority for what is outstanding: its Planned list names `TES-49` (wire the modal) and the export
-triggers, though its Scope paragraph still describes a `learners`-only import, which is stale — the
-code writes `learner_details` too.
-
-Because `domain/` is where nearly all the substance lives, [rule 14](../../RULES.md) governs the
-module's shape: business rules stay pure there (rule 14 is **[review]**, so nothing mechanical
-enforces it), while the export keeps its DOM/Blob work in `modules/reports/ui/` and the import keeps
-its Supabase work in `data/`.
-
-## The UI half is unfinished
-
-`ImportCsvModal` takes exactly one prop, `onClose`, plus an Escape listener and a click-away scrim
-that both call it, and renders an `EmptyState`: "Importing T2MIS or BSRS files isn't available yet."
-Nothing in it can reach `importLearnersCsv`, and `tests/unit/sidebar.test.ts` pins that by asserting
-the component receives *only* `onClose` and raises no toast — the toast plumbing in `SidebarOverlays`
-exists but sits unused for this modal, unlike `SettingsModal`, which gets props and an `onSaved`.
-
-It is reachable, via a path that never names it: `Sidebar.tsx` maps the Operations list entry
-`{ label: 'Import records', op: 'import' }` onto `NavRow`'s `onOp`, which sets `activeOp` and
-renders the modal. `resolveOperations` filters that list to `o.op === 'settings'` on a trainer
-route, so **Import records is office-only** — the same boundary the learner read policy draws. The
-caller is `modules/shell`, not a route.
+**Status, stated plainly.** `ui/ImportCsvModal.tsx` is the module's only UI file and it is a stub:
+one prop (`onClose`), an Escape listener, a click-away scrim, and a fixed `EmptyState` — "Importing
+T2MIS or BSRS files isn't available yet." No file input, no column list, no preview, no result
+summary, no `unconfigured` branch. Nothing in `app/` calls `importLearnersCsv` — no Server Action
+exists for it — and no write has ever run against tenant data, so the write path is typechecked
+only. The module `README.md` is the authority for what is outstanding (`TES-49`: wire the modal);
+its Scope paragraph still describes a `learners`-only import, which is stale, since the code writes
+`learner_details` too. `README.md`'s status table still lists CSV import as **Planned**. A change
+here is therefore a change to a pure domain layer two tests half-cover, reachable only once a
+caller exists.
 
 ## The pipeline, in order
 
 `importLearnersCsv(batchId, csvText)` in `data/learnerImport.ts` is sequential; each stage can end
-it. The write plan is `reconcile → split → insert step → update step → summarise`.
+it. The plan is `parse → validate → reconcile → split → insert step → update step → summarise`:
 
-1. **`isSupabaseConfigured()` gate** → `{ status: 'unconfigured' }`. Here `unconfigured` means
-   *disable the importer*; there is nothing to render.
-2. **`parseLearnerCsv`** — pure. `empty`, `missing-columns` and `multiple-batches` each become a
+1. **`isSupabaseConfigured()` gate** → `unconfigured`. Here that means *disable the importer*.
+2. **`parseLearnerCsv`** — pure. `empty`, `missing-columns`, `multiple-batches` each become a
    `validation-failed` with a distinct message before any network call.
-3. **`validateRows`** — pure. Surviving rows are the plan; rejects become `RowError`s. If *no* row
-   survives, `validation-failed` with one `Row N: <reason>` per row; otherwise the rejects become
+3. **`validateRows`** — pure. Survivors are the plan, rejects become `RowError`s. If *no* row
+   survives, `validation-failed` with one `Row N: <reason>` per row; otherwise rejects become
    `skipped` and the import continues.
-4. **Read the batch's `tenant_id`** off the `batches` row (an RLS-scoped select) rather than
-   accepting it as an argument, so a write can never target a tenant the caller could not already
-   read ([rule 2](../../RULES.md)).
+4. **Read the batch's `tenant_id`** off the `batches` row (RLS-scoped) rather than accepting it as
+   an argument, so a write cannot target a tenant the caller could not already read
+   ([rule 2](../../RULES.md)).
 5. **Read the batch's existing `(id, uli)`**, reconcile in application code, split into `toInsert`
-   (`existingId === null`) and `toUpdate`, insert unmatched rows and their details, then update the
-   matched rows one at a time.
+   and `toUpdate`, insert unmatched rows and their details, then update matches one at a time.
 6. **`summariseWrites`** grades from saved counts alone: `ok` when both steps finish,
    `sync-failed` when nothing saved, `partial` with real counts and the raw error in between.
 
@@ -125,266 +65,204 @@ flowchart TD
   S --> R["ok, partial or sync-failed"]
 ```
 
-An insert failure skips the update step entirely, so a broken insert never also half-applies
-updates. The returned `LearnerImportSnapshot` is a discriminated union: the caller switches on
-`status`, and only `ok` and `partial` carry counts, `skipped` and a per-row
-`rowNumber`/`uli`/`reason`.
+The returned `LearnerImportSnapshot` is a discriminated union: the caller switches on `status`, and
+only `ok` and `partial` carry counts, `skipped` and a per-row `rowNumber`/`uli`/`reason`.
+`rowNumber` counts the header as row 1, so a reason points at the operator's line.
 
-Steps 1–3 and 6 are pure functions, which is why so much of the pipeline is directly unit-tested.
-`summariseWrites` is even *exported* from `data/` — the one symbol the I/O file exposes for test —
-solely so the grading rule can be exercised without a client. Everything from
-`createSupabaseServerClient()` inward is asserted only as types.
+Steps 1–3 and 6 are pure, which is why so much is directly testable. `summariseWrites` is even
+*exported* from `data/` — the one symbol that file exposes for test — solely so the grading rule can
+run without a client. Everything from `createSupabaseServerClient()` inward is asserted as types
+only.
 
-## The parser boundary, and what a malformed row does
+## ULI is the key, and what follows from it
 
-`domain/csv.ts` is a hand-rolled RFC 4180 scanner: a character loop with a quote-state flag, `""`
-unescaped to `"`, `\r` swallowed, `\n` ending the row, a trailing unterminated cell flushed, and
-all-empty rows filtered out. It is deliberately dependency-free, and it lives in `domain/` because
-[rule 14](../../RULES.md) keeps `domain/` pure — so the parser sits beside validation, not in
-`data/`.
+ULI is the permanent learner key (ADR-001 Q1; also a RULES locked domain fact). Every rule below
+derives from it: a re-import must **update** a learner rather than duplicate one, so a row is
+writable only if it carries a usable ULI, and the match is on ULI and nothing else — not name, row
+order or `learner_no`.
 
-That boundary is why **the scanner must never be reimplemented with `split(',')`**: embedded
-commas, embedded newlines and doubled quotes inside a quoted cell all survive the character loop
-and would shred under a split. A name written `"Dela Cruz, Maria"` is the everyday case, not a
-contrived one.
+`reconcileWithExisting` returns `existingId: null` for inserts, an id for updates. It is a `Map`
+lookup, not a database upsert, because **no index exists that supabase-js `onConflict` could
+target**: `20261111120000` adds `learners_tenant_batch_uli_key` on `(tenant_id, batch_id, uli)`, but
+it is **partial** (`where uli is not null`), which disqualifies it.
 
-`rowsToRecords` then keys each row by trimmed, lowercased header, and `normalizeHeader` maps a
-small fixed alias table onto canonical names before lookup (so `surname` reaches `last name`,
-`assessment results` reaches `assessment result`, `ext.` reaches `extension name`). Two
-consequences of the keying: column lookup is case-insensitive, and where the T2MIS sheet repeats
-"Municipality City" and "Province" for provider and learner, the **later — learner — cell wins**
-the record key; the provider cells are lost to this import, which is correct because an import
-targets a batch the user already chose.
+Three invariants hold that together: reconciliation is **inside one batch**, so the same ULI at
+another school inserts rather than colliding; the **in-file duplicate rejection** is what keeps the
+bulk insert off that partial index (the index is the backstop, not the mechanism); and **ULI is
+required per row**, or the row could never be reconciled. The pattern is a soft shape check, not
+TESDA's algorithm, so two real-world spellings of one ULI survive validation and a `23505` would
+first appear at the insert.
 
-Aliasing is a one-way door for the export. An exported T2MIS sheet is quoted cell by cell — header
-row included — so the scanner sees every cell as quoted content and its embedding commas and
-`Province ` trailing space survive, which is what makes `tests/unit/t2mis.test.ts`'s round-trip
-case (export a row → re-import it → the same learner and detail values come back) pass at all. A
-new sheet header therefore has to be quoted likewise or the round trip breaks, and a header the
-alias table canonicalises differently from the export side silently stops matching its column.
+A match is an **update, not a skip** — ADR-001 T2 says "existing skipped"; the shipped code
+refreshes the matched row's identity and assessment columns instead. The update literal omits
+`uli`, `tenant_id` and `batch_id`, so that set is fixed and nothing is ever removed: T2's "nothing
+ever deleted" holds literally. Two limits sit outside the rules — `learners.uli` is nullable and
+its index covers only non-null values, so a null-ULI learner in the batch can never be matched and
+re-import inserts a copy; and check-then-act lets two concurrent imports race into the index. [The
+data model](../architecture/data-model-and-rls.md) owns the column and policy detail.
 
-`validateRows` rejects a row at the **first** matching reason, in this fixed order: missing
-last/first name → `uli` outside `/^[A-Za-z0-9-]{8,20}$/` → any `problems` collected during parse →
-ULI already seen earlier in the file. Two properties of that ordering are load-bearing:
+## The parser boundary
 
-- **An empty or garbage `uli` is always refused** before the duplicate check can run, so the
-  seen-set only ever holds well-formed keys. The `uli` on a `SkippedRow` is whatever the cell held
-  (or `null`), so the operator can still find the line.
-- **A row is rejected wholesale, never partially.** Any single unreadable cell discards the whole
-  row rather than importing a learner with one field silently dropped, and there is no drop-column
-  or "ignore errors" mode to reach for. `problems` are joined with `; ` into one reason, and the
-  validation state is therefore **pending** rather than plan-ready: the row number, the ULI and
-  every detail can all be individually correct and the row still be lost to one bad `Sex` cell.
+`domain/csv.ts` is a hand-rolled RFC 4180 scanner: character loop, quote-state flag, `""`
+unescaped, `\r` swallowed, `\n` ending the row, trailing unterminated cell flushed, all-empty rows
+dropped. Dependency-free, and in `domain/` because [rule 14](../../RULES.md) keeps that layer pure —
+so the scanner sits beside validation, not in `data/`. That is why **it must never be reimplemented
+with `split(',')`**: embedded commas, embedded newlines and doubled quotes inside a quoted cell
+survive the loop and would shred. A name written `"Dela Cruz, Maria"` is the everyday case.
 
-Three parse-time decisions shape what reaches validation:
+`rowsToRecords` keys each row by trimmed, lowercased header, and `normalizeHeader` maps a small
+fixed alias table before lookup (`surname` → `last name`, `assessment results` → `assessment
+result`, `ext.` → `extension name`). Lookup is case-insensitive; where the sheet repeats
+"Municipality City" and "Province" for provider and learner the **later — learner — cell wins**, and
+the provider cells are lost, correctly, because an import targets a batch already chosen.
 
-- A **blank `Assessment Results` cell becomes `pending`**, but an unrecognised one is refused
-  instead — importing `Competnt` as `pending` would quietly understate the batch.
-- `readAssessmentResult` returns `'pending'` as its own fallback, so a rejected row's
-  `assessmentResult` is never a third, unknown value.
-- Cell problems name the source header in the sheet's own words (`Sex "X" is not recognised`,
-  `"date of birth" value "31/12/1990" is not a date`) rather than the database column, so the
-  reason is actionable against a spreadsheet.
+Aliasing is a one-way door for the export. An exported sheet is quoted cell by cell — header row
+included — so its embedded commas and the `Province ` trailing space survive, which is what makes
+`tests/unit/t2mis.test.ts`'s round trip (export a row → re-import it → the same values) pass at
+all. A new header must be quoted likewise; a header the alias table canonicalises differently from
+the export side silently stops matching its column.
 
-The `invalid` shape of `parseT2misDate` is not a separate error channel: it is one of the
-`problems` that rejects the row, so a `MM/DD/YYYY` date that reads as a valid date is accepted even
-when the sheet meant `DD/MM/YYYY` — `02/04/1961` becomes 4 February, silently. Dates in a TESDA
-sheet are only unambiguous while the day is above 12.
+## The validation failure modes
 
-Rows rejected here become `skipped` in an otherwise-successful `ok`/`partial` result; only a file
-where nothing survives is `validation-failed`.
+Everything a file can be refused for. All of it is pure and fires before any network call.
+
+**Bad headers.** `last name`, `first name` and `uli` are required; missing ones come back by name
+as `Missing required column(s): …`. An `Assessment Result` column may be absent. Only the header
+row is consulted, so an unknown header is simply not read.
+
+**Empty files.** No header, or no data rows → `empty`, reported as "The file has no data rows."
+
+**More than one batch.** See [one batch per file](#one-batch-per-file).
+
+**Malformed or missing ULI.** Every row's `uli` is tested against `/^[A-Za-z0-9-]{8,20}$/` and
+rejected as "ULI is missing or not a valid format". This runs *before* the duplicate check, so the
+seen-set holds only well-formed keys, and the `uli` on a rejected row is whatever the cell held (or
+`null`) so the operator can still find the line.
+
+**Duplicate ULI within the file.** The second and each later occurrence is rejected as "Duplicate
+ULI within this file"; the first survives. A duplicate *across* batches is not a file error — that
+is the ordinary re-import case and becomes an update.
+
+**Missing last or first name.** Rejected as "Missing last name or first name".
+
+**Unreadable cells.** A `Sex` value outside the Male/Female/`m`/`f` aliases, an `MM/DD/YYYY` date
+that is unreadable or unreal (`02/30/2026`), and an assessment result outside the alias map all
+collect a `problem`; problems are joined with `; ` into one reason.
+
+The order is fixed — names, ULI shape, collected problems, in-file duplicate — and **a row is
+rejected at the first match**. Two properties of that are load-bearing: **a row is rejected
+wholesale, never partially** (one bad `Sex` discards a row whose ULI and every other detail are
+fine; no drop-column, no "ignore errors"), and **cell problems name the source header in the
+sheet's own words** (`Sex "X" is not recognised`), not the database column, so the reason is
+actionable against a spreadsheet.
+
+On dates: `parseT2misDate` accepts `MM/DD/YYYY`, ISO and a five-digit Excel serial in 20000–80000,
+bounding the serial so an age is not read as a date. A `DD/MM/YYYY` cell passes the regex by
+accident, so `02/04/1961` becomes 4 February silently; a TESDA sheet is unambiguous only while the
+day is above 12. A blank `Assessment Results` cell becomes `pending`, but an unrecognised one is
+refused — `Competnt` as `pending` would quietly understate the batch.
+
+**The partial-accept policy.** If at least one row survives, the survivors import and the rejects
+are listed as `skipped`; if nothing survives, the file is refused whole as `validation-failed`.
+That is the whole policy: no "import anyway", no per-row opt-in, no preview before bytes reach the
+database.
 
 ## One batch per file
 
-The import takes a `batchId` and files every row under it, with no per-row batch routing. A
-whole-school T2MIS export would therefore be mis-filed whole, so a file whose `training calendar
-code` — or, failing that, `qualification program title` — carries **more than one distinct value**
-is rejected as `multiple-batches`, naming the values. Splitting the sheet is the operator's job.
-(ADR-001 R2/R-S1 describe a richer single-file commit and a parse → enrich → commit wizard; what
-ships is the narrow single-batch form.)
+Every row is filed under the single batch ID handed in. A whole-school T2MIS export would be
+mis-filed whole, so a file whose `training calendar code` — or, failing that, `qualification program
+title` — carries **more than one distinct value** is rejected as `multiple-batches`, naming the
+values. Splitting the sheet is the operator's job. (ADR-001 R2/R-S1 describe a richer single-file
+commit; what ships is the narrow single-batch form.)
 
 ## Two accepted shapes, one narrow write
 
 The parser accepts both the narrow roster CSV (`Last Name`, `First Name`, `ULI`, `Assessment
-Result`) and a T2MIS "terminal" sheet saved as CSV. The second shape is far wider than the write,
-and the split is deliberate:
+Result`) and a T2MIS "terminal" sheet as CSV. The second is far wider than the write, deliberately:
+the `learners` literal is fixed and built explicitly so no sheet column can leak in (`learner_no`,
+the four name columns, `assessment_result`, plus `uli`/`tenant_id`/`batch_id` on insert), while only
+the 23 cells named in `DETAIL_COLUMNS` go to `learner_details` as a `Partial`; provider and
+qualification columns are dropped. A names-only file therefore never touches `learner_details` —
+`writeDetails` returns before the query when the object is empty — and details are upserted on
+`learner_id` with a single-object payload, so a sparser re-import never blanks earlier details.
 
-- **`learners` write** — a fixed identity literal only, built explicitly rather than spread, so no
-  sheet column can leak in: `learner_no`, the four name columns, `assessment_result` (plus `uli`,
-  `tenant_id`, `batch_id` on insert). The update literal carries the same column set without the
-  keys.
-- **`learner_details` write** — the 23 personal/training/employment cells named in
-  `DETAIL_COLUMNS`, typed as a `Partial` so only filled cells are carried. Provider and
-  qualification columns (Region, CTPR, Delivery Mode, …) are dropped entirely.
+The split is not cosmetic: `learner_details` needs its own readers, and RLS filters rows, not
+columns, so on `learners` a trainer's `can_read_batch` read would put contact details, birth dates
+and salary ranges one API call away. The details table is `can_manage_tenant` only.
 
-Because the details object is a `Partial`, a names-only file never touches `learner_details` at
-all: `writeDetails` returns before the query when the object is empty.
+## No transaction, and what a failure leaves behind
 
-Row fields are read into a draft (`ParsedLearnerRow`) and only mapped into insert/update shapes at
-the query site. The split is not cosmetic: `learner_details` needs its own readers, and RLS filters
-rows, not columns, so on `learners` a trainer's `can_read_batch` read would put contact details,
-birth dates and salary ranges one API call away. The details table is `can_manage_tenant` only; the
-full policy argument is [the data model](../architecture/data-model-and-rls.md)'s topic.
-
-## The T2MIS layout: one ordered list, two consumers
-
-`domain/t2mis.ts` is this module's other export. `T2MIS_COLUMNS` is an ordered list of
-`{ header, value }` pairs — one entry per sheet column, `value` a function of
-`{ tenant, batch, scholar }` — and `T2MIS_HEADERS` / `buildT2misRows` are derived from it. The
-layout is one source of truth **on purpose**: the export writes it left to right, the import reads
-the same header strings back, and `tests/unit/t2mis.test.ts` pins the list against a verbatim copy
-of row 1 of the TESDA sheet, so a header added, reordered or retyped on one side fails the other.
-The strings are TESDA's including `'Province '` with its trailing space and the two duplicate
-"Municipality City" columns — do not tidy them.
-
-Three failure modes live in that file and all three lean blank rather than guess: `'Age'` prints
-`''` when `ageOn` returned 0 or less (no birth date, or one after the as-of date); the
-qualification cells fall back to `''` when the batch has no `tenant_qualifications` link; and
-`buildT2misRows` maps `?? ''` over each value, so a tenant the caller has no catalog row for yields
-blank provider cells instead of `undefined`. Dates cross the boundary in both directions —
-`parseT2misDate` in, `isoToT2misDate` out — and `parseT2misDate` accepts a bare Excel serial only
-in the 20000–80000 range, so an age or a headcount written into a date cell is rejected instead of
-read as a date in 1900. `parseT2misDate` also validates calendar reality (`02/30/2026` is
-`'invalid'`), which is what lets `readDetails` turn a wild cell into a row `problem` rather than a
-corrupt `date_of_birth`.
-
-Date parsing, the sex normalisation, and the deliberate absence of `CHECK` on coded values are
-sourced here but exercised through the import path; the assembled workbook, its triggers, and the
-copy discipline are [reports and T2MIS export](reports-and-t2mis-export.md)'s subject.
-
-## Export-side blind spots the import can trip over
-
-Two asymmetries matter more than the layout itself, because an applied migration makes them real
-data rather than hypothetical.
-
-- **`uli` is nullable.** The column is `text` with no `not null`, and the unique index only covers
-  `where uli is not null`, so a null-ULI learner is legal and can be multiplied inside a batch.
-  `reconcileWithExisting` builds its `Map` from `existing.filter((l) => l.uli)`, so a null-ULI row
-  can never be matched: a re-import of that learner inserts a second copy rather than updating.
-  The import's own ULI requirement protects only the files it handles, not the batch it lands in.
-- **The export fills absent cells from the batch.** `'Date Started'`, `'Date Finished'` and
-  `'Type of Scholarships'` fall back to `batch.trainingStart` / `trainingEnd` / `program`, while
-  `parseLearnerCsv` reads only `DETAIL_COLUMNS` headers — and the two dates are not among them — so
-  both are dropped on re-import and keep coming from the batch. That is consistent, but it means a
-  poster cannot override a learner's start date through an export→import edit.
-
-Both are visible in `modules/batches/data/learners.ts`, which is the read side the export builds
-from, and in `tests/unit/t2mis.test.ts`'s fixtures — the null `learner_no` and the batch-level
-dates are there, not invented here.
-
-## Why reconciliation is application-side on ULI
-
-`reconcileWithExisting` matches each valid row against the batch's existing ULIs and returns
-`existingId: null` for inserts, an id for updates. It is a `Map` lookup, not a database upsert,
-because **no index exists that supabase-js `onConflict` could target**. `learners`' table-level
-unique constraint is `(tenant_id, batch_id, learner_no)` — and `learner_no` is optional and absent
-from most source reports. Migration `20261111120000` adds `learners_tenant_batch_uli_key` on
-`(tenant_id, batch_id, uli)`, but it is **partial** (`where uli is not null`), which still
-disqualifies it as an `ON CONFLICT` target. A separate non-unique `learners_uli_idx` exists for
-lookups and is equally useless as a conflict target.
-
-So ULI — the permanent learner key, ADR-001 Q1 — is what makes a re-import idempotent rather than
-duplicative. Three invariants have to hold together:
-
-- Reconciliation is **inside one batch**, so the same ULI at another school inserts rather than
-  colliding (ULI uniqueness is by value across tenant-scoped rows, not a shared row).
-- The **in-file duplicate rejection** keeps the write from ever tripping that partial index.
-- ULI is **required per row**: a row without one could never be reconciled on a re-import.
-
-UNIQUE plus an in-memory seen-set is still check-then-act: two concurrent imports into one batch
-can both pass `reconcileWithExisting` and race into the index. Anything keyed off name, row order
-or `learner_no` instead reintroduces duplicates. Updating `learners` one call at a time is a
-deliberate scale deferral — supabase-js has no bulk per-row update — written for a single batch's
-roster. One consequence worth naming: `writeDetails` upserts `learner_details` with
-`onConflict: 'learner_id'`, so an existing details row is *found* by that key — a re-import cannot
-duplicate it, in the same way the in-file seen-set cannot duplicate a learner. The `uli` pattern is
-a soft shape check, not TESDA's algorithm, so a file carrying two real-world spellings of one ULI
-survives validation and the insert is where a `23505` from the partial index would first appear.
-
-**A matched row is updated, not skipped.** ADR-001 T2 says a re-import is an additive merge with
-"existing skipped, nothing ever deleted"; the shipped reconciler refreshes the matched row's
-identity and assessment columns instead. Since the update literal omits `uli`, `tenant_id` and
-`batch_id`, that set is fixed and nothing is ever removed (T2's "nothing deleted" holds literally).
-
-## Failure modes and what they leave behind
-
-`learners` and `learner_details` are written in **separate requests**, so there is no transaction
-and no rollback: `partial` is a real, reachable, persistent state. `writeDetails` runs per row after
-its learner row, and a details error stops the loop — rows already saved stay saved. The upsert's
-only real trick is that it is single-object: it updates just the columns it carries, so a sparser
-re-import never blanks earlier details. Raw database text (table, column, constraint names) escapes
-into `sync-failed` and `partial`; the file carries a `TODO` to map it at the action boundary, which
-[rule 6](../../RULES.md) requires and nothing does yet.
+The two tables are written in **separate requests**, so there is no transaction and no rollback:
+`partial` is real, reachable and persistent. `writeDetails` runs per row after its learner row and
+a details error stops the loop — rows already saved stay saved. `updateLearners` is one call per row
+(supabase-js has no bulk per-row update) and counts a row saved only once its update *and* its
+details upsert succeed, so `partial` counts always mean fully-applied rows. An insert failure skips
+the update step entirely, so a broken insert never also half-applies updates.
 
 Reads are not separately guarded: a failed tenant read, a failed roster read and a thrown error all
-collapse to `sync-failed` with whatever message the driver or the `catch` produced. A batch the
-caller cannot see yields "Batch not found or not accessible." — a not-found and a not-permitted case
-are indistinguishable to the caller, which is the honest answer given RLS.
-
-Extension seams the code anticipates: per-row batch routing, mapped error copy, and (from the file
-header) being revisited if the pipeline ever takes multi-thousand-row files.
+collapse to `sync-failed` with whatever message the driver or `catch` produced. A batch the caller
+cannot see yields "Batch not found or not accessible." — not-found and not-permitted are
+indistinguishable, the honest answer given RLS. Raw database text (table, column, constraint names)
+escapes into `sync-failed` and `partial`; the file carries a `TODO` to map it at the action
+boundary, which [rule 6](../../RULES.md) requires and nothing does yet.
 
 ## Scope boundary
 
-This is an **internal working copy**, not an integration: `learners` + `learner_details` only. It
-does not create batches, link `tenant_qualifications`, write documents, evidence or `activity_log`,
-and it never deletes. There is no preview step, so the PRD's mandatory preview (ADR-001 T2) is not
-built, and none of the reconciliation logic — match on ULI, additive merge — runs before bytes hit
-the database.
+An **internal working copy**, not an integration: `learners` + `learner_details` only. It creates no
+batches, links no `tenant_qualifications`, writes no documents, evidence or `activity_log`, and
+never deletes. A created learner attaches to the batch it was imported into and nothing else —
+[batches and lifecycle](batches-and-lifecycle.md) owns what that batch is and the delete-less
+update shape the import borrows. Anticipated seams: per-row batch routing, mapped error copy, and
+revisiting the per-row update loop if the pipeline ever takes multi-thousand-row files.
 
 ## What is tested and what is not
 
 `tests/unit/learner-import.test.ts` asserts the parser (plain, quoted-with-escaped-quotes, no
-trailing newline), header keying, `empty`, `missing-columns`, blank→`pending`, every row rejection
-reason, the second-occurrence duplicate rule and the ULI match marking an update. It also asserts
-an `ok`/`partial`/`sync-failed` grading from counts, but that does not reach the write:
-`summariseWrites` is handed `{ saved, error }` literals and never sees a client. Note what the file
-*imports*: `parseCsvRows`, `rowsToRecords`, `parseLearnerCsv`, `validateRows`,
-`reconcileWithExisting` and `summariseWrites` — nothing from the I/O half.
-**`importLearnersCsv` has never executed**: no Supabase env exists in this environment.
+trailing newline), header keying, `empty`, `missing-columns`, blank→`pending`, every rejection
+reason, the second-occurrence duplicate rule and the ULI match marking an update — plus an
+`ok`/`partial`/`sync-failed` grading from `{ saved, error }` literals that never reaches a client.
+Note what it imports: `parseCsvRows`, `rowsToRecords`, `parseLearnerCsv`, `validateRows`,
+`reconcileWithExisting`, `summariseWrites` — nothing from the I/O half.
 
-The same rule that keeps the scanner in `domain/` puts the anti-regression coverage in the export
-suite: `tests/unit/t2mis.test.ts` holds the 48-header check, the date-serial bounds, and the
-export→import round trip, and it also owns the two import cases nothing else covers — multi-batch
-rejection and the `Competnt`-style unrecognised assessment result. So the honest reading is not
-"the import is untested" but "the import's pure rules are all tested, in the file next door, exactly
-as long as the two halves share a header contract."
+`tests/unit/t2mis.test.ts` holds the 48-header check, the date-serial bounds, the export→import
+round trip and the two import cases nothing else covers (multi-batch rejection, the `Competnt`
+result). That does not make the import "untested" — its pure rules are all covered, in the file
+next door, exactly as long as the two halves share a header contract.
 
-That contract is also why a green suite reads as "the rules work", not "import works". Every
-policy, FK or constraint failure would surface for the first time in production. Do not describe
-the write path as verified.
+**`importLearnersCsv` has never executed**: no Supabase env exists here. That is why a green suite
+reads as "the rules work", not "import works" — every policy, FK or constraint failure would
+surface first in production. Do not describe the write path as verified.
 
 ## Constraints on a change here
 
-- **Wire the modal before widening the write path.** The missing piece is a caller action: a file
-  input, bytes to text, `importLearnersCsv(batchId, text)`, an `unconfigured` disable, and a
-  renderer for the discriminated result. Nothing changes in `data/` for this — the Server Action
-  seam is `app/(dashboard)/t/[tenantCode]/actions.ts`, which today holds
-  `setBatchRqmCodeAction`: it validates through domain code, writes through a module's `data/`,
-  returns a discriminated state and never throws, which is the shape an `importLearnersAction`
-  should copy. Easiest first cut: `SidebarOverlays` already holds the resolved `tenant`, so the
-  action can resolve the target batches from it.
-- **Pick the batch deliberately.** The batch is not resolved anywhere today — the modal opens from
-  a global sidebar with no batch context, so the wiring also has to choose one. `SidebarOverlays`'
-  toast plumbing (`useState<ToastData>`) already sits there for `SettingsModal`'s `onSaved`; the
-  import can borrow it, which means `tests/unit/sidebar.test.ts`'s "passes only `onClose`"
-  assertion has to change in the same edit.
-- **Satisfy [rule 24](../../RULES.md)** when the modal becomes a real screen: loading, empty,
-  no-results, error/sync-failed, permission-denied and stale-data are all six required states, and
-  `unconfigured` must disable the importer rather than render an empty result.
-- **Map the raw error text** to user copy at the action boundary ([rule 6](../../RULES.md)) before
-  a human sees it.
-- **Never add a destructive mode.** "Nothing ever deleted" (ADR-001 T2) is currently literal and
-  holds only because the update literal omits the keys; any per-row delete or full-replace would
-  break attendance and document history that hangs off `learners.id`.
-- **Keep hooks out of `domain/`** ([rule 14](../../RULES.md)) and keep `data/` the only Supabase
-  layer ([rule 10](../../RULES.md)). New columns land in `learner_details` and `DETAIL_COLUMNS`, never
-  on the fixed `learners` literal, or a names-only re-import starts blanking data.
-- **Adding a column means a migration first**, then `lib/supabase/database.types.ts`, then the parser
-  map ([rule 20](../../RULES.md)). The schema this depends on (migration `20261111120000`) is
-  **APPLIED**; coded values are plain `text` with no `CHECK` on purpose.
-- **A header change is a two-sided change.** It belongs in `DETAIL_COLUMNS` *and* `T2MIS_COLUMNS`,
-  spelled identically, or `tests/unit/t2mis.test.ts`'s header and round-trip cases are what catch
-  you — which is the point of the shared contract, not an inconvenience to route around.
-- Finally, the obvious gap: **there is no test for the I/O half.** Anything added there should
-  bring one, and the fixture-less `importLearnersCsv` should be the first client a test doubles.
+- **No screen exists, so a change is not finished when the code is.** The missing piece is a
+  caller: file input → bytes → `importLearnersCsv(batchId, text)`, an `unconfigured` disable, and a
+  renderer for the discriminated result. Nothing in `data/` changes for that. The Server Action
+  seam is `app/(dashboard)/t/[tenantCode]/actions.ts`, whose `setBatchRqmCodeAction` validates
+  through domain code, writes through a module's `data/`, returns a discriminated state and never
+  throws — copy that shape. `sidebar.test.ts` asserts the modal receives only `onClose` and raises
+  no toast; that assertion changes in the same edit.
+- **Pick the batch deliberately.** Nothing resolves it: the modal opens from a global sidebar with
+  no batch context. `resolveOperations` hides the entry on trainer routes, so Import records is
+  office-only, matching the `can_manage_tenant` write policies.
+- **Satisfy [rule 24](../../RULES.md)** once it is a real screen — all six states — and keep
+  `unconfigured` as a disable, not an empty result. **Map the raw error text** at the action
+  boundary ([rule 6](../../RULES.md)).
+- **Never add a destructive mode.** "Nothing ever deleted" holds only because the update literal
+  omits the keys; a per-row delete or full replace would break attendance and document history
+  hanging off `learners.id`.
+- **A new column is a three-file change and skipping any one silently loses data**: migration,
+  then `lib/supabase/database.types.ts`, then `DETAIL_COLUMNS` in `domain/learnerImport.ts` — never
+  the fixed `learners` literal, or a names-only re-import starts blanking data
+  ([rule 20](../../RULES.md)). The parser reads *every* `DETAIL_COLUMNS` key, so the same edit must
+  land a pass case (a filled cell reaches `details`) and a rejection case (an unreadable cell
+  rejects the row) in `tests/unit/learner-import.test.ts`. Datum and reason travel together, or the
+  column imports as a permanent `problem` on every row.
+- **A header change is a two-sided change**: `DETAIL_COLUMNS` *and* `T2MIS_COLUMNS`, spelled
+  identically, or `tests/unit/t2mis.test.ts` catches it. Keep whitespace exact — `'Province '` has
+  a trailing space and two columns are both "Municipality City".
+- **Keep hooks out of `domain/`** ([rule 14](../../RULES.md)); keep `data/` the only Supabase layer
+  ([rule 10](../../RULES.md)). **The schema is applied**; coded values are plain `text` with no
+  `CHECK` on purpose — do not add one and start rejecting rows TESDA accepts.
+- Finally, the obvious gap: **there is no test for the I/O half.** Anything added there should bring
+  one, and the fixture-less `importLearnersCsv` should be the first thing a test doubles.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1bf44470d685f18757ccf58e6f2a73f3c788cbea286e5cc5dbef51ce4c07e3d3",
+  "pageVersion": "sha256:feddec4d370a2b81e95efc5d910e734e240e06822eb91f44c5488b879c496cee",
   "claims": [
     {
       "id": "claim_b261aa00374b4985868752f47201bd09",
@@ -2127,10 +2127,102 @@
           "version": "repo-lines-v1:sha256:d5a841f2ceba8a303d458c44f191260daa589de3c2e8f40da4a1027eb81d5388:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVkNjkyNzY5YzMxZGRlODg3MWE3ZTYwYWFjZGM5MmQwYTU4MTczM2QxZTNjMTZhMDNkOTdmMWQyNThhN2IxMCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_91fca9a29a8c4ffe8d90edd990eadbf9",
+      "statement": "`DB_TO_UI_STAGE` is a total `Record<DbLifecycleStage, LifecycleStageKey | null>` whose totality is a `[types]` guarantee: a new `current_stage` variant fails `tsc` at that declaration until a UI treatment (possibly `null`) is chosen, and the mapper keeps the two asymmetries — UI-only `entre` sits in `UI_PIPELINE` and never as a map value, while DB `blocked` becomes UI `pending` via the hand-written `normalizeStatus` ternary.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L57-L60",
+          "version": "repo-lines-v1:sha256:a257fe99c26f59ca30e81ed7e12786bf84146c4f2ef29bb94127bb1c4d882d44:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZlMTczYjgxZWY0ODE4YTc5Yzg4MDM4YmRhNzYyYTg4NzA4ZWFmZDNlNjgyYjU0OWE5NzdhMTUwNTFlOTlhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ2MTQxZjkxYmY1MTcyMGM4N2EzZDk5NmQyY2JjYTM2MTJiNTc2NWFjODNlMGVhZjEyMDliNTdlY2I3ZmZkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk5ZDFiNmMwY2ZmODc1N2E5YzE5YTczYTgyYWQwMGQxZDIzN2MwZTMyZDY5ZTliMTZhZGFjMzIyZTYzYTk4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZjNmRlMTdlZGY2ZjllNzIzOTE3MDUzMzE2NjlkMmEyYjNjZjE4MzIwMzE4YmE3NjU4Y2I0MDM2MDk3MWQ2NiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L102-L170",
+          "version": "repo-lines-v1:sha256:610d71b216ba5b283d9438533097ebdbb121765db4eaabd4ca7e38c74f9df7f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNzA5Nzg3NTExNjI2MGJjZDc2MGUzMDc1MGMyMDQ4ZTI4MDQxZmI3MWY4Mzc0NjM4ZTc4YjFiMTU1OGVlMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YmQ1NzQzYjE5MzBhY2QzZjA2OWEyYmE1N2IyYTAxNzNiYjRiZTljZDgyMWM5Yzg5OTZmNzE5Y2NiM2QwMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NmFkZTg4MWM4MzQzMDFmNGE2ZTg2ZDdiMWRlMTZhNzc0YjFlYmM0YzdiNGY5YjU5YWJiNzE1OWQ5ZjI4NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_860553a38f7a402eba7bbe5a287d4d20",
+      "statement": "`dashboard/page.tsx`'s redundant trainer re-test comes after the guard-state computation, not before it: the page calls `requireScope`, re-tests `profile.role === 'trainer'`, folds the snapshot, and only then calls `guardState`, so `guardState` carries no role redirect at all and its `role` argument is used only to vary the empty-state copy for a viewer.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L136-L160",
+          "version": "repo-lines-v1:sha256:5f265bb93e93bc75ac131864b7cdb535ab6e2aba66d801968dd2ce624cc0b628:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzJkOWFhN2I5MDY3OTg3MmQ0YzhjMTM4YzAzMmI2NzllMjgyZmMwZTVlOTUxMWJkZGNjNmM5MzhlMzAzNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYzY1Zjk4N2NlNGE0MDYyZTZiZmMxOTEyZjdmOTg3ZWViODI3NmRiNjUyZjY0NGUwMWNlZjkxNzVmZGQ0MzIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L75-L97",
+          "version": "repo-lines-v1:sha256:58be35ebde3639a3bbddfd8eaa8269a7cf00c7dd87e2c184fa57c0d64fdaef25:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMGZjODJiODM0ZDc3MGFjZTViZWI2YzBjMGNiMTE1YWIyNzc0YTUwMGM4MTA3ODFmMDNkN2RkMTk1MDAxNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjEwNzIxZWZiYzQ1NzAxZWFhMTZmMWY5NTJlMzZlMWYyNmI4Y2E4MzA3NjlhN2MxMjIwYzg2ZDU2N2Q4MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlM2IzZDFkNTNiOGViNzlkN2NjOTUxYTU5ZTcwZjZiNmZmMzcxNzMzZjMzZTI2M2ZjNjYwN2YyNDRkMGQwNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMmQ4NDM0NWRiNDUyMzFhYTIzMTY3NjRjYTZlMDMwODY5YThhYTRjZWI1YWE1MDBlZDU4NTAyODIwMDM2ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e947069a33f4863ae105eea853ca360",
+      "statement": "`activity-log`'s zero-row branch is a conjunction, not a nested precedence chain: the callout sits above the branch, then `events.length === 0 && noTenantAccess` picks the access state ahead of `events.length === 0` → `EmptyState`, so the banner can never be swallowed while the inner clause order is what a reviewer must check.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx#L39-L55",
+          "version": "repo-lines-v1:sha256:0dd93e95d4f8b7a72020192600c8c1400fafb2696a751ca431762a7a8d2cec92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWYzNDcwOWMwODU2MjE0MDUzZGU5NzViMDkxNDY1MWUzM2U4NjVkNGE0ZWEyYTRjYWE4ODhhMThiZmU3OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTAwZjRkMmVlNzk3NjI5YmFkZmRmYmQwN2JhOWYxMDE3YzU5Zjk0NGVkNzkwM2I5NDk3YjlhZGI3MDE2ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0YWM2N2FlZGM5N2I0N2Y5NGEyNDlkYjljZDlkZmQ5ZWIwZjhiYjZmNjA2ZDRiZTk2OWI3YjdhNTFhNjJjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzI1MDFiZDAwN2FlNzM2Y2Y4ZjlhOGVkMjk4YzY3MDYyMjg1MDM0ZmU1N2Y4NjVjODQ2ZDVhOWI1OGZiYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d650a1d9027841a9b5d182334ee5e360",
+      "statement": "Billing's denied preview is a top-level early return ahead of its failed-fetch branch, while the dashboard encodes denied as the first clause of `guardState`; both make the branch reachable as a preview even though no live caller can hold a verified scope and a `none` verdict at once, because `requireScope` only returns a non-null result for a membership-holding caller.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L95-L125",
+          "version": "repo-lines-v1:sha256:d565b28ad5e2531554749ccfdf8e14f259ddf6c2b35196fa8cbb1e2b0cf20ec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmOWMwYzgwZTlkM2NjMTcwZTQzNzMyYzI3YmFhZWNiZDgzZjBkYzNkNjgxZTI5ZjI5YjM3NTZkMTJjMTZjODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMDE2YzBmYmRlNmZmNDhiNjRmYjlhNmRmN2RiOWQyNWIxZDBiNzYwYTA3MzE0YzhiZWMxYjFiZDQwYTg3MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0Njc1ZTkyMTk2M2FiNjZlNGY3MjYwZjcxNDYyODNhZmE1OTZlODA0MzMyMWJjNmU5ODdjZWFmYjE4NDBiNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dbf9f734ab943d1831295840c60e38d",
+      "statement": "`no-tenant-access` is declared per contract rather than blanket: `BatchesSnapshot`, `ActivitySnapshot` and `LearnersSnapshot` declare it so the fold type-checks, while `DocumentRequirementsSnapshot` omits it because the per-program requirement catalog is reference data a caller with no school still reads, and the generic `withTenantAccess<S extends { status: string }>` compiles either way.",
+      "evidence": [
+        {
+          "resource": "repo://modules/documents/data/documents.ts#L122-L145",
+          "version": "repo-lines-v1:sha256:3efe1a5ff28eb7c5f069191a77a904f7c9c37f29ea30e466cec6a338a1376f51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MjRkNjI5ZmRkOTY3NWJiZGY4MzUxZjQ1YzJjYWExYjQwYzQ1YTFkNGY4MWIwMmIwNzhjNWRiZmM5MzI0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YzkwYjFjNGYyNjY1MDlmMjViZDE2ZGY2YTk5ZTc2ZDViNGMzY2Y3MzQ4NzU5NzIxYTlhM2Y5Y2M5ODZjMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzA4OWI2ODJlYzdjMjRiMTZiNTU2NWRjN2MzYzE2OWMwNjM2ZGZkOTU5MWVlMTNmNjg3NWEwMzAwZTYxMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlYTU0NzI2ZDhkYTk1MGI2MDA3MWUzZTk5Mzg4MWEyMzVlZGIzNDM1ZWZkNzQ2YTAyM2IyOGJkZDgwNDFhNzUifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/access.ts#L33-L57",
+          "version": "repo-lines-v1:sha256:3330ef169a1f2175c2eb8a988424e7094c63d4b3b073ef7ec0b5e714d8a41418:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGFhNTY3ODQ1ZjA3ZGJjMzFlMjljZGExOWE4ZGI4NDU4ZDczZTM3OWU1MmM2YjhmYzBlMjAwNzA0N2ViYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZDhmNjE4ODM0MWVhYjBkYWM4NTFhNTY5ZWVlMWE3NDdjMDkzMGIwMjVmNDcyZWViNjA2ZjFmODVlODRiZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4YWMzZGEyOWY5ZjgyODI2MWNmOGY5ODQ0MzcwYmQ5MmU0ZTkxNjE0ZmQ4MDczMGM0ODQxYmJmOGE1MTU3ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab4c2e73a97340ec822bcb273d32728f",
+      "statement": "Of the fallback branches, `documents` is the extreme — its `no-tenant-access` early return precedes any banner rendering, so a failed matrix read never shows the sync-failed banner and the view only receives a `syncFailed` boolean.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L41-L55",
+          "version": "repo-lines-v1:sha256:ff4ef2ab2a02b8f0b06d1ff637cf1d3344f9c9122f332f262ec3547e96f36819:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NjdhZjg5MzRhYzM2YmYxMThiYTAwMDcwYTZhNjlmM2RkMDNjMmQwOGYxMGM2NDMzNGUzNGQwNTFiOWQyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNzZlYzg5MGVkYTBmZTk5YjY5NzgwOWM5YTQzZTU3YzllNTAyOTQ2NmFmYzUzZjZkOGZkNWM0ZjEwYjJiZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a7d114c204d4b2c98e85fa652512e67",
+      "statement": "`LoginCommand` in the lint config covers the whole tree (all four zone bodies for each per-domain zone, and the judge's own source for the decoder), so the association of a zone with a `data/` file is purely lexical.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L1-L20",
+          "version": "repo-lines-v1:sha256:548eaf0a4356b51c70e236224804ac21f34bd7557fc8679540b5f02790b5f26c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NDI0NWM3ZDdiOTg2OTE1NWIwMWE4NzI4ODA0Yjg5YjQ0YTRmNDI1N2U0YjhhYWZkZGRlMzZiN2Y1NjEyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyM2FlYmEyZDYzOTkyYjVjNDA2OTg5OWIzN2YzOWQ4YTlmZWU4ZTc1MWJiYzJhZmQ5MmE1ODBiODliMTc2OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3OTI0YzQ1YTc1OWNhZGU1NTIzZTUwOWExNTAzMTM0YWU4NWY2MjgyOTA2YWMxOTg5YmYzZDAzZGExYWI5OTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f1a5367f616407f83e171e630eda005",
+      "statement": "A `data/`-privacy zone comment makes the pairing explicit, and every per-domain zone carries a message that names the fix (`import its domain/ or ui/ surface, or fetch in app/`) rather than just the violation.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L30-L45",
+          "version": "repo-lines-v1:sha256:51bc3d6edb7e5aeb5df40d8dce9add2a9a34f28445d349b0d7343aba60cb7436:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMGQ1MjI4NWNiNzQzMDE3OTY4M2EwYzBjMzU1YWJjNWJkMDBkNTYyODZkZDQ4NmMwYmI0NTY3OWFjOGRmZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzllMTZkY2I1YTAyODlmMTQ0MGJiMGNmOGQ1MmRiZTU4MWQyYWI2N2IzNmIzNDQwZWRmZjRmMWRmOGFlNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MDc2ZDRkMWE0YjQ2NTdhMTQzM2ZmZjE5OTEwYzdiOWRjZWIzZmFlN2UzMmY4Y2NlZWQ5NjM3NWFhY2MyOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYTdjZmQ2ZmQ4NjlkZjg5MTM5ZDVjM2Q5OTQ1MDYyNzU1ZWI3NzU2ZTliMTM5NTE1OTViMzg5Y2NhODkxNzUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-04T11:21:48.235Z"
+    "at": "2026-12-06T03:37:14.155Z"
   }
 }

@@ -1,141 +1,102 @@
 ---
 type: module-group
 title: Analytics, Activity Log, Settings and App Shell
-description: One scope for the supporting modules — analytics as props-only Tremor charts over the shared batch snapshot, the activity audit trail with its single best-effort writer, the toast-only settings overlay, and the shell chrome whose nav is curated from a trusted role.
-tags: [modules, analytics, activity-log, audit, settings, app-shell, navigation, shared]
+description: One scope for the four modules that own no lifecycle state — analytics as props-only Tremor charts over the shared batch snapshot, the append-only activity feed with its single best-effort writer, the toast-only settings overlay, and the shell chrome whose sidebar is the one surface where a role can be spoofed but not enforced.
+tags: [modules, analytics, activity-log, audit, settings, app-shell, navigation, presentation-role]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
-sources:
-  - id: openwiki-source-8b8ccbee2926d1d4e2880059
-    resource: repo://app/(dashboard)/activity-log/page.tsx
-  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
-    resource: repo://app/(dashboard)/layout.tsx
-  - id: openwiki-source-a91e40a49a660ad476d08b65
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx
-  - id: openwiki-source-f58ae64a916f7cb6fffb67c4
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx
-  - id: openwiki-source-ce194fb513f902915fafa99b
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
-  - id: openwiki-source-fac1d0830b5bfbb903fdd40f
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
-  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
-  - id: openwiki-source-20d1ca31256bf756f33f5462
-    resource: repo://app/(dashboard)/tenant-scope.ts
-  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
-    resource: repo://app/(dashboard)/trainer/page.tsx
-  - id: openwiki-source-6c5e30490a0c4602d7931405
-    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
-  - id: openwiki-source-9c4f624af786337110d6df8a
-    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
-  - id: openwiki-source-a201158b72d575d540d15779
-    resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
-  - id: openwiki-source-2fda883e9b76745f69f487f7
-    resource: repo://eslint.config.mjs
-  - id: openwiki-source-bac9ca9767a57004b7fbd175
-    resource: repo://lib/supabase/database.types.ts
-  - id: openwiki-source-4976e2df62af98c2fbd74920
-    resource: repo://modules/activity/data/activity.ts
-  - id: openwiki-source-35eb0a67f789d85bafadb3ef
-    resource: repo://modules/activity/ui/RecentActivityPanel.tsx
-  - id: openwiki-source-9f5cba7a8936b6015f479258
-    resource: repo://modules/analytics/README.md
-  - id: openwiki-source-6787d888d949c1ba35fe2037
-    resource: repo://modules/analytics/ui/AnalyticsView.tsx
-  - id: openwiki-source-9244ced37838980939ffbdc8
-    resource: repo://modules/batches/domain/alerts.ts
-  - id: openwiki-source-6af3f09918cb46eabe775144
-    resource: repo://modules/batches/domain/metrics.ts
-  - id: openwiki-source-2cad937ecfecf0d996572e65
-    resource: repo://modules/batches/ui/KpiSummary.tsx
-  - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
-    resource: repo://modules/batches/ui/RqmCodeEditor.tsx
-  - id: openwiki-source-e54269333553bf2d86431b33
-    resource: repo://modules/settings/README.md
-  - id: openwiki-source-43fc612be62686095244f140
-    resource: repo://modules/settings/ui/SettingsModal.tsx
-  - id: openwiki-source-ba13cf29306de2b7b8f8a402
-    resource: repo://modules/shell/README.md
-  - id: openwiki-source-acb2b8116e598d468e5e7b0c
-    resource: repo://modules/shell/ui/AuthHeader.tsx
-  - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
-    resource: repo://modules/shell/ui/MetricsRow.tsx
-  - id: openwiki-source-db7ba2f4f82647195d728010
-    resource: repo://modules/shell/ui/MobileHeader.tsx
-  - id: openwiki-source-b555f591bc861d20d79832b8
-    resource: repo://modules/shell/ui/NavDrawerProvider.tsx
-  - id: openwiki-source-7cb0b5f9c6ed9ed4128872a0
-    resource: repo://modules/shell/ui/Sidebar.tsx
-  - id: openwiki-source-a73ad3d1378cdffc9904678c
-    resource: repo://modules/shell/ui/Topbar.tsx
-  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
-    resource: repo://modules/tenancy/domain/access.ts
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-a4e0261d1d83ecd919690ff7
-    resource: repo://shared/README.md
-  - id: openwiki-source-03656dd9cbbc89345a506c19
-    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
-  - id: openwiki-source-9db8826ef803807be7854211
-    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
-  - id: openwiki-source-e1c58fb209c8aac5e0abb15d
-    resource: repo://tests/unit/display-role.test.ts
-  - id: openwiki-source-e251531b107f39bce86744e7
-    resource: repo://tests/unit/rqm-action.test.ts
-  - id: openwiki-source-0a5743f3b49f658216da5228
-    resource: repo://tests/unit/sidebar.test.ts
-  - id: openwiki-source-bd488927017b83e124fb024a
-    resource: repo://tests/unit/status-render.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+    at: 2026-12-06T03:37:14.155Z
 ---
 
 # Analytics, Activity Log, Settings and App Shell
 
 These four modules are grouped because each is thin and none owns a table of consequence.
-`analytics` computes nothing of its own, `settings` persists nothing, `shell` is chrome with
-no FR at all, and `activity` is the one place app code *writes* an audit row — so its
-failure mode is the mirror image of the other three: a write that never reaches it.
+`analytics` computes nothing of its own, `settings` persists nothing, `shell` is chrome with no FR,
+and `activity` is the one place app code *writes* an audit row — so its failure mode is the mirror
+image of the other three: a write that never reaches it.
 
 `modules/settings/` is `ui/SettingsModal.tsx` and nothing else, `modules/analytics/` is
 `ui/AnalyticsView.tsx` and nothing else, and `modules/shell/` is `ui/` only. `analytics` and
 `settings` are also README-only in part: each README still describes a planned `data/` layer that
-does not exist. `modules/activity/` holds a real `data/` layer plus one `ui/` panel; the
-`notifications` module is a README-only stub, one line here because the Settings modal's dropped
-toggles and the Topbar bell both point at it.
+does not exist (and each README's own claims about its UI are stale — see the module sections). The
+one-line untruth is cheap, but a module README is what an agent reads first, so correct it before
+trusting it. `modules/activity/` is the only one of the four with a real `data/` layer beside one
+`ui/` panel.
 
-`shared/` stays in scope as the layer these four must *not* drift into. `shared/` is leaf-level —
-it knows no module, page, or data source, and `import/no-restricted-paths` fails the build if it
-imports `modules/`, `app/`, or `lib/supabase/database.types.ts` (rule 9, rule 10). That is the
-whole reason `shell` is a module; see
+`shared/` stays in scope as the layer these four must *not* drift into. `shared/` is leaf-level — an
+`import/no-restricted-paths` zone fails lint if it imports `modules/`, `app/`, or
+`lib/supabase/database.types.ts` (rules 9 and 10). That is the whole reason `shell` is a module; see
 [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md)
 for the direction itself.
+
+## Read this first: the shell's role signal is presentation, not authority
+
+The single riskiest thing on this page is the triangle between `?role=`, `app/(dashboard)/layout.tsx`
+and `Sidebar`. Two role resolvers exist and they differ by exactly one input:
+
+| Resolver | Reads | Kind |
+| --- | --- | --- |
+| `resolveTrustedRole(dbRole)` | `profiles.role` only — the column RLS reads | async, returns `null` for anything unrecognised |
+| `resolveRouteRole(params, dbRole)` | `?role=` first, then the trusted role | async, the only function that reads the search param |
+| `resolveDisplayRole(queryRole, trustedRole)` | override, then a least-privilege narrowing | pure, synchronous |
+| `toOfficeRole(role)` | the narrowing alone — anything not `admin`/`coordinator`/`viewer` becomes `viewer` | pure |
+
+The dashboard layout takes the **trusted** path: `getProfileSnapshot`, then
+`resolveTrustedRole(dbRole) === 'admin'`, and it passes the raw `dbRole` down as `role`. It never
+calls `resolveRouteRole`, deliberately — a caller typing `?role=admin` must not conjure the
+admin-only "Add user" row. `tests/unit/display-role.test.ts` pins the other side of the same
+contract: `toOfficeRole` and `resolveDisplayRole` narrow `trainer`, `null` and any unrecognised string
+to the read-only `viewer`, and an unrecognised `?role=` falls through to the trusted role rather than
+being treated as one.
+
+The trap is that `?role=` is *live everywhere else*. Every office page resolves the variant itself
+with `toOfficeRole(...)`, and `billing` uses `toOfficeRole(await resolveRouteRole(...))`, so a preview
+really does change what renders on those screens. The sidebar is the one surface that ignores the
+preview — it does not even receive the search params, being a Client Component reading `usePathname`.
+So an agent who "adds `?role=` support to the sidebar for consistency" makes the app **look more
+permissive than the server is**: a real viewer who types `?role=admin` would get an Import records /
+Add user menu over a page still drawing read-only viewer chrome and over Server Actions that still
+return `denied` (the RQM action checks `resolveTrustedRole` and denies anyone who is not admin or
+coordinator). Conversely, leaving it out means "menu says admin, screen says viewer" when previewing
+as a lesser role. Both are defensible; only the *mixed* state, where the nav and the page disagree,
+is a bug, and which one a change picks is a deliberate decision. Who is trusted for what, and why the
+spoofable axis must never gate a decision, is
+[Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md); the
+presentation boundary is also on [Design System](../architecture/design-system.md).
+
+A second shell input is on a different axis entirely: `isPlatformAdmin` is the boolean
+`security definer` RPC behind `modules/tenancy/data/platform.ts`, not a `profiles.role` read. Holding
+`admin` at a school grants nothing there, and the layout runs it in the same `Promise.all` as the
+profile but passes only the boolean, because a failed check should hide the row rather than link into
+a denial.
 
 ## Analytics: a chart layer over someone else's snapshot
 
 `app/(dashboard)/t/[tenantCode]/(sections)/analytics/page.tsx` resolves the school scope with
 `requireScope`, fetches `getBatchesSnapshot(scope.tenantId)`, folds tenant access, and hands
-`Batch[]` to the client island `AnalyticsView`. No chart data is queried separately and there
-is no analytics table — the snapshot *is* the analytics source.
+`Batch[]` to the client island `AnalyticsView`. No chart data is queried separately and there is
+no analytics table — the snapshot *is* the analytics source. Importing three modules' `data/` here
+(tenancy, batches) is legal only because the page lives in `app/`.
 
 The consequence worth knowing is that counts cannot drift. The alerts donut is built from
 `alertCategoryCounts(batches)`, the same function the dashboard's alerts surface uses on the
-same rows, and there is no stored alert-count table (alerts are computed on read, a locked
-domain fact). A second, persisted alert count would be the way this breaks. The same holds for
-document compliance: `AnalyticsView` scores each batch against *its own* program catalog through
-`criticalRequirements`, and ADR-004's untracked rule means a batch tracking no critical
-requirement is filtered out of the ranking rather than plotted at 0% — unknown is not zero.
-When nothing at all is scored the card says which of the two causes applies (no requirements
-defined at all, or no batch tracking one) instead of leaving an empty titled frame.
+same rows, and there is no stored alert-count table (alerts are computed on read). A second,
+persisted alert count would be the way this breaks. The same holds for document compliance:
+`AnalyticsView` scores each batch against *its own* program catalog through `criticalRequirements`,
+and ADR-004's untracked rule means a batch tracking no critical requirement is filtered out of the
+ranking rather than plotted at 0% — unknown is not zero. When nothing at all is scored the card names
+which of the two causes applies (no requirements defined at all, or no batch tracking one) instead of
+leaving an empty titled frame. The "—" convention behind that stance, and the rest of the rules the
+charts sit under, is [Design System](../architecture/design-system.md).
 
 Analytics is the deliberate exception to the app's hand-rolled chart primitives: Tremor renders
 through Recharts, so `AnalyticsView` is a `'use client'` island while the route stays a Server
 Component (rule 26 — client islands only for interactivity, and Recharts needs the browser).
-Tremor's own styling is left alone rather than mapped onto design-system tokens. `AnalyticsView`
-is props-only: each figure comes from the page's snapshot or a module's `domain/`, so nothing
-here is a client-side aggregation over untrimmed rows and the module adds no rule 5 exposure of
-its own — the fields it plots (progress, NTP lag, scholars) are fields the trainer is allowed to
-see.
+Tremor's own styling is left alone rather than mapped onto design-system tokens, scoped by the tremor
+config's `content` globs. `AnalyticsView` is props-only: each figure comes from the page's snapshot or
+a module's `domain/`, so nothing here is a client-side aggregation over untrimmed rows — but note
+that the six charts do plot `ntpLag`, which rule 5 otherwise strips *from the trainer DTO*. Analytics
+is an office screen behind `requireScope`'s trainer redirect, so that is consistent, not a leak.
 
 Its guard ladder follows rule 19's ordering rather than a tidy `status !== 'ok'`: `sync-failed`
 renders the banner, `no-tenant-access` renders `NoTenantAccessState` — six "cannot be scored"
@@ -145,10 +106,7 @@ skipped for a `sync-failed` snapshot that produced no rows *and* for `no-tenant-
 (`access === 'none' && status === 'ok'`), so "you belong to no school" can never bury a real fetch
 failure. The third state, `unconfigured`, has no arm of its own: it is neither banner nor
 no-access, so with zero rows it falls through to `AnalyticsView`, which renders its "No data to
-chart" empty state — honest, but without saying that no database is configured. Honest empties are
-<!-- openwiki: broken internal link [../concepts/error-snapshots-and-honest-empty-states.md] file "../concepts/error-snapshots-and-honest-empty-states.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-[Error Snapshots and Honest Empty States](../concepts/error-snapshots-and-honest-empty-states.md);
-the fold itself is [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
+chart" empty state — honest, but without saying that no database is configured.
 
 The page also sits under the `/t/[tenantCode]` segment layout, which is the outer scope gate: it
 resolves the URL's code against the caller's own memberships and renders "School not available",
@@ -207,13 +165,23 @@ in the same change as any new write you want audited.
 append still reports the save as saved with `logFailed`, and that an identical re-save never
 calls it.
 
-**Who may write.** The audit intent is append-only, and it is the one place the database enforces
-nothing stronger than membership: `Tenant users can read activity log` is `can_access_tenant(tenant_id)`
-and the insert policy is the same predicate with no role check — so a **viewer** can insert,
-while most writes elsewhere bottom out in `can_manage_tenant()` (rule 4's viewer read-only stance
-is about the entity rows, not the log). No app code updates or deletes an `activity_log` row.
-ADR-001 X2 leans on this: attendance is mutable in place and every edit is supposed to write an
-`activity_log` event, and ADR-007 Elig-6 handles a late dropout correction the same way.
+**Why editing or deleting a log row hurts.** No app code updates or deletes an `activity_log` row,
+so the feed's value is that a row is immutable testimony: it records what someone said happened, by
+whom, and when. Rewriting a summary retroactively changes the history that ADR-001 X2 and ADR-007
+Elig-6 lean on — both make a mutable entity (attendance correction, late dropout fix) defensible
+*because* each change is supposed to leave an append. A delete is worse than an edit in one
+specific way: `batch_id` is `on delete set null` and `profile_id` too, so the FK cascades are
+designed to keep the row and lose only its pointer — but a hand-run `delete` removes the testimony
+entirely, and nothing restores it. `created_at` is the sort key of every read and the only "when"
+there is; `summary` is `not null` and `metadata` defaults to `'{}'`, so an append with nothing to say
+is a valid row, while an edit that blanks the summary is not.
+
+**Who may write.** The one place the database enforces nothing stronger than membership: `Tenant users
+can read activity log` is `can_access_tenant(tenant_id)` and the insert policy is the same predicate
+with no role check — so a **viewer** can insert, while most writes elsewhere bottom out in
+`can_manage_tenant()`. Rule 4's viewer read-only stance is about the entity rows, not the log. Adding
+`for update`/`for delete` policies would be an additive migration, and is the first thing to do if
+in-app correction ever becomes a requirement.
 
 ### Reading it back
 
@@ -261,10 +229,21 @@ from the layout, so the Workspace section is truthful. Nothing else persists:
   that does not exist. That is also why the `notifications` stub stays empty.
 - The two control groups and the Save path are the whole surface: there is no program or RQM
   configuration here despite the module README naming it (FR-14) — RQM codes are set per batch
-  through `setBatchRqmCodeAction` instead.
+  through `setBatchRqmCodeAction` instead. The README also says the Preferences toggles are
+  "session-local" and that the whole thing exists to feed a `tenant_settings` data layer later;
+  read that as an intent, not a current state.
 
-Anyone changing this surface should assume no configuration is stored: a new setting is a data
-layer over `tenant_settings` plus a lifted flag, not a new row in this component.
+**What a new setting actually needs.** The table being migrated is the *tail* of the work, not the
+head: `tenant_settings` is one row per tenant (`tenant_id` unique) with nullable override columns —
+`max_absences` is explicitly a null-means-inherit override of `program_billing_rules`, "never a
+duplicate default, so the two cannot silently disagree". So a new setting whose value another module
+also derives needs three decisions before any UI: which layer owns the default, whether the tenant
+column is nullable (inherit) or `not null default`, and which server path reads it — because the
+modal is a Client Component and RLS, not the overlay, is what enforces `can_manage_tenant`. Then the
+data layer and the migration, then the control. A toggle rendered first and backed later is how the
+compact-density switch ended up wired to nothing.
+
+Anyone changing this surface should assume no configuration is stored.
 `sidebar.test.ts` pins the props reaching the modal, the honest placeholders when nothing
 resolves, and that the toast is set only after a save.
 
@@ -273,11 +252,11 @@ resolves, and that the toast is set only after a save.
 `modules/shell/` is navigation chrome, not a PRD feature domain. It is a module rather than
 `shared/` because its components carry tenant and data context and `shared/` must never import
 `modules/` (rule 9); anything that starts reading data or encoding a rule belongs to its owning
-module instead (rule 15). All that enforcement runs off `eslint.config.mjs`'s `domains` array:
-every listed module's `data/` becomes a private zone for every other module (rule 8). The array
-is the only switch — `activity` is on it and its `activity_log` writes are readable only from
-`app/`; a module folder omitted from it has no enforced boundary at all, while a listed folder
-with no `data/` (like `shell`) has an inert entry.
+module instead (rule 15). That enforcement runs off `eslint.config.mjs`'s `domains` array: each
+listed module's `data/` becomes a private zone for every other module (rule 8), generated from the
+array entry. The array is the only switch — `activity` and `settings` are on it, and a module folder
+omitted from it has no enforced boundary at all, while a listed folder with no `data/` (like `shell`)
+has an inert entry.
 
 The live surface is `Sidebar` (nav, school switcher, operation overlays), `Topbar`, `MobileHeader`,
 `MetricsRow` and the `NavDrawerProvider` context. Drawer and collapse state live in that provider
@@ -296,18 +275,11 @@ usability, but the role is still the trusted one, so the row can be shown to exa
 whose route would accept it. The `All schools` overview row is gated the same way, on
 `isAdmin && !isTrainerRoute`. Workspace rows are never gated — Billing shows for everyone because
 its route redirects trainers server-side (`redirect('/trainer')` on the trusted role), so the row
-is not a dead end despite being stripped from the trainer menu. Who is trusted for what, and which
-axis wins, is [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md).
+is not a dead end despite being stripped from the trainer menu. Neither flag authorizes anything:
+the route and Server Action re-check and RLS sits under both, so `isAdmin: true` on the wrong
+person is a usability bug, not a leak.
 
-The load-bearing detail is that both flags come from *trusted* sources in
-`app/(dashboard)/layout.tsx`: `resolveTrustedRole(dbRole)` over the profile row, never
-`resolveRouteRole`, whose `?role=` preview override would let any caller conjure an admin row.
-`isPlatformAdmin` is the boolean `security definer` RPC behind `modules/tenancy/data/platform.ts`,
-a different axis from `profile_role` — holding `admin` at a school grants nothing there, and the
-layout passes the boolean rather than a snapshot because a failed check should hide the row
-rather than link into a denial. Neither flag authorizes anything: the route and Server Action
-re-check and RLS sits under both, so `isAdmin: true` on the wrong person is a usability bug, not
-a leak. `role` and `fullName` are the same server-resolved values and both are required props —
+`role` and `fullName` are the same server-resolved values and both are required props —
 `null` means "it did not resolve", rendered as `Name not set` and no role tag, so a caller cannot
 omit its way into a plausible-looking identity. `tenants` is required for the same reason: an
 empty array is an explicit "no real membership exists", and the switcher then renders locked
@@ -366,7 +338,10 @@ counterpart: `toOfficeRole` and `resolveDisplayRole` narrow an unknown or traine
 read-only `viewer` variant, and an unrecognised `?role=` falls back to the trusted role rather
 than being treated as one. `status-render.test.ts` covers the other half of the display contract:
 status is text plus icon, never colour alone (rule 23), and an absent source renders "not
-recorded" instead of `Infinity` or a zero.
+recorded" instead of `Infinity` or a zero. Note what `sidebar.test.ts` mocks away: `usePathname`,
+`useNavDrawer` and all of React's hooks, so it asserts the tree `Sidebar` returns, not the
+provider's behaviour — the sibling `SchoolSwitcher`/`SidebarOverlays` exercises run against a
+tenant fixture because the top-level `Sidebar` has no resolved tenant of its own.
 
 ## Where new chrome goes
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8881ea5e9e9a6dfc0d755278296faf27a1d26ca35223e84ea7c61357cc3f8a31",
+  "pageVersion": "sha256:b3d8e7569f3bed9def034e5d14a73ae0bce64dc2b8bf586b5f55f80397cda409",
   "claims": [
     {
       "id": "claim_9a83964e1a614b02a8ab689d0d75af0a",
@@ -599,20 +599,6 @@
       ]
     },
     {
-      "id": "claim_5974b12429dd4209a9e5e6425f6ed7cb",
-      "statement": "The create-school action's `authorizePlatformAdmin` keeps an unchecked operator distinct from a refused one by returning `unconfigured` and `failed` before `denied`, and the page renders each as its own state — an operator who cannot be checked is not an operator who was refused.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L67-L85",
-          "version": "repo-lines-v1:sha256:96f4b3f59123bbb6bced26f11fc7348d1fcf5d6aef7da348100ed055d60546cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZjQyMjA2NWI2YzQyZDQ3Yzg5ZDVjNjlkMTc1MjhmOWU1ODlhNmI2NTg0ZGM1Y2Y3YjE0ZGVmMzM0ZDMxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZmNiOTU3YWE5M2M2M2FjMDZiZmQwODg2OWY5NTMxOTJmMWY0ZWM4ZWExMDVhMGYyYWMzNmVkODIxNmQ3ZDAifQ"
-        },
-        {
-          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L100-L121",
-          "version": "repo-lines-v1:sha256:405a4609f183d8889bd38366dab29a80eebbbb468426bb9d4ce22dce5f2676aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZDNiZjMxNWQ1NmNiZWNhNGVhYTcyYjYzZDJjYzY5ZDE2YTA3MmM1OWVlMjc2ODM5MzBlM2U1MDY5NTA4NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODYzYjdiNjI0NWNjNTc5M2Q3ZjgwYWU5Y2IzMjY0MzBmYzIxODRkNGYxZmIwODc4MmM1ZWQyZjYwYjdjY2MifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_a3932c0a3d944e6abe0ea2494f0b4dde",
       "statement": "COPR numbers are recorded as typed and never shape-checked — the format varies by issuing year and regional office, so rejecting a number printed on a real certificate would block exactly the school the screen exists to onboard.",
       "evidence": [
@@ -633,42 +619,6 @@
         {
           "resource": "repo://app/(dashboard)/tenant-scope.ts#L34-L52",
           "version": "repo-lines-v1:sha256:ada543d4c11b23c01b8a6fbc65eea3f664ee352c13d22e020091c0d6c54c4c2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYTU2ZWVmYmQ3NzMxMDI1YTgxMTRlMWY3ZWI2NmEyMjcxYWYwZjlmODE1NjA0ZTAxZjdkOWVhNzVhOTE0N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMmYyYTZlYjE1MDBjMDA2ODI1ZDQ3YmU5YTAwODk1OTdhNWYxOGFkN2Q5OGNjNWM1MGFjNWI1YzRlYjM3YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNDdiOTYyMWU0Y2YxNTkyNDkxNmFhZDMwYTczZDE4MjdjNjliNGY5YjVhZGYwMDU0Y2RhNzQxODMzMWEzYmIifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_a30ecab29eea4403be42720210897e4b",
-      "statement": "`createSchoolAction` keeps an unchecked operator distinct from a refused one by returning `unconfigured` and `failed` before `denied`, and maps the RPC's `42501` back to `denied`, `23505` to `duplicate-code`, and a null uuid return to `failed`.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L117-L165",
-          "version": "repo-lines-v1:sha256:6278311ddfa636d4ace834f2bb12c3ca7b93592a362b7a16e6ed34f9f08a2378:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MTUyZjg3MzQ5ZTdlYmNlNDZlZDc0MGQ2MjBjNzQyODdmZGQ0NmM0NzViMjllMTRhMzM5MjQxYjdlNDA4MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmODdlZGI1NTNiZDBmZjY3ZjNhYjA4M2JlMTUyYTk5NThiOGEzZmRmZDE4ODg0ZjQ1OThmNDcwMDQwYzJiNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMGQyMTc4NjA2NDk4MWYyZTcyMDhhYjk0NWFkZWZmMDE2N2ExYTBmMmVmZGIwNGNmOWQyZTcwMTk4YzMxNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
-        },
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L67-L85",
-          "version": "repo-lines-v1:sha256:96f4b3f59123bbb6bced26f11fc7348d1fcf5d6aef7da348100ed055d60546cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZjQyMjA2NWI2YzQyZDQ3Yzg5ZDVjNjlkMTc1MjhmOWU1ODlhNmI2NTg0ZGM1Y2Y3YjE0ZGVmMzM0ZDMxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZmNiOTU3YWE5M2M2M2FjMDZiZmQwODg2OWY5NTMxOTJmMWY0ZWM4ZWExMDVhMGYyYWMzNmVkODIxNmQ3ZDAifQ"
-        },
-        {
-          "resource": "repo://modules/tenancy/data/schools.ts#L150-L168",
-          "version": "repo-lines-v1:sha256:a4a826c2b7af62fe35d088a149f9b92df8bea3cd4d2a97f4876b56e5c8518fb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNzVhOTA4NDU4ZGM1YjI4MjNhNjljN2ViYmZjNTgwMTgwYWNiYTEyN2Q5MTgxYTgzZmRkMzMwNWMyMzEyY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZjY2NWFiZjg0MDkzZThlYTI3ZDMxYmMzMTNhNjM5ZjgxNDRlMDQ5NmMyNTAzZmIyY2VhZWViMWZmZDVjY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_be8c4d0c488c4c0da747b9e43f7c5877",
-      "statement": "The authorization ordering makes the two refusals indistinguishable: a non-operator on `/schools/new` is refused by the action's own platform-admin precheck before `create_school` is ever called, so the data layer's `42501` → `denied` mapping never fires for that case and no RLS-backed path proves the boundary from the screen alone.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L144-L147",
-          "version": "repo-lines-v1:sha256:cd781166bcb8baaaba7f02ba6ac7f0d1cb3d8595b3c4d3061703f609487be179:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJjYjJlZDZlZmEyOWUwYzViNDdjMmM0YTU3YWE3NGMyMzlmODlmOTUwMDRiNWFlNWFjMzkzYTI2YTZiYzg4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE1ZmRiMDU3OGYyZTI2MGU4M2ExZDQ0ZWVjZWM5ZTE0MTI1MWZlNmQ5OWIyNWMzZGNiNTRmZGEwZjk3MjgwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYzNjkzMDNlYTczZjhiZTE3NzQ5NDYwM2NjNjcxMGQxYTc3ZWZlNTc0ZDY2YjI3NDY0MDUzNjkwYzNmZTc1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJmMjcwNWU0NjNjNjYwODYxYTM5ZjU5ZDM4ZWQ1NzMzZjFjYTI1Mzk1OTc5NWJmNWZkYzQxNWFiNWEyMzYwYSJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L76-L84",
-          "version": "repo-lines-v1:sha256:1db5b6736c134900943a8abf1d3cec1a10e737c3bb9692e25d3b66b24e830a45:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MTcyY2I2ZWU3N2I4ZGY0OTU0MTRhZTExOWMxMDJjMGE5NjUxNWM3N2U2Y2VmMjkwYjJiYzZmMTVlMTk4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y5YTNiZmY5MTllMmY3OTRiZjRiMzhhZjZmOTliZTYwYTkzMzNkMmM0NDNmNGI5NDk1ZTdiZDUwN2MzODI0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
-        },
-        {
-          "resource": "repo://modules/tenancy/data/schools.ts#L152-L156",
-          "version": "repo-lines-v1:sha256:feb1f128e37181fd17464ced558bc684b94a657ca718cffeb909651e761bb862:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmYzRhZDA3MzFmMDZlZDg2OWM5NzI5OWM0OTRlMjI2OWM0MjEyYmRjMmYyZTEyM2Y1YTNiZTJkMzBmOWQxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUyYzEyNGI3NDBjODA3MGY5MjdlYjYzNGRiODM1Yjc5NGI1Yzc3N2MxZTY3YTE3YjczNWI5NGJmYWU5MTFjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmMjEyOThhMzJkNzljZjVlMjFhYmMxYTIxMzJlZjE0YzMxOGI1NzcyMzc4YmI2NGQ5NWI1OGQ1YWU0ODExNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzcxZGQwYjJiNWNiZDc0MGE4MGNiZmMwMDFlZjYxODMyNGRhY2VmZjlhMThhNGRkYTY2YTE0ZDFmNGIyYWMwNyJ9"
         }
       ]
     },
@@ -797,10 +747,98 @@
           "version": "repo-lines-v1:sha256:a511d2496e8c3fce01ba33610e510e892bbba7c2a5ac0827f3a468497594beba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWRjNGYwZWM4ZjM1Yzk2YzNmNGY0NmNhZmNhNmZiN2Q3MmM3OTc4OTg5ZGU1OTQ5MDExN2E0MzRmZTcwNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Yjc2MzdmYzY4NTg0YjY5MTk0NzhkNjYzMjdkMWU0YWY0NDUxOWEwZTkwMWRjYTBkMGQ4MmUyZWE2ZGNiM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5Y2ZiZjZlMTdlNTUzMDMxNjc0OGZhNzUzZjA1NTdjODBiZWY3MjVmM2VmNTQxNTk4Yjk5OWFhOGRmYjBlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMmJiYjExYTQzYTY3ZjdmM2ViMzA0MWI0MmIxN2UwNDkyNTU3ODU3N2JmY2Q5NTQ1Y2MxMzNkYzk4OGM2MGIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_65c481b003044079b0420ec87cd0fa50",
+      "statement": "The platform-admin seating policy is the whole registry invariant: its two predicates (`profile_id <> current_profile_id()` and \"the target tenant has no members yet\") are jointly what stops an operator handing itself tenant-wide visibility, and nothing in the application issues that seat — `create_school` writes only the registry and the operator re-entering `/users/new` is turned away as `denied` through its tenant role.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L100-L125",
+          "version": "repo-lines-v1:sha256:e94251d0fab44579148ffa319555c7b0ab12258bb6c45e3c6733af5f9b356154:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZWRlYjAyNWMzNjUzZWQyZDNiODJmNGNlMjg5Zjc1NDY4NjExZmUxYTdkODA3ZmE5MzUxZDQwYmMwMmEzM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0N2Q4NWU0MzE4MmU1MzNiZTgyMmY1YTc0OTVmMTVjMGE1NzhkMWMxOWJiNThjNGQ1ZmYyYmYyOTBiM2U2MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNWNjMjgxNTA4YTE5MTU0OTEwOTlkODZjODY0ZWI1MjRmMGUxNjYxZDI0ZDI5M2I2MDQzOGYyOGUwNjRmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YmQ0N2I4M2Y5ODIxMTIwODAyNjU5OWVjNjk2NDAxOWI2MTJmZmYyYTk0Yjk2Y2MxZWY0ODQ1YmY2Y2UyZmYifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L125-L168",
+          "version": "repo-lines-v1:sha256:f1b76fd40082e46e71b5821259fbe2bc4acb6886021b9ace6463d6bd749dfcba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NGNkNTIxN2VjNmM2ODQ0MGYxOGFkMjhjZmM0MjMzYThhYTYwODZmNDgwNGM2ZDE0ZjgxOTdjOTI3ZjY1ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOTQ4YWNjZmRmZDkyOTM4YmI1ZDYxZDEzY2VhYzY2NjFjZTYwZGIxYWIwYmY0YjU2ZjI1NzgxYTg4NTJmYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L306-L359",
+          "version": "repo-lines-v1:sha256:e3d653917244f891942b872dd8581826721795e587d0802693a8747c05ba98bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMjBhNWRhM2MxNGJkY2YzZjgzZjljMTczYjYwYmNmZDE2MzI0ODBmZDM4YzFmODA5MTc5ZWNkMmI4NDNlMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNmY4YTIyNDJkZDJiODcxN2EwYTg4MmM1ZTZlNDE5MzE5MDhmZDk2YmZkZDNhMDE1YTQ0ZWUxY2MzODU2OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjYWM5NTRhNDQ0Nzc5NzM3ODM5ZTc3MjViZmZiYThiODkyNGEwNjZhNGMzZjA0MzA5NDdiNDkxOWM3ZmZmMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjMjFmOTFmY2Q1NzY0MDViOTUyY2U0NjA1ODViYjI5ZjAwNmNlNGEwYjg5M2Q5MDNlZThmZGVhZTJiN2ExNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da5a622acef243a6ba76fa09ef264dbe",
+      "statement": "On `/schools/new` the `authorizePlatformAdmin` precheck runs before `create_school`, so the data layer's `42501` → `denied` mapping only fires for an operator refused by RLS itself (for example one whose platform-admin seat was revoked mid-request); a non-operator never reaches the RPC.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L144-L165",
+          "version": "repo-lines-v1:sha256:040c37f2041c82c10dbecfd85a0951e1961d7ceec602e83c12f4d9150cab7c52:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyY2IyZWQ2ZWZhMjllMGM1YjQ3YzJjNGE1N2FhNzRjMjM5Zjg5Zjk1MDA0YjVhZTVhYzM5M2EyNmE2YmM4ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmODdlZGI1NTNiZDBmZjY3ZjNhYjA4M2JlMTUyYTk5NThiOGEzZmRmZDE4ODg0ZjQ1OThmNDcwMDQwYzJiNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MzY5MzAzZWE3M2Y4YmUxNzc0OTQ2MDNjYzY3MTBkMWE3N2VmZTU3NGQ2NmIyNzQ2NDA1MzY5MGMzZmU3NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L67-L85",
+          "version": "repo-lines-v1:sha256:96f4b3f59123bbb6bced26f11fc7348d1fcf5d6aef7da348100ed055d60546cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZjQyMjA2NWI2YzQyZDQ3Yzg5ZDVjNjlkMTc1MjhmOWU1ODlhNmI2NTg0ZGM1Y2Y3YjE0ZGVmMzM0ZDMxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZmNiOTU3YWE5M2M2M2FjMDZiZmQwODg2OWY5NTMxOTJmMWY0ZWM4ZWExMDVhMGYyYWMzNmVkODIxNmQ3ZDAifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L152-L158",
+          "version": "repo-lines-v1:sha256:69314afbd292ac98bc08c9abcccc1e9c680353ad4b69a428a3ccb8d13f3b7790:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmYzRhZDA3MzFmMDZlZDg2OWM5NzI5OWM0OTRlMjI2OWM0MjEyYmRjMmYyZTEyM2Y1YTNiZTJkMzBmOWQxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmMjEyOThhMzJkNzljZjVlMjFhYmMxYTIxMzJlZjE0YzMxOGI1NzcyMzc4YmI2NGQ5NWI1OGQ1YWU0ODExNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI2M2FlZjYwZjg2OTNkOTczNmM5NTYyMTE5NmRlZTQ3MGMzNDU2ODI3Nzg1ZThjNzU2M2IyYjNhOGEwNDhjMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1bef82371ba4e86b0ff92a98a8c13b8",
+      "statement": "`domain/schoolDraft.ts` and `tests/unit/school-draft.test.ts` are the authority for add-school draft rules, and the validator's header states validation is a usability contract rather than a security one; the validator reports every unknown qualification rather than only the first.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/domain/schoolDraft.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:854e88d9d8ccb4e574d3266d5dc13dd9ff672f08b09c815802a310944a74fef0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTg2ZTZmNWZhYzRkMjk5Y2U3NzNkYjA0NGZmYWQ5NTRkOTVmYzRiODhiY2M5NThlMTNhNTRjYTZmZWYwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MmI2OTU5ZjIxMDMxNzJiNWZkYWQyYzIxZjk5NzI3YjZlMzRhZWIwOGNiMjNjMzVmOTliODczM2UwYmZlMzMifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/schoolDraft.ts#L219-L226",
+          "version": "repo-lines-v1:sha256:9e0835ba840b8803cda643d08ed1cb117802ec57cc7aae49e58663d03d95e650:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE0NjE1ZGRiYmRkYjMzMzE2ZWFhNzc5OWYzMTA0MWM5NDg3MjNiZjdlY2E5MThhZDY5ZWYxMThlYjQ2ZjE1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTUyNTYwNjgzNGY2MGFkYzJjMmE4ZGY1ZTZiYTkxMjA1NDM1NDVhMTJiOGU2MWM4ZWE4NjlhZjI3ODdkODUwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc8c281f8ff547b5aa199c53cb4b65b6",
+      "statement": "`CreateSchoolFormState` is declared in the module's `domain/` rather than beside the action in `app/` because `modules/tenancy/ui` needs the type and the import direction runs `app → modules`; the action composes tenancy alone and stays in `app/` because a Server Action is a route-level entry point.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L1-L21",
+          "version": "repo-lines-v1:sha256:a2bde38d8530c326a887b490e31b4e9f65a97ca6c04f4b166e895bc53a47fa2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTI3YjI4MjZmNmIwZDJlMDZiODYxMDc5N2JiYmVmZTQwZGE1ZTQ1NGMwNmI0Y2IyYWVhOGNhNDBlMGVmNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNzJlZDgxMmNiNjcwZmVhZDllYjQ4NTBkYTU0ZTkxY2ZkYzRkNjE0ODE4MjMwZDlmNmJjYTUzYTM4YjMzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZmFjYjNjY2E3NGMyMmI5Zjc3YTJhNjVlNThlMGRmZjhlYWNlNTJmZWFjMzQxYTliYzE1Yzg0OWQwOTlkNDQifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/schoolDraft.ts#L262-L325",
+          "version": "repo-lines-v1:sha256:99e57401398533b9fe5dc67687f89f854c4838b14099aa9cde4f75370e89a452:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZDI2ODU0ODEzNzIwOGRkMjQ4NzY4YjczZDU5YzNjNjk4ZDA5M2Y3MWRkODA1MTlmZjI4NjhkZWJhMzNmODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4OWM3MzFhMGY5ZTAyZjczNDZhMmQ1MjY0MzZjOTA0NjJmMTdkZTcyMTc1NjljOGRmZmJiYzYzMzI1MmZkMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08a4f4a9542c488697a32668dfb718fe",
+      "statement": "The registry's `for all` policies are untouched by the ADR-006 amendment: the `batches` → `tenant_qualifications` composite FK added by `20261111120000` is `on delete restrict` and sits on the batch side, so an operator tidying the registry still needs no grant on `batches`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L177-L196",
+          "version": "repo-lines-v1:sha256:7b6563ede5a0c2fef9689ecb428e1c02798dff5d0b9b299522b433d5ebcf698a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0Y2RmZjk1M2E2MzNhNWRkMDQ0ZTg1NGFkMzM2NjgxZWJkNzQ0MzA1ZDliMWIwNjdmMmI1YTkwMGRjMDhmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZjBiNmJmNzA5ZGY2OTViZmZkODRhMTc0M2RmMzI2OTFhZWIzYjg1MDU3NTliY2FkYzVkN2FmY2VmZDllNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L194-L201",
+          "version": "repo-lines-v1:sha256:5ab524890102de1bac7587744dbf2b14ea16bbdf1f2c18812f5319c0d3087da5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRmMTg3NmMxNzdmODE3ZWM1M2MyMDQxYWM1YTlhZDI1MTQ0NzgzMTQ3ZGQ2YWU2NDk0YmNjZjVhZWE1MWQ2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBlNmNiOWJmMzNlMTkyNzE0ODA1NWE4NDIxOWUwZWQ1ODI3NjZjMzZkZmFkMGMxOTA4ZmY0MzExOGFjN2I3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzExNDEyY2VmN2M4YjgxZTNjZGNlZjJiMGUzNDJhY2VkYTFhYzFhZWM1Y2E4NDExOTkzZGI3NmMyOWE3MmQ4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI5MjZjZjAzNWFkZmJiMmMzYWMyNTEyMDI3Yjk4N2Y3MWIzM2ZlN2E0MDM3MmE0MTQ4NjU5Y2EwYTBhNzUyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95bd5eb8f5824caeb8f9f7258c21d9ce",
+      "statement": "Nothing writes `batches.tenant_qualification_id` yet — no screen sets the batch-to-registry link and no backfill exists — so an unlinked batch or a mistyped COPR is repaired by statement.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L189-L193",
+          "version": "repo-lines-v1:sha256:a400b510502015f62687b981558274a61a551e21c3da994a3e3bdaa092bfcbbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MzNjY3YjAwZjVhM2YzMjFjN2NiYWM0ZGM5YjNhMDk2OTZiZTI2NGYyMzU0YTk1NGM0YmU2MzdlNDUyYmEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JmYzZiZGYzZjY5NmI3NDg5ZDMzODI0ZjVkMDBkZjFkNjdhZjNlMTc1MjA4MWFjMTZkNWY1YzA5YjRkMGQxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4YmUxNmQ0MjNjZDllNWQ2NWEyZDJiMGE3YTdiZjU1YjAxZDMzNzQwODdmYTdiNDk1YzRmNDdiMmQyN2Y3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM5ZmE5YTEwMGM3ZjZiMjJiMzYxY2RmZjE1OTUzNzE4ZTFjYWU0ODVhYmI2Mjg3MWZlMWM0MTlhMjNjOTgyMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-06T03:37:14.155Z"
   }
 }

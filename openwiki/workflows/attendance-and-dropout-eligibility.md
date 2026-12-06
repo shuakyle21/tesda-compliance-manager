@@ -5,7 +5,7 @@ description: "The ADR-007 dropout rule as code must implement it: the two indepe
 tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "locked-domain-fact", "not-built"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-06T03:37:14.155Z
 sources:
   - id: openwiki-source-8f796c53c61a2ef746e1465c
     resource: repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx

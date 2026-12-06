@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2743d33eb405db134918c2101b61a500182f948fd405fd0532b8af0b5789800e",
+  "pageVersion": "sha256:f9155e00fcb826b2fffcb2830e17bcb5b37aa250ec298c857f2e6aaead7542c6",
   "claims": [
     {
       "id": "claim_3161f57f9e3044309c9b4373865a42e2",
@@ -533,10 +533,82 @@
           "version": "repo-lines-v1:sha256:3ff00e4e2cc02a89b6b0ab843f649a4c2774f8945547c557121327202c2c285e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTIxYzU1YzFhYjNiYTE3NWU5OTgzY2M5YWJjZTI0YWIwNTg0MDZhOTgwYmE1NTMwYzg5OWE2NGUwYzM5MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjY4Y2FlYTIwYTNkNzcwYmU3YTUwNTY4ZDczMjJiNGZkNzk3ZjkzOWRhOWYzMTE4MzZmODA0NzcyZGRlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjFkMDJhNjIxMTZlMTBiMDU0OGQ0MzE2ZDJjZGI1YTdhOWU5NjYyMDdmNjkyYmZlYWJjY2I4NjU0MWNmOTkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_804fa8a65de9496b8d64b6d17a1ffc42",
+      "statement": "The unit suite is 31 specs under `tests/unit/`, and seven of them mock a module with `vi.mock` (auth-provisioning, rqm-action, rqm, sidebar, sign-in-verification, supabase-server, tenant-scope) while the rest take literals — which is why a green run is a narrower claim than it sounds.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L12-L16",
+          "version": "repo-lines-v1:sha256:8babb4bdbe7c7e66b454ec29cb05deb492a48a0feb1e217f534248aa98876187:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ0ODJhMmU0YzhkNzEzOGM2NGMxYTk0YzUzYTdkMmQwNWNjMDljMjhlMmU2YTQ3ZGU3YWNkNTk3ZGRlODM3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNiZTRlOWJiZTAwZTBmNjYxNDYzZGY3YWEwYjFkZmEyMmZjMzQ3MjQ1ZWEyYTU3N2M1MTllYWJkYjY0ODZlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIxYjc5MTZhNjMzMTdjMDM4ODczZTc2YTViY2QzM2RiODFjNDFiMWY1OTE2MDU1NjA0YmRjNGE1MDU5YjIzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ1MjJlOWVkMDlmOTBmZWFlMzhkMGFjNjY2NWRhN2IxYWViYWYxMWI2ZmI4ZWQ0OWUzMDk4Nzg4M2YyOTJjYiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/rqm.test.ts#L13-L25",
+          "version": "repo-lines-v1:sha256:09954b9988070f7cf98b1d36f3a003b85eb5f721f707d0f3659c0d100423a478:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZDY2YTRkOGQxMDE2NzdkMzVlNzZiZWZlYjA0YTkxYTdiNzIzZjg4OTQzYzVjY2I2ZDQwZGVlODAwYjgyYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYjE4ZTVjMTk5MzkyMzY5ZWIzNzdiMWQxMjg5NWNkOWIxOTNkMjdiNmE0OGNiZjllNmRjM2FjMjM4MjgxNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NGM1NjhmYmJkZDNlZGQ5YTc2ZmZlOTdlMTEzOGMyZDc5MWM2Y2VkZWFlOWI2NjEwZTAxMTZjYmQ1YTk4OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YjQ5NTUzOTFlOGQxZmU3ZjA1YTJlZjU4MWViOGZkOGUwNjc0MTQ2MDU2ODE3Nzc4NDY5ZTFmMDJmODNhOWUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/supabase-server.test.ts#L19-L23",
+          "version": "repo-lines-v1:sha256:3fb4782674e7edf12e6dd76785ae4ccf57f5e1abdc4c161cab7b6af4447aefe9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE1NmNjM2Q0YTBkNmUyMDY5ZTAzOTE5OTUwM2E2NDFhODQyNTdhN2Q3NzBjM2VhODI3YzdkNzI5Yjk1OWExMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY1YTVhZDY0MTdhMDIxMjdlMTk0OTlkODUyZDJmZjA4NjdkMzgyZGY3MzIxMGNiZmNlNDYyMjhjMzlhYjM3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZkZGFhNmY0NzJhYjY3YmQxZDY0YmIyOWYwNDQ1OTgzMWQxMTQyOTBlMzRjODY1MzViNDE2ODBhOGQxNGI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc0NzBmYzBmM2Q0OTcxZmQ4OGM5NTdhNjJhMDFiMTAzZmYxODE0ZGI0OTJmNTk4YTc0MzNjMWU3NzMyYmQyOCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L6-L10",
+          "version": "repo-lines-v1:sha256:cbfb1e5169e8a5f5ecd95eab8432606e9afd12c395b34b2f35e36f95d3b8651e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjZDFhZjk1YmIxNGZjMDRiNmY2NDYwNzZlMTNmOTY4NWI3NTFkZWQyODRjNjQxZGIzMzA3MWJiODU3ZDU2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI3NDFkMmMwOGU2ZjUxMGI3ZTlhMjY0ZjM3OGY5Y2UwMDQ5YTUwNGUwZTdlZjVkNjdjZDNlYTgxM2Y4NTQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZlNGFjZTRlNmFkYmM1YjUzZjdiNTA5M2UzMDBjY2E5OTBkOWI3NjAzZTRkYjI5ZTYyZTNjODliMjU3ODJlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTViZGU4MDJmNDIxOWQ5MzM4YjdmYmQ4OTY4OGEyOGNhODkxMjJkMjIzYTI0YmFmZDAyYmQ1MTBhZWU3ZDUyYSJ9"
+        },
+        {
+          "resource": "repo://vitest.config.mts#L9-L14",
+          "version": "repo-lines-v1:sha256:a2681652d70d20c68968f82b21192ad79e408b49c15cfb84f58d9434ef24ec6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ3MDdmMjIzMWRjNTcwNzM2MWI5MWEwMDk1YWNhZjU0YWVlZDVhOGIxNjMxYmZlZWU2NDFhYjM3MDI0OGY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d0eb560b15542e5b865e9afedf719c0",
+      "statement": "CI runs lint before typecheck, whereas the local loop table orders typecheck before lint; both put a boundary breach ahead of a wasted suite run, but in the gate the architectural finding is reported before a same-diff type error can muddy it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L36-L43",
+          "version": "repo-lines-v1:sha256:e9c314c114c95fae60eb71865c076eabd7727d389344691f26a2e35bf7c62442:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkNTk1MTZkMTM0MWIxNDY0YWNiMmMyOWI1OGMxYWQ5ZjM2ZDVhYjlmMjc2ZmM5MzQ3NWQ5ZDQ3YzRhNzRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiM2FkMTJiMjI5Y2ZhY2JlYjkzZDBiNmMyNzE3OGFiMDZlZGRiYTAzYTI3YjEwYTQ5YjIzNzNiZDk4MTRlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgzMWZhODQ5ZDA4NTk4OGU0ZDRmYWQ0MGQxNDZlZjk1NWQyMjkyZTdjN2ZkOWQ5OGRjOTIyZTQ4NzljNWFmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea6c2f6e94ba4fd19eba482942c980ea",
+      "statement": "No unit spec ever reaches Postgres: even the closest one, `tests/unit/rqm.test.ts`, mocks `@/lib/supabase/server` with a fake `.from()` chain, so it pins the request shape and never the policy's answer — which is why a policy regression needs a live check planned on the migrations page under rule 36.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L132-L138",
+          "version": "repo-lines-v1:sha256:70d486b149fd086164a089f162e70f35ad1a3334546cd056d452f8bb5f78dd1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwNTlmZDk3YTQwYzg4Yzg2YzZmZGVkNWE3YTEyZTYwNDMzNTdmM2I5ZWRmODc2YzA0MTllMDBjNzhiNmE5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2ZjAxY2EyYmRhMzZmYjNlMjRiZGU3Yzk3ODNkNDViMzc5MTY0ZjA3MTU0MTA4MTVkYzAzNmNhNTQzMjNlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM5YTY5MDQ2NDZhYjFlM2YyMDU3NmJmMTIxOWIyMjIwYzFlZWQ4NGJiYmZiMDUwYTY0ODI5MjQxOWU1ZjU1OCJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L490-L499",
+          "version": "repo-lines-v1:sha256:e6e4704bc15cbcffa6d5ef6ccb61ca25c5f6222716206607c0bfb88f532fb990:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDdkN2M0YzkzMDE0MDViZThlNWIyMzNkMzM2MjRhYjIxNzRhMzYwM2JmMTBjYTZiYTYxNzQyMTA0ZjNmZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMDJkYzFlMzFiNmU1YmE0MGU0ZDZmYWM4NmE0MzMwYTg3ODBjZTk5MWM5NWI3MDgwMGI1MjM5ZGY3YzA3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzM1MDkzZThhYmEyZjk3NzY5MzVjYmZkODhkNjEwMjI1MWI2M2NmYjA4YjkzZjYzZmJjMmFiMzgyYjBlMGYifQ"
+        },
+        {
+          "resource": "repo://tests/unit/rqm.test.ts#L13-L25",
+          "version": "repo-lines-v1:sha256:09954b9988070f7cf98b1d36f3a003b85eb5f721f707d0f3659c0d100423a478:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZDY2YTRkOGQxMDE2NzdkMzVlNzZiZWZlYjA0YTkxYTdiNzIzZjg4OTQzYzVjY2I2ZDQwZGVlODAwYjgyYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYjE4ZTVjMTk5MzkyMzY5ZWIzNzdiMWQxMjg5NWNkOWIxOTNkMjdiNmE0OGNiZjllNmRjM2FjMjM4MjgxNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NGM1NjhmYmJkZDNlZGQ5YTc2ZmZlOTdlMTEzOGMyZDc5MWM2Y2VkZWFlOWI2NjEwZTAxMTZjYmQ1YTk4OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YjQ5NTUzOTFlOGQxZmU3ZjA1YTJlZjU4MWViOGZkOGUwNjc0MTQ2MDU2ODE3Nzc4NDY5ZTFmMDJmODNhOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87617241a74449d7b7432295766ad095",
+      "statement": "The review-only invariants a reviewer must eyeball when automation is silent are rule 19's guard ordering, viewer being server-denied on a write (rule 4), error shaping at the action boundary (rule 6), a genuinely total enum bridge (rule 18), the uncovered I/O half of a `data/` function, and hand-copied fixtures or a stale `database.types.ts` against the live schema (rule 20).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L127-L128",
+          "version": "repo-lines-v1:sha256:159c138480fc933de5615d406096fe91ae670a4596a34a49456c96e376a7f3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Y1NjkyZDFlNDA2Nzc5MDEzM2Q5NjM3MjA3YmI4OTVmNjlhOWNhYTMyMTk2Y2I3OGM3ZjdkYjljMmI2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RmNjhlZDk2NjJlOTI0Y2RhOGZjNzIwNzY4N2FkOGQwZmFjZmNiODljZTk4N2JlOTg3MzljMTRiYzZjNzMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L44-L67",
+          "version": "repo-lines-v1:sha256:64a21e386c6d3013806df8f690bbd7da943df08859f9aab3fac5f1b16aadc992:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTIxYzU1YzFhYjNiYTE3NWU5OTgzY2M5YWJjZTI0YWIwNTg0MDZhOTgwYmE1NTMwYzg5OWE2NGUwYzM5MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOTBiMmU4ZWE4OWQ5YjVlOTIzN2Q1NzhiMGRmNzYwYWE5ZTRiMTEyY2E0MTliNDQzYjIxYTg0ODYyMjA4Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjY4Y2FlYTIwYTNkNzcwYmU3YTUwNTY4ZDczMjJiNGZkNzk3ZjkzOWRhOWYzMTE4MzZmODA0NzcyZGRlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYzliMTRjYzVlODQzOWFkODRjMGEyYjMxYmEzMWU1ODc4YjE0Nzc0YThiYmMyODM2YjE2OTI1MGIzNTM2MjYifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L175-L218",
+          "version": "repo-lines-v1:sha256:b2ad330f78b24cafa3ff51b151d59a85a70b8782a757502bd22f1f23270b1de7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNjE1YzY5M2FhZjU2MmUzOWUyODdmZDBhMDI2NTkxNjIwMDBkODA3MDE3NzE1Y2IwYzNhNGJlMzhmNGJkODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ODZkNjk2ZGJmOTQ3MWQ1MDdiNzFhOTZlOWNhMGZiMjM5MzgyYWZkMjc1NmVhZjIyMzlmNDA5ZDc5MmZiMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-06T03:37:14.155Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7942e4b61638f591a841613c1a1a19041fc4053cbba719d125acc608e44d8259",
+  "pageVersion": "sha256:4da415bbcb048881bbd647659f2745ed1c58eee03cf7afbbf02849128061c59e",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -1049,10 +1049,90 @@
           "version": "repo-lines-v1:sha256:d47cceb97ad0c2a7de0276e5e8dfdd1c12c920fe8e13babf2d28be099a4fa5da:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZjMGJiYmQ3Nzk3ZDFiMDAwNWUzNDc2YWQ2YmU1MWIxN2Q2MmYwYzJhZjEzYmIxYTkyMGNlODdlZDI1YzM3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEwZDAzYjY2NTFjNDQ3OTAwNWViNzBlOGU2YmRkZWMzYTBhZDY1NjJkNjcwZjIwYzU1NGY3OTQzMjgyZmY2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_34646138b1cd4b898c1cb7527397a148",
+      "statement": "The docs hierarchy makes ADRs authoritative over the PRD and TRD: docs/adr/ outranks docs/MASTER_PRD_SRS.md, which outranks docs/TRD.md, which outranks docs/IMPLEMENTATION_PLAN.md (RULES rules 30-31). Where the PRD still claims billing is a preparation signal only, that no platform admin exists, or that five absences drop a scholar, the ADR — never the PRD wording — is the answer.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L5-L9",
+          "version": "repo-lines-v1:sha256:478d890979db254e1e296945e4b404d747554591583ada5965d3d0f586bad418:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk5NGNhODhhY2JjYjc4YmNjMTUwMWRmOWI5NGY5MWUwYTZmN2E1MmMwY2RlMDQwNGU4MDU4MTViYzUwZGQzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZkYTQ2NjEwNDgxMzk5YmEyNThhOTZjN2ZlZmJiNTJkMzVhZTZiYjc1MmU2NjA2MDY2NTgxNjA0M2VhZWIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYxYjUzYzI4OTY4MjM3OTlhYmEyNjgwNTI4OWIxNjFmYWZjZDA3ZjczODIzZTU4YjU2YWVlZDkwNDUzZGE3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVkZTk3ZTYxNGEwOTEzNzRjZmQyMTY1YjlhZmRiMmNiNTdlYTk4NDE5MDIwZTI5YWI2Y2YzNGMzYzExYTgxMyJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L100-L115",
+          "version": "repo-lines-v1:sha256:503fb27c36cc362f56e7b098f2d749dd01d7d69b12924a2a078ebad108de9e34:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMzg3ZTRjNDdkYTY4Y2EzY2M4MTljYzkzMzVkZTI5MzdhOGU5ODg2NTQ2YjRmYTUzYzhjNDRmYzhhZGQwZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2N2ZhMTRiMzBiZDY1MDI5YWEzYjRkMmEyMDcwMzA5MzJlNGRhOTFlMzE5YjQzYmE0NGNmYzVkN2IxYTI1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MWU0YTZjN2M1MjRhZWEwODg4MGQwZDI2N2ViMGI2OGUxZmM5ZGMzNGZlNDAzNGJjYjA1ZjFhZjk3YzY4ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYzc0YzgyZmVlZGQ4ZTE5YjQ4NjU3MWY3NDBmZjVkYzA5NWY4OTFlNDkyZDM5NDFlNmEwYzM1ZjljNzI3ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6c94be8a3394469bc5fab7061a7e223",
+      "statement": "The locked domain facts that code must not contradict are reproduced on the page so a reader cannot leave with the retired rule: progress is sessions_held / total_sessions; dropout is absences above 20% of total_sessions or 3 consecutive unexcused absences (ADR-007, not the retired >=5 count); one RQM code = one batch; ULI is the permanent learner key; tenant context is the URL path segment; alerts are computed on read; billing generates .docx documents with Assessment Fee out of scope; packet lifecycle is draft -> ready -> generated -> submitted -> settled (ADR-003).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L160-L174",
+          "version": "repo-lines-v1:sha256:541f93e47104832bdaf68da84e0634cb983b8cd5159966c639766f7de91ef294:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwN2I3ZThiYzZhYzYyODc3YWVlZDJhNTJmMzBjM2YwYjI4ZDk5MWI2YzI0MWJmNWM3Zjg2NDIyYWE0NTRhY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MzExYmJiYWI1ODdhNjdjY2VlZDc1ODM4ZDllMjQ5MWEzZGFkNmUwMzUxYzgyMDkwYWUzNTM2NTE1YzYxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f19fafef3914ddda5f2e8cc7a85135d",
+      "statement": "ADR-008 amends ADR-003 P5 for the batch-level billing deadline only: it adds a nullable, recorded batches.billing_deadline where null means \"not recorded\" (never \"no deadline\", never inferred from the training end date), while packet due_date stays derived per tranche. It is still Proposed, so code must not treat it as settled; the migration adding the column is checked in but explicitly unapplied.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L40",
+          "version": "repo-lines-v1:sha256:54590dd249fdec815c935b858c536d65a9cc65c8c6b039c8f1d1fdac7997d63b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWI3NmIwODRhN2I2MWUwZTNjODM4MDcwZTY3ZGZiNjEyNDJiZTk2YzY0OTUyNDgzOGE0ZDYxNjg2MDQ4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNTUyOWRhMWE1MmYxYTkwNjQ1ZDA5ZjE3NzhiMmEyNmFkYWU3MzE1NGI5NTk4NThhZGYwYjczY2EyNzk1MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOGM4MTNhNDdiN2FjYzA5NjAyODIyMzhhNTE1NWQ1YjgyMTUyOTYyMTE3ZWQ3OGE3ODQ1M2UzZjZkY2JhYmUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:d8fa70735a2b6fa407011721454b80cc1f7317ad6aa807ebf6d9524e3f8bda22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTJjY2QzNDE0M2YyYTZiYzA5Y2QyZWE1MGI5M2JiY2U1YTQyMGVmNzk0YTM4MDRhMzA1MzIzZmMxMTE3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNjllM2RlZmUwODU3OGY5ZDI5OTk0ZDNkNmMzZjc0OGZkYzYyOTBlYjIzMjk5NDljNGFmZWIwZGNiNzNlMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e55d940973ae47f1ab6699640b961232",
+      "statement": "Because ADRs sit at the top of the docs hierarchy and each ADR carries its own status line, the ADR list is read directly from docs/adr/ rather than paraphrased from the PRD: an amendment to an earlier ADR (ADR-006/007/008) or superseded PRD wording is only trustworthy through the ADR file itself, and ADR-008's Proposed status is what forbids coding against it as settled.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L114-L115",
+          "version": "repo-lines-v1:sha256:93263ecb4c361bd757b1a0042bf5d2d1a34be5744a9aa9c252a35b23040acc60:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFmNjI0NDQ4YjY4M2ViOGVlNDk3MjVlZWQzYjE1ZGM0YmM2NTIxZjFlMGNkNzM3MmM5ODg0OWM0M2QyM2I4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY3ZmExNGIzMGJkNjUwMjlhYTNiNGQyYTIwNzAzMDkzMmU0ZGE5MWUzMTliNDNiYTQ0Y2ZjNWQ3YjFhMjU2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRiZDRkMDcyOGJiOGVmYjkzZmQ0NjY3ZGEzNmMxYzVhYmFmYzExZGQ0NGEwYWYyYTczM2QxOTYwMGY3OWExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJjNzRjODJmZWVkZDhlMTliNDg2NTcxZjc0MGZmNWRjMDk1Zjg5MWU0OTJkMzk0MWU2YTBjMzVmOWM3Mjc4MyJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L1-L8",
+          "version": "repo-lines-v1:sha256:2504b48f91d3b284610ec0aca21a0f9fe007dc183942527adfdee15cdaaff1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmZjkwZGQzMDgyY2E4ZDg0Yjk0MzgzMmZiNzczMjk1MzkyOTllNDJmNGRjZmQ4YTBjZTVkNmViZmRmMWU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiMTI3MzQ4MzNkY2U2YTY2ZjMxZjdhOTFkNTE5NzY0MTdmM2E0MTIyZjgzMTkwODA3MjMxZTljODRkYWU4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L8",
+          "version": "repo-lines-v1:sha256:d5936ce85da1cc2a5e79ba75a039289d1fc18cfc055f35ff6c2baf6c26e2ffb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RkNjRiMzJkZjhiNjEyNmEwYjY5MjhkYzdiZDhlYzA2ZjUxN2I2Mjc0YzVlMWUyZWQ1ZGU4ZGU4ODhmZmEwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc7662afbffa4544964611efe490e27e",
+      "statement": "UI rules beyond the single invariant cited here (RULES.md §4 rules 21-26) are owned by the separate design-system wiki page, not this overview: styling depth such as tokens, primitives and the six required states lives there, and the overview only cites §4 as the invariant.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L71-L87",
+          "version": "repo-lines-v1:sha256:e5aa5dbf5d1bf6f1d0eace7a072526f37366c2636166accd0dc0853d0f0e653a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYzliMTRjYzVlODQzOWFkODRjMGEyYjMxYmEzMWU1ODc4YjE0Nzc0YThiYmMyODM2YjE2OTI1MGIzNTM2MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYzJiZDRlM2VhNzU4ZTE2NzAwNDlhMDM1MWVlM2IwZTZiMzgxNDBhOGJjN2Y5MmUwZDVkMjNkZmQ1MGM2NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f299ec6a550441c85740071209ab6a7",
+      "statement": "Depth is delegated by boundary rather than grown in place: the Clerk webhook event set and signature verification, the hosted Supabase project, and any third-party fetch belong to the external-APIs page; RLS policy mechanics belong to the data-model-and-RLS page; the route tree and scope arms belong to the routing page. This page stops at each boundary after naming it.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L8-L24",
+          "version": "repo-lines-v1:sha256:bc09bf020df6e02e9a933348abbc86bfdafdf24b2d51cebcfd9eff0b48016cee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2OWM5OWI1ZDljMzMyYzg3Mzc2NzZmNjkzYzYyZWI2ZmJjM2M2NDVkMDgyNWE4ZjdkNDk1MWE5ZDBmOWQxOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNmUwZTcwOWU3YzU1MjFjODM5NmEyYzg0Yjk3OWE0NDQyNzlhNTlmMDdkODBiMzdlYjVhOWJlMzQ4ZjgwMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhNzlkYTQyZjBkMzIwOWMyMzY3YjNlNTQ1YmE3MDBjNTAzYTYzZTRmMTRhZDgzZWZmYzdlZmNiMTRiNGY3YWEifQ"
+        },
+        {
+          "resource": "repo://lib/supabase/service.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:d5cf2aff34fa65d9a3804cae4a58866eabc47248c0c77fd77db6057042ca5901:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NGY5MDg5OTM2YmUxM2YyNDE0NTNjYjZhN2ZiZDA0OTk0ZThiMDJhOTA5NzQ3MzMzM2Q5Yzg2N2Q1MjFkZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ODA4MmVmMWJiN2IwZDk1Njk3MjBhY2RmZDVlMGNkNmEwY2U2ZWZlNWU3MjM5NWYxZThmMjZmNTdjZGQ2ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ODM2NzA0MThiMzA3MGMyMWJhMTc1NTdhOTk1ZjIzZGM1ZDk0NWMzOTBhMGNkZGI5MDExZDZkYTMyNGRmYTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-06T03:37:14.155Z"
   }
 }

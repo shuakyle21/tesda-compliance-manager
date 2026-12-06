@@ -1,11 +1,11 @@
 ---
-type: "Reference"
-title: "Verification Loop and Test Strategy"
-description: "The ordered verification loop, what each step uniquely proves, the sum-type fixture helpers to copy, why Node 22 is mandatory, what CI runs and omits, and the four things the loop structurally cannot prove — RLS coverage first."
-tags: ["testing", "ci", "verification", "vitest", "playwright", "rls"]
+type: operations-reference
+title: Verification and Test Strategy — What the Checks Prove and the Outstanding RLS Gap
+description: The four-step verification loop and what only each stage catches, the manifest limits of the 31 unit specs and the single Playwright spec, the Node 22 rolldown startup trap, the review-only invariants nothing automates, and why a mock-heavy suite can never catch an RLS regression.
+tags: [testing, ci, verification, vitest, playwright, rls, rule-35, review-only, node-22]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-06T03:37:14.155Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -59,12 +59,18 @@ sources:
     resource: repo://tests/unit/learner-import.test.ts
   - id: openwiki-source-e251531b107f39bce86744e7
     resource: repo://tests/unit/rqm-action.test.ts
+  - id: openwiki-source-e2a37cb1a0f34f036eaac3f3
+    resource: repo://tests/unit/rqm.test.ts
   - id: openwiki-source-763cabdcd60de0e5da8f9a60
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-0fd3605db2590862922583b6
     resource: repo://tests/unit/tenant-access.test.ts
   - id: openwiki-source-15e8a5a27099d775d1c019e1
     resource: repo://tests/unit/tenant-scope.test.ts
+  - id: openwiki-source-c0e1e4dbbf1c0c1c8e8a3a4c
+    resource: repo://tests/unit/status-render.test.ts
+  - id: openwiki-source-4b0d1b6e3e6d3b3a0f6a2f5e
+    resource: repo://tests/unit/user-access.test.ts
   - id: openwiki-source-98d5ddb014a0fd4d678f6f2a
     resource: repo://tsconfig.json
   - id: openwiki-source-b58f839a189d87a7e1f37d39
@@ -72,284 +78,183 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
 
-# Verification Loop and Test Strategy
+# Verification and Test Strategy
 
 `RULES.md` §9 is headed "Testing (when the runner exists)" and its first rule is stale. Rule 34 still
-says there is "no test runner yet" and that `pnpm test` is a placeholder; [`package.json`](../../package.json)
-defines `pnpm test` as `vitest run` over 31 specs in `tests/unit/`, and rules 7–10 are already
-enforced by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). Read rule
-34 as history, not status. Rule 35's substance — fixed as-of dates, no mocks for RLS — is the
-governing rule and is what this page documents.
+says there is **no test runner yet** and that `pnpm test` is a placeholder — that claim is retracted
+here: [`package.json`](../../package.json) defines `pnpm test` as `vitest run` over 31 specs in
+`tests/unit/`, and rules 7–10 are already enforced by `import/no-restricted-paths` in
+[`eslint.config.mjs`](../../eslint.config.mjs). Read rule 34 as history, not status. **Rule 35 stands**
+and is what this page documents: fixed as-of dates for mappers and `domain/`, and RLS/tenant-isolation
+tests against real Supabase with no mocks.
 
-## The loop, in order, and what each step defends
+## The loop, in order, and what only each stage catches
 
-Run every step before calling a change done. Order is cheapest-signal first: a boundary breach or an
-impossible enum is reported before a test wastes a minute proving it, and the build comes last so it
-is not spent on a diff that lint would reject.
+Run every step before calling a change done. The order is cheapest signal first: a boundary breach or an
+impossible enum is reported before a test wastes a minute proving it, and the build comes last so it is
+not spent on a diff lint would already reject.
 
-1. **`pnpm exec tsc --noEmit`** — rule 18 (`[types]`). `DB_TO_UI_STAGE` in
-   `modules/batches/data/batches.ts` is a *total* map, so a new DB enum variant fails compilation
-   until someone chooses its UI treatment. The typecheck is also the only thing standing behind
-   every "typed against real Supabase" claim in the data layer, since no test resolves a live schema.
-   **There is deliberately no npm script for it** ([`CLAUDE.md`](../../CLAUDE.md#L22) lists it as `pnpm
-   exec`): typecheck is a step in a sequence, not a product command, and a `typecheck` alias would
-   read like a build. `tsconfig.json` is `strict`, `noEmit`, and includes `**/*.mts`, so the Vitest
-   config is typechecked too.
-2. **`pnpm lint`** — rules 7–10 (`[lint]`; the script is bare `eslint` over the flat config). The
-   `import/no-restricted-paths` zones put `app → modules → shared → lib/supabase` in the linter:
-   another module's `data/` is private, `shared/` may not import `modules/` or `app/`, and
-   `database.types.ts` is data-layer only. This block is the only automated defence of those rules,
-   which is why the rule tags read `[lint]` and not `[review]`. See
-   [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
-   The config also carries a `complexity: ["warn", 15]` audit — a warn-only prompt, never a red.
-3. **`pnpm test`** — rules 19 and 35. `vitest run` over `tests/unit/**/*.test.ts` in a `node`
-   environment, aliasing `@/` so specs import application source directly
-   ([`vitest.config.mts`](../../vitest.config.mts)). The suite is<|place_holder_mm_span_0442|> mostly fixture-in/function-out: it
-   covers `domain/` layers, mappers, `shared/ui` render output, and the pure halves of `data/`
-   functions. Rule 19's guard ordering is pinned where it lives —
-   [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L91-L97) asserts that
-   `withTenantAccess` never overwrites a `sync-failed` or `unconfigured` snapshot with the tidier
-   `no-tenant-access` story, so a refactor to `status === 'ok' ? … : …` goes red instead of
-   silently swallowing the banner.
-4. **`pnpm build`** — the only step that renders the App Router tree the way Next does. `tsc` does
-   not cover the Server Component boundary, so a page can typecheck and still fail here. **CI does
-   not run it**, which makes it a local obligation on any diff touching a Server Component or a route
-   file.
+| # | Stage | Command | What *only* it catches | What it cannot prove |
+| - | ----- | ------- | ---------------------- | -------------------- |
+| 1 | Types (`[types]`, rule 18) | `pnpm exec tsc --noEmit` | A new DB enum variant with no chosen UI treatment: `DB_TO_UI_STAGE` is a total map, so the omission fails compilation | Anything runtime — no schema is resolved, no request is made |
+| 2 | Lint (`[lint]`, rules 7–10) | `pnpm lint` | Import-zone breaches: another module's `data/`, `shared/` importing upward, a component reading `database.types.ts` | Whether the imported function behaves; `complexity` is a `warn`, never a red |
+| 3 | Units (rules 19, 35) | `pnpm test` | A pure rule broken — guard ordering, mapper degeneracy, rendered markup | The database, the policies, a real call chain: every dependency is a literal or a mock |
+| 4 | Build | `pnpm build` | App Router and Server Component compile errors `tsc` does not model | Anything functional; it renders nothing for a user |
 
-## What CI does and does not run
+Stage 1 has **no npm script on purpose** ([`CLAUDE.md`](../../CLAUDE.md#L22) lists it as `pnpm exec`):
+typecheck is a step in a sequence, not a product command, and a `typecheck` alias would read like a
+build. `tsconfig.json` is `strict`, `noEmit`, and includes `**/*.mts`, so the Vitest config is
+typechecked too. Stage 2 is the bare `eslint` script over the flat config, whose
+`import/no-restricted-paths` zones put `app → modules → shared → lib/supabase` in the linter — see
+[Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
 
-[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) is the only workflow that gates code. It
-fires on every `pull_request` and every push to `main`, holds a `concurrency` group of
-`ci-${{ github.ref }}` with `cancel-in-progress: true` so superseded runs die with the old commit,
-and runs one `check` job under a 15-minute timeout with `permissions: contents: read`:
+Stage 3 is the one most easily mistaken for proof. It is 31 specs under `tests/unit/`, run in a `node`
+environment with an `@/` alias so specs import application source directly
+([`vitest.config.mts`](../../vitest.config.mts)). They cover pure `domain/` rules (urgency, billing
+readiness, document compliance, RQM parsing, reports, evidence paths), mapper behaviour, rendered
+`shared/ui` output, and the pure halves of `data/` functions. Seven files mock a module with `vi.mock`;
+the rest take literals. Seven of thirty-one is why "the suite is green" is a narrower claim than it
+sounds.
 
-1. `actions/checkout@v4`, then `pnpm/action-setup@v4` (version read from `packageManager`), then
-   `actions/setup-node@v4` with `node-version: 22` and `cache: pnpm`;
-2. `pnpm install --frozen-lockfile`;
-3. **`pnpm lint`** → **`pnpm exec tsc --noEmit`** → **`pnpm test`**, in that order, any of which
-   fails the job.
+**Narrowest check that proves the behaviour, and keep failure output whole.** Run the one file
+(`pnpm test tests/unit/tenant-access.test.ts`) while iterating, then the full suite before pushing. When
+something goes red, paste the command and the untruncated failure into the PR; a summary like "tests
+fail" costs the reviewer a local run.
 
-The comment at the top of the file states the reason the job needs no secrets: the unit suite makes
-no Supabase or Clerk call. The order matters as much as the set — lint runs before typecheck, so a
-boundary breach is reported as the architecture violation it is rather than behind a type error in
-the same change, and both run before the suite so a run is never paid for on a diff the linter
-already rejects.
-
-Everything else in `.github/workflows/` is noise for a code review. `openwiki-update.yml` commits
-regenerated wiki pages, `claude.yml`/`claude-code-review.yml` post agent commentary, `stale.yml`
-closes idle issues, and `qodana.yml` runs the JetBrains `qodana-js` starter profile — which reports
-findings but, because `qodana.yaml` leaves `failureConditions` commented out, has no severity
-threshold to fail a run. `ci.yml` is the only file whose red blocks a merge.
-
-Two things the job deliberately leaves out, and one it cannot do:
-
-- **`pnpm build` is not a CI step.** Only App Router compilation catches some Server Component
-  errors, so a green PR proves `tsc` and the suite, never that the app builds.
-- **`pnpm test:e2e` is not a CI step.** It boots a dev server and needs Clerk testing keys and
-  Supabase env; nothing in the workflow provides them. It remains a permission-gated local run.
-- **No CI step can prove RLS.** Everything the job runs is offline against `database.types.ts`; the
-  policies underneath are never consulted (see the gap section below).
-
-So "CI is green" means lint, types and units — a real claim, and a narrower one than "it works".
-Log a red test's exact command and output in the PR rather than asserting it passed, and run the
-loop locally before you push: CI reports a breach, it does not replace the habit.
-
-## Node 22 is a startup requirement, not a style preference
+## Node 22 is a startup requirement
 
 `engines` pins `>=22`, [`.nvmrc`](../../.nvmrc) holds `22`, and the workflow's `setup-node` step is
 commented with the reason. Use that version; `nvm use` in the repo root reads the file.
 
-The mechanism matters because the failure is unrecognisable. Vitest 4's bundler, rolldown, calls
-`util.styleText` with an **array** argument while formatting its startup output. On Node 21 or
-older `styleText` accepts only a string, so the call throws `ERR_INVALID_ARG_VALUE` **before a
-single test file loads**. What reaches the terminal is a bundler trace from inside rolldown, with
-no test counts and no failing spec — read as a test failure, it sends you looking at the spec you
-just edited. If `pnpm test` dies with no summary at all, check `node -v` first.
+The trap is the failure's disguise. Vitest 4's bundler, rolldown, calls `util.styleText` with an
+**array** argument while formatting startup output. On Node 21 or older that throws
+`ERR_INVALID_ARG_VALUE` **before a single test file loads**. What reaches the terminal is a bundler
+trace from inside rolldown, with no test counts and no failing spec — read as a test failure, it sends
+you looking at the spec you just edited. If `pnpm test` dies with no summary at all, check `node -v`
+first.
 
-## Pinning the clock: fixed as-of dates
+## What CI runs, and the two steps it leaves out
 
-A domain rule that compares a deadline to *now* reads the real clock if the spec lets it, so the
-spec turns red on an unrelated Tuesday and green again on Wednesday. Rule 35 (`[review]`) names
-fixed as-of dates as the pin, and the shape to copy is
-[`tests/unit/dashboard-domain.test.ts`](../../tests/unit/dashboard-domain.test.ts#L9-L45): it says
-outright that `daysToBilling` is precomputed by the mapper, then builds every case from a
-`dated(days)` helper with `daysToBilling` baked in — `-5` for overdue, `BILLING_DUE_WINDOW_DAYS + 1`
-for just past the window. No clock is read anywhere in that file.
+[`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) is the only workflow that gates code. It
+fires on every `pull_request` and every push to `main`, holds a `concurrency` group of
+`ci-${{ github.ref }}` with `cancel-in-progress: true`, and runs one `check` job under a 15-minute
+timeout with `permissions: contents: read`: checkout, `pnpm/action-setup@v4` (version from
+`packageManager`), `actions/setup-node@v4` on `node-version: 22` with `cache: pnpm`, then
+`pnpm install --frozen-lockfile`, then **`pnpm lint` → `pnpm exec tsc --noEmit` → `pnpm test`**. Its
+header comment states why no secrets are needed: the unit suite makes no Supabase or Clerk call.
 
-The mapper is the one place a real clock *is* read (`daysUntil` calls `Date.now()` downstream), so
-the spec that exercises it freezes time instead of accepting it:
-[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L145-L160) calls
-`vi.setSystemTime(new Date('2026-06-01T00:00:00.000Z'))` in `beforeEach` — with no
-`vi.useFakeTimers()`, which would throw on its own — and restores with `vi.useRealTimers()` in
-`afterEach`. Its assertion is a day count (`19`) derived from two fixed calendar dates, never from
-"about 19 days from whenever". It is the only `setSystemTime` call in the whole suite, which is a
-measure of how much of the code takes its as-of date as input instead.
+Note CI's order (lint, then typecheck) differs from the local table above (typecheck, then lint). Both
+put a boundary breach ahead of a wasted suite run; locally the compiler is the cheaper signal, in the
+gate the architectural finding is reported before a type error in the same diff muddies it.
 
-Two habits follow. **Prefer the domain shape to the timer shape**: if a function can take the
-as-of date as input, fixtures become literals with no setup to forget. **Pin holiday and boundary
-dates, not today's**: [`tests/unit/status-render.test.ts`](../../tests/unit/status-render.test.ts#L23-L26)
-asserts `-313` renders `313D OVERDUE` and `0` renders `TODAY` — calendar truths that stay true.
+Everything else in `.github/workflows/` is noise for a review. `openwiki-update.yml` commits
+regenerated wiki pages, `claude.yml`/`claude-code-review.yml` post agent commentary, `stale.yml` closes
+idle issues, and `qodana.yml` runs the `qodana.starter` profile — which reports findings but, because
+`qodana.yaml` leaves `failureConditions` commented out, has no severity threshold to fail a run.
 
-## Fixtures: derive the shape, do not invent one
+Two steps are deliberately not CI steps:
 
-Rule 35 covers fixture *shape* as much as the clock. Copy the nearest `fixtureRow` helper
-([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L45)) or the `batch`/`dated`
-builders in `dashboard-domain.test.ts` rather than inventing a sparse object literal: a sparse
-invent type-asserts its way past fields the mapper reads, so the spec passes against a row shape the
-database never returns.
+- **`pnpm build`** — only App Router compilation catches some Server Component errors, so a green PR
+  proves `tsc` and the suite, never that the app builds. It is a local obligation on any diff touching
+  a Server Component or a route file.
+- **`pnpm test:e2e`** — it boots a dev server and needs Clerk and Supabase env; nothing in the workflow
+  provides them, so an e2e run is always a local, announced act.
 
-`fixtureRow` is worth copying for two mechanical reasons, both visible in its header comment. Its
-return type is derived from `Parameters<typeof mapBatchRow>[0]` — the mapper keeps its join-row
-type module-private, so deriving beats duplicating and a change to the mapper's private type breaks
-the fixture instead of drifting from it. And it is populated with every column the mapper touches,
-so an override names the one field the case is about (`fixtureRow({ billing_deadline: null })`)
-instead of omitting the other thirty.
-
-The same derive-don't-invent instinct makes a deliberate omission legible. One case deletes a column
-([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L227-L231)):
-
-```ts
-const row = fixtureRow();
-delete (row as Partial<BatchRowWithProgram>).billing_deadline;
-```
-
-An *absent* key and a key set to `null` reach the mapper differently, and the case pins the
-pre-migration state where the column does not exist yet. A fresh literal cannot express that
-distinction at all.
-
-## What the unit suite does and does not prove
-
-It proves pure logic and the *decision* a function makes. It does not prove the database, and it
-does not prove a call chain.
-[`tests/unit/supabase-server.test.ts`](../../tests/unit/supabase-server.test.ts#L1-L19) mocks
-`createClient` and Clerk's `auth` outright and says so in its header: it is a test of how
-[`lib/supabase/server.ts`](../../lib/supabase/server.ts) chooses to call them — the `accessToken`
-callback receives no template argument
-([`line 81`](../../tests/unit/supabase-server.test.ts#L72-L81)), and a missing token rejects with
-`NO_CLERK_TOKEN_MESSAGE` instead of degrading to an `anon` client
-([`lines 93-112`](../../tests/unit/supabase-server.test.ts#L93-L112)) — "not an integration test
-against real Supabase/Clerk". The same holds for `auth-provisioning` (service client mocked),
-`sign-in-verification` (Clerk widgets mocked), and `sidebar` (React hooks mocked).
-
-[`tests/unit/rqm-action.test.ts`](../../tests/unit/rqm-action.test.ts#L4-L19) is the sharpest
-example because it mocks the whole *environment* of a Server Action: `next/cache`,
-`resolveRouteScope`, `resolveTrustedRole`, `appendActivity` and both batch data functions. What it
-proves is the action's own policy — a non-member gets `denied` and a `viewer` is refused before any
-write, while an unreadable profile is `error` rather than `denied` because the two mean opposite
-things. It cannot prove that the page passes the action a real scope, or that the mocked batch
-module's real `setBatchRqmCode` behaves the same. Read a green mock spec as "this branch is written
-correctly", never as "the chain works".
-
-Some `data/` functions are only partly covered, and the uncovered half is exactly the I/O half:
-`importLearnersCsv` has no test at all — nothing exercises its client construction, its re-read of
-the batch's tenant, its inserts and updates, or the catch that turns a thrown
-`NO_CLERK_TOKEN_MESSAGE` into `sync-failed`. Its `domain/` half (parse, validate, reconcile) and its
-pure `summariseWrites` do
-([`tests/unit/learner-import.test.ts`](../../tests/unit/learner-import.test.ts#L117-L136)). Where a
-suite looks thin, check whether the missing coverage is I/O before assuming regression.
-
-## The one e2e spec, and the permission it needs
+## The Playwright spec, and the permission it needs
 
 `pnpm test:e2e` runs Playwright with one spec. [`playwright.config.ts`](../../playwright.config.ts)
 starts the app itself through `webServer: { command: 'pnpm dev' }` and reuses a server already on
-`PORT` outside CI, so it boots a real Next dev server, not a mock. `global.setup.ts` runs as a
-prior project and calls `clerkSetup()` once to obtain a Clerk Testing Token; the spec calls
-`setupClerkTestingToken({ page })` to get past bot detection.
+`PORT` outside CI. A `global setup` project calls `clerkSetup()` once to obtain a Clerk Testing Token
+before the `Main tests` project runs, and each spec calls `setupClerkTestingToken({ page })` to get past
+bot detection.
 
 [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) does one thing: `page.goto('/dashboard')`, then
 `waitForURL(/\/sign-in/)`. **What it proves is the gate's location.** `proxy.ts` only copies the
 pathname into an `x-pathname` header and redirects nothing; the redirect comes from
-`requireAuthenticatedUser()` as the first statement of
-<!-- openwiki: broken internal link [../../app/%28dashboard%29/layout.tsx#L12-L13] file "../../app/%28dashboard%29/layout.tsx" does not exist. Fix the href or restore the target, then delete this comment. -->
-[`app/(dashboard)/layout.tsx`](../../app/%28dashboard%29/layout.tsx#L12-L13), and the spec's own
-header comment names both. A move back to middleware gating — or a route group accidentally placed
-outside `(dashboard)` — is exactly what this catches: rule 1 makes RLS the boundary, and this
-iteration's `requireAuthenticatedUser()` is what keeps an unauthenticated caller away from a query
-in the first place. It is *not* a journey suite: no signed-in role variant, no upload, no modal
-focus trap, and no `tenantCode` segment, so `/t/<school>/…` scoping is untested end to end.
-`E2E_CLERK_USER_EMAIL`/`_PASSWORD` are documented in [`.env.example`](../../.env.example) for the
-signed-in cases still to be written.
+`requireAuthenticatedUser()` as the first statement of [`app/(dashboard)/layout.tsx`](../../app/%28dashboard%29/layout.tsx#L12-L13),
+and the spec's header comment names both. A move back to middleware gating — or a route group
+accidentally placed outside `(dashboard)` — is exactly what this catches. It is *not* a journey suite:
+no signed-in role variant, no upload, no modal focus trap, and no `tenantCode` segment, so `/t/<school>/…`
+scoping is untested end to end. `E2E_CLERK_USER_EMAIL`/`_PASSWORD` are documented in
+[`.env.example`](../../.env.example) for the signed-in cases still to be written.
 
-It needs Supabase env plus a Clerk **test** instance, so it is permission-gated: establish the
-environment with the operator before running it. [`.env.example`](../../.env.example) documents the
-`pk_test_*`/`sk_test_*` pair and says to use nothing else. **Never point it at production Clerk
-keys** — the global setup registers real testing tokens, and dev-instance user IDs do not exist in
-the production instance ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)). Because
-no CI job supplies the secrets, an e2e run is always a local, announced act, never something a PR
-check will do for you.
+It needs Supabase env plus a Clerk **test** instance, so establish the environment with the operator
+first. `.env.example` documents the `pk_test_*`/`sk_test_*` pair and says to use nothing else. **Never
+point it at production Clerk keys** ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)).
 
-## Four things the loop structurally cannot prove
+## The RLS gap: a mock-heavy suite cannot catch a policy regression
 
-Each is a property of the loop's reach, not a missing assertion someone forgot to write.
+Rule 35 requires real-Supabase RLS and tenant-isolation tests with **no mocks** — two tenants, two
+users, prove user A cannot read tenant B. `docs/IMPLEMENTATION_PLAN.md` §5.3 reserves
+`tests/integration/` and `tests/security/` for exactly that ("security tests prove isolation", the
+suite in CI as the acceptance criterion; §0.4 adds cross-tenant, unassigned-batch and viewer-write
+refusals as its own bullets). `tests/` holds only `unit/`, so **a tenant leak ships green.**
 
-**1. RLS has no automated coverage at all.** Rule 35 requires real-Supabase RLS and tenant-isolation
-tests with **no mocks** — two tenants, two users, prove user A cannot read tenant B.
-`docs/IMPLEMENTATION_PLAN.md` §5.3 reserves `tests/integration/` and `tests/security/` for them
-("security tests prove isolation", with the suite in CI as the acceptance criterion — §0.4 adds the
-cross-tenant, unassigned-batch and viewer-write refusals as its own acceptance bullets), but `tests/`
-holds only `unit/`, so every authorization claim in the wiki rests on reading migrations. Green
-means domain and mapper correctness only; **a tenant leak ships green.**
-[`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the closest thing to a
-tenant test and it is pure — it pins the JS selection layer, not the policies underneath it. The
-storage path spec is nearer the boundary, because the first path segment *is* the tenant check
-`can_access_tenant` reads ([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11))
-— but it proves the string the app builds, not that the policy accepts it. Concretely, whatever
-eventually lands in those directories has to cover: a cross-tenant read (tenant A's session, tenant
-B's row), a role a policy should refuse, a storage path outside the caller's folder, and a
-service-key client used where no RLS sits above it.
+Why mocks cannot close it: every authorization decision is made in Postgres (`app_private.*` helpers,
+rule 1), and no unit spec ever opens a connection. Even [`tests/unit/rqm.test.ts`](../../tests/unit/rqm.test.ts#L13-L25),
+which is the closest a mock gets to the database, *is* a fake `.from()` chain — it pins the request
+shape, not the policy's answer. The nearest real outputs are weaker still:
+[`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) pins the JS selection layer,
+and [`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11) proves the
+storage *string* whose first segment `can_access_tenant` will read — not that the policy accepts it.
 
-Two things follow. Any test that does call the hosted project walks through rule 36 (`[deny]`): no
-statement against live Supabase without explicit permission, read-only `select` included. And
-because there is no staging and one hosted project, the tests that would prove the security
-boundary are the ones with the highest setup cost — the honest reason the gap persists. The
-policies themselves live in [Data Model and RLS](../architecture/data-model-and-rls.md); setup
-costs are in [Live Supabase and Migrations](live-supabase-and-migrations.md), where missing
-variables make an RLS test fail in a way that reads like a policy bug.
+**So a policy change needs a live check, planned on
+[Live Supabase and Migrations](live-supabase-and-migrations.md).** Any such test walks rule 36
+(`[deny]`): no statement against live Supabase without explicit permission, read-only `select`
+included. Say what will run and why, get the yes, then run it. Missing variables make the run fail in a
+way that reads like a policy bug, so confirm the environment before diagnosing. A future suite has to
+cover a cross-tenant read, a role a policy should refuse, a storage path outside the caller's folder,
+and a service-key client used where no RLS sits above it. The policies themselves live in
+[Data Model and RLS](../architecture/data-model-and-rls.md).
 
-**2. Every mock boundary is a place a test can pass while the feature is broken.** See the mock
-list above. When you touch a mocked dependency the spec still tells you the code calls the mock the
-same way; it never tells you the real client behaves as the mock pretends.
+## Review-only invariants: what a human must eyeball
 
-**3. The file tree is part of the proof.** Owners and extension points read these directories, and
-the absent `tests/integration/` is a visible promise, broken. The reserved homes are
-`tests/integration/<module>.test.ts` (real client, seeded tenants, no mocks) and
-`tests/security/<area>.test.ts` (RLS refusals), and most of what they would prove needs no app
-change. A PR that adds the first one against the hosted project should say so in its description.
+When automation is silent, these are still owed — and a green run says nothing about any of them. Name
+the rule in the PR and say how you satisfied it; rule 37's reviewers keep `Bash` precisely so they can
+reproduce the command.
 
-**4. The generated types you compile against can disagree with the live database.** Every green
-test resolves imports through `tsconfig.json`, so `database.types.ts` is assumed true. After a
-migration the file is stale until regenerated (rule 20), and a *hand-copied fixture* containing a
-column that does not exist is invisible to `tsc`; it only shows up as a `sync-failed` in a real run.
-That is the third reason the fixture habits above matter.
+- **Guard ordering in a screen (rule 19).** Checking "empty" before `sync-failed` silently swallows the
+  banner. Pin it where it lives — `tenant-access.test.ts` asserts `withTenantAccess` never overwrites a
+  failure, so a refactor to `status === 'ok' ? … : …` goes red instead of hiding the error.
+- **Viewer server-denied on a write (rule 4)**, with the refusal in the action, not only in the UI.
+- **Error shaping at the action boundary (rule 6)**: no raw Supabase message, table name or internal id
+  reaches the user.
+- **A total enum bridge** (rule 18) really covering every DB variant.
+- **The I/O half of a `data/` function**, which no mock spec reaches.
+- **A hand-copied fixture against the live schema**, and `database.types.ts` regenerated after a
+  migration (rule 20) — a stale type file only shows up as a `sync-failed` in a real run.
 
-## Writing a spec that will hold
+**A thin-looking spec is not necessarily a regression.** The write path of
+`importLearnersCsv` ([`modules/import-export/data/learnerImport.ts`](../../modules/import-export/data/learnerImport.ts#L175-L218))
+has no test at all — client construction, the tenant re-read, the inserts and the catch that maps a
+throw to `sync-failed` — while its `domain/` half and the pure `summariseWrites` do
+([`tests/unit/learner-import.test.ts`](../../tests/unit/learner-import.test.ts#L117-L136)). Check
+whether the missing coverage is I/O before reaching for blame.
 
-- **Assert the behaviour, not the call.** `tenant-scope.test.ts` mocks `@/modules/auth/data/auth`
-  with an **admin** role in metadata specifically so that a `resolveTrustedRole` which quietly
-  consulted Clerk would fail.
-- **Pin the silent failure first.** Rule 19's guard-order bug produces a page, not an error. The
-  test that matters asserts the banner survives, not that the page renders.
-- **Write the header comment for the next reader.** Several specs open with the failure mode they
-  exist to prevent; keep it, and update it when the reason changes.
-- **Test the refusal, not the happy path.** [`tests/unit/user-access.test.ts`](../../tests/unit/user-access.test.ts#L1-L12)
-  says outright that its `parseInvitationGrant` assertions are load-bearing because the webhook runs
-  with the service-role client and no RLS above it; `evidence-path.test.ts` exists mostly for
-  separator injection. A fixture that only proves a good input passes proves the least interesting
-  thing.
+## Fixtures and the clock
 
-## What a diff must pass before review
+Rule 35's substance is the fixture *shape* as much as the date. Copy the nearest `fixtureRow` helper
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L45)) rather than inventing a sparse
+literal: its return type derives from `Parameters<typeof mapBatchRow>[0]`, so a mapper change breaks the
+fixture instead of drifting from it, and an override names the one field under test. A deliberate
+omission must be spelled out — deleting a column expresses a pre-migration row that `null` cannot.
 
-Lint, typecheck, tests and — if any Server Component or route changed — `pnpm build`, all on
-Node 22. Run them yourself: rule 37's reviewers keep `Bash` precisely so they can reproduce the
-command and check a claim rather than take yours, so an unverifiable "tests pass" in the PR costs the
-reviewer a full local run. Where a change is only defended by a `[review]` rule — the guard ordering
-in a screen (rule 19), viewer being server-denied on a write (rule 4), error shaping at the action
-boundary (rule 6) — say which rule you satisfied and how; no automated step will say it for you.
+Prefer the domain shape to the timer shape: if a function takes its as-of date, fixtures become
+literals. `dashboard-domain.test.ts` builds every case from a `dated(days)` helper with `daysToBilling`
+baked in (`-5` overdue, `BILLING_DUE_WINDOW_DAYS + 1` just past). The one spec that must read the clock
+freezes it with `vi.setSystemTime(new Date('2026-06-01T00:00:00.000Z'))` and restores with
+`vi.useRealTimers()` — the only such call in the suite. Pin calendar truths too: `-313` renders
+`313D OVERDUE`, `0` renders `TODAY` ([`tests/unit/status-render.test.ts`](../../tests/unit/status-render.test.ts#L23-L26)).
 
-## Where to go next
+## What a green run means, and where to go next
+
+"Green" means lint, types and units — a real claim, and a narrower one than "it works". Assert the
+behaviour, not the call; test the refusal, not the happy path
+([`tests/unit/user-access.test.ts`](../../tests/unit/user-access.test.ts#L1-L12) is load-bearing because
+the webhook runs with the service-role client and no RLS above it); keep the header comment that names
+the failure mode the spec exists to prevent.
 
 Rules 7–10 in detail: [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
-Rule 19's guard ordering belongs with the snapshot union there; the policies the missing RLS suite
-would exercise: [Data Model and RLS](../architecture/data-model-and-rls.md). Rule 36 and the hosted
-project: [Live Supabase and Migrations](live-supabase-and-migrations.md). Sign-in, provisioning and
-the mocked Clerk specs: [Auth and Provisioning](../modules/auth-and-provisioning.md).
+The policies the missing RLS suite would exercise: [Data Model and RLS](../architecture/data-model-and-rls.md).
+Rule 36 and planning a live check: [Live Supabase and Migrations](live-supabase-and-migrations.md).
+Sign-in, provisioning and the mocked Clerk specs: [Auth and Provisioning](../modules/auth-and-provisioning.md).

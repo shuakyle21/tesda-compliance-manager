@@ -120,7 +120,7 @@ sources:
     resource: repo://shared/text.ts
   - id: openwiki-source-d9a6154810528b0710445f92
     resource: repo://shared/types.ts
-  - id: openwiki-source-eb30361b2d93d2c44af8dc85
+  - id: openwiki-source-eb30361b2d93d2c44af8dc85<|place_holder_mm_span_0442|>1d83ecd9196
     resource: repo://shared/vocab.ts
   - id: openwiki-source-03656dd9cbbc89345a506c19
     resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
@@ -165,12 +165,12 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-04T11:21:48.235Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-04T11:21:48.235Z
+    at: 2026-12-06T03:37:14.155Z
 ---
 
 # Module Boundaries and the Data Layer Pattern
 
-Code in this repository is grouped **by domain, not by file type** — a DDD-influenced layout introduced with TES-68. Every feature lives in a `modules/<domain>/` folder split into three sub-layers (`data/`, `domain/`, `ui/`), and everything sits inside a four-layer hierarchy with a strictly one-way import direction: `app → modules → shared → lib/supabase`. [`CLAUDE.md`](../../CLAUDE.md) §Architecture explains the *why*; [`RULES.md`](../../RULES.md) §2–§3 states the *what* as checklist rules, each tagged with its enforcement level (`[lint]`, `[types]`, `[review]`). Where the two documents disagree, `RULES.md` wins and the drift gets fixed. The request path those rules protect is described in [overview.md](overview.md). How a `ui/` layer must look once a screen exists is `RULES.md` §4 (rules 21–26); this page stops at the boundary.
+Code in this repository is grouped **by domain, not by file type** — a DDD-influenced layout introduced with TES-68. Every feature lives in a `modules/<domain>/` folder split into three sub-layers (`data/`, `domain/`, `ui/`), and everything sits inside a four-layer hierarchy with a strictly one-way import direction: `app → modules → shared → lib/supabase`. [`CLAUDE.md`](../../CLAUDE.md) §Architecture explains the *why*; [`RULES.md`](../../RULES.md) §2–<|place_holder_mm_span_0442|>3 states the *what* as checklist rules, each tagged with its enforcement level (`[lint]`, `[types]`, `[review]`). Where the two documents disagree, `RULES.md` wins and the drift gets fixed. The request path those rules protect is described in [overview.md](overview.md). How a `ui/` layer must look once a screen exists is `RULES.md` §4 (rules 21–26); the rule-by-rule UI contract is [`docs/DESIGN.md`](../../docs/DESIGN.md) and `app/globals.css`; the rule-level contract is [design-system.md](design-system.md), and this page stops at the boundary.
 
 The rules that matter most for day-to-day work:
 
@@ -251,7 +251,6 @@ flowchart TD
         DD1["data/documents.ts"]
         DD2["domain/compliance.ts"]
         DU1["ui/*"]
-        R1["pages, layouts, actions.ts"]
     end
 
     subgraph SH["shared/"]
@@ -276,7 +275,6 @@ flowchart TD
     BD1 --> P1
     BD1 --> P2
     BD1 --> S1
-    BD1 --> BD2
     BD1 --> DD2
     TD1 --> TDO1
     TD2 --> P2
@@ -292,10 +290,11 @@ flowchart TD
     BO1 --> S1
     BU1 --> S1
     BU1 --> S2
+    BU1 --> DD2
     BD2 --> P1
     BD2 --> P2
     BD2 --> S1
-    BD2 -- "cross-module domain/" --> TDO1
+    BD2 -- "cross-module domain/" .-> TDO1
     S3 --> S1
     SH -. "never: shared must not import modules or app" .-> TEN2
     TEN2 -. "never: another module's data/ is private" .-> BD1
@@ -306,9 +305,9 @@ flowchart TD
     R1 --> DD1
 ```
 
-Solid arrows are allowed import directions; dashed arrows are rejected by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). The tenancy/batches/documents trio illustrates the cross-module rule with real modules — `BO1 → DD2` shows a batches domain file reaching documents' public `domain/` (compliance) but never its `data/`, and `BD2 → TDO1` shows a tenancy `domain/` helper (`tenantAccessOf`) reached from `batches/data`, the same one-way move across a module boundary rather than a copy. The three `R1 →` arrows are the composition-root privilege: only `app/` may reach three modules' `data/` in one feature.
+Solid arrows are allowed import directions; dashed arrows are rejected by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). The tenancy/batches/documents trio illustrates the cross-module rule with real modules — `BO1 → DD2` and `BU1 → DD2` show a batches `domain/` file and a batches `ui/` file both reaching documents' public `domain/` (compliance) and never its `data/`. The three `R1 →` arrows are the composition-root privilege: only `app/` may reach three modules' `data/` in one feature.
 
-One arrow is mislabelled above: the zone at rule 8 targets `modules/*/domain/**` too, so a `data/` → `domain/` import is only legal **inside the same module**. What crosses a module boundary from `data/` is a *domain* file of the other module (`BD2 → TDO1`, `BO1 → DD2`) — never that module's `data/`. Three further checks depend on the same rule: `modules/auth/data/{invitations,provisioning}` import only `modules/auth/domain`, `modules/tenancy/data/{schools,tenancy,users}` import only `modules/tenancy/domain`, and `modules/batches/data/learners.ts` imports `ageOn` from `modules/import-export/domain/t2mis`.
+One arrow needs a correction in the direction it actually runs: the rule-8 zone targets `modules/*/domain/**` too, so a `data/` → `domain/` import is only legal **inside the same module**. What crosses a module boundary from `data/` is a *domain* file of the other module — never that module's `data/`. The working example is the other way round from a domain read: [`modules/batches/data/learners.ts`](../../modules/batches/data/learners.ts) imports `ageOn` from `modules/import-export/domain/t2mis`, and that one file is `data/` reaching another module's `domain/`. Three further checks depend on the same rule: `modules/auth/data/{invitations,provisioning}` import only `modules/auth/domain`, `modules/tenancy/data/{schools,tenancy,users}` import only `modules/tenancy/domain`, and `modules/batches/data/learners.ts` imports nothing but its own module's files, `lib/supabase`, `shared/types` and that one `domain/` helper.
 
 ## The layer rules in detail
 
@@ -330,7 +329,7 @@ No branch ever returns fixture data. `selectBatchesForDisplay` is the display ad
 
 ### `domain/` — pure rules, the only cross-module surface
 
-`domain/` holds functions and types with no I/O — input in, output out, no `await` (RULES rule 14). `modules/tenancy/domain/access.ts` maps a `Profile` to an access verdict (not a snapshot — `deriveTenantAccess`, which does take one, sits in tenancy's `data/` because it needs the profile union); `modules/batches/domain/metrics.ts` maps a `Batch[]` to `DashboardMetrics`; `modules/documents/domain/compliance.ts` maps document records plus a catalog to compliance figures.
+`domain/` holds functions and types with no I/O — input in, output out, no `await` (RULES rule 14). `modules/tenancy/domain/access.ts` maps a `Profile` to an access verdict (not a snapshot — `deriveTenantAccess`, which does take one, sits in tenancy's `data/` because it needs the profile union); `modules/batches/domain/metrics.ts` maps a `Batch[]` to `DashboardMetrics`; `modules/documents/domain/compliance.ts` maps document records plus a catalog to compliance figures; and `modules/batches/domain/urgency.ts` maps a days-to-billing number to an `UrgencyTier`, reading `Infinity` as `muted` because that is the mapper's own "no deadline recorded" sentinel.
 
 `modules/batches/domain/metrics.ts` is also where the boundary shapes a design: its `deriveDashboardMetrics` needs document compliance, which lives in the documents module, so metrics sits in `domain/` — the only layer allowed to reach another module's `domain/` (it imports `summarizeOwnCatalogCompliance` from `modules/documents/domain/compliance`). `domain/` is where the derivation lives for a second reason too: it is pure over a `Batch[]` the caller already loaded, so the dashboard route, the trainer page's metrics row and `modules/batches/domain/overview.ts` (per school, for the cross-school view) all call the same function and cannot disagree.
 
@@ -342,7 +341,7 @@ Routes also compose the *other* modules' private `data/` layers on the write sid
 
 ### `ui/` — components that know their domain
 
-`ui/` renders domain types and may read domain helpers, but performs no queries. Server Components in `app/` may compose another module's `ui/` freely; `ui/` may import its own module's `domain/` and `shared/ui/` primitives (the latter is real and load-bearing — `StatusBadge`, `ProgressBar`, `EmptyState` and `Icon` are all reached from `modules/*/ui/`), never a `data/` layer — and never `database.types.ts`, which is the lint zone's explicit reason for naming `./modules/*/ui/**` alongside `app/` and `shared/` (rule 10). A `ui/` file that starts typing props with a `Database['public']['Tables']…Row` has re-exported the schema to every caller. The same modules that show cross-module `domain/` reads from `ui/` (`TableView.tsx` importing `modules/documents/domain/compliance` and `modules/billing/domain/readiness`) never reach those modules' `data/`.
+`ui/` renders domain types and may read domain helpers, but performs no queries. Server Components in `app/` may compose another module's `ui/` freely; `ui/` may import its own module's `domain/` and `shared/ui/` primitives (the latter is real and load-bearing — `StatusBadge`, `ProgressBar`, `EmptyState` and `Icon` are all reached from `modules/*/ui/`), never a `data/` layer — and never `database.types.ts`, which is the lint zone's explicit reason for naming `./modules/*/ui/**` alongside `app/` and `shared/` (rule 10). A `ui/` file that starts typing props with a `Database['public']['Tables']…Row` has re-exported the schema to every caller. The same modules that show cross-module `domain/` reads from `ui/` (`TableView.tsx` and `BatchModal.tsx` importing `modules/billing/domain/readiness`, `TableView.tsx` importing `modules/documents/domain/compliance`) never reach those modules' `data/`.
 
 ### `shared/` — leaf level, never module-aware
 
@@ -386,7 +385,7 @@ The reverse (allowed) edges exist so every layer has a legitimate way to get wha
 
 The alternative, for pure logic that both modules genuinely own half of, is duplication kept in sync by hand: [`modules/batches/data/batches.ts`](../../modules/batches/data/batches.ts) re-implements `modules/documents/data/documents.ts`'s document mapper and says so in its header, because two private `data/` layers may not import each other.
 
-## The snapshot union: `ok` | `sync-failed` | `unconfigured` (plus `no-tenant-access`)
+## The snapshot union: `ok` | `sync-failed` | `unconfigured`, plus the folded `no-tenant-access`
 
 Every data function returns a discriminated union the caller must narrow before touching rows. Three members are always present and the fourth is route-folded:
 
@@ -394,6 +393,8 @@ Every data function returns a discriminated union the caller must narrow before 
 - `sync-failed` — the query errored or the client threw; `error` retained for logging only.
 - `unconfigured` — no Supabase env; not an error, just "nothing wired yet".
 - `no-tenant-access` — **never returned by a query** (RULES rule 19 names only three), because RLS answers an unattached caller with a *successful empty read*. The route folds it in via `withTenantAccess`, which rewrites only an `ok` snapshot so a real failure is never masked, and leaves an access verdict of `unknown` ("could not check") untouched. The fold lives in `modules/tenancy/domain/access.ts` — a *module's* `domain/`, not the route's own helper — precisely so any module's contract consumer may import it: another module's `data/` is private (rule 8), and only `domain/` crosses a module boundary. It is also why the verdict is a separate argument rather than something a `data/` layer computes: the entity contract owning the rows does not know about membership, and tenancy's `data/` may not be reached from it.
+
+Whether a contract declares `no-tenant-access` at all is decided per contract, not by blanket convention. `BatchesSnapshot`, `ActivitySnapshot` and `LearnersSnapshot` declare it even though no query produces it, so the fold's result type-checks against the contract it is folded into; `DocumentRequirementsSnapshot` deliberately omits it, because the requirement catalog is per-program reference data that a caller with no school still reads. Fold only what the contract declares — the fold is generic over `{ status: string }`, so a contract without the member still compiles.
 
 Because three of the four states carry no rows, **the display adapter always collapses to `[]`** — `selectBatchesForDisplay(snapshot)` returns the rows for `ok` and `[]` for everything else — and the route must therefore inspect the *status* before deciding which empty-looking screen to render. That is the ordering trap [below](#guard-ordering).
 
@@ -403,15 +404,15 @@ Membership is never a new union member. `BatchesSnapshot` and `LearnersSnapshot`
 
 ### Guard ordering
 
-A screen holds only its narrowed rows by the time it renders, so guarding wrongly is silent: a `sync-failed` and a `no-tenant-access` both look identical to "zero rows". The fixed order is:
+A screen holds only its narrowed rows by the time it renders, so guarding wrongly is silent: a `sync-failed` and a `no-tenant-access` both look identical to "zero rows". The order the routes actually implement is:
 
-1. **denied** — a route with a hard role redirect resolves that first; `/report` sends training staff to `/trainer` on `resolveTrustedRole` (the trusted `profiles.role`, never the `?role=` preview override), and nothing else matters. Billing and the dashboard both return a `?state=denied` preview branch ahead of every status check.
+1. **denied** — a route with a hard role redirect or a `?state=denied` preview resolves that first; `/report` sends training staff to `/trainer` on `resolveTrustedRole` (the trusted `profiles.role`, never the `?role=` preview override), and nothing else matters. Billing and the dashboard both return a `?state=denied` preview branch, billing as a top-level early return and the dashboard as the first clause of `guardState`.
 2. **`sync-failed` with zero rows** — the retry banner must win over "no batches yet".
 3. **`no-tenant-access`** — an import action is useless to a caller with no school.
 4. **empty** — a real fact about a reachable school.
-5. **no-results** — the client island's filtered-to-nothing state, which is not a snapshot fact at all.
+5. **no-results** — the client island's filtered-to-nothing state, which is not a snapshot fact at all and is not a route-level branch.
 
-`…/t/[tenantCode]/(sections)/batch-cards/page.tsx` folds the verdict first — `withTenantAccess(await getBatchesSnapshot(scope.tenantId), tenantAccessOf(profile))` — then destructures the two statuses into booleans and, inside its zero-row branch, returns the sync-failed `InfoCallout` **before** `NoTenantAccessState` **before** the `EmptyState`; the sync-failed `InfoCallout` is deliberately inside the zero-row branch so a stale-but-populated screen keeps its rows. `…/t/[tenantCode]/dashboard/page.tsx`'s `guardState` runs the `?state=denied` preview → `syncFailed && batchCount === 0` → `noTenantAccess || forcedState === 'no-tenant-access'` → empty. `(sections)/billing/page.tsx` and the report route both already hold the profile snapshot they needed for their trainer redirect, so they call `deriveTenantAccess` on it rather than fetching membership twice.
+`…/t/[tenantCode]/(sections)/batch-cards/page.tsx` folds the verdict first — `withTenantAccess(await getBatchesSnapshot(scope.tenantId), tenantAccessOf(profile))` — then destructures the two statuses into booleans and, inside its zero-row branch, returns the sync-failed `InfoCallout` **before** `NoTenantAccessState` **before** the `EmptyState`; the sync-failed `InfoCallout` is deliberately inside the zero-row branch so a stale-but-populated screen keeps its rows. `…/t/[tenantCode]/dashboard/page.tsx`'s `guardState` runs the `?state=denied` preview → `syncFailed && batchCount === 0` → `noTenantAccess || forcedState === 'no-tenant-access'` → `forcedState === 'empty' || batchCount === 0`. `(sections)/billing/page.tsx` and the report route both already hold the profile snapshot they needed for their trainer redirect, so they call `deriveTenantAccess` on it rather than fetching membership twice.
 
 Billing and the dashboard share the same *three*-state shape, and in both the third state is a single `if` that renders `NoTenantAccessState` or the `EmptyState` from one condition — there is no separate `empty` branch to order wrongly. Billing returns its denied preview first, then a `syncFailed && batches.length === 0` retry state, then the combined branch, and derives `syncFailed` as `snapshot.status === 'sync-failed' || forcedState === 'sync-failed'` so the preview cannot outrun the real status; the dashboard's `guardState` does the same with `forcedState === 'no-tenant-access' || noTenantAccess` on the third clause.
 
@@ -419,11 +420,13 @@ The report route resolves its hard trainer redirect before either snapshot exist
 
 Every one of these routes satisfies rule 19 by *wrapping* the fetch in the fold rather than by ordering alone. That is why the guard order is exactly what rule 19 warns about: the fold guarantees a real sync failure survives as `sync-failed` even for a caller with no school, and the guard order is the only remaining barrier between that status and a "no batches yet" screen. A guard clause list trimmed to `EmptyState` first would swallow the banner in every one of them.
 
-The remaining pages in the segment are the same identity and the same lesson: `requireScope` first (its `null` return is the segment's own prerequisite — no scope, no page body, and the segment layout renders why), then `withTenantAccess` over the fetch, then a branch that tests the status before rendering. `table-view` repeats `batch-cards`' zero-row order, `documents` tests `no-tenant-access` as its own early return before rendering the matrix at all (an all-blank grid would read as "every document is missing"), and `activity-log` renders its failed-feed callout above the branch before choosing the access state and only then the `EmptyState`.
+The remaining pages in the segment are the same identity and the same lesson: `requireScope` first (its `null` return is the segment's own prerequisite — no scope, no page body, and the segment layout renders why), then `withTenantAccess` over the fetch, then a branch that tests the status before rendering. `table-view` repeats `batch-cards`' zero-row order, and `documents` tests `no-tenant-access` as its own early return before rendering the matrix at all (an all-blank grid would read as "every document is missing"). `activity-log` is the near miss worth reading: it renders the failed-feed callout *above* its branch, but the clause that follows is `events.length === 0 && noTenantAccess` — a conjunction, so `sync-failed` still reaches the `EmptyState` rather than being picked as an access state. The banner is never lost there because it sits outside the branch; the clause order inside it is what a reviewer has to check.
 
-`analytics` is the one page that departs from the fold-first shape, and it is worth knowing why: it renders the sync-failed callout and the access state as two independent conditions and gates the chart grid on `snapshot.status !== 'no-tenant-access' && !(snapshot.status === 'sync-failed' && batches.length === 0)`. Because the callout sits above the gate and the access state sits beside it, the *rendered* precedence is still failure-before-empty — but it does not rely on the fold's ordering trick, and the two conditions can both hold at once.
+`analytics` departs from the fold-adjacent shape more completely, and it is worth knowing why: it renders the sync-failed callout and the access state as two independent conditions and gates the chart grid on `snapshot.status !== 'no-tenant-access' && !(snapshot.status === 'sync-failed' && batches.length === 0)`. Because the callout sits above the gate and the access state sits beside it, the *rendered* precedence is still failure-before-empty — but it does not rely on any branch order, and the two conditions can both hold at once.
 
-`app/(dashboard)/tenant-access.ts` and its sibling `tenant-scope.ts` are the two read-side joins, and they exist in `app/` for the reason the write action does: each composes `modules/auth`'s identity read with `modules/tenancy`'s profile read, and one module's `data/` may not import another's. `resolveTenantAccess()` yields the verdict alone; `resolveRouteScope` yields the four-way scope and backs both `requireScope` and the segment layout. Both ride on `cache()` at the reads they call (`getProfileSnapshot`, `getSignedInProfile`) rather than wrapping themselves, so a layout and its page still pay one profile read per request while `resolveTenantAccess` stays a plain async function. `resolveTenantAccess` has no caller in `app/` today: every route that needs a verdict either holds `profile` from `requireScope` (and calls `tenantAccessOf`) or holds a profile snapshot for its own redirect (and calls `deriveTenantAccess`), so the standalone join is the one with no takers.
+`app/(dashboard)/tenant-access.ts` and its sibling `tenant-scope.ts` are the two read-side joins, and they exist in `app/` for the reason the write action does: each composes `modules/auth`'s identity read with `modules/tenancy`'s profile read, and one module's `data/` may not import another's. `resolveTenantAccess()` yields the verdict alone; `resolveRouteScope` yields the four-way scope and backs both `requireScope` and the segment layout. The route-tree join rides on `cache()` at the reads it calls (`getProfileSnapshot`, `getSignedInProfile`) rather than wrapping itself, so a layout and its page still pay one profile read per request.
+
+`resolveTenantAccess` has no caller in `app/` today: every route that needs a verdict either holds `profile` from `requireScope` (and calls `tenantAccessOf`) or holds a profile snapshot for its own redirect (and calls `deriveTenantAccess`), so the standalone join is the one with no takers — and it is the one join not `cache()`-wrapped.
 
 The ordering is a convention, not a type constraint: nothing stops a screen writing the `EmptyState` first, and a reviewer is the only thing that catches it — which is why it heads the failure modes. Because the access check runs *after* the failure check, a caller who both has no school and hit a query error is told the read failed, which is why `withTenantAccess` never rewrites a non-`ok` snapshot.
 
@@ -447,8 +450,8 @@ The pair is optional in practice, and not every `ok` contract carries it: a mapp
 
 Writes cannot return an `ok` snapshot with rows because there are no rows to return, so write paths use a *result union* with the same discipline: an outcome discriminant plus a payload, never a throw. The classifier is explicit in each module, and in `modules/tenancy` it is shared by both admin writes:
 
-- `UserAssignmentSnapshot` — `assigned`, `not-registered`, `denied`, `sync-failed`, `unconfigured`. The `denied` state is what keeps an RLS refusal from being reported as a broken connection: `writeFailureSnapshot` in `modules/tenancy/data/users.ts` classifies Postgres `42501` as `denied` and anything else as `sync-failed`, and an update that matches **zero rows** (the policy's `using` clause excluded the row) is also `denied` rather than a silent success. The same function is `assignUserAccess`'s failure path: the role UPDATE commits first and the membership INSERT follows, and because PostgREST exposes no transaction, a failed grant calls `restorePriorRole` to undo the role — policies 1 and 2 of migration `20260904120000` match profiles in no tenant, so a half-applied promotion to `admin` would otherwise reach the unassigned-profile pool.
-- `CreateSchoolResult` in `modules/tenancy/data/schools.ts` draws the same `42501` → `denied` line and adds `duplicate-code` for a unique violation, so "that school code is taken" never reads as a broken write. It gets atomicity honestly — a single `security invoker` RPC (`create_school`) so RLS still evaluates each statement inside it.
+- `UserAssignmentSnapshot` — `assigned`, `not-registered`, `denied`, `sync-failed`, `unconfigured`. The `denied` state is what keeps an RLS refusal from being reported as a broken connection: `writeFailureSnapshot` in `modules/tenancy/data/users.ts` classifies the Postgres RLS-violation code as `denied` and anything else as `sync-failed`, and an update that matches **zero rows** (the policy's `using` clause excluded the row) is also `denied` rather than a silent success. The same function is the failure path of the role-plus-membership grant: the role UPDATE commits first and the membership INSERT follows, and because PostgREST exposes no transaction, a failed grant calls `restorePriorRole` to undo the role — policies 1 and 2 of migration `20260904120000` match profiles in no tenant, so a half-applied promotion to `admin` would otherwise reach the unassigned-profile pool.
+- `CreateSchoolResult` in `modules/tenancy/data/schools.ts` draws the same RLS-violation → `denied` line and adds `duplicate-code` for a unique violation, so "that school code is taken" never reads as a broken write. It gets atomicity honestly — a single `security invoker` RPC (`create_school`) so RLS still evaluates each statement inside it.
 - `UserLookupSnapshot` — `found`, `not-registered`, `sync-failed`, `unconfigured`.
 - `PlatformAdminSnapshot` — `ok { isPlatformAdmin }`, `sync-failed`, `unconfigured`. There is no `denied`: "not an operator" is a legitimate `ok` answer, which is why the boolean helper `isPlatformAdmin()` collapses the two failure states to `false` and the two callers that need to tell them apart (`schools/new`'s page and its action) call `getPlatformAdminSnapshot` directly.
 - `LearnerImportSnapshot` — `ok { inserted, updated, skipped[] }`, `partial { …, error }`, `validation-failed { errors[] }`, `sync-failed { error }`, `unconfigured`; every validation branch runs before any Supabase client exists.
@@ -469,7 +472,7 @@ Note the two `tenant_id` uses here, which is rule 2's line exactly. `resolveRout
 
 ### The import write path, in full
 
-`importLearnersCsv` in `modules/import-export/data/learnerImport.ts` is the fetch → map → derive pattern run backwards: **fetch** the existing teaching rows, **reconcile** them in `domain/`, then **write** explicitly. An import has nothing to render at all, so it is also where the `unconfigured` state changes meaning: not "render an empty state" but "disable the importer rather than pretend the import ran". The file's header says so — and nothing in `app/` calls it yet: `ImportCsvModal` says importing is not available (TES-49), with no upload or sample picker, so there is nothing standing in for it either.
+`importLearnersCsv` in `modules/import-export/data/learnerImport.ts` is the fetch → map → derive pattern run backwards: **fetch** the existing teaching rows, **reconcile** them in `domain/`, then **write** explicitly. An import has nothing to render at all, so it is also where the `unconfigured` state changes meaning: not "render an empty state" but "disable the importer rather than pretend the import ran". The file's header says so — and nothing in `app/` calls it: `ImportCsvModal` says importing is not available (TES-49) and holds no real file input, so the modal itself is the stand-in.
 
 In order:
 
@@ -484,19 +487,19 @@ Every mutation is built from a narrow, fixed identity set — `learner_no`, the 
 
 Two invariants matter more than the mechanics. **ULI is the only reconciliation key**, not `learner_no`, which is unique only per batch and is not guaranteed to appear in a source report; a row whose `uli` repeats *inside the same file* is rejected in validation so the unique index is never what fails.
 
-There is no transaction and no rollback: the two tables are written in separate requests, and a failure stops the step (an insert failure skips the update step entirely, and `inserted.error ? { saved: 0 } : …` in the caller is what enforces the skip) while the counts already saved are preserved. `partial` is the state that exists for exactly this: it carries the real `inserted`/`updated` counts plus the error, so a half-applied file is reported as half-applied rather than as a clean save or a clean failure. Re-importing the same file is safe because rows match on ULI and details upsert per learner.
+There is no transaction and no rollback: the two tables are written in separate requests, and a failure stops the step — `const updated = inserted.error ? { saved: 0, error: null } : await updateLearners(…)` is what skips the update step entirely when the inserts failed — while the counts already saved are preserved. `partial` is the state that exists for exactly this: it carries the real `inserted`/`updated` counts plus the error, so a half-applied file is reported as half-applied rather than as a clean save or a clean failure. Re-importing the same file is safe because rows match on ULI and details upsert per learner.
 
 Raw Postgres messages are accepted on this path: `sync-failed` and `partial` carry table, column and constraint names, and the header records a `TODO` to map them to user copy at the action boundary (RULES rule 6) — work that has to happen before a UI calls this. `modules/import-export/README.md` states the current status plainly: `importLearnersCsv` is typechecked but has never executed against a live database, and the outstanding work is to give `ImportCsvModal` a real file input and wire it to the importer.
 
 ## The enum bridge
 
-Every database `Row` field that a domain type names differently is translated in the mapper through a **total (non-`Partial`) map**, so a new DB enum variant fails compilation until its UI treatment is settled (RULES rule 18). The property to preserve is totality, not the map itself: the compiler, not a runtime lookup, is what forces the decision.
+Every database `Row` field that a domain type names differently is translated in the mapper through a **total (non-`Partial`) map**, so a new DB enum variant fails compilation until its UI treatment is settled — a `[types]` rule, so the failure is at `tsc` rather than in a runtime lookup (RULES rule 18). The property to preserve is totality, not the map itself: the compiler is what forces the decision.
 
-`DB_TO_UI_STAGE` in `batches.ts` (typed `Record<DbLifecycleStage, LifecycleStageKey | null>`) is the canonical example and the one RULES rule 18 names — every DB stage must appear, and `null` is itself a decision. The two `null` entries are `completed` and `blocked`, and their UI treatments differ from each other rather than both merely being absent: `deriveLifecycle` reads `completed` as everything done and `blocked` as nothing active. The same mapper handles two bridge asymmetries, both stated in `CLAUDE.md` as contract facts: `entre` is a UI-only stage with no DB column, so it appears in `UI_PIPELINE` (between `train` and `assess`) and never as a value of the map, while DB `blocked` surfaces at the batch level as UI `pending` through the hand-written `normalizeStatus` ternary. Note the surviving contradiction: the comment above the map says `'entre' … is omitted from derived pipelines`, yet the key sits in `UI_PIPELINE` and is therefore auto-marked `done` for every batch past `train` whether or not `entrepreneurship_delivered` is set. Do not re-list the mapping here; what matters is that adding a `current_stage` variant lands as a type error at that one declaration, next to the decision it forces.
+`DB_TO_UI_STAGE` in `batches.ts` (typed `Record<DbLifecycleStage, LifecycleStageKey | null>`) is the canonical example and the one RULES rule 18 names — every DB stage must appear, and `null` is itself a decision. The two `null` entries are `completed` and `blocked`, and their UI treatments differ from each other rather than both merely being absent: `deriveLifecycle` reads `completed` as everything done and `blocked` as nothing active. The same mapper handles two bridge asymmetries, both stated in `CLAUDE.md` as contract facts: `entre` is a UI-only stage with no DB column, so it appears in `UI_PIPELINE` (between `train` and `assess`) and never as a value of the map, while DB `blocked` surfaces at the batch level as UI `pending` through the hand-written `normalizeStatus` ternary. Note the surviving comment drift: the header says `'entre' … is omitted from derived pipelines`, yet the key sits in `UI_PIPELINE` and is therefore auto-marked `done` for every batch past `train`; `Batch.blocked` carries the fact `normalizeStatus` folds away. Do not re-list the mapping here; what matters is that adding a `current_stage` variant lands as a type error at that one declaration, next to the decision it forces.
 
 The same discipline is broader than batches and comes in three flavours:
 
-- **DB → UI label/role maps** — `ASSESSMENT_RESULT_TO_UI` in `learners.ts`, `DB_TO_UI_ROLE` in `tenancy.ts`, and the action→tone map in `activity.ts`, each a `Record<Db…, …>` that makes a new enum variant a compile error until someone decides how it reads. `ASSESSMENT_RESULT_TO_UI` also shows that a total map may be total over the *mapping*, not over visible content: `pending` maps to `''` quite deliberately, because "not yet assessed" is an absent cell in the terminal report and not a word.
+- **DB → UI label/role maps** — `ASSESSMENT_RESULT_TO_UI` in `learners.ts`, `DB_TO_UI_ROLE` in `tenancy.ts`, the action→tone map `ACTION_TO_TONE` in `activity.ts`, and `STAGE_TO_UI` in `documents/data/documents.ts`, each a `Record<Db…, …>` that makes a new enum variant a compile error until someone decides how it reads. `ASSESSMENT_RESULT_TO_UI` also shows that a total map may be total over the *mapping*, not over visible content: `pending` maps to `''` quite deliberately, because "not yet assessed" is an absent cell in the terminal report and not a word.
 - **UI → DB maps on the write side** — `UI_TO_DB_ROLE` in `users.ts`, a `Record<AssignableRole, DbProfileRole>` so a role with no DB value fails at compile time rather than the write failing at runtime.
 - **Coverage maps inside `domain/`** — `EVIDENCE_REJECTION_COPY` in `documents/domain/evidencePath.ts` is a total map over the rejection union, so a new rejection reason cannot ship without copy.
 
@@ -545,7 +548,7 @@ The split is deliberate and the delivery route (`app/(dashboard)/t/[tenantCode]/
 
 `tests/unit/batches.test.ts` exercises the reference implementation end to end. Its value lies in the assertions, not the coverage number:
 
-- `mapBatchRow` gets a fully populated fixture and asserts each field, including that snake_case columns become camelCase and enum strings become UI lifecycle entries. The fixture's type is `Parameters<typeof mapBatchRow>[0]` rather than a hand-copied row, so it follows the signature.
+- `mapBatchRow` gets a fully populated fixture and asserts each field, including that snake_case columns become camelCase and enum strings become UI lifecycle entries. The fixture's type is `Parameters<typeof mapBatchRow>[0]` rather than a hand-copied row, so it follows the signature — which is what lets it grow with the mapper: `rqm_code` cases were added to it rather than to a parallel fixture.
 - A separate block asserts that an unavailable value is `null`, never a fabricated zero — the same rule the snapshot union states. Both halves of the session-progress contract are pinned: no attendance rows and no `total_sessions` each report `completedSessions: null`, and an absent `billing_deadline` column reads as `null` / `Infinity` rather than a bogus date.
 - `selectBatchesForDisplay` is asserted to return `[]` for `unconfigured` and `sync-failed`, and to return the rows for `ok` — including an `ok` snapshot with zero rows, which stays authoritative. (`no-tenant-access` is not exercised here; `tenant-access.test.ts` covers the fold that produces it, not the adapter.)
 - The `ok` path is asserted not to touch mock data.
@@ -570,12 +573,12 @@ Real-Supabase RLS/tenant-isolation integration tests are still outstanding; the 
 
 1. Add the type to `shared/types.ts`.
 2. Create `modules/<domain>/data/<entity>.ts` following the batches reference: `unconfigured` first, `try/catch` around the client and query, raw error retained, mapper exported, `select*ForDisplay` returning `[]` for non-`ok`.
-3. Add a member to the snapshot union only if it is genuinely distinct in kind (`not-found`, `validation-failed`), and keep any freshness pair on `ok` only. Never produce `no-tenant-access` from the query, but declare it on the contract type so the fold type-checks (the batches and learners snapshots do) and fold it in at the route with `withTenantAccess`.
+3. Add a member to the snapshot union only if it is genuinely distinct in kind (`not-found`, `validation-failed`), and keep any freshness pair on `ok` only. Never produce `no-tenant-access` from the query, but declare it on the contract type where the contract is tenant data so the fold type-checks (the batches and learners snapshots do; the per-program requirement catalog does not) and fold it in at the route with `withTenantAccess`.
 4. Write the unit tests against a fixture typed with `Parameters<typeof map…>[0]`, and guard the failure-before-empty ordering in each consuming route.
 
 **A new enum column:** add a total map in the mapper, in the direction the data moves, and let the compiler drive every call site. If a column is configured data rather than a closed enum, say so in a comment and use a `Partial`/`Record<string, …>` map with a fallback instead — the totality claim on an enum-keyed map is only honest while the key really is one.
 
-**A write path:** return a result union, keep the raw error server-side, and check `denied` distinctly from `sync-failed`. Where an RLS refusal is indistinguishable from a concurrent change, name the combined state (`conflict-or-denied`) rather than guessing which it was, and let the user copy offer both readings. Validate through the owning module's `domain/` before the write, re-resolve the school and role on the server (never from the form), and put the action in `app/` if it touches more than one module's `data/`. If the write can match an existing row, decide the match key in `domain/` (as `reconcileWithExisting` does for ULI) and materialise it as separate parse / validate / reconcile / insert / update steps — do not expect a partial index to serve as a conflict target. A partial-success `ok` carries the rejected rows so the caller can show them, and a two-statement write with no transaction gets an explicit compensation (as `restorePriorRole` does) or a single `security invoker` RPC.
+**A write path:** return a result union, keep the raw error server-side, and check `denied` distinctly from `sync-failed`. Where an RLS refusal is indistinguishable from a concurrent change, name the combined state (`conflict-or-denied`) rather than guessing which it was, and let the user copy offer both readings. Validate through the owning module's `domain/` before the write, re-resolve the school and role on the server (never from the form), and put the action in `app/` if it touches more than one module's `data/`. If the write can match an existing row, decide the match key in `domain/` (as `reconcileWithExisting` does for ULI) and materialise it as separate parse / validate / reconcile / insert / update steps — do not expect a partial index to serve as a conflict target. A partial-success state carries the rejected rows so the caller can show them, and a two-statement write with no transaction gets an explicit compensation (as `restorePriorRole` does) or a single `security invoker` RPC.
 
 **A new module:** create `modules/<name>/{data,domain,ui}` and add the name to the `domains` array in `eslint.config.mjs` — the array entry is what generates that module's `data/`-privacy zone, so a folder it omits has no enforced boundary at all.
 
@@ -593,7 +596,7 @@ Real-Supabase RLS/tenant-isolation integration tests are still outstanding; the 
 | a `Partial` enum map | new DB variant silently `undefined` | total maps, compile error |
 | a raw column read in a component | rename ripples past the mapper | `database.types.ts` restricted to `data/` |
 | `isPlatformAdmin()` used on a route or action | `sync-failed` and "not an operator" collapse into one "denied" screen | call `getPlatformAdminSnapshot` and branch on the status there; the boolean is for the nav only |
-| a two-statement write with no compensation | half-applied grant; a failed membership INSERT leaves a `admin` role with no school | compensating UPDATE (`restorePriorRole`) or one `security invoker` RPC |
+| a two-statement write with no compensation | half-applied grant; a failed membership INSERT leaves an `admin` role with no school | compensating UPDATE (`restorePriorRole`) or one `security invoker` RPC |
 | reconciling on `learner_no` | same person re-imported as a second row; pairing lost when the source report omits it | reconcile on `uli` only, reject in-file duplicates |
 | an update built from every column | a names-only re-import blanks earlier T2MIS detail | detail columns go to `learner_details` only, as an upsert of the filled keys |
 | treating a failed write as one transaction | silent partial state on a mid-file failure | `partial` carries the real counts and the error |
@@ -606,8 +609,9 @@ Real-Supabase RLS/tenant-isolation integration tests are still outstanding; the 
 ## Related
 
 - [Data model and RLS](data-model-and-rls.md) — the schema, the `learners_tenant_batch_uli_key` index and `learner_identities` in full, the RLS functions the snapshot states depend on, and the `database.types.ts` regeneration contract (RULES rule 20).
-- [Architecture overview](overview.md) — where these layers sit in a request.
+- [Architecture overview](overview.md) — where these layers sit in a request, and the route composition the guards above live in ([nextjs-routing-and-request-path.md](nextjs-routing-and-request-path.md) is the route-level companion).
+- [Design system](design-system.md) — the six required data-screen states the ordering above serves, and the primitives (`EmptyState`, `InfoCallout`, `NoTenantAccessState`) each branch renders.
 - [Tenant scoping and role authority](../workflows/tenant-scoping-and-role-authority.md) — the rendering side of the guard ordering and `NoTenantAccessState`.
 - [Attendance and dropout eligibility](../workflows/attendance-and-dropout-eligibility.md) — the `completedSessions` contract and the dropout rule that consumes the roster.
 - [Quickstart](../quickstart.md) — the commands that run the lint and the unit suite.
-- [`RULES.md`](../../RULES.md) §1–§4 — the security, boundary, data-layer and design-system rules and their enforcement levels quoted above.
+- [`RULES.md`](../../RULES.md) §1–§4 — the security, boundary, data-layer and design-system rules and their enforcement levels quoted above. §4 is the design-system section the boundary stops at.
