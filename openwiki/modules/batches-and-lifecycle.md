@@ -5,7 +5,7 @@ description: The batches module — the reference fetch → map → derive contr
 tags: [batches, lifecycle, urgency, alerts, rqm-code, snapshots, mapper, kpi, needs-attention, trainer-dto, learners, t2mis, fr-03, fr-04, fr-05]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-c6dae8084d42ad61957f6c24
     resource: repo://app/(dashboard)/overview/page.tsx
@@ -23,6 +23,8 @@ sources:
     resource: repo://app/(dashboard)/trainer/page.tsx
   - id: openwiki-source-6274a82a4962ca0eff3e198d
     resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
   - id: openwiki-source-6787d888d949c1ba35fe2037
     resource: repo://modules/analytics/ui/AnalyticsView.tsx
   - id: openwiki-source-fa1460427741e716baf8631a
@@ -43,12 +45,22 @@ sources:
     resource: repo://modules/batches/domain/rqm.ts
   - id: openwiki-source-b465e228246df6e8641b81df
     resource: repo://modules/batches/domain/urgency.ts
+  - id: openwiki-source-11143d90a0b8c4cf26c3fe0d
+    resource: repo://modules/batches/ui/BatchCard.tsx
+  - id: openwiki-source-886b912a26937e31a540838d
+    resource: repo://modules/batches/ui/BatchModal.tsx
   - id: openwiki-source-3301966e0c11cef07712db36
     resource: repo://modules/batches/ui/billTone.ts
   - id: openwiki-source-512d2efffc85412d8c1e789f
     resource: repo://modules/batches/ui/CardsView.tsx
   - id: openwiki-source-ab14a188e44d057adc83db62
     resource: repo://modules/batches/ui/dashboard/NeedsAttentionQueue.tsx
+  - id: openwiki-source-1113b25ba491c89ac348207e
+    resource: repo://modules/batches/ui/overview/SchoolsOverview.tsx
+  - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
+    resource: repo://modules/batches/ui/RqmCodeEditor.tsx
+  - id: openwiki-source-7cb36b33e9628c982ac3ac0f
+    resource: repo://modules/batches/ui/TableView.tsx
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
   - id: openwiki-source-d9a6154810528b0710445f92
@@ -69,7 +81,7 @@ sources:
     resource: repo://tests/unit/status-render.test.ts
   - id: openwiki-source-4a8c4e61ab290d00b22b6541
     resource: repo://tests/unit/urgency.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
 # Batches Module — Lifecycle, Urgency and Metrics
@@ -80,9 +92,14 @@ labels itself "FOUNDATIONAL EXAMPLE"), so a change here propagates as a template
 intended it. It also owns the dashboard's signature surface: the needs-attention queue, the KPI
 derivation, the learner roster that feeds T2MIS, and the RQM code that is a batch's official identity.
 
-The module supplies `data/`, pure `domain/`, and `ui/`. Almost everything time-sensitive is decided
-in `domain/` as a pure function of an already-mapped `Batch`; the single wall-clock read sits in the
-mapper, so every downstream tier, queue order and KPI is computed from precomputed day counts.
+The module supplies `data/`, pure `domain/`, and `ui/`. `eslint.config.mjs` builds a no-restricted-paths
+zone from a literal `domains` list that includes `batches`, so another module may reach only this
+module's `domain/` and `ui/` — importing `modules/batches/data/**` fails `pnpm lint` (rule 8), and only
+`app/` is exempt.
+
+Almost everything time-sensitive is decided in `domain/` as a pure function of an already-mapped
+`Batch`; the single wall-clock read sits in the mapper, so every downstream tier, queue order and KPI
+is computed from precomputed day counts.
 
 ```mermaid
 flowchart LR
@@ -262,9 +279,10 @@ Re-saving an identical value writes no activity row.
 The write itself (`setBatchRqmCode` in `data/batches.ts`) is a compare-and-set: it only lands if the
 stored code still equals `expectedPrevious` (`is('rqm_code', null)` for a null expectation). SQLSTATE
 `23505` becomes `duplicate`; every other error becomes `sync-failed` with the raw message kept in the
-server log. The action returns a discriminated `RqmFormState` and never throws; only
-`admin`/`coordinator` see the editor at all, and that visibility is usability only (`rqmEdit` is
-passed to `CardsView`/`TableView` from the resolved trusted role).
+server log. The action returns a discriminated `RqmFormState` and never throws. `RqmCodeEditor` lives
+in the batch modal behind a `rqmEdit` prop, and both `CardsView` and `TableView` derive `takenCodes`
+with `takenRqmCodes` before handing it over; only `admin`/`coordinator` receive the prop at all, and
+that visibility is usability only (`rqmEdit` is passed from the resolved trusted role).
 
 ## The learner roster contract
 
@@ -327,8 +345,8 @@ structured facts, never display copy.
 `ui/dashboard/NeedsAttentionQueue.tsx` renders at most eight and states the remainder; severity is a
 word plus an icon, never colour alone (rule 23). The empty copy names the three things actually
 checked — recorded deadlines, documents, batch statuses — rather than a bare all-clear.
-`describeAttention` is shared with the admin overview so the two surfaces cannot word the same item
-differently.
+`describeAttention` and `SEVERITY` are shared with the admin overview (`ui/overview/SchoolsOverview.tsx`)
+so the two surfaces cannot word the same item differently.
 
 `domain/metrics.ts` is the one canonical KPI summary. It computes counts and roster over a **single
 population** — active (`ongoing`) batches — so an active-batch count never sits beside a completed
@@ -392,16 +410,16 @@ billing stage done closes its obligation and removes it from both.
 ## Where the routes fold in
 
 The dashboard is the guard-ordering reference. `app/(dashboard)/t/[tenantCode]/dashboard/page.tsx`
-builds an explicit ladder — forced `denied`, then `sync-failed` **with zero rows**, then
-no-tenant-access, then empty — and renders the KPI row and the queue only when it falls through. The
-`syncFailed && batchCount === 0` conjunction before the empty branch is the whole of rule 19's guard
-ordering: a "no batches yet" panel over a zero-row failure reads as an empty school and swallows the
-problem, so the failure must be tested first and only the empty *count* may be tested alongside it. A
-`sync-failed` with rows still renders the data plus `DashboardCallouts` and a `sync-failed` row at the
-head of the queue. `/overview` does not keep the two apart — any non-`ok` snapshot becomes one
+builds an explicit ladder in `guardState` — forced `denied`, then `sync-failed` **with zero rows**,
+then no-tenant-access, then empty — and renders the KPI row and the queue only when it falls through.
+The `syncFailed && batchCount === 0` conjunction before the empty branch is the whole of rule 19's
+guard ordering: a "no batches yet" panel over a zero-row failure reads as an empty school and swallows
+the problem, so the failure must be tested first and only the empty *count* may be tested alongside
+it. A `sync-failed` with rows still renders the data plus `DashboardCallouts` and a `sync-failed` row
+at the head of the queue. `/overview` does not keep the two apart — any non-`ok` snapshot becomes one
 "Unable to load data" state — and `/trainer` collapses everything non-`ok` to "no metrics row", so the
-trainer never sees a banner at all. It also feeds `attention` counts to `KpiSummary`, where an urgent
-count alone makes the card critical.
+trainer never sees a banner at all. The dashboard also feeds `attention` counts to `KpiSummary`, where
+an urgent count alone makes the card critical.
 
 The batch-cards route resolves the trusted role and passes the `rqmEdit` prop only for
 `admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a

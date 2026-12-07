@@ -1,11 +1,10 @@
 ---
-type: module-group
-title: Analytics, Activity Log, Settings and App Shell
-description: One scope for the supporting modules — analytics as props-only Tremor charts over the shared batch snapshot, the activity audit trail with its single best-effort writer, the toast-only settings overlay, and the shell chrome whose nav is curated from a trusted role.
-tags: [modules, analytics, activity-log, audit, settings, app-shell, navigation, shared]
+type: "Reference"
+title: "Analytics, Activity Log, Settings and App Shell"
+openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-8b8ccbee2926d1d4e2880059
     resource: repo://app/(dashboard)/activity-log/page.tsx
@@ -51,6 +50,8 @@ sources:
     resource: repo://modules/batches/ui/KpiSummary.tsx
   - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
     resource: repo://modules/batches/ui/RqmCodeEditor.tsx
+  - id: openwiki-source-7af2656f640bd3970ebcbd6c
+    resource: repo://modules/notifications/README.md
   - id: openwiki-source-e54269333553bf2d86431b33
     resource: repo://modules/settings/README.md
   - id: openwiki-source-43fc612be62686095244f140
@@ -87,8 +88,9 @@ sources:
     resource: repo://tests/unit/sidebar.test.ts
   - id: openwiki-source-bd488927017b83e124fb024a
     resource: repo://tests/unit/status-render.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
+
 
 # Analytics, Activity Log, Settings and App Shell
 
@@ -97,14 +99,14 @@ These four modules are grouped because each is thin and none owns a table of con
 no FR at all, and `activity` is the one place app code *writes* an audit row — so its
 failure mode is the mirror image of the other three: a write that never reaches it.
 
-`modules/settings/` is `ui/SettingsModal.tsx` and nothing else, `modules/analytics/` is
-`ui/AnalyticsView.tsx` and nothing else, and `modules/shell/` is `ui/` only. `analytics` and
-`settings` are also README-only in part: each README still describes a planned `data/` layer that
-does not exist. `modules/activity/` holds a real `data/` layer plus one `ui/` panel; the
-`notifications` module is a README-only stub, one line here because the Settings modal's dropped
-toggles and the Topbar bell both point at it.
+Only `modules/activity/` has a `data/` layer (`data/` plus one `ui/` panel). `modules/analytics/`
+holds `ui/AnalyticsView.tsx` and a README, `modules/settings/` holds `ui/SettingsModal.tsx` and a
+README, and `modules/shell/` is `ui/` plus a README. Both READMEs still describe a planned `data/`
+layer that does not exist. The `notifications` module is a README-only stub, mentioned once here
+because the Settings modal dropped its notification toggles and the Topbar bell lands on the
+activity log instead.
 
-`shared/` stays in scope as the layer these four must *not* drift into. `shared/` is leaf-level —
+`shared/` stays in scope as the layer these four must *not* drift into. `shared/` is leaf-level:
 it knows no module, page, or data source, and `import/no-restricted-paths` fails the build if it
 imports `modules/`, `app/`, or `lib/supabase/database.types.ts` (rule 9, rule 10). That is the
 whole reason `shell` is a module; see
@@ -143,12 +145,15 @@ panels would otherwise describe a school the caller has no membership for — an
 skipped for a `sync-failed` snapshot that produced no rows *and* for `no-tenant-access`. That
 `sync-failed` condition matters because `withTenantAccess` rewrites *only* an `ok` snapshot
 (`access === 'none' && status === 'ok'`), so "you belong to no school" can never bury a real fetch
-failure. The third state, `unconfigured`, has no arm of its own: it is neither banner nor
-no-access, so with zero rows it falls through to `AnalyticsView`, which renders its "No data to
-chart" empty state — honest, but without saying that no database is configured. Honest empties are
-<!-- openwiki: broken internal link [../concepts/error-snapshots-and-honest-empty-states.md] file "../concepts/error-snapshots-and-honest-empty-states.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-[Error Snapshots and Honest Empty States](../concepts/error-snapshots-and-honest-empty-states.md);
-the fold itself is [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
+failure. Rule 19's trap — an "empty" branch checked before `sync-failed` and swallowing the banner —
+is why `AnalyticsView` bails on empty only in the `sync-failed` case rather than on empty at all.
+
+The third state, `unconfigured`, has no arm of its own: it is neither banner nor no-access, so
+with zero rows it falls through to `AnalyticsView`, which renders its "No data to chart" empty
+state — honest, but without saying that no database is configured. The guard ladder's general
+shape is [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md);
+the fold itself, `withTenantAccess` over `tenantAccessOf(profile)`, is the tenancy module's and its
+`ActivitySnapshot` counterpart is below.
 
 The page also sits under the `/t/[tenantCode]` segment layout, which is the outer scope gate: it
 resolves the URL's code against the caller's own memberships and renders "School not available",
@@ -175,7 +180,7 @@ contract (rule 17) and the only `activity_log` writer in the repository. `ACTION
 **total** `Record<ActivityAction, ActivityEvent['tone']>` — the same compilation discipline as
 `DB_TO_UI_STAGE` (rule 18): adding an `activity_action` enum value in Postgres and regenerating
 `database.types.ts` fails the build here until somebody picks a tone. The bridge is deliberately
-coarse and says so: the DB enum
+coarse and says so in the code: the DB enum
 (`created`/`updated`/`uploaded`/`submitted`/`verified`/`deleted`/`system_note`) is generic CRUD,
 while severity narrative ("lag exceeded") has no column, so `verified` is the only `green` and
 `system_note` the only `amber`. Choosing a tone is a UX decision here, not a recording of what
@@ -220,25 +225,26 @@ ADR-001 X2 leans on this: attendance is mutable in place and every edit is suppo
 `getActivitySnapshot(limit, offset, tenantId)` mirrors the batches layer's shaping. The
 `tenant_id` filter only *selects* which of the caller's schools is shown on top of RLS (rule 2).
 Paging fetches one row past the page (`range(offset, offset + limit)`) and derives `hasMore` from
-the overflow, so the page needs no count query. `limit` is optional and an unbounded call returns
-the whole feed with `hasMore === false`. `ActivitySnapshot` is the full union and its own comment
-records the trap: RLS reports "you belong to no school" as a **successful empty feed**, which
-would read as "no activity yet", so the route folds `no-tenant-access` in with
-`withTenantAccess(…, tenantAccessOf(profile))`. Only the route can fold it; a data layer cannot
-see a profile.
+the overflow, so the page needs no count query. `limit` is optional, and an unbounded call returns
+the whole feed with `hasMore === false` because both the `range` and the overflow check are gated
+on `limit !== undefined`. `ActivitySnapshot` is the full union and its own comment records the
+trap: RLS reports "you belong to no school" as a **successful empty feed**, which would read as
+"no activity yet", so the route folds `no-tenant-access` in with `withTenantAccess(…,
+tenantAccessOf(profile))`. Only the route can fold it; a data layer cannot see a profile.
 
-The paged route reads `?page=N` (`PAGE_SIZE = 50`), labels the subline `Page N` only once past
-the first page, and offers "Load older events" only while `hasMore` holds. The link carries
-`?page=N+1` and nothing else, so each older page is re-derived from the URL rather than
-accumulated client-side — which is why the subline is a page label, not a running event count.
-The dashboard's `RecentActivityPanel` is handed six events fetched bounded —
-`getActivitySnapshot(6, 0, scope.tenantId)` — rather than slicing a full feed, and renders its own
-empty sentence. Unlike the feed route, the dashboard does not fold access on the activity read, so
-a no-tenant snapshot simply shows as no events beneath a dashboard that has already explained
-why. The unscoped `/activity-log` route is only a `legacyRoute` forwarder. The Topbar's bell links
-here and stays inside the current school's scope; there is no read/seen column, so it carries no
-unread badge rather than a fabricated number, and it is hidden on `/trainer/*`, which has no
-activity-log nav row.
+The paged route reads `?page=N` (`PAGE_SIZE = 50`), labels the subline `Page N` only once past the
+first page, and offers "Load older events" only while `hasMore` holds. The link carries `?page=N+1`
+and nothing else, so each older page is re-derived from the URL rather than accumulated
+client-side — which is why the subline is a page label, not a running event count. The dashboard's
+`RecentActivityPanel` is handed six events fetched bounded — `getActivitySnapshot(6, 0,
+scope.tenantId)` — rather than slicing a full feed, and renders its own empty sentence. Unlike the
+feed route, the dashboard does not fold access on the activity read: it only runs after its own
+batch-snapshot guard, so a no-tenant verdict is normally already answered there and the panel
+simply shows no events. The unscoped `/activity-log` route is only a `legacyRoute` forwarder.
+
+The Topbar's bell links here and stays inside the current school's scope; there is no read/seen
+column, so it carries no unread badge rather than a fabricated number, and it is hidden on
+`/trainer/*`, which has no activity-log nav row.
 
 ## Settings: a toast, not a write
 
@@ -270,12 +276,12 @@ resolves, and that the toast is set only after a save.
 
 ## Shell: chrome with no FR
 
-`modules/shell/` is navigation chrome, not a PRD feature domain. It is a module rather than
-`shared/` because its components carry tenant and data context and `shared/` must never import
+`modules/shell/` is<|place_holder_mm_span_0442|>navigation chrome, not a PRD feature domain. It is a module rather than
+`shared/` because its components carry tenant and data context — and `shared/` must never import
 `modules/` (rule 9); anything that starts reading data or encoding a rule belongs to its owning
 module instead (rule 15). All that enforcement runs off `eslint.config.mjs`'s `domains` array:
-every listed module's `data/` becomes a private zone for every other module (rule 8). The array
-is the only switch — `activity` is on it and its `activity_log` writes are readable only from
+for every listed module, its `data/` becomes a private zone for every other module (rule 8). The
+array is the only switch — `activity` is on it and its `activity_log` writes are readable only from
 `app/`; a module folder omitted from it has no enforced boundary at all, while a listed folder
 with no `data/` (like `shell`) has an inert entry.
 
@@ -285,8 +291,8 @@ rather than in `Sidebar` because the expand button must sit outside `<aside>` on
 `.sidebar.collapsed` sets it `visibility: hidden`; `useNavDrawer` throws outside the provider
 rather than defaulting, so a stray shell component fails loudly instead of rendering an inert
 control. `AuthHeader` (Clerk `SignInButton`/`SignUpButton`/`UserButton`) is in `ui/` but rendered
-by no layout here — the dashboard layout mounts the provider plus the four chrome components
-only — so treat it as available, not live.
+by no layout in this app — the dashboard layout mounts the provider plus the four chrome
+components only — so treat it as available, not live.
 
 `Sidebar` decides its Operations group from three independent inputs — real `profiles.role` (via
 `isAdmin`), the platform-admin boolean, and `isTrainerRoute` — and a trainer route strips
@@ -345,7 +351,7 @@ through `MetricsRow` — the bare `.shell-kpis` placement wrapper whose docblock
 this split. Neither computes a metric in the browser; the rule 5 isolation contract is
 [Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md).
 
-The trainer omission is in the DTO, not in CSS and not a prop switch: `deriveTrainerMetrics`
+The trainer omission is in the DTO, not in<|place_holder_mm_span_0442|> CSS and not a prop switch: `deriveTrainerMetrics`
 destructures `nextBilling`, `openBillingObligations`, `billingDeadlinesMissing` and
 `overdueBilling` off the dashboard summary before returning, and `KpiSummary` renders its billing
 card only when `billing` is supplied — so the trainer row is active-batches, documents and

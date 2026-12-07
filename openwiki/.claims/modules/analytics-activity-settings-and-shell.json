@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:84f2be5677d8863b384d7ef638d5d9301e908101593f6cc1cf77590649680801",
+  "pageVersion": "sha256:9df48dfd55a3e1951a2fe648ca3bc867c2559b723bea8470edd297c83ab3dbd6",
   "claims": [
     {
       "id": "claim_aa666939cb5145cab6c67242e475bbe9",
@@ -36,15 +36,15 @@
     },
     {
       "id": "claim_3c7d8acadb9e4ff58df6d6ca0186d4e9",
-      "statement": "A batch that tracks no critical document requirement is dropped from the analytics compliance ranking rather than plotted at 0%, and the card names which cause applies when nothing is scored, because under ADR-004 untracked is unknown rather than zero; each batch is scored only against its own program catalog.",
+      "statement": "A batch that tracks no critical document requirement is dropped from the analytics compliance ranking rather than plotted at 0%, and the card then names which of the two causes applies (no critical requirements defined at all, or no batch tracking one) because under ADR-004 untracked is unknown rather than zero; each batch is scored only against its own program catalog.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-004-untracked-document-semantics.md",
           "version": "repo-file-v1:sha256:2adbf24c479b42a5293f0b1d5d537d28af16dfc56efe85d9bc213f9c00acc881"
         },
         {
-          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L44-L53",
-          "version": "repo-lines-v1:sha256:fe983db15a683fd8d5a6e6707da16ba33e74643880e107a5014dc33b23bc2276:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYjQ5OWQyNDE1ZmE1MjlkOGIyOTViYjkzNDM4NWZhNTkzNGMwYzNlOTk5ZDRkYzhlMjc5YjM5NWNjYzZiMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNWEzMTFhOGQ1NDk3NjA4YzRlZWQzODZlZGVkYWQ1MDFmYjllNTRiYzg5YzIyM2YwNzE1MDBhMmJlZTY3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZGIxYzRlNmUwMTY2YTkzYTMxNGY5OGE5MjZiNTU4NDFhOGUxNDllYThhMzdmMzY2YjAwYjYxNWY1YTFkMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YzNmMmQyMjAzYWQ0NTQ3YTRlOGMzYTMzOTU2NzAyNjU0ZjY0MGJkOGE3OGUwMWJlYTAxN2I5OWIzZmIwODEifQ"
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L49-L53",
+          "version": "repo-lines-v1:sha256:57821ae785c0534a19b4f94c1747408f4def89d61da41d380f163668023977f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlZDU3OTkyM2VmMWE3YTdjMWQ5YjA0NDExNmY1MzNhMzFkYzkyOTM1ODc4OTZlN2M1YzFlMmIzOTEzNDRkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E1YTMxMWE4ZDU0OTc2MDhjNGVlZDM4NmVkZWRhZDUwMWZiOWU1NGJjODljMjIzZjA3MTUwMGEyYmVlNjc3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg1ODM4MDk0YmRkYzFmNWQ1YTQzMzRkNzEyNzAyNmIzZGE5NjlkODI0NzRmZGE4NTRiOTY5ZDI5Mjk5NDA0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZjM2YyZDIyMDNhZDQ1NDdhNGU4YzNhMzM5NTY3MDI2NTRmNjQwYmQ4YTc4ZTAxYmVhMDE3Yjk5YjNmYjA4MSJ9"
         },
         {
           "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L94-L106",
@@ -705,20 +705,6 @@
       ]
     },
     {
-      "id": "claim_4b7c93bca2c84ed2ae8d088a2a7fe3d5",
-      "statement": "The Sidebar's Escape ladder is implemented in one listener: Escape closes the open school dropdown first, otherwise the drawer, and does nothing while an operations modal is open because the modal owns the key; the op overlays and their completion toast live in the same `SidebarOverlays` subtree so the toast outlives the modal.",
-      "evidence": [
-        {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L204-L212",
-          "version": "repo-lines-v1:sha256:24834da122460bed4cc53236508446052b1c942d7facfed1d56592b421e3f95b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2NmMzNDM4MjBjZjA0ODUyY2FjNTljZjQxNjE5Y2UyODJlMmE1YzExMjBlMTJiYTU3YWI0NDlhYjI0NWE0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlMDJkY2JiNjE5N2I5MTgxMDhlNzY5MzIxMzdjODFkYThkZmFlZjM2MDJkNmEyNDQ2ODUxNzRiZjJiYzNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU4MWVlZmQxY2UyODk4MDk5ZWUxNTA2YWVmMTY0ZGQyNGY3MWI1ODk0ZjljYjI1YTBkNDQ4MjI0OWQxODQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY5N2IzY2U5ZDZkODc2MDcyZDkzZWY1NDk5ZTY0MWEwMzNkNTk3ODgzM2FkZmEyNTYzODBiY2VkYjNjZDBjZSJ9"
-        },
-        {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L386-L411",
-          "version": "repo-lines-v1:sha256:05b99a7db63d1540ba7a3c80e8626521190c144548be0ad89e4be50b91a221dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWRjZjE5MTUzZGU2OTI1YTY4NGI3MWVhMDQ0MDFhNjA5MDhkYWMzOTVhYjNhZDE2Y2Q0MjZmY2ZmNjgwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNmMzOTc5NmFjNWM5NTAxMmI4ZmM5YjlkYTBiYzZkYzdkZmM2MjY1ZGQ4ZjYxNGUyY2Y0NjQ3NDQzNDhiMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NjNiNGE1OGIxZjhmNzA0OGU4OGY1YzJjOTRhMzBiMTg0N2U0MGRhODQ2M2Y3NzJiOGUzYzFlMzJhMGJkM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMzQ3OWI3NWVlN2JmZTg3ZjY4OTM1NzYyNWRlOGRhYTc5MGZmOTdhMzVjZDU4ZDA3YjE0NTA3ODY5NmJiMzgifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_1da0b540c82c4fee85312f8cf663e7f1",
       "statement": "`eslint.config.mjs`'s `domains` array is the switch for module `data/` privacy: `activity` and `settings` are both listed, and an omitted module folder gets no enforced boundary at all.",
       "evidence": [
@@ -925,10 +911,32 @@
           "version": "repo-lines-v1:sha256:10b9c986aa2909550a2cfb07b8406d39d62127412e57133ada23fb83c6e442a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNTYzMDRiMGVlYWJkODhhZDRjYmRkNjBiZGY0NjY1MWFkODU3YWQxZTAxMDRlNDJhYmZmNmIwNDNhZThlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMjE3YmVmMzc2NDM5N2Y4ZTI3YWQ5Nzg3NDVmZTVhNDk3NWRiNWY0YjQxMGU5YWJkY2M1N2JjOTJlNWZhNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiOGI2MDBhNWI0NDhiMWU0ZDAyZGYwOTc0NmVkM2NhMzE3MmY3NWM0YWFiYjAxZGRlMDgwZTM2Y2FiMDc0YjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_de3a391ef2454e679c92bac2c93d59ea",
+      "statement": "The four modules differ in shape: only `modules/activity/` has a real `data/` layer, `analytics` and `settings` are each one `ui/` file plus a README, and `shell` is `ui/` plus a README; the `notifications` module is a README-only stub that both the Settings modal's dropped toggles and the Topbar bell point at.",
+      "evidence": [
+        {
+          "resource": "repo://modules/activity/data/activity.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:72b562bc1dcde29c5739b33a1a63e63aa8b129ae033fb30e85ba8ee2a6095280:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhY2U2Y2MzNGZiODZlMjc3NmFjMDFlOGE0NjcxMGYyZjkyN2Y2MmQwNmQ2ZTNjZmM2YWMyYjlmMWI3NDk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I0YmVkN2VkOGE3NjMwMjQ3NDA4MWIwOGFmZWMzYmQyMWNiMDUyODhiYTdmNzA5Nzk3MGU0MDA3ODU1NjFkMyJ9"
+        },
+        {
+          "resource": "repo://modules/notifications/README.md",
+          "version": "repo-file-v1:sha256:35cc2b73f7d6979325c4deb1f9e8cb6057e08dc9edfe05deba198d7abd64caef"
+        },
+        {
+          "resource": "repo://modules/settings/README.md",
+          "version": "repo-file-v1:sha256:cb9122e08ea1c22a7ba3e538da3785155088c7691ee6863fd25d542acc68e91c"
+        },
+        {
+          "resource": "repo://modules/shell/README.md",
+          "version": "repo-file-v1:sha256:0b3ad7f52bf70db937b8478e32bbe6d1c5bf18ac1c5e1fb8436cc58834954dd0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }

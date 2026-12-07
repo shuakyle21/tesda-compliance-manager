@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4f9524ddc38583a89917909b0635f04f6f4dc83bd3643543388120b28f04da6f",
+  "pageVersion": "sha256:e303255331966182d2fc70714222109c1da0e4d9350c0c8cadbcba3d391648f6",
   "claims": [
     {
       "id": "claim_3da86a224c694356bf364986c8531316",
@@ -673,10 +673,90 @@
           "version": "repo-lines-v1:sha256:6431f767b4740c2706d445438e971532af359ef8d36a1566c31d44a3f3d412ee:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTMzNjhlMDFiNDk4YTJlZTMyODI4YTgyNjdjODI5YTQ4ZjVhYTgxYmJkOTcxODExZmYyM2ZmN2RiNzYzYWQ2OCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_d2d32043fb5d451cacafea0fd81f404f",
+      "statement": "The report route resolves the profile snapshot itself and therefore repeats the trainer redirect by hand (`resolveTrustedRole` on `profiles.role`, before both fetches), even though `requireScope` already redirects a trainer on the raw `profile.role`; the hand-written gate is the fallback if the route's profile path is reworked, and it must stay on `resolveTrustedRole` rather than `resolveRouteRole` so a `?role=admin` preview override cannot bypass it.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L27-L64",
+          "version": "repo-lines-v1:sha256:598d74148a04bbe66cdd3a2ba5159c5628efbf6123529d5e572385fc3b784999:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ODc3YThhZmQ2NzRlMDBjZWZjMDdmZDNhMGMyMjQ1MjY4M2Y1NTY1YzVlZmU5Njg3YTg2MGEwODFlZjAxMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MmZmZGNkMTM3MTY5MzI3YjQwZjQ4NzU5NWZmOGE2NDU1Yjg0OTViNDZkZTg5NmNmM2JiNjk3MDM4MWMzZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMjA2NzZkZTZmODFhNzU1MTQ2NDNmOTViZGE2Yjk1ZGQ0NDU3ZmQ5OGY2YzhjNDk3OWU4ZWRkNjE2Nzc4NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MTc4YjY4ODBlODU1MzY5OWZkMmY0MTQ3MmQ2MzRhYjM4ZWIwNWUyZmUyNDJkMmM4MGZjYzYzZDVmN2E1ZGQifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L63-L75",
+          "version": "repo-lines-v1:sha256:0482d75df9acdf18fa29aa03ec80811afa983cc7efde89a3b7591ee0dc3cab9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YTYwMzEyM2MzOTY4YTczNTM1ZWU5YzBlNzg4NDVjYzZjOTAzMWZhNTBmM2NmM2FiNzc0NGM0MDVhYjliYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZTc0ZGJkMGYxZTYzNmM5MzQ0Y2EyMDJlZjA4YjJjYjcwYzVjNmVjNmEyZTAwNjY3OGQ2MjIxZmIyM2FhNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNTA5NmI2NzFlOTIxOTU5YjA5YTliNDFhNTVhZGJlYmEyYmU2ZDI3NmIwYTUyMGNiNGFhOGM3MWY2YmU3YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMGNmMTVjZjhlMmJlYWRiYWFhMDJjMjZjOTdjOGI3NDYwOTllZTg5YjEwMDhlOTE3NmQzOGVkNGM3YTY1OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf4381e96a014fe4a07f762c7fa089cc",
+      "statement": "`getTenantRosterSnapshot` pages its learner query in 1000-row windows because the API caps a response at that size and drops the remainder without an error, so an unpaged read would silently shorten a large school's export; the same snapshot's facts query supplies sector, cluster, registration status, copr_number, delivery_mode and training_calendar_code, which `attachRoster` hangs on the batch as `t2mis` beside `scholars_list`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L226-L292",
+          "version": "repo-lines-v1:sha256:91a11669308089579fa6fd86b0beb488ef0e5e75fc79b50058cbfbb802216acc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNjI1MWJjNzg4NjBmMGFkM2Y4OGI2NzY3MzBjMGNmMWU4OTFiZGM4MWYxZmViYTRhMjk2NDk1YjQyNzcxNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMmZjMGE1YTZmMDgwOWRkZWMwOTZjMzVlMDFkYzQ5ZjBlYzE3OTU0NjZlZTllZmU2M2EwMTRiYWQ2YTc5ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aee995c23833450c85a88822140c7bc9",
+      "statement": "The `learner_details` read policy names admin, coordinator and viewer and carries the comment that trainers are deliberately absent, so RLS returns no details row to a trainer — the second reason the report route redirects trainers before fetching, alongside rule 5's trainer DTO trim.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L112-L135",
+          "version": "repo-lines-v1:sha256:3bf88b349c6962d495149d1a74567738c3228bb60ff57fba1d18b3f4e98672d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTc0NzRlNzFhZTNiMTcxODE0YzUwMDIzM2I1OTUwMTQ3YTM5MGQ4M2Q4ODcxN2NkNDFhMDZhOTM1MTNlNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMzFkNWZmZmQ2NjU3NGE3MGM1YWRiMzg2MTllZWU0YmFlNDFlNTY4N2FmMzUxN2ZjNWVlMWM2MTUyOTAwOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyODNkODg2Y2U3MDEyMmMxN2UyNjhhZmQyNGY0MjM5MzIwMmMyOTlmZmM0NzljYTkxM2Y4ZWNiMGZiNTJkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fce8a2e60ea4b0f846b62ca404cc8b4",
+      "statement": "`shared/vocab.ts` holds `EGACE_STAGES` and `EMPLOYMENT_STATUSES` rather than the reports module's `domain/`, because `shared/` may not import `modules/` while `modules/reports/ui` consumes them and `EGACE_STAGES` also has a consumer in `modules/batches/ui`.",
+      "evidence": [
+        {
+          "resource": "repo://shared/types.ts",
+          "version": "repo-file-v1:sha256:36d963857b1c5e4562edfaa276119adc00f0ca7f9eb1cb787f48e9d4620e534c"
+        },
+        {
+          "resource": "repo://shared/vocab.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:bcafbafa232e96f57833d516635b3d2d794c0a08a2809ab6c519731a436aec8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDI5NDI0NjY4MzI0MjY4ZTlkNDAwOWQ0NWM5NDM0MDExZDczNDlkYjJjOGE4ZmQxNzA4OGQxZGNiYTFhNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZjE1MGRkMWRkMDYzNzc1YzNiOTdiMDg2OGRiMDJkZDNjMThlYzBjNDA2ZDVmMmQ3YzEyZWE0YjQ4NGI5Y2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d602250d92342ee84ccfd38e99b2916",
+      "statement": "A new export unit belongs in this module because reports is the one surface allowed to assemble a scholar-level file from a whole-school roster, and `domain/` here already owns the pure transforms a second format would stand on; putting a writer on billing or analytics would duplicate the roster access or the writer's stringification rules.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/README.md",
+          "version": "repo-file-v1:sha256:0cf33d7f3a3eefae4635f3bb142169615881b0cf7c9a921c7e3e8cd70a8b38f5"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts",
+          "version": "repo-file-v1:sha256:afc3cc4f9078aeff72357f06e014e97ef9e3a40ece5f8991073a9bf6d4654492"
+        }
+      ]
+    },
+    {
+      "id": "claim_5401babfc22a41f5941679f8cf97e1dd",
+      "statement": "The T2MIS writer earns no claim to submission authority: the layout file's own header says the sheet is an internal working copy and the employment footnote says schools must file with TESDA, which is rule 27's framing that TESDA SIS/T2MIS/BSRS remain authoritative.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L90-L91",
+          "version": "repo-lines-v1:sha256:6d9fb4efeeb2296b40a89bdd7b924d23b54b68cb4d2a61aeb05d57175d27254d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlmNGIwZjdiMzUwY2M1Y2Q4NjhlMTYwOWViYzcwZjc5NDk4NTYxNTU5ZWI2ZDVkOWY4MTdmYWFjODliN2M4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlZWRiM2JhMjU2MTUwYTI5YzhjMDgzMzdhZTAwYTIyNzI5ODAzMmE5OWEyY2RlYzM0OGQxZWFhMTc3YTNjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzBmNmZkOWEwNjIwNmI0MzFkOTdjYmZjZjZkNDZhNjc0ZWQ0YmEyZWUzY2UxZTRjODkwMTM4ODYwYjMyNWI3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEyN2U4M2Q3MDkxN2UwMmRjOGUzZWJkM2JmOTQ2NzkxNGUwMDMzODM5MWI0MDc0YTNlMDA3ODczZWNjZTYxYSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:63a870e491a7fadf20b54dca0af8ad0114c4bd573f4309ef5799779cd81f96f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiM2UwMjZkOGUwZmYyNGUxYjNhNTQ3ZWQzNWViYzI1YjYzY2NiMjg3ZDc1ZjUxYzNhZjRhZDM5OTdmNWQ5MTIifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EmploymentReportTable.tsx#L95-L102",
+          "version": "repo-lines-v1:sha256:92290d3b9d4b573d43f62dc61e0f0b9e16227abadcae1a2d085017d643942e3b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmM2NmZDExZGE2MTUwMTk3YWNlZWQwODQwNmFjNjRiMDUwMzQwZGU3YmMwNDEyNGE0Y2I3ZWZhNjcxMzQwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxNzViZmQyOTQzZTJlZjNlN2E0ZWM2NjhjY2JmYWU2NjMxZGU1NWI3MDc0NzQ4OGRhMDdmNDQwZThmMmZiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA4NjdhNjM4NzRkMzRhMmEwMDI0YzNhZGNjN2M3MTEyYzY2NTIzM2I3NmE4NDVhNjE2Y2ZiM2ZmZDM0NDU5NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }

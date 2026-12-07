@@ -1,11 +1,11 @@
 ---
 type: workflow
-title: "Workflow: Provisioning a Person — Webhook Profile, One Atomic Membership, Deactivation"
-description: How a Clerk identity becomes a profiles row as viewer (or with an invited grant), how the one membership insert is made safe against concurrent deliveries, why deactivation is a soft flag, and why the registry path that seats a school's first member is a separate screen.
-tags: [workflow, provisioning, webhook, membership, clerk, deactivation, tenantless, atomicity]
+title: "Workflow: Granting, Activating, and Revoking a Person's Access"
+description: The two ways a person gains access to a school — an admin seating an existing profile over RLS through two compensating statements, and an invitation whose grant the service-role webhook applies through one atomic membership function — plus the default viewer-with-no-membership posture, the unassigned-profile pool, revocation and deactivation, and the failure modes each mechanism guards.
+tags: [workflow, provisioning, membership, invitations, webhook, rls, deactivation, atomicity]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-75140e138296a68cc258200e
     resource: repo://app/(dashboard)/schools/new/page.tsx
@@ -41,6 +41,8 @@ sources:
     resource: repo://RULES.md
   - id: openwiki-source-03656dd9cbbc89345a506c19
     resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-6d151b9adff3e78556c9a327
+    resource: repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql
   - id: openwiki-source-fc8bca54fd802af39662de6c
     resource: repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql
   - id: openwiki-source-13117a840913dd27670d0422
@@ -49,189 +51,268 @@ sources:
     resource: repo://tests/unit/auth-provisioning.test.ts
   - id: openwiki-source-fe5bad314b3fc436410eb4b1
     resource: repo://tests/unit/user-access.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
-# Workflow: Provisioning a Person
+# Workflow: Granting and Revoking Access
 
-Provisioning is everything that happens between a Clerk account existing and a
-`profile_tenant_memberships` row existing — and everything that happens when the account goes away.
-The failure mode the flow is built against is not an error message: it is a signed-in person with a
-`profiles` row and **no** membership. `app_private.can_access_tenant()` resolves purely from memberships
-([canonical migration](../../supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L379-L391)),
+A person gets access to a school one of two ways, and both end in a single
+`profile_tenant_memberships` row. If they already have a profile, an admin seats them over the
+RLS-scoped client and Postgres decides whether the write stands. If they have never signed up — and
+they cannot have a profile, because `profiles.clerk_user_id` is `not null unique`
+([L72-L81](../../supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L72-L81)) — the
+grant is parked on a Clerk invitation and applied by the webhook, the only service-role path in the
+application.
+
+What the flow is built against is not an error message. It is a **profile with no membership**.
+`app_private.can_access_tenant()` resolves purely from memberships joined to an active profile
+([L379-L391](../../supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L379-L391)),
 so every RLS-scoped read succeeds with an empty set, `withTenantAccess` folds the verdict to
-`no-tenant-access`, and the screens tell them they belong to no school.
+`no-tenant-access`, and the screens tell the person they belong to no school. The gap between
+"profile written" and "membership written" is therefore the only thing worth designing around.
 
-Three schema facts fix the shape before any code does. `profiles.clerk_user_id` is `not null unique`
-([L72-L81](../../supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L72-L81)), so no
-profile row can exist before the Clerk account. There is no INSERT policy on `profiles` at all, so the
-anon client cannot create one. And deactivation is a flag, never a delete, so nothing removes a profile
-once created. What follows from all three is that **the only profile writer is
-the service-role webhook**, and the only membership a provisioner writes is the first one.
+## The default posture: an active viewer with no membership
 
-## The path
+A new profile is written **active** off the Clerk user event — `role = viewer` when a self sign-up,
+`is_active: true` either way ([L93-L101](../../modules/auth/data/provisioning.ts#L93-L101)). There is
+no separate activation step.
+
+The posture therefore rests on the **absence of a membership plus a least-privileged role**, not on
+the flag. Any account without a membership reads the unassigned pool (write policy 1, below): the
+name and email of everyone who has signed up and holds no school. Nothing else follows from it,
+because policy 1 is the only policy that matches a tenantless profile.
+
+Promoting and seating are one operation, and the ordering matters. `assignUserAccess` sets the role
+*before* the membership, and when the membership INSERT fails it restores the prior role rather than
+leaving a half-applied promotion. That matters precisely because the role alone buys pool writes:
+a seat the admin stopped midway through could otherwise leave the person `admin`-badged, able to set
+roles on every unassigned profile, while belonging to no school.
+
+## The two entry points
 
 ```mermaid
-sequenceDiagram
-    participant Admin as Inviting admin
-    participant Clerk
-    participant Hook as webhook route (service role)
-    participant Prov as auth data provisioning.ts
-    participant DB as Postgres
-
-    Admin->>Clerk: invitation with tvicamsRole / tvicamsTenantId
-    Clerk->>Hook: user.created, signed body
-    Hook->>Hook: verifyWebhook or 400
-    Hook->>Prov: upsertProfileFromClerkUser(public_metadata)
-    Prov->>DB: INSERT profiles, role = grant or viewer, is_active true
-    Prov->>DB: ensure_profile_tenant_membership (lock, zero-gate, is_default true)
-    Note over Hook: later delivery or user.updated<br/>reaches the repair branch instead
-    Note over Hook: user.deleted sets is_active = false
+flowchart TD
+    A["admin submits /users/new"] --> B["authorizeAdminCaller<br/>resolveTrustedRole === admin"]
+    B --> C["findUserByEmail<br/>(escaped ILIKE + exact re-check)"]
+    C -- found --> D["setTargetRole<br/>UPDATE profiles"]
+    D -- "0 rows" --> DEN["denied"]
+    D -- ok --> E{"already a member?"}
+    E -- yes --> DONE1["assigned, alreadyMember"]
+    E -- no --> F["INSERT membership<br/>is_default false"]
+    F -- "42501" --> G["restorePriorRole<br/>→ denied"]
+    F -- ok --> DONE2["assigned"]
+    C -- not-registered --> H["inviteUser (Clerk)<br/>grant on publicMetadata"]
+    H -- "accepted: user.created" --> I["webhook verifies signature"]
+    I --> J["INSERT profiles<br/>role from grant or viewer<br/>is_active true"]
+    J --> K["ensure_profile_tenant_membership<br/>lock · zero-gate · is_default true"]
+    K -- "23505" --> OK["accepted"]
+    K -- other error --> R["throw → 500 → Clerk retries"]
 ```
 
-## The webhook
-
-[`POST /api/webhooks/clerk`](../../app/api/webhooks/clerk/route.ts) is unauthenticated by design: the
-body is signed and verified against `CLERK_WEBHOOK_SIGNING_SECRET`, and a verification failure answers
-`400`. The repo's middleware does not gate `/api/*` on a session, so no exclusion is needed for Clerk to
-reach it. It is also the **only** application path that uses the service-role client — no Clerk session
-exists at `user.created`, so RLS has nothing to scope by.
-
-Only two outcomes matter operationally: finish, or fail loudly. Everything inside the handler is wrapped
-so any thrown write error becomes a `500`, which is what makes Clerk redeliver. A `200` on a failed write
-is terminal for that delivery.
-
-## Grant, or no grant
-
-[`upsertProfileFromClerkUser`](../../modules/auth/data/provisioning.ts#L58-L106) inserts with
-`role: grant?.role ?? 'viewer'` and `is_active: true`, and calls the membership helper **only when a
-grant parsed**. A self sign-up gets `viewer` and no membership: the sign-up copy already promises that
-an administrator will assign school and role, so self sign-up must never confer tenant access.
-
-The grant travels on the invitation's `publicMetadata` and is read back here. Trusting it rests on one
-property — `publicMetadata` is settable only through Clerk's Backend API, so the person signing up
-cannot author what arrives with them — and the parser is all-or-nothing, so a half-formed grant costs an
-admin one manual assignment instead of handing out access nobody authorised
-([`invitationMetadata.ts` L18-L78](../../modules/auth/domain/invitationMetadata.ts#L18-L78)). The
-invitation-side mechanics belong to the [auth module](../modules/auth-and-provisioning.md); what
-matters here is that the webhook honours the *inviting admin's* authority and is the single exception to
-"provisioning never grants tenant access".
-
-On the existing-profile branch only `full_name`/`email` are written. Role and `is_active` are absent from
-that column list, so no Clerk profile edit and no re-delivered `user.updated` can silently re-grant
-authority. The grant is parsed before the branch because the update path needs it as a **repair** input,
-not as a new decision.
-
-## The membership insert has to be one statement
-
-[`ensure_profile_tenant_membership`](../../supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L4-L29)
-locks the profile row `for update`, returns if any membership exists, and otherwise inserts with
-`is_default: true`. The lock is the point: it gives every call for one profile a single serialization
-point, *including calls proposing different tenants*, and it makes `true` correct by construction — true
-is right exactly when there are none.
-
-The state it replaced was a check-then-insert over two round trips, where two deliveries could both
-observe an empty set and write two defaults, leaving the person landing in whichever order Postgres
-returned. The RPC is `security invoker` but granted to `service_role` alone
-([L31-L35](../../supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L31-L35)),
-so RLS never evaluates inside it — safe only because nothing else can reach it. `public.create_school`
-is the deliberate mirror: also invoker, but granted to `authenticated` so policies do fire inside it, and
-it buys atomicity without moving the boundary ([ADR-006 P6](../../docs/adr/ADR-006-platform-admin-and-school-registry.md)).
-
-A `23505` is accepted rather than treated as failure, because a writer outside this helper may have
-inserted the same membership without the lock. Any other error is logged and rethrown, so the route
-answers `500` and Clerk retries ([L123-L146](../../modules/auth/data/provisioning.ts#L123-L146); pinned
-by [`auth-provisioning.test.ts`](../../tests/unit/auth-provisioning.test.ts)).
-
-## Repair, and what it deliberately cannot do
-
-A `user.created` that inserts the profile and then fails at the membership is recoverable only because
-the retry lands on the existing-profile branch, where a parsed grant runs the helper again. The repair
-therefore hangs off that branch, not the insert one.
-
-State the narrowing exactly: the helper writes a membership only when the profile holds **none**, so a
-grant can never add a second school or move someone an admin already placed. What it does allow is an
-admin authoring a grant onto an existing tenantless user through Clerk's Backend API and having it
-applied — the same actor, the same intent, outside the app
-([provisioning.ts L44-L56](../../modules/auth/data/provisioning.ts#L44-L56)).
-
-## The bootstrap problem: a school with no members
-
-Every membership-scoped write needs a membership to scope by. `tenants` has no INSERT policy and its
-SELECT policy is membership-scoped, so a school that has just been created cannot even be read back by
-the person who created it — creation genuinely needs an actor outside the tenant boundary. ADR-006
-supplies that actor as a separate axis: a **platform admin**, a row in `platform_admins`, which is
-deliberately not a fifth `profile_role` ([P2/P3](../../docs/adr/ADR-006-platform-admin-and-school-registry.md)).
-The role is deny-all by RLS-with-no-policies, so it can never be self-granted through the application;
-conferring it is a statement run against the project (rule 36).
-
-Seating then needs its own INSERT policy, because the admin policy requires `can_access_tenant()` and a
-platform admin belongs to no tenant. [The first-member policy](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L311-L352)
-carries two predicates and both stay load-bearing: `profile_id <> current_profile_id()` — the operator
-seats others, never itself, or one INSERT would hand them everything `can_access_tenant()` gates — and
-`not exists (… memberships for that tenant)`. The second is racy; that is tolerable only because the
-first holds anyway and the worst case is two seated members. Its subquery is itself RLS-filtered, so
-narrowing the sibling "Platform admins can read tenant memberships" SELECT policy silently weakens the
-INSERT policy.
-
-Two consequences follow, and both are the design rather than gaps:
-
-- **There is no enabled path from "school created" to "school seated".** `create_school` writes
-  `tenants` and `tenant_qualifications` only. The operator then opens `/users/new` **in their own
-  session**, which resolves their *tenant* role through `getProfileSnapshot`; a platform admin with no
-  membership reads `not-found` there and is turned away as `denied`. The seat happens when they insert
-  the membership row directly — nothing in the UI issues it. The first-member policy is therefore live
-  and load-bearing, but unexercised by application code.
-- **Platform admin is not a shortcut past the person gate.** Holding it grants nothing on `/users/new`;
-  holding `admin` at some school grants nothing on `/schools/new`
+Both entry points live in one Server Action,
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-  ([`schools/new/page.tsx`](../../app/(dashboard)/schools/new/page.tsx)). The sidebar keeps the two
-  rows in separate lists for the same reason ([`Sidebar.tsx`](../../modules/shell/ui/Sidebar.tsx#L105-L124)).
+[`createUserAction`](../../app/(dashboard)/users/new/actions.ts#L113-L163), which is in `app/` and
+not in a module because it composes `tenancy`'s write with `auth`'s Clerk call and neither module's
+`data/` layer may import the other (rule 8). No business rule lives there: validation is
+`modules/tenancy/domain/userAccess.ts`, the write is [`modules/tenancy/data/users.ts`](../../modules/tenancy/data/users.ts),
+the invitation is [`modules/auth/data/invitations.ts`](../../modules/auth/data/invitations.ts).
 
-There is also no DELETE counterpart: revoking is the school admin's operation (policy 4), and the
-operator seats the first admin and steps back out. Read the policy set in
-[Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md) before touching either.
+Task-shaped and shared with the neighbours: the grant parser and the invitation call belong to the
+[auth module](../modules/auth-and-provisioning.md), the write policies to
+[data model and RLS](../architecture/data-model-and-rls.md), and role definitions to
+[tenant scoping and role authority](./tenant-scoping-and-role-authority.md). What follows is the
+ordering, which works with two different clients and two different trust models.
 
-## Deactivation
+## Path 1: seating a registered person
 
-`user.deleted` sets `is_active = false` and never deletes
-([`deactivateProfileFromClerkUser`](../../modules/auth/data/provisioning.ts#L148-L167)). A hard delete
-would cascade or orphan every FK pointing at `profiles.id` — batches, documents, activity log — and
-destroy the compliance trail. `current_profile_id()` already filters `is_active = true`, so the profile
-immediately loses all tenancy: every role check, `can_access_tenant` and `is_platform_admin` reads
-through it, and the platform role is revoked silently too.
+`assignUserAccess` runs two statements, not one transaction — PostgREST exposes no multi-statement
+transaction, so ordering carries the safety. The role UPDATE goes **first** because it is the safer
+half to stop after: if the membership INSERT then fails, the person holds a changed role but no
+access to any school, rather than access at a role nobody chose.
 
-Two things survive. The row and its role stay, so the person still *looks* seated, and **the membership
-rows are left in place**. A lookup therefore still lists schools a deactivated person belongs to while
-`can_access_tenant` is false for them. Revoking a membership is separate and admin-driven; deleting the
-Clerk account does not do it. There is no reactivation path either — a second `user.created` cannot
-happen, and the update branch never touches `is_active`, so flipping it back is a manual write.
+The failure handling is where the real reasoning sits
+([L325-L352](../../modules/tenancy/data/users.ts#L325-L352)). A membership INSERT failure runs a
+compensating role restore, because policy 2 below matches a profile with **no** memberships: a
+half-applied promotion to `admin` would otherwise widen access the admin never finished granting.
+The restore is best-effort, not a transaction: if it fails too, the state is what it would have been
+without the attempt and the log is the only trace. Real atomicity would take a `security invoker`
+function of the kind Path 2 already uses, so this pair is the precedent to weigh before adding a
+second statement anywhere.
+
+A role UPDATE that matches zero rows is `denied`, not success: PostgREST reports a blocked UPDATE as
+an empty result rather than an error, so the code selects the updated id and checks the row count.
+This is the case that must be looked at rather than trusted to `error`.
+
+## Path 2: inviting somebody who has never signed up
+
+The grant's two namespaced keys are written into the invitation's `publicMetadata`, which Clerk
+copies onto the user at sign-up and the webhook reads back. Trusting it rests on one property —
+`publicMetadata` is settable only via Clerk's Backend API — so the person signing up cannot author
+what arrives with them, and the webhook is honouring the *inviting admin's* authority. The parser is
+all-or-nothing ([`invitationMetadata.ts` L53-L78](../../modules/auth/domain/invitationMetadata.ts#L53-L78)),
+so a half-formed grant costs one manual assignment instead of handing out access nobody authorised.
+
+`ignoreExisting` stays at its default false, so an address that already holds an account or a
+pending invitation reports a `duplicate` rather than creating a second live invitation: two
+invitations with different grants would let whichever email the person opens decide their access.
+
+## Why the membership insert is one statement
+
+[`ensure_profile_tenant_membership`](../../supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L1-L29)
+exists for one reason: **a profile without a membership is an unusable account**, and a membership
+insert that half-succeeds is not reported to anybody. Both deliveries for one profile are made
+sequential by the `for update` row lock, so the zero-membership gate is a fact rather than a race
+and `is_default: true` is correct by construction — true is right exactly when there are none. The
+lock covers calls proposing *different* tenants too, which a check-then-insert over two round trips
+would not.
+
+The function is `security invoker` but `execute` is granted to `service_role` alone
+([L31-L35](../../supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L31-L35)),
+so RLS never evaluates inside it — safe only because nothing else can reach it.
+`public.create_school` is the mirror image: also `security invoker`, granted to `authenticated` so
+policies do fire, buying atomicity without moving the boundary ([ADR-006 P6](../../docs/adr/ADR-006-platform-admin-and-school-registry.md#L144-L154)).
+
+A `23505` from this call is accepted rather than treated as failure, because a writer outside the
+helper may have inserted the same row without taking the lock. Any other error is logged and
+rethrown, so the route answers `500` and Clerk redelivers
+([L131-L146](../../modules/auth/data/provisioning.ts#L131-L146); pinned by
+[`auth-provisioning.test.ts`](../../tests/unit/auth-provisioning.test.ts)). That rethrow is also what
+makes the repair reachable: the retry lands on the existing-profile branch, where the parsed grant
+calls the same helper again.
+
+## The admin write policies that make this the only route
+
+Migration `20260904120000` is the whole reason assignment cannot be done with a hand-written query,
+and its header records the hole it closed: the base SELECT policy matches a profile only when reader
+and target share a tenant, so a profile with zero memberships was not merely unwritable but
+**invisible** — no admin could list the people waiting to be assigned. Four additive policies fix
+that, and each one constrains a different statement:
+
+| Policy | Constraint it adds |
+| --- | --- |
+| 1 — read unassigned profiles | `current_role() = 'admin'` and the profile has no memberships |
+| 2 — assign roles | `using` repeats policy 1's predicate or same-tenant; `with check` re-asserts `admin` |
+| 3 — grant membership | `admin` **and** `can_access_tenant(tenant_id)` |
+| 4 — revoke membership | the DELETE mirror of 3 |
+
+Policy 3 is the one to preserve in any refactor: it stops an admin of school A from granting anyone
+access to school B. Policy 4 exists so a mis-assignment never needs a DBA — without it policy 3 is a
+one-way door. The scope decision is admin-only rather than admin+coordinator, because a coordinator
+who could grant tenant access while only an admin could set roles would be a boundary that drifts.
+
+Policy 1 is what makes the whole assignment reachable, and its exposure should be named rather than
+assumed: the pool is **deliberately not scoped to the admin's own tenants** — an unassigned profile
+has no tenant to scope by — so every admin reads the name and email of everyone who has signed up
+and holds no access anywhere, and loses them the moment the profile is assigned.
+
+Two consequences follow. First, the admin check in the action and on the page is usability plus
+defence in depth, not the boundary — for the Postgres branch RLS refuses anyway. On the page it also
+becomes an enablement problem: an admin with no school of their own is given an explicit empty
+state, because every path from the form would end in policy 3's denial. Second, for the
+**invitation** branch that check *is* load-bearing, because Clerk invitations have no RLS behind
+them, which is why both places resolve the role through `resolveTrustedRole` and never
+`resolveRouteRole` (the latter honours a `?role=` query override).
+
+## The email lookup is part of the boundary
+
+`assignUserAccess` sets the role on whatever row [`findUserByEmail`](../../modules/tenancy/data/users.ts#L147-L177)
+returns, so the lookup tolerates nothing. `%`, `_` and `\` are escaped before the `ILIKE`, because
+`_` is common in real addresses and an unescaped `john_doe@` also matches `johnXdoe@`. PostgREST
+rewrites `*` to `%` before Postgres can escape it, so the residue is closed by re-checking
+normalized exact equality afterwards — making the wrong outcome "no match found", which falls
+through to the invitation path, rather than "the wrong person was granted access". `not-registered`
+is ambiguous by design: no row *this caller can see* covers both "nobody signed up" and "they belong
+to another school", and distinguishing them would leak other tenants' membership.
+
+## Why the grant is not just a late seat
+
+An admin can already do everything a grant does, so the grant's value is timing rather than
+authority: it serves the person who has not signed up, and no statement can be written against a
+profile that does not exist yet.
+
+The narrowing is the point, and it is narrow on purpose. The helper fires only when the profile
+holds **none**, so a grant can never add a second school or move somebody an admin already placed;
+what it does allow is an admin authoring a grant onto an existing tenantless user through Clerk's
+Backend API and having it applied ([L44-L56](../../modules/auth/data/provisioning.ts#L44-L56)). It
+also reaches nothing else — the grant cannot write `role` into `platform_admins`, cannot confer the
+operator role, and cannot seat the operator into a school. That boundary is the registry's, not
+this workflow's ([rule 30](../../RULES.md#L120-L132)).
+
+## First-member seating: the platform-admin special case
+
+Someone has to seat a school's first admin, and every membership-scoped write needs a membership to
+scope by, so `tenants` cannot even be read back by its creator. `20260906114735` adds a separate
+axis for it — a row in `platform_admins`, deliberately not a fifth `profile_role`
+([ADR-006 P2/P3](../../docs/adr/ADR-006-platform-admin-and-school-registry.md#L60-L67)) — plus a
+first-member INSERT policy that is the one place assignment happens **outside** `createUserAction`
+and has no policy 3 to lean on.
+
+It carries `is_platform_admin()` and two row predicates: `profile_id <> current_profile_id()` (the
+operator seats others, **never itself** — one self-INSERT would hand them everything
+`can_access_tenant()` gates, the escalation ADR-006 P3 promises cannot happen) and
+`not exists (memberships for that tenant)`. The second is racy under concurrent inserts, tolerable
+only because the first holds regardless and the worst case is two seated members. Its subquery is
+itself RLS-filtered, so narrowing the sibling platform-admin SELECT policy on memberships silently
+weakens the INSERT policy.
+
+That policy is **ungranted by any UI** — no screen holds the operator's session for a mid-state
+insert — so the grant is issued by running the INSERT itself, and the role separately (policy 2 is
+not in play for an operator, so nothing sets `profiles.role` for them). The self-exclusion means a
+privileged operator still cannot seat themselves. Platform admin is **not** a shortcut past the
+person gate either: `/schools/new` reads `getPlatformAdminSnapshot` and never a role resolver, so
+holding `admin` at a school grants nothing there, and holding platform admin grants nothing on
+`/users/new`. The sidebar keeps the two operations in separate lists for the same reason.
+
+**Demo-account scoping is a special case, not the general rule.** `demo@tvicams.app` is a `viewer`
+scoped to AKB and internal-only ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md)):
+a real 1:1 membership whose visibility comes from the row rather than from anything the person did.
+It exists because the seed was written while this assignment path did not yet exist, and `?role=`
+outranks the database role on it, which is why it never faces a panel.
+
+## Revocation and deactivation
+
+Revoking a grant is the admin's own operation (policy 4), and deleting the Clerk account does not do
+it: `user.deleted` only sets `is_active = false`
+([`deactivateProfileFromClerkUser`](../../modules/auth/data/provisioning.ts#L148-L167)). The row and
+its memberships stay, because a hard delete would cascade or orphan every FK pointing at
+`profiles.id` — batches, documents, activity log — and destroy the compliance trail. Two things
+survive on purpose, and both are the design rather than gaps: the person still *looks* seated in a
+membership list, and no reactivation path exists — a second `user.created` cannot happen and the
+update branch never touches `is_active`, so flipping it back and revoking the membership are both
+manual writes.
+
+`current_profile_id()` already requires `is_active = true`, so a deactivated profile immediately
+loses every tenancy: role checks, `can_access_tenant` and `is_platform_admin` all read through it,
+and the platform role goes silently too. The pool read goes with them, which is the one upside of a
+posture with no flag of its own.
 
 ## Failure modes
 
-- **Profile written, membership not.** A tenantless member, invisible to same-tenant reads and folded to
-  `no-tenant-access`. Recovered by the next delivery carrying a grant; permanent only if nothing
-  delivers one.
-- **Non-idempotent replay.** Replaying `user.created` for an existing profile is safe by construction —
-  the insert branch is unreachable, role and `is_active` are untouched, and the helper is idempotent. The
-  residual risk is the mirror image: a replay carrying a grant *upgrades* a self sign-up into the invited
-  school.
+- **Active, with no role and no membership.** The default posture. No grant, a malformed grant, or a
+  mis-issued seat all end here without an error. Cheap for a `viewer` — it is only the pool; a
+  promotion to `admin` that never got its membership is the wider one, which is what the role
+  restore exists to catch.
+- **Profile written, membership not.** Recovered by the next delivery carrying a grant; permanent
+  only if nothing delivers one.
+- **Seat landing in the wrong school.** Prevented by the role-first ordering, the exact-match recheck
+  behind the lookup, and policy 3. The nearer trap is copying one layer's INSERT into the other: the
+  admin path's client is RLS-scoped, so an empty membership list there means "none this admin can
+  see", and trusting it writes a second `is_default` row that makes landing depend on row order.
+  Only the service-role caller sees the whole truth and may write `true`.
+- **Leaving platform admin unrevoked.** Nothing expires it and the sidebar keeps offering the
+  school-registry rows, so it is removed by a statement like the one that granted it.
 - **`200` on a write error.** Terminal for that delivery, because it is the `500` that makes Clerk
   deliver the repair.
-- **Malformed grant.** Parsed to `null`, so the person lands as `viewer` with no school — recoverable,
-  never partial.
-- **Seating through the webhook instead of by hand.** Nothing records the role in `platform_admins`, so a
-  grant can only ever create a tenant membership; it cannot make anyone the operator.
-- **Deactivated person read as a member.** The membership list is still populated; only the `is_active`
-  predicates save it.
+- **Deactivated person read as a member.** The membership list is still populated; only the
+  `is_active` predicates save it.
 
 ## Tests and their limits
 
-[`auth-provisioning.test.ts`](../../tests/unit/auth-provisioning.test.ts) pins the RPC name and its
-arguments, the accepted `23505`, and the logged-then-rethrown other error — all against a mocked service
-client. [`user-access.test.ts`](../../tests/unit/user-access.test.ts) pins the all-or-nothing grant parse
-and the `ILIKE` escaping.
+[`auth-provisioning.test.ts`](../../tests/unit/auth-provisioning.test.ts) pins the RPC name and
+arguments, the accepted `23505`, and the logged-then-rethrown other error, all against a mocked
+service client. [`user-access.test.ts`](../../tests/unit/user-access.test.ts) pins the all-or-nothing
+grant parse and the `ILIKE` escaping.
 
-**Nothing exercises the webhook route or the seating path against a database**, so the compensation and
-the first-member predicates must be checked by reading the SQL. Real-Supabase isolation tests are
-outstanding (rule 35).
+Nothing exercises the webhook route, the two-statement seat, or the first-member grant against a
+database, so the compensation and every predicate above must be checked by reading the SQL.
+Real-Supabase isolation tests are outstanding (rule 35).

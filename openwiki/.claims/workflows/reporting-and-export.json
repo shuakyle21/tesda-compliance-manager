@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0848fb0b581e766019c9898270f120c05883d0a34a6b307694be85091bcff045",
+  "pageVersion": "sha256:7c731e8a1b65e00303243bc2da2e6ce8ee5b0d65d01ee5639138ed960df343e5",
   "claims": [
     {
       "id": "claim_ec1d458339104b2bb45845651a92581b",
@@ -28,11 +28,11 @@
     },
     {
       "id": "claim_7ee99255bd3643eea2f6e0fa67521337",
-      "statement": "`mapTenantRoster` keys the roster by `batch_code` and `attachRoster` hangs scholars and T2MIS facts on the batch only when that key exists, leaving a batch with no roster unchanged; combined with `selectBatchesForDisplay` returning `[]` for any non-`ok` snapshot, a failed roster read still renders and exports a full sheet of rows whose learner columns are blank.",
+      "statement": "`mapTenantRoster` keys the roster by `batch_code` and `attachRoster` hangs scholars and T2MIS qualification facts on the batch only when that key exists, leaving a batch with no entry unchanged; combined with `selectBatchesForDisplay` returning `[]` for any non-`ok` snapshot, a failed roster read still renders and exports a full sheet whose learner columns are blank.",
       "evidence": [
         {
-          "resource": "repo://modules/batches/data/batches.ts#L311-L314",
-          "version": "repo-lines-v1:sha256:abfcd65be61dc544cfc69ab59a8932cbaf3110ba03050ed3907b73522ee66c26:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRiNTA2ZWQ1ZjI0MzQzNmFlYzRlODk2MTFmYTEwNmRjYmYyZTFmM2Q2Njg2OTVjNzU1N2IxZmM1MGY2YjdmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE5ZWNjMDYxMDY2ZmZkOThlNWZjMGY0ZTBhMzMwZTJkMWY2YmI0MjhjM2U4OGZiMTdmMGE0MTQzOTc0OWIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFjZTAyODE2NDU2NjhhOWQzNzAyNTAzNjM2NjhiYmNmMjQwODU0NTY4OGRmZmRkYzZkYTUyMjBiMDIyOGMxYSJ9"
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L65-L70",
+          "version": "repo-lines-v1:sha256:0d1533891cebeec500298ed8062ee62e71b1b22f873aafe297464d82340d3819:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiYTUxMTEwYWRjZDcxYjlkN2QxNjAzMWI2ZDJkMzc0ZjExNjJlMTk4YTE5MWY4NDVjM2VlYzcyZjkxNTVmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YmExOWM0MzE2MDNlZGI4NDAxMjQzYzM0M2E1MTQ4YjRhN2ZlZmZkMmNkMzdjYmIwZmEwZWU3NmI2ZTFlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI4ZjBjYjc1M2FhOTQxMjc4YTY3MmQ5NzFhZGUyNTVhMGNiNzk2MWYwNjBjYTRkMzgxZTFmMTRiZjY5NTc1ZiJ9"
         },
         {
           "resource": "repo://modules/batches/data/learners.ts#L194-L227",
@@ -146,19 +146,15 @@
     },
     {
       "id": "claim_44b7fbc5623f4ae7b9edfb35bf978d01",
-      "statement": "`buildT2misRows` reads only the batches and `tenantOf` it is handed, so the sheet cannot disagree with the screen about which batches or school label are in play; it falls back per cell instead of throwing: an unresolved tenant is a `{ code: '—', name: '—', region: '' }` placeholder that blanks the provider cells, a batch with no registry link blanks the qualification cells, and `Age` prints `''` rather than `0` when `ageOn` could not compute.",
+      "statement": "`buildT2misRows` reads only the batches and `tenantOf` it is handed, so the sheet cannot disagree with the screen about which batches or school label are in play; it falls back per cell instead of throwing: an unresolved tenant is a `{ code: '—', name: '—', region: '' }` placeholder that blanks the provider cells, and a batch with no `tenant_qualifications` link blanks the six registration columns from `batch.t2mis` via `?? ''`.",
       "evidence": [
-        {
-          "resource": "repo://modules/import-export/domain/t2mis.ts#L115-L120",
-          "version": "repo-lines-v1:sha256:b1f595c232c70701e9061207dd12fd29ffed6a7a26e14d2d5469afdf8e6148eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmMzE4YjdjYTVhZDc3Njg0MTRlZjQ0Zjc0YjkyNzI4NmFlMjI5ZjIxMDMzM2ZkM2ZjODM1OTcxZGNkYjk5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE4NzY0ZDlhMzc3ZDlkODRlNDM3YjQ5YTRmYzNhMWZjNzc5MWM4ZjY1YzQ3Y2VkY2MxYzhjMTMwNmJjNmZiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJjNWM4YzBkZGEyMDkxMWZmZDNkMTM5MWZlN2VjY2JiYmFkY2ZjNmU5OTc3MTJhOGQxNGVmYWMxYzJiMzk2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg3NTg1OWE5Mzk2NmJmYWEzZjQyZmZiZGU0OGYyNjI5YTU5NmI3MWNjMWE4MzdkNGQyNjFmODRhYzBhNTM5ZiJ9"
-        },
         {
           "resource": "repo://modules/import-export/domain/t2mis.ts#L145-L155",
           "version": "repo-lines-v1:sha256:bb4cea1bec2fcd68bfde4903b35e89ddabfcaadf81d0d7d46546e2651bd0ac56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOWI0MzExYjc4MDYyYmE2ZGFkY2QzM2QxMzY4ZDZiMWI5YzE5M2RmNDdiYzY0MDMzNjdjM2QwMDRjNzVhM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://modules/reports/ui/ReportView.tsx#L122-L122",
-          "version": "repo-lines-v1:sha256:65b43c494bcb3a728925080d94c9718e1b037d8ca8102bec7289d475944613e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViNDNjNDk0YmNiM2E3Mjg5MjUwODBkOTRjOTcxOGUxYjAzN2Q4Y2E4MTAyYmVjNzI4OWQ0NzU5NDQ2MTNlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViNDNjNDk0YmNiM2E3Mjg5MjUwODBkOTRjOTcxOGUxYjAzN2Q4Y2E4MTAyYmVjNzI4OWQ0NzU5NDQ2MTNlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzOTM3MmU2ODZkOGUwY2UzYTg3YmI1NGZhYmQ2NGZhNzA0ZDZlODM2ZjExMjQ3NGQzNTE1NTliMTRjYjYwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY4M2E5MzlkNGE3MzU3MTM1Yzk0ZGY3MjFlYmNjMzViZmY4OWIzZGVjNTEzZGJmMzM3MjRmMjZiNTFjNThjOCJ9"
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L93-L108",
+          "version": "repo-lines-v1:sha256:a88cec42725dd1b305c584cfac9e703e8138261422857e39394dd7edc1cc2dbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMmFjM2RjNmNjNDlkNjU0NjMyMGM4M2JiYWU1YjU3NzAzM2NjNWY2ZDVmYWE3M2FlYzA2OWI1YzY1OGQzNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYzUwMzUyMjNiOTE1NDc3YmQyOTc4YWY0YTc0NTZkZjdiZTczZDQwNDFjNDVmODNjMjI2ZGIxZmY0ZWUyYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyZjc4MThiMjI4ZmM2YjAxZWNiNGFjY2NiODRkZmRiYzI1ZjdkYWFmMTQ3OTA0OGQwZjJjNzVkOTRlOTczZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNGRmY2JlYmFhNzkxMzEwMGMxZTk1YzVjOTMxNjMwODlmYjM4ZjU5YmZhYjE4OTgxZDAxNjQ2NGIxNzdkNWUifQ"
         },
         {
           "resource": "repo://modules/reports/ui/ReportView.tsx#L68-L69",
@@ -168,15 +164,15 @@
     },
     {
       "id": "claim_377bf5a273c54876a8c7f3fea27805f3",
-      "statement": "`tests/unit/t2mis.test.ts` pins the layout on both sides: 48 headers equal to the TESDA sheet row verbatim (including `'Province '` and the duplicated `Municipality City`), filled provider/qualification/learner/employment cells, blank cells for missing details or missing qualification links, date parsing, and a round trip of an exported row through `parseLearnerCsv` + `validateRows`.",
+      "statement": "`tests/unit/t2mis.test.ts` pins the layout on both sides: 48 headers equal to the TESDA sheet row verbatim (including `'Province '` and the duplicated `Municipality City`), filled provider/qualification/learner/employment cells drawn from a hand-built `tenant_qualifications` fixture, blank cells for missing details or missing qualification links, date parsing, and a round trip of an exported row through `parseLearnerCsv` + `validateRows`.",
       "evidence": [
         {
           "resource": "repo://tests/unit/t2mis.test.ts#L167-L190",
           "version": "repo-lines-v1:sha256:3a81c831f05770214426953830a16bb35e268121880d22707789646c52cb1930:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOWQyNzQwMWI3Y2NjOWYyOTk0YjM1MTA0ZjRmMTIyYmU5NjI1YWVmNDk0MzM3ZGUzMzY3MzM3N2NmZjNhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         },
         {
-          "resource": "repo://tests/unit/t2mis.test.ts#L18-L140",
-          "version": "repo-lines-v1:sha256:50a10cdf5fafe10ef93fecf1b0b4c8c34c7259a2fc4010f96c6eb9317b564f99:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1OTI2YThmNjEzYTFmMWYwYThlZGE4ZjVkODhkNDhhOWU1ZDQ0YzczZTBlMTY1YjhhOWViZjdhYzM0NTgzY2I0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YTY4NzIyMDNjYTllMTU1MjgxYTg1MDNjOWE4NDc4ZGJkYzgwOGEzMzIzYTZjYTY3ZWYxYThhZmJkZjlmZmQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZTdhMTBlNjE4ZjFkOGMxNjM1NzM1OGQzOTI5YTdmNGYwYWI5NWE3YjE1YmI3NDcxOGRiZjM5OGU0YTQ2NmFjIn0"
+          "resource": "repo://tests/unit/t2mis.test.ts#L55-L70",
+          "version": "repo-lines-v1:sha256:b22fd4e21d466c6b03b2662ed46b2a047fa2289e15a716206710015fc1c353c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YWM2MGY4OTA5YzEzZjkzMDkwYmM4ZTM2MTI3YjlhODljOTVmY2Y3ZmM0MTQ1NDJlZDU2MThhZjY3Njc3ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZGNhNTAyNDA4NjUwYTk3ZTQ5NGY1ZTgxNWYwMGJlMjVhNzI3MTVhM2ZjYTYzNDA0MjhlYjQ2YzU4OWI1MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MjRhMjQ3MGZkOWY1MmRkZjVhNDllYWJjNjQ0YjVlYjhkMzZkZTYyZDU1MzU4MzhkOTkzYmUxNzEwNGFjNjIifQ"
         }
       ]
     },
@@ -196,7 +192,7 @@
     },
     {
       "id": "claim_89df101d8e3e484eb52406e26983c379",
-      "statement": "`exportXlsx` grades a zero-row workbook by `rosterFailed` — `Export unavailable` with a retry when the roster failed, `Nothing to export` otherwise — and reports `Export failed` from a catch around the build, then downloads via an `<a download>` named `TESDA-T2MIS-EGACE-Employment-Report.xlsx` with a 40-second delayed object-URL revoke because revoking immediately can cancel the download.",
+      "statement": "`exportXlsx` grades a zero-row workbook by `rosterFailed` — `Export unavailable` with a retry when the roster `sync-failed`, `Nothing to export` otherwise — and reports `Export failed` from a catch around the build, then downloads via an `<a download>` named `TESDA-T2MIS-EGACE-Employment-Report.xlsx` with a 40-second delayed object-URL revoke because revoking immediately can cancel the download.",
       "evidence": [
         {
           "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L42",
@@ -228,7 +224,7 @@
     },
     {
       "id": "claim_beeec7e2beb14cbea861a2f10510bd55",
-      "statement": "`ReportView` sorts the batches by school then batch id before deriving totals, so both the figures and the exported line order are stable between reloads, and it passes the route's `rosterFailed` flag into `exportXlsx` from the toolbar's export handler.",
+      "statement": "`ReportView` sorts the batches by school then batch id before deriving anything, keeping both the figures and the exported line order stable between reloads; a batch from a school outside the caller's own tenant list resolves through the `??` placeholder in its `tenantOf`, and the toolbar's export handler passes the route's `rosterFailed` straight into `exportXlsx`.",
       "evidence": [
         {
           "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L16-L38",
@@ -239,8 +235,8 @@
           "version": "repo-lines-v1:sha256:a6cbc05f854a9b60e937a270cf0f0beef6aa851ba5e4c60248e133f97948ab7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzI2ZTEyOGFjNWEyM2RmY2Y2NTFjZDg3NDNhZjZjNjIwOWNhNWU4YzdlNGI5Y2U5ODYwZmNlMmU0OWNmY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNDI4NDQ2OTUzZDAyZDdkNzI1YjZkNDQyN2ExNGNlMTRmYmZiOGY1NzViYTcxYTY3YzY1ODRiZWFkNzJkMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMzAyZmI5NDExYzU4NGVlMGUwMDA3MDlhNzYzMDYzNTk0M2RmOGExYzM4MjYzMGFkNjI1Mzk4YTAyNGJjOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNDVjOWE0NzYxMmFlNzg1MjM1Y2Q3NjlkY2U3ODViZWU1MTU5YjM1ZDkwNjkxMGJlNjU1OGZiMTIyM2NiMjgifQ"
         },
         {
-          "resource": "repo://modules/reports/ui/ReportView.tsx#L71-L79",
-          "version": "repo-lines-v1:sha256:92bd7dcda9e35f39fa664db20e91717ccf41caa4b71afbe92002066f5f3ca460:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQzOTIzMTNlYTZiZDE5OTg0NTJjZjkzNjIzZTJlZTU0ODUzMGIzYmUxMzMwNzA5NWIzZDYxYWUyYjkzMmI5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYyYTI4YTdlMGUzN2Q3NDU1OTg0ODBkNjA3ZTc3MWJmZTQ3YWEzODM1Y2NkYmYxNzM5YmZmNzI0MGE2YzRiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI4ODNiZDYzNjdiMTYzMjkxODNjOTcxMWU5NDUwYmIzNDA5ODE0YjhiYzY4ZGRjZmFmYzMwNTFhODUwYWNiZSJ9"
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L64-L79",
+          "version": "repo-lines-v1:sha256:5b368b3b55309f96094cf9ac58d4f2adc16c81c20d9c9662a33adaeab2bdd12d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNzQ2ZTYyMmQyYjlmZmJhOWZiY2U5Y2IyNDU2MmRiNmM5NTFkNDliZmIyMmI0MTg4NTk4ZDk0YzFmMzk4NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YjhhYmVmYzVjZGUyOWIzMDg0ODQ0Nzg2NmMwNWZiZTEwYmQwOWMzYjg4YTM3ZGQyZGU1ZWViZmY0MGU1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyODgzYmQ2MzY3YjE2MzI5MTgzYzk3MTFlOTQ1MGJiMzQwOTgxNGI4YmM2OGRkY2ZhZmMzMDUxYTg1MGFjYmUifQ"
         }
       ]
     },
@@ -276,7 +272,7 @@
     },
     {
       "id": "claim_7bb80d60f583446999d7d7e1be390129",
-      "statement": "The T2MIS sheet is reachable only through the trainer-safe fields rule 5 requires — the layout projects `learners` plus `learner_details` (with batch facts) and carries no billing deadline, billing preparation, NTP lag or BSRS column — and ULI is the stable learner key, which is why `parseLearnerCsv` requires a `uli` header and rejects a row without one.",
+      "statement": "The T2MIS sheet is reachable only through the trainer-safe fields rule 5 requires — the layout projects `learners` plus `learner_details` (with batch facts) and carries no billing deadline, billing preparation, NTP lag or BSRS column — and ULI is the locked permanent learner key, which is why a row without one cannot be reconciled and the import parser rejects it.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L33-L34",
@@ -287,8 +283,8 @@
           "version": "repo-lines-v1:sha256:07edb2f8c404f63efe7148f2247a8a6f6e758dbfdfdd18e64d8dcaa8f3147a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIyMzJmZjk4M2VlNWQxNTUxMThiMzFkYzgxYmE4M2FiZWZlMTNmODg1YjAwZTUzMzcwNWUzZTJmYmE0MDJlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM3MDMwMTIxNWU2N2UzNThlZWQwZDA1MDFlMmE0YmM4NzA3MjAzOGMzYmYyMzVmNThlZmZjYWM5OTliMmRkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBjYzE5OTg0MWI2NjM4MmQ5MzJkMDRlYzY4OWQxNjRhZWEwNzczZWE4YjlkNTZlOTg5NDJlZjY3MDVhMDc5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmYwNjFhMzdhY2M3YWFiNzg3ZDkwMWQ0YWY2NjhkNmYyMmM1NDkxMTRhNTZhYzQwYjgyODZjNTM1NjY2NjU3NiJ9"
         },
         {
-          "resource": "repo://modules/import-export/domain/t2mis.ts#L85-L141",
-          "version": "repo-lines-v1:sha256:a3179ceadbaecec15d1a286d36c8586fe11e95c0e25df983f66225dd3750a7d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMTNkZjlhZTcwMTdlZThjMWEzNmQ2MjM5OGExMzhjNDc4MjU4ZDg0NTgyN2ViZTJiMGU1M2I1YWQwZjc3YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNzIzM2U2NTM3MjQ1ODc4MzFkOGQ5ZjYwMTI1NDg4ZTQzYmQzNDkyNmJjMDUxYTdmZmMwY2FjM2ZhOTVjYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYifQ"
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L101-L141",
+          "version": "repo-lines-v1:sha256:37a0c05e549844b083fe1538804fdbfb64ea00928e59151197fece085b2ae7be:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzZmYjk4MmQ3NzUyZDE4YzJjNjRmYzI1MzAzOTVmNzNiZjM2NjRiNGFmYmFjNTg3Y2Q3Y2U1ZjY5YjZhNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMWM3YjM2N2Q1OTBjNjZmZDRlYzVmOGZmNzQ4ZTYxY2MyZDAwZDA3ZDkyYjNkZGI1MmU4MmM2M2E0MDdmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYifQ"
         }
       ]
     },
@@ -398,7 +394,7 @@
     },
     {
       "id": "claim_69cc077283c749af96bf065ae4d39e8d",
-      "statement": "The export flattener's zero-row grading and the route's DOM-free half put every download precondition on the caller: `exportXlsx` grades a zero-row build as \"Export unavailable\" (with retry) only when `rosterFailed`, else \"Nothing to export\", while `buildXlsx` runs inside try/catch whose only output is an \"Export failed\" toast — so once the writer returns, nothing can report failure and the 40-second object-URL revoke (delayed because an immediate revoke cancels the download in some browsers) is followed by a success toast regardless.",
+      "statement": "Every download precondition is on the caller while the download itself lacks a failure channel: `exportXlsx` grades a zero-row build as \"Export unavailable\" (with retry) only when `rosterFailed`, else \"Nothing to export\", and `buildXlsx` runs inside try/catch whose only output is an \"Export failed\" toast — so once the writer returns, the 40-second object-URL revoke and the success toast follow regardless of whether the browser accepted the file.",
       "evidence": [
         {
           "resource": "repo://modules/reports/ui/ReportView.tsx#L104-L112",
@@ -482,11 +478,15 @@
     },
     {
       "id": "claim_3c62792b439740ff9bd728b92a55919e",
-      "statement": "The copy boundary is illusory on the artifact side: the only string naming the file as a working copy lives in the `t2mis.ts` header comment, so the filename, sheet name and toast a reader actually meets are all TESDA-prefixed and TESDA-shaped with no cue that nothing was filed.",
+      "statement": "The working-copy cue exists only in the `t2mis.ts` header comment, so every string a reader actually meets — the `Export to Excel (T2MIS)` button, the TESDA-prefixed filename, the `EGACE-Employment` sheet name and the ready toast — is TESDA-shaped with no marker that nothing was filed.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L11",
-          "version": "repo-lines-v1:sha256:1674873053d7aa4432c3ac25892a084f25b22f68633335fb4c0db2ac1914e9c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMGExMjY4OTFhYmIxZjZiMjJmZmE5MDZiOWM0NWVkNWUwYmQwZmRiZmMyNmYzNTcwZTRjZTI2MTVmMDkxYWIifQ"
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:f057e1ca31dffefb397425f1f98c9e71cc663623ed6f68163cdd068c56224b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMjgwMzZhM2I5ZGI1ZDFmMjdjY2Q4NWJhMWJkZTkxNGJkYWIzYWRhNDY1ZDAzODk1OGEyMDc5MWM5NWFmODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwOTkyMjdjNDBiM2Y2OTMzODhhZWY0OGU4MTM4ZTUzZWY5MDdiODMzMmM4Y2U3NDA4NzA4NTdmODhkZjExOGMifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L35-L38",
+          "version": "repo-lines-v1:sha256:39a330131e54d7d5eaa569fe0bf4b0efc8e8f8b0f936d3fdf15274aa0eaa2457:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxNDdjZDM5OGQ2M2E2OTA5MmY5NmZlNWQwNWM4MGViYjI1NmY5MGRmOTcwNmM0OWY4MDBhODJhODA3MDVmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2NDdmZjU1YWYzNTQ1N2Q2NGRiZTE2ZTU3OGQ3ZTcxNGM3YmZkZjNjMjQyYmM0ZTE1OGZlYjU0ODAwOGNjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YzNlM2UzMjQyYTY0ZWVmNGFmNjMzYWUzZWNiZjE4YTExZTY1N2RkNTU4OTk5ZWEzYjZmYTBkYmZkYzkwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMjkwY2UxNDE2ZTI2OTJjZTg5OTAxOGIxYzE1NDFlMzFjZTIyZTBjNWYzZDY3NGYzOWE1M2UxYmE4NWY5YSJ9"
         },
         {
           "resource": "repo://modules/reports/ui/exportXlsx.ts#L23-L33",
@@ -543,6 +543,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }

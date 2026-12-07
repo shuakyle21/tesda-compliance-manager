@@ -1,11 +1,11 @@
 ---
 type: Quickstart
-title: "Quickstart — Task Routing, Invariants and the Verification Loop"
-description: "Entry point before changing TVI-CAMS: the copy boundary, the ordered reading path, task → owning-page routing across every page in the set, the invariants that gate a diff by RULES rule number and enforcement level, the typecheck → lint → test → build loop and what it cannot prove, and the live-database permission gate."
+title: "Quickstart: Routing a Task, the Verification Loop, the Invariants"
+description: "Entry point before changing TVI-CAMS: the route from a task shape to the page that owns it, the invariant index cited by RULES.md rule number and enforcement level, the ordered verification loop and what each step can and cannot prove, and the rule 36 gate on the single live Supabase project."
 tags: [quickstart, routing, invariants, verification, workflow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-10906e03e3f3530d2d51e5ab
     resource: repo://.claude/hooks/protect-static-dirs.sh
@@ -37,16 +37,12 @@ sources:
     resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
   - id: openwiki-source-6274a82a4962ca0eff3e198d
     resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
-  - id: openwiki-source-0d40866d6dce044e0547eef9
-    resource: repo://docs/DATA_MODEL.md
   - id: openwiki-source-77b021311c7cb4c8d8432fb2
     resource: repo://e2e/auth.spec.ts
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
   - id: openwiki-source-e6f02f5d20be6272be761347
     resource: repo://lib/supabase/server.ts
-  - id: openwiki-source-4afc6c67d0142492979e14f5
-    resource: repo://lib/supabase/service.ts
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-5e753d9d77984cb67aae1517
@@ -69,123 +65,205 @@ sources:
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
-# Quickstart — Task Routing, Invariants and the Verification Loop
+# Quickstart: Routing a Task, the Verification Loop, the Invariants
 
-## What this system is, and the copy boundary that follows
+TVI-CAMS is an internal multi-tenant working layer for TVI schools running TESDA TWSP/CFSP
+scholarship batches. It never holds official standing — TESDA SIS/T2MIS/BSRS remain
+authoritative — so UI copy must never imply official approval or submission (RULES rule 27,
+`[review]`). Stack, auth chain and module catalog belong to
+[Architecture Overview](architecture/overview.md); read it before touching a route.
 
-TVI-CAMS is an internal multi-tenant working layer for TVI schools running TESDA TWSP/CFSP scholarship batches: batch lifecycle, documents, attendance, LAMR evidence, and generated billing documents. It never holds official standing — TESDA SIS, T2MIS and BSRS remain authoritative, statuses describe the school's own internal progress, and UI copy must never imply official approval or submission (RULES rule 27, `[review]`). A compliance tool whose copy overstates its own authority is a real operational failure, not a wording preference.
+## Read before any change
 
-Stack, auth chain and module catalog are on [Architecture Overview](architecture/overview.md); read it before touching a route.
-
-## Read in this order
-
-1. **`RULES.md`** — 37 numbered invariants, each tagged with an enforcement level. Read the whole file before any change; it is short and it is the checklist.
+1. **`RULES.md`** — 37 numbered invariants, each carrying an enforcement level. It is short and
+   it is the checklist.
 2. **`CLAUDE.md`** — the architecture and the *why* behind those rules.
-3. **`docs/adr/`** — binding decisions. Where `RULES.md` and `CLAUDE.md` appear to disagree, `RULES.md` wins and the drift gets fixed (RULES preamble, `CLAUDE.md` header).
+3. **`docs/adr/`** — binding decisions. Where `RULES.md` and `CLAUDE.md` appear to disagree,
+   `RULES.md` wins and the drift gets fixed (RULES preamble, `CLAUDE.md` header).
 
-Then the page below that owns your task. Then the source.
+Then the page below that owns your task, then the source.
 
-### Precedence, and the documents that lie
+### The enforcement vocabulary
 
-ADR-001 supersedes conflicting "billing = preparation signal only" PRD/TRD wording; ADR-003 amends ADR-001 §4 (packet due dates stay derived) but upholds NoLedger and JJ1; ADR-007 replaced the retired ≥5-absence dropout count with 20% of `total_sessions` or 3 consecutive unexcused absences; ADR-008 amends ADR-003's derived-due-date position for the batch-level `billing_deadline` only; ADR-006 supersedes FR-02's "Super Admin is not implemented". ADR-004 is the document-evidence ADR — it fixes `untracked` as a third state distinct from `missing`, and is not an attendance decision. ADR-002 (the ported prototype is not the target) and ADR-005 (demo-account scoping) stay load-bearing. RULES rule 30 locks this chain and requires an ADR before any schema or billing-math change.
+`RULES.md` labels every rule, and the label is the whole difference between a hard gate and a
+hope:
 
-Checked-in documents are stale on purpose-bearing points, and the ADR chain plus the source outrank all of them:
+- **`[hook]`** — a PreToolUse hook blocks the edit. Rule 28 is the only one:
+  `assets/`, `preview/`, `screenshots/`, `ui_kits/`, `uploads/` are refused by
+  `.claude/hooks/protect-static-dirs.sh` *before* you can argue with it. `public/assets/` is
+  explicitly excluded by that script and stays ordinary runtime static.
+- **`[deny]`** — `permissions.deny` in `.claude/settings.json`; an agent cannot request an
+  in-session exception, so lifting it means editing that file first. Rule 36 is the one that
+  matters daily.
+- **`[lint]` / `[types]`** — fails `pnpm lint` or `pnpm exec tsc --noEmit`.
+- **`[rls]`** — enforced by Postgres row-level security, not by application code.
+- **`[review]`** — nothing automated catches it. Most security rules are here.
 
-- **RULES rule 34** and its section heading ("when the runner exists") still say there is no test runner and that `pnpm test` is a placeholder. There is a Vitest suite of 32 files under `tests/unit/`; see [verification](operations/verification-and-test-strategy.md). Rule 35's real-Supabase requirement for RLS tests is *fulfilled by nothing* — there is no `tests/integration/` or `tests/security/`.
-- **Any PRD/TRD wording describing billing as a preparation signal only**, and anywhere it says platform admin does not exist. Both were reversed by ADR-001 and ADR-006.
-- `README.md`'s Status table still lists CSV import as Planned while `modules/import-export/` is built with no screen; `docs/DATA_MODEL.md` stops at seven migrations and predates ADR-006/007/008. Prefer the module README, the ADR and the migration.
-- There is no `design-system.md` anywhere in this repo — not in `docs/`, not in this wiki. UI questions go to `RULES.md` §4 (rules 21–26) and `docs/DESIGN.md` §18.
+### Where UI rules live
+
+There is no design-system page in this wiki and no `design-system.md` in the repo. UI questions
+route to **`RULES.md` §4 (rules 21–26)** for the rules and **`docs/DESIGN.md` §18** for token and
+component amendments.
 
 ## Task routing
 
-Each row names the invariant the diff must satisfy. Depth lives on the linked page, not here.
+Each row names the page that owns the mechanism and the invariants the diff must satisfy. Depth
+lives on the linked page, not here.
 
 | If the task is… | Read | Must satisfy |
 | --- | --- | --- |
-| Orient yourself; a new `/t/<code>` screen | [Tenant scoping and role authority](workflows/tenant-scoping-and-role-authority.md), [tenant isolation](architecture/tenant-isolation-and-rls.md) | 1, 2, 5, 24 (all six states), 26 |
-| Add a route or move a route group | [Routing and the request path](architecture/nextjs-routing-and-request-path.md) | 26 — and a group outside `(dashboard)` is unguarded until it calls the gate itself |
-| Add a module data function, or an entity contract | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 7–10, 14, 17, 18, 19 (guard order) |
+| Orient yourself; start a `/t/<code>` screen | [Tenant scoping and role authority](workflows/tenant-scoping-and-role-authority.md), [tenant isolation](architecture/tenant-isolation-and-rls.md) | 1, 2, 5, 24 (all six states), 26 |
+| Add a route or move a route group | [Routing and the request path](architecture/nextjs-routing-and-request-path.md) | 26 — a group outside `(dashboard)` is unguarded until it calls the gate itself |
+| Add a module data function or an entity contract | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 7–10, 14, 17, 18, 19 (guard order) |
 | Move or rename an import | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 7–10 `[lint]`, 13 |
-| Change the schema or a policy | [Data model and RLS](architecture/data-model-and-rls.md), [live Supabase and migrations](operations/live-supabase-and-migrations.md) | 1, 20, 30, **36** before touching the project |
+| Change the schema, a policy or a migration | [Data model and RLS](architecture/data-model-and-rls.md), [live Supabase and migrations](operations/live-supabase-and-migrations.md) | 1, 20, 30, **36** before touching the project |
 | Change billing rates, readiness or a packet transition | [Billing](modules/billing.md), ADR-001 + ADR-003 + ADR-008 | 27, 30 |
-| Touch auth, role or a Server Action's authority | [Auth and provisioning](modules/auth-and-provisioning.md), [Tenancy](modules/tenancy.md) | 3, 4, 5, 6 |
+| Touch auth, a role decision or a Server Action's authority | [Auth and provisioning](modules/auth-and-provisioning.md), [Tenancy](modules/tenancy.md) | 3, 4, 5, 6 |
 | Provision a user or seat a school's first member | [User provisioning and membership](workflows/user-provisioning-and-membership.md), [Tenancy](modules/tenancy.md) | 4, 5, 12, 30 (registry boundary) |
-| Extend the platform-admin school registry | [Tenancy](modules/tenancy.md), ADR-006 | 30 — anything past the registry tables is a new ADR |
+| Extend the platform-admin school registry | [Tenancy](modules/tenancy.md), ADR-006 | 30 — anything past the registry tables needs its own ADR |
 | Touch attendance or the dropout rule | [Attendance and dropout eligibility](workflows/attendance-and-dropout-eligibility.md), ADR-007 | 14, 30 |
-| Add a document state or compliance blocker | [Document compliance and evidence](workflows/document-compliance-and-evidence.md), [Documents module](modules/documents-and-evidence.md), ADR-004 | 16, 24 |
-| Touch the batches entity, urgency or dashboard metrics | [Batches and lifecycle](modules/batches-and-lifecycle.md) | 17, 19, 23 |
+| Add a document state, a record type or a compliance blocker | [Document compliance and evidence](workflows/document-compliance-and-evidence.md), [Documents module](modules/documents-and-evidence.md), ADR-004 | 16, 24 |
+| Touch the batches entity, urgency, alerts or dashboard metrics | [Batches and lifecycle](modules/batches-and-lifecycle.md) | 17, 19, 23 |
 | Fix a guard state or an empty state | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 19 (guard order), 24 |
-| Change an export, a report or a `domain/` helper | [Report assembly and export](workflows/reporting-and-export.md), [reports module](modules/reports-and-t2mis-export.md) | 14 (pure `domain/`), 23, 27 |
-| Touch the CSV parser, ULI reconciliation or the T2MIS layout | [Import and export](modules/import-export.md) | 14 (pure `domain/`), 27 |
+| Change an export, a T2MIS report row or a `domain/` helper | [Report assembly and export](workflows/reporting-and-export.md), [reports module](modules/reports-and-t2mis-export.md), ADR-008 | 14 (pure `domain/`), 23, 27 |
+| Touch the CSV parser, header mapping or ULI reconciliation | [Import and export](modules/import-export.md) | 14 (pure `domain/`), 27 |
 | Add chrome, an analytics chart or a settings toggle | [Analytics, activity, settings, shell](modules/analytics-activity-settings-and-shell.md) | 15, 25 |
-| Change any user-facing copy | this page, above | 27 |
-| Add or change a unit test, or debug CI | [Verification and test strategy](operations/verification-and-test-strategy.md) | 34 (stale), 35 (fixed as-of dates) |
+| Change user-facing copy | this page, above | 27 |
+| Add or change a unit test, or debug red CI | [Verification and test strategy](operations/verification-and-test-strategy.md) | 34 (stale prose), 35 (fixed as-of dates) |
 | Debug a cross-school leak or a `service` client use | [Tenant isolation](architecture/tenant-isolation-and-rls.md), [live Supabase](operations/live-supabase-and-migrations.md) | 1, 2, 3 |
-| Edit a design-bundle directory | this page, below | 28 (`assets/`, `preview/`, `screenshots/`, `ui_kits/`, `uploads/` are `[hook]`-protected by `.claude/hooks/protect-static-dirs.sh`, so the hook blocks the edit before you can argue with it — `public/assets/` is *not* among them and is ordinary runtime static) |
+| Edit a design-bundle directory | this page, above | 28 `[hook]` |
+
+Route by the system and runtime domain that owns the code, not by the path you happen to be
+editing: routing, data layer, schema/RLS, billing, documents, reporting, tenancy and roles. A
+file under `app/` that fires a billing computation is a billing task.
 
 ## The invariants that gate every change
 
-Full list and enforcement levels: `RULES.md`. The six an agent breaks most often, by rule number:
+The full list is `RULES.md`. These are the clusters that decide most diffs.
 
-- **1–2, RLS is the boundary and a JS tenant check is not** (`[rls]` / `[review]`). Postgres RLS (`app_private.*` helpers) makes every decision; a JS-side tenant check used as access control is a bug even when it returns the right answer, because it signals the query assumes there is no RLS. The one legal JS filter shape is `tenant_id = scope.tenantId`, derived from a validated `TenantScope`, on top of RLS. Both rules are `[review]`, so only a reader catches a violation.
-- **3, no auth logic in JS** (`[review]`). The anon-key client carries the Clerk session token through the `accessToken` callback — never a hand-set `Authorization` header, never a JWT template — and a missing token must throw. `lib/supabase/server.ts` throws the exported `NO_CLERK_TOKEN_MESSAGE` so an absent token surfaces as `sync-failed` instead of an empty `anon` read that looks like "no batches". The service-role key lives only in `lib/supabase/service.ts`.
-- **18, the enum bridge lives in the mapper** (`[types]`). `DB_TO_UI_STAGE` is a total map: a new DB enum variant fails compilation until its UI treatment is chosen. Adding the variant to the union in `database.types.ts` is *not* enough — the mapper and the domain type need it too.
-- **19, snapshot guard order** (`[review]`). `ok` / `sync-failed` / `unconfigured` (plus `no-tenant-access`, folded in only over an `ok` snapshot by `withTenantAccess`) may never be backfilled with mock data, and a guard that tests "empty" before `sync-failed` silently swallows the banner whenever a failure yields zero rows.
-- **25 and 15, cross-cutting concerns are not free** (`[review]`). A shell change reaches every screen, so reuse primitives rather than forking them; an analytics or settings change stops being "just a component" the moment it reads data, which pushes it out of `shared/` into its module.
-
-Role rules are load-bearing rather than cosmetic: trainer DTOs omit billing deadline, billing preparation, NTP lag, BSRS and financial fields **server-side** (rule 5), and viewer is server-denied on writes (rule 4). Hiding a field in CSS is not compliance. Server Actions carry the same duty as screens — `setBatchRqmCodeAction` re-resolves the route scope, denies a non-member *and* a viewer before any write, and keeps "could not load the profile" (an error state) distinct from "not a member" (a denial).
+- **1–2, RLS is the boundary and a JS tenant check is not** (`[rls]` / `[review]`). Postgres RLS
+  over `app_private.*` helpers makes every decision. A JS-side tenant check used *as access
+  control* is a bug even when it returns the right answer, because it signals the query was
+  written assuming no RLS. The one legal filter shape is `tenant_id = scope.tenantId`, derived
+  from a validated `TenantScope`, layered on top of RLS — selection, not authorization
+  ([tenant isolation](architecture/tenant-isolation-and-rls.md)).
+- **3, no auth logic in JS** (`[review]`). The anon-key client carries the Clerk session token
+  through the `accessToken` callback — never a hand-set `Authorization` header, never a JWT
+  template — and a missing token must throw. `lib/supabase/server.ts` exports
+  `NO_CLERK_TOKEN_MESSAGE` and throws it from the callback, so an absent token surfaces as
+  `sync-failed` instead of an empty `anon` read that looks like "no batches";
+  `tests/unit/supabase-server.test.ts` pins both the callback shape and the throw. The
+  service-role key lives only in `lib/supabase/service.ts`.
+- **4–6, role authority and error shaping** (`[review]`). Viewer is denied *server-side*, trainer
+  DTOs omit billing deadline, billing preparation, NTP lag, BSRS and financial fields
+  server-side, and raw SQL errors never reach the UI. CSS hiding is not compliance. Server
+  Actions carry the same duty as screens: `setBatchRqmCodeAction` re-resolves the route scope,
+  denies a non-member *and* a viewer before any write, and keeps "could not load the profile"
+  (an error) distinct from "not a member" (a denial).
+- **7–10, import direction** (`[lint]`). `app → modules → shared → lib/supabase`, never
+  backwards. `eslint.config.mjs` closes **each of the 14 domain modules'** `data/**` to every
+  other module while `app/` may still fetch from any of them, and restricts
+  `lib/supabase/database.types.ts` to data layers. Details:
+  [module boundaries](architecture/module-boundaries-and-data-pattern.md).
+- **18, the enum bridge lives in the mapper** (`[types]`). `DB_TO_UI_STAGE` is a total map; a new
+  DB enum variant fails compilation until its UI treatment is chosen. Adding the variant to the
+  generated types is not enough — mapper and domain type need it too.
+- **19, snapshot guard order** (`[review]`). `ok` / `sync-failed` / `unconfigured`, plus
+  `no-tenant-access`, which `withTenantAccess` folds in over an `ok` snapshot only. A guard that
+  tests "empty" before `sync-failed` silently swallows the banner whenever a failure yields zero
+  rows. `tests/unit/tenant-access.test.ts` exists solely to stop that "simplification".
+- **15, 24, 25 — the cross-cutting ones** (`[review]`). Every data screen implements all six
+  states; reuse primitives instead of forking them; and a `shared/ui` component that starts
+  reading data or encoding rules moves into its owning module.
+- **30, ADRs before schema or billing math** (`[review]`). The precedence chain is fixed one way:
+  ADR-001 supersedes "billing = preparation signal only" PRD/TRD wording; ADR-003 amends ADR-001
+  §4 while upholding NoLedger; ADR-008 amends ADR-003's derived-due-date position for the
+  batch-level `billing_deadline` only; ADR-006 supersedes FR-02's "Super Admin is not
+  implemented" and stops platform-admin reach at the school registry; ADR-007 replaced the
+  retired ≥5-absence dropout count. ADR-002 and ADR-005 stay load-bearing. Granting
+  `app_private.is_platform_admin()` any compliance table, or letting it seat itself into a
+  tenant, is a boundary change that needs its own ADR.
 
 ## The verification loop
 
-Run from the repo root, in this order. Each step proves a different thing and is blind to the others.
-
-```mermaid
-flowchart LR
-  A["tsc --noEmit<br/>types"] --> B["pnpm lint<br/>import zones"]
-  B --> C["pnpm test<br/>vitest run"]
-  C --> D["pnpm build<br/>RSC boundary"]
-  D --> E["pnpm test:e2e<br/>opt-in, needs Clerk test keys"]
-  C -.->|"none of these read a real<br/>Postgres policy"| F["RLS unproven"]
-```
+From the repo root, in this order. Each step proves something the others are blind to.
 
 ```bash
-pnpm exec tsc --noEmit   # [types] enum-bridge totality, strict TS
-pnpm lint                # [lint] import direction, data-layer privacy
-pnpm test                # behavioural pins (vitest run)
-pnpm build               # the only step that catches Server Component compile errors
+pnpm exec tsc --noEmit   # [types] strict TS, enum-bridge totality
+pnpm lint                # [lint] import zones, data-layer privacy
+pnpm test                # vitest run over tests/unit/**
+pnpm build               # the only step that compiles Server Components
 ```
 
-1. **tsc** — rule 18 `[types]`. Nothing else catches a `DB_TO_UI_STAGE` map missing a variant, because the union lives in generated types, not in a lint rule.
-2. **lint** — rules 7–10 `[lint]`, implemented as `import/no-restricted-paths` zones in `eslint.config.mjs`: no `app/` or `shared/` imports into `shared/`/`modules/`, and every `modules/<d>/data/**` is closed to all other modules (`app/` may still fetch from any module's `data/`). The same config *warns* at cyclomatic complexity 15 — a refactor prompt, not a gate. The PostToolUse hook lint-edits each file you save; that is not a substitute for the full run.
-3. **test** — `vitest run` over `tests/unit/**/*.test.ts` (the include glob is the only guard against a spec placed elsewhere), pinning domain rules, guard ordering and rendered markup. Time-dependent behavior is frozen with `vi.setSystemTime` on a fixed as-of date (`batches.test.ts` uses `2026-06-01`), never the wall clock. Copy the nearest `fixtureRow`/`fixtureBatch` helper's shape rather than inventing a sparse one.
-4. **build** — the only step that compiles Server Components. A page can typecheck perfectly and still break the RSC boundary.
+1. **tsc** — rule 18. Nothing else catches a `DB_TO_UI_STAGE` map missing a variant, because the
+   union lives in generated types rather than in a lint rule.
+2. **lint** — rules 7–10 via `import/no-restricted-paths` zones. The same config *warns* at
+   cyclomatic complexity 15: a refactor prompt, not a gate. The PostToolUse hook lints the single
+   file you saved — not a substitute for the full run.
+3. **test** — `vitest run`; the `include` glob `tests/unit/**/*.test.ts` in `vitest.config.mts` is
+   the only guard against a spec placed elsewhere. Time-dependent behavior is frozen with
+   `vi.setSystemTime` on a fixed as-of date (`batches.test.ts` uses `2026-06-01`), and rule 34's
+   prose still says there is no runner — it is stale by 32 specs.
+4. **build** — a page can typecheck perfectly and still break the RSC boundary.
 
-CI (`.github/workflows/ci.yml`) runs steps 1–3 on every PR and on `main`, on Node 22, needing no secrets. Node 22 is mandatory: Vitest 4's rolldown throws `ERR_INVALID_ARG_VALUE` at startup on Node 21 or older, which looks nothing like a test failure. CI does **not** run `pnpm build` and does **not** run Playwright.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck and unit tests on every PR and on `main`, on
+Node 22, needing no secrets. Node 22 is mandatory: Vitest 4's rolldown throws
+`ERR_INVALID_ARG_VALUE` before any test loads on Node 21 or older. CI runs neither `pnpm build`
+nor Playwright. `pnpm test:e2e` is opt-in and local: `playwright.config.ts` boots `pnpm dev` and
+`e2e/auth.spec.ts` uses a Clerk testing token to assert `/dashboard` redirects to `/sign-in`,
+exercising the `requireAuthenticatedUser()` gate rather than `proxy.ts`. `@clerk/testing` supplies
+the token and `.env.example` supplies the `pk_test_*`/`sk_test_*` pair plus a seeded test user.
 
-### What the loop cannot prove
+### What a green loop cannot prove
 
-- **No RLS coverage.** Nothing under `tests/integration/` or `tests/security/` exists, so every authorization claim rests on reading the migration (rule 35). A green suite says nothing about whether a policy admits the wrong row — the single most valuable missing test class.
-- **Mocks at the boundary.** `supabase-server.test.ts` mocks `createClient` and Clerk's `auth`; it pins how the client is *called*, not that Supabase accepts the call.
-- **The schema you actually have.** Unit tests run against `database.types.ts`, which can disagree with the live database.
-- **Route wiring.** `rqm-action.test.ts` mocks `resolveRouteScope` outright, so it proves the action's own policy — not that the page hands it a real scope.
+- **No RLS coverage.** There is no `tests/integration/` or `tests/security/`, so rule 35's
+  real-Supabase requirement is fulfilled by nothing and every authorization claim rests on
+  reading the migration. Still the most valuable missing test class.
+- **Mocks at every boundary.** `supabase-server.test.ts` mocks `createClient` and Clerk's `auth`;
+  `rqm-action.test.ts` mocks `resolveRouteScope`, proving the action's own policy but not that a
+  page hands it a real scope. Those files pin how things are *called*, not that Supabase accepts
+  the call.
+- **The schema you actually have.** Unit tests run against `database.types.ts`, which can
+  disagree with the live database.
 
-`pnpm test:e2e` (Playwright, `e2e/auth.spec.ts`: `/dashboard` must redirect to `/sign-in`) needs `pk_test_*`/`sk_test_*` keys and a seeded Clerk test user from `.env.example`, and boots the app with `pnpm dev`. It exercises the `requireAuthenticatedUser()` gate, not `proxy.ts`.
+## The live-database gate (rule 36)
 
-## The live-database trap
+There is one hosted Supabase project and no staging. Rule 36 is `[deny]`: an agent cannot request
+an exception mid-session. Blocked by `permissions.deny` are `execute_sql` — **read-only `select`s
+included**, because the tool is denied rather than the statement kind — `apply_migration`, every
+branch operation, edge-function deploys, `supabase db push` / `db reset` / `migration up`, and
+`psql`.
 
-There is **one hosted Supabase project and no staging**. RULES rule 36 is `[deny]` in `.claude/settings.json`, so an agent cannot request an exception mid-session. Blocked: `execute_sql` — **read-only `select`s included**, because the tool is denied rather than the statement kind — plus `apply_migration`, every branch operation, edge-function deploys, `supabase db push` / `db reset` / `migration up`, and `psql`.
+So: answer the schema question from `database.types.ts` and the migrations; if that is not enough,
+state exactly what will run and why, then wait. `list_tables`, `list_migrations`, `get_advisors`
+and `search_docs` stay open — but `list_tables` counts are `reltuples` estimates that have been
+wrong here by orders of magnitude, and a policy-*set* comparison reads as a match no matter what
+is missing. Confirm objects by name.
 
-The workflow is therefore: answer the schema question from the checked-in migrations and `database.types.ts` first; if that is not enough, state exactly what will run and why, then wait for explicit permission. `list_tables`, `list_migrations`, `get_advisors` and `search_docs` stay open — but `list_tables` row counts are `reltuples` planner estimates that have been wrong here by orders of magnitude.
+A migration header is a claim, not evidence:
+[`supabase/migrations/README.md`](../supabase/migrations/README.md) records two files already
+renamed to match the version Supabase assigned, and
+[`20261024110000`](../supabase/migrations/20261024110000_add_dashboard_operational_fields.sql)
+still reads `NOT APPLIED` while its column is live and unrecorded. Because
+`database.types.ts` is hand-carried, regenerating it today would *drop* that live
+`batches.billing_deadline` and *gain* the ADR-007 `max_absence_percent` /
+`attendance_records.excused` columns it omits. Record the drift first —
+[live Supabase and migrations](operations/live-supabase-and-migrations.md).
 
-A header line is a claim, not evidence, and two checked-in files are the proof. `20261024110000` (ADR-008 `billing_deadline`) still says `NOT APPLIED` while its column is live and the rest of its objects were never checked; `20261111120000` (T2MIS terminal-report fields) says `APPLIED 2026-11-11` because it went in piecemeal and was repair-recorded afterwards, and its file is not re-runnable. Neither shape survives a replay, so confirm with `list_migrations` plus the named objects before any push. Regenerating `database.types.ts` cuts both ways too: today it would drop `batches.billing_deadline` (live, unrecorded) and *gain* the ADR-007 `max_absence_percent` / `attendance_records.excused` columns that a hand-carried file still omits. Details: [live Supabase and migrations](operations/live-supabase-and-migrations.md).
+After any migration: regenerate `database.types.ts`, then fix the affected mappers and domain
+types (rule 20).
 
-Local dev is `pnpm install` then `pnpm dev`. Unset Supabase env means `isSupabaseConfigured()` is false and data functions return `unconfigured` snapshots; that is the honest empty state, not a bug to paper over.
+Local dev is `pnpm install` then `pnpm dev`. With the Supabase pair unset, `isSupabaseConfigured()`
+is false and data functions return `unconfigured` snapshots — the honest empty state, not a bug to
+paper over.
 
 ## Before you open a PR
 
-- Issue on the Linear team `TES` only — it two-way syncs with this repo, so creating on both duplicates (rule 32). Branch `klynejoshua13/tes-NN-…` (rule 33).
-- After a migration: regenerate `database.types.ts`, then update affected mappers and domain types (rule 20).
-- Reviewers are read-only agents committed under `.claude/agents/` (rule 37) — `tools:` without `Edit`/`Write` is what enforces it. They keep `Bash` deliberately so they can run this loop themselves: a claim a reviewer cannot reproduce is worth less than the command output.
+- Issue on the Linear team `TES` only; it two-way syncs with this repo, so creating on both
+  duplicates (rule 32). Branch `klynejoshua13/tes-NN-…` (rule 33).
+- Reviewers are read-only agents committed under `.claude/agents/` whose `tools:` list omits
+  `Edit`/`Write` (rule 37) — `tools:` is what enforces it, not the session-wide deny. They keep
+  `Bash` deliberately so they can run the loop and reproduce your claim.

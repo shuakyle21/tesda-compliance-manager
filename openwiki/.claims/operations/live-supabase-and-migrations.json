@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32ac904382f68af8d9a1d55f12679e589762a79e9e7d74117ad52c07d405bdfb",
+  "pageVersion": "sha256:38a26a834df68def6c1b43f0b783fa89ff6365e8d841daecf05e8f72384e0697",
   "claims": [
     {
       "id": "claim_1090f681b531453080e48d31ee2a12d2",
@@ -557,10 +557,72 @@
           "version": "repo-lines-v1:sha256:1929304d8036546690a7f49fb6b881baea317f91513a6035c08c6a746628b2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyOTMwNGQ4MDM2NTQ2NjkwYTdmNDlmYjZiODgxYmFlYTMxN2Y5MTUxM2E2MDM1YzA4YzZhNzQ2NjI4YjJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyOTMwNGQ4MDM2NTQ2NjkwYTdmNDlmYjZiODgxYmFlYTMxN2Y5MTUxM2E2MDM1YzA4YzZhNzQ2NjI4YjJlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQzM2FkMjQyMGYzMGVkMDBiMjI0ZDIyMmJhZGI5OTBmMGNkNGE5NjRhYjhkZWJlMWIwODgxMjIxZjQ2M2NkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U0MTk2YzhhOTE3ZjQxODgzMWQ3NGFjOTQ4YjI3YzRkNzE4OTMxNzQyOTFlN2M5NjhkYjNjYWUwYjI3ZGExNiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_b9cb611e2c5c478fb12937e82ceae6bc",
+      "statement": "The `permissions.deny` array in `.claude/settings.json` denies `rm -rf`/`rm -fr` and force-push inside the same block as the rule-36 schema routes, while parking `git checkout --`/`restore`/`clean`/`stash` in `permissions.ask`; the list therefore protects uncommitted work generally and rule 36 is one section of it, a separation rule 37 relies on because reviewers keep `Bash`.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json#L5-L42",
+          "version": "repo-lines-v1:sha256:e66b6367f328ec4361b14ec42fa794798364ecd8699dd6f3fb357db577c58fd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NzI3OTgyMDg0OWMzODYzNjJhZTZkYzMxNjA2ZTk5NjU3MDU2OTRjOTdiZDJhYmI2MTMzZjBhMzIyNDRjY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5OGJhOWI5MDc0MWY3YjczNmJmNTBjNTY3N2JhZDM2NWE5NTAzMTdiYmUzOGZkNTBjYzNjNWFlN2U2MjVjMzAifQ"
+        },
+        {
+          "resource": "repo://RULES.md#L143-L148",
+          "version": "repo-lines-v1:sha256:3535be126a898db54d4da7de65c3e8b8fa5812a77ce1c16aaced1150dfd8a828:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NWY4ZjY5NWVhNDQ2MmUyYTMwODZiYWMwZWFjNzU0YWMyNzU3ZDJjNDJhMmYzMGEzMzljYTM2MGI1Y2QzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5MDRjZDNmZDBhY2RhZWM2ZDYyOTAwNjAwNTE5N2Y2MWYzMDEwNWZiNzY5MjA2ZWNhOTgzODc1NjEyOWIyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5OWE4OGQyZjg2NGUxYzI0MDE5ZmY5N2VhZjdkZGI0NWFmOGZhYjU1MWE3MTYwN2RlMDVmYTIyMGZlMjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI1NjM5MzVhODZlNmUxY2YzNWFiMWExMDdhZjgyMTcyNjI0N2Y4MWY5YjdlY2Y0YzkxZDRkNGJhNWMxMzJmZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_00026cffd7b74b02aadba91cd532613b",
+      "statement": "The claimed precedence of database over record is historically earned: the live-DB state in the ledger table was inherited and unverified in a prior session per a handoff raced by rule 36, and the 2026-10-24 ledger block answered by opening \"Re-ved first-hand this time-first-hand this time, not inherited time, not inherited\".",
+      "evidence": [
+        {
+          "resource": "repo://docs/SESSION_HANDOFF_2026-10-24.md#L240-L243",
+          "version": "repo-lines-v1:sha256:244437a4f70fad135392c5ce264be959a6841377dff657c422c9db8fa7c204e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FmMGI5NjUzMWUyNTVkOTE2ZjU2ZmIwYjIwZWNmODA1MDk4NWRkZGRmNmU4MWRlZDRjYTczNmNkMzlmMmMwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNzllOWZhOGUwMzkzMzZiOTY3NzkyMTM3OWFkMDFhYTQ4Yzc5YzJiZDM4ODZhNmM3YjcyM2JiMzRiYmI1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk1OWQ4NTFjMjdjNmJkOWY4MGFjMzBmOTA0NTBiNTEzYTBhMjIzMjA3YWIzYTg2ZTFkNzZlYjAwNjhmNGY3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L46-L48",
+          "version": "repo-lines-v1:sha256:00b5cb3d939ef2e45db270d16f5bd349e6c82083e9ea3b51d9ebea1f778c4eb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQzOWQ0OTkxMDFkZGMxZDNkZmM4ZWM2MjY0NTk5YTU4ZTdkYjc3OTkzOGM5ZmQ3N2QzOGQwMmNjOWIxNmI0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiZDYzMzUwZTVlN2ZmYjA3NTk0YzA0MTI0MjgzNmFkMzRiOGRlNGI2NzcyN2IzOWNmN2JlMjZiYzM4ODcxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNmMzRiNjAxZWU1MTc0MThmNmZkNjBhODNiZWU0MzQ0NjMzMTBjNTcyOGY4MDQ5YTY3MmYyOTJhZDBjMmU4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU1NjI3NjkyYWFlNWRjYWFmYzM1ZWY0NWE4OWZmN2FlNmEzYWM1YWJhMGU0ODM2NDNkYzQ4YzIzOGZhZjE2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e009c9f47a54926b0d12add6aeef77f",
+      "statement": "The ledger records an object that no migration in the directory defines — the `public.tenants` policy `\"Tenants selectable by Clerk user\"`, which omits the `is_active` check its reviewed counterpart enforces — showing that an object is real because it exists, not because a file owns it.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/README.md#L85-L89",
+          "version": "repo-lines-v1:sha256:54bbd801e853c5ab6c0cc60db0d843fb77c59c3b8225ec2b12d6e67e6a7b886f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNiNmJkNmYxNDE0YjI1MWE5ODIzNTY3YmJhZGU0NmQ1MzIxZmU3NTMzZTk4NTA2MzNkMjhjOWM2YzQ5OWYwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FlNzlmOTFkYTNkNzQ2YjhiY2RjNjhmNzEwYWE1MGViNDZjOGU5NGViNWFiNTZiMDU2Nzc4N2UxY2UzNDJmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIyZTczMmFkMDlhOTY2YzBjZWQ4ZWUwNTRlNTg3MWRkNDcwZTExNDM1ZmQzY2MyNmI3Y2ExMDExYzJhOTQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwNDE4NDQ1ZWQ0Nzk4N2VjYjJlZGU1YWM1MDhlZjM0YTdhMGE2ZTdmZmRmNDM0NDlmNDY5NmZjMzgyZjViNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8d6840513664281a488c39dc58e9faa",
+      "statement": "`20260910120000`'s header still asserts the 2026-09-10 `#230` state (three checked-in migrations missing from the migration table, the registry recorded under a different version than its filename) although the ledger has since reconciled all three, so a migration header states what its author believed on its date.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L44-L74",
+          "version": "repo-lines-v1:sha256:463590a83e2aa7c7b8196e5e2450ee6a8a3b0b924d63bd5f2477e737918e46b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjczZTNhOWZhZWU3N2JiMDFjY2ZlNDYwZTg0Y2Y4ZDRjNGE2MmViOGY4ZWQ0NjdlNGEwZDFjMDM1YmJiOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNDJmN2UxMzBmNzc5MzYxYzYzZWM4NDQ2NWVhZTkzYjQ2ZTQ0NDkxNWVmYWI4ZjAwMWM5ZDU4NzQ4MTE2YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZDkxYjEwY2YxMjEyOGFmYjQwOGQwMDMzNGQ2M2M2MmFkZmI0MmI4OGQwM2E3ZWZiZjFjYzI1NjZjNDdmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMTg1M2FhZDBiZTQwNGYxZmQxYzJlZWFmZTRkMjJlZWQ2OWIyNzQyZDRjNmFmZWZkNDI4ZDcwY2Y3MmE5MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a6ca46b0e234e4486a440283abb65f1",
+      "statement": "The code carries both directions of the drift in one place: `learners.ts` documents `learner_details` as a source that may simply be absent and maps missing fields to empties, but `writeDetails` in `learnerImport.ts` upserts into `learner_details` with no absence check, so an import that carries details hard-fails wherever the table is not deployed.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L12-L19",
+          "version": "repo-lines-v1:sha256:22a0506e5d6b2cad06486b5312d88adbca3b63e6fbd56e6e8f2c39d475f45b86:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkOTQxZmM0MTVmODY4YTBhMzVlYzIzZWE0MWZmNDQ1MjUwMmQxMTIwOTQ5NjcxODEzNTIzOGYxMDNhYzY5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JlM2YyZjRkNGM2N2UwMGJmNmIzNjNiM2Y4OThlNWU0NTNmMzRhZDZlN2FmYzI0ZGRkOTIyOWUxNjFkMjczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI4ZmI0ZDhiYzlmMzJiMmU4YjUyNTUyYTcxMGJhZDNhZDlhY2U3MmQ2OGVmODIxZTdhZTA5Yzc5NmY3NmQ1MSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L78-L92",
+          "version": "repo-lines-v1:sha256:a857113b712ff51e812f45c2b748cf17eb53d394c43b1e92e0e21e4d2fd94e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YTcwNGM1Y2IzZWI4YjNmYjdjMWUxNWZhOThhNjI0NDFhYmJkMDFhNjkyNTRiMTliOTdjYzBmMzQ2Mzg0ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTEwZWE1Y2MzNjJmZWVlMjM1MjQwNmM3MjVlYjNmZGNlYzc4NTcxMTM4ZDgwMmU4MWY4MjRiODdhN2M0YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MGY3ODk3NjAxNzRhNjg0Y2M4YThlNjFhMzM4M2YwMjk1YzQ2NDI0MmY2NjkwYzllYmIxYzY1YTQ4YTEyZDIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }

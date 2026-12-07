@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: "Workflow: Attendance and Dropout Eligibility (ADR-007)"
-description: "The ADR-007 dropout rule as code must implement it: the two independent triggers (absences above the floored 20% of the snapshotted total_sessions, or 3 consecutive unexcused absences), the progress basis, the arrival path for the unbuilt attendance module, and why the retired ≥5-absence rule is still quoted."
-tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "locked-domain-fact", "not-built"]
+description: "The ADR-007 dropout rule exactly as code must implement it — the two independent triggers, the excused flag's safe default, the consecutive-recorded-row reading with its unmarked-date limit and as-of cap, why dropout stays a computed signal with a manual is_active flip, and why the attendance module is still README-only."
+tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "not-built"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-8f796c53c61a2ef746e1465c
     resource: repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx
@@ -63,17 +63,17 @@ sources:
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-4b1944144311805b722ef6ef
     resource: repo://tests/unit/dashboard-domain.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
 # Workflow: Attendance and Dropout Eligibility (ADR-007)
 
-Attendance is the most load-bearing fact in this product and the least built. It is what
-progress is supposed to mean and what decides whether a scholar stays enrolled, yet the only
-attendance code in the repository is one embedded read inside the batch mapper. The dropout
-rule is locked, stored in three columns, and **evaluated by nothing**:
-`modules/attendance/` holds a `README.md` and no other file, so there is no
-`domain/eligibility.ts` to extend, only a design to implement from scratch.
+Attendance is the most load-bearing fact in this product and the least built. It is what progress
+is supposed to mean and what decides whether a scholar stays enrolled, yet the only attendance
+code in the repository is one embedded read inside the batch mapper. The dropout rule is locked,
+stored in three columns, and **evaluated by nothing**: `modules/attendance/` holds a `README.md`
+and no other file, so there is no `domain/eligibility.ts` to extend, only a design to implement
+from scratch.
 
 ## The rule
 
@@ -83,9 +83,9 @@ rule is locked, stored in three columns, and **evaluated by nothing**:
 the `(n+1)`th absence disqualifying — **or (b)** the scholar accumulates **3 consecutive
 unexcused absences**, whichever trips first. It is a locked domain fact in
 [`RULES.md`](../../RULES.md) (rule 30 coordinates the ADR chain), stated in the same
-"not rules about code, but constants that code must not contradict" list as the progress
-formula. The retired rule was a flat `absences ≥ 5` (stored `max_absences = 4`) and a *payment*
-exclusion, not an enrollment outcome.
+"not rules about code, but constants that code must not contradict" list as the progress formula.
+The retired rule was a flat `absences ≥ 5` (stored `max_absences = 4`) and a *payment* exclusion,
+not an enrollment outcome.
 
 - **Nothing is a constant.** `total_sessions` is the denominator, is `nominal hours ÷ 8`
   snapshotted at batch creation (E2/D3), and is frozen so it never moves with the calendar.
@@ -93,18 +93,19 @@ exclusion, not an enrollment outcome.
   progress bar and the dropout threshold — re-snapshotting or correcting it silently re-marks
   every scholar in the batch. A batch with a null `total_sessions` cannot be evaluated at all.
 - **The comparison is strict.** `absences > allowed`, so exactly 20% is still eligible and the
-  next absence drops — the same `actual > allowed` shape the old rule used, with `allowed`
-  derived per batch instead of hardcoded. The floor matters at small sizes: on a 1–4 session
-  batch `allowed` is **0**, so the first absence drops while trigger (b) is still unreachable.
+  next absence drops; the ADR's rounding note derives this shape from ADR-001's `actual > allowed`
+  with `allowed` moved from a hardcoded count to a per-batch floor. The floor matters at small
+  sizes: on a 1–4 session batch `allowed` is **0**, so the first absence drops while trigger (b)
+  is still unreachable.
 - **Both triggers are independent.** The streak fires even far inside the percentage, so an
   implementation must return whichever trips and must not short-circuit on "under threshold".
 
-Deductions do not move with it: ADR-001 **FF2** (`tranche% × total_TSF − absences × ₱160`)
-still runs off the raw per-scholar absence count on the final tranche, independent of the
-threshold (Elig-6), so a scholar can accrue a deduction for sessions attended before a dropout
-took effect. See [Billing](../modules/billing.md). A dropout discovered late is handled like any
-other attendance correction — a new `activity_log` event (X2), the next billing generation
-reflecting it — never a rewrite of a generated record, which is append-only.
+Deductions do not move with it: ADR-001 **FF2** still runs off the raw per-scholar absence count
+on the final tranche, independent of the threshold (Elig-6), so a scholar can accrue a ₱160
+deduction for sessions attended before a dropout took effect. See [Billing](../modules/billing.md).
+A dropout discovered late is handled like any other attendance correction — a new `activity_log`
+event (X2), the next billing generation reflecting it — never a rewrite of a generated record,
+which is append-only.
 
 ```mermaid
 flowchart TD
@@ -179,9 +180,8 @@ default**, so null means "inherit the program rule" and an override cannot be bo
 A consumer resolves `tenant ?? program`, treats a null in both as the program default, and never
 hardcodes a second 20.
 
-**Needs confirmation:** no code resolves either column today (no match for
-`max_absence_percent` over `app/ modules/ shared/ lib/`), so the precedence is what the ADR, the
-migration comments and the nullable override shape describe, not shipped behaviour.
+**Needs confirmation:** no code resolves either column, so the precedence is what the ADR and the
+migration comments describe, not shipped behaviour.
 
 ## What exists today
 
@@ -220,12 +220,12 @@ flowchart LR
   ELIG -.->|"signal only (Elig-5)"| MAN["registrar flips learners.is_active"]
 ```
 
-**A caveat on the gate box:** `isBillingReady` and `billingGate` compare `progressPct` — the
-hand-typed `progress_percent` column, `orZero`-ed in the mapper — against 80, not the
-attendance-derived pair. `modules/batches/domain/metrics.ts` says progress "comes from attendance
-… never the hand-typed `progress_percent`" and the KPI average honours that, but the billing gate
-and `packets.ts`'s final-tranche unlock still read the typed number. A batch whose typed percent
-has drifted from its attendance inherits that drift at the gate.
+**A caveat on the gate box:** `isBillingReady` and the packet unlock's `PACKET_READY_THRESHOLD`
+compare `progressPct` — the hand-typed `progress_percent` column, `orZero`-ed in the mapper —
+against 80, not the attendance-derived pair. `modules/batches/domain/metrics.ts` says progress
+"comes from attendance … never the hand-typed `progress_percent`" and the KPI average honours
+that, but the billing gate still reads the typed number. A batch whose typed percent has drifted
+from its attendance inherits that drift at the gate.
 
 ## The retired rule is still quoted
 
@@ -234,18 +234,18 @@ still the wording a builder meets first:
 
 - [`docs/MASTER_PRD_SRS.md`](../../docs/MASTER_PRD_SRS.md), in the billing business rules: "a
   scholar with **≥ 5 absences** is excluded from TSF billing."
-- [`docs/TRD.md`](../../docs/TRD.md) §16 hands eligibility to `modules/billing/domain/*` and calls
-  the tranche constants "TESDA-fixed constants", which is also where the flat count came from
+- [`docs/TRD.md`](../../docs/TRD.md) hands eligibility to `modules/billing/domain/*` and calls the
+  tranche constants "TESDA-fixed constants", which is also where the flat count came from
   (rule 31 ranks both documents *below* the ADRs).
 - [`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) still plans
   `modules/billing/domain/eligibility.ts` for `absences ≥ 5`.
 
 Three consequences follow. The file the plan names does not exist, and `modules/billing/domain/`
-holds amount, packet, readiness and statement math but no eligibility — so the *location* an old
-plan points at is off by a module. The retired rule was a **TSF-billing exclusion**, so copying it
-keeps a dropped scholar in the allowance roster; the ADR makes dropout an enrollment outcome.
-And `max_absences` is gone from both tables, so nothing holds `4` any more — but `4` is not
-usable as a percent: cast to `4.00` it drops a scholar one absence into a 45-session batch
+holds amount, packet, rate, readiness and statement math but no eligibility — so the *location* an
+old plan points at is off by a module. The retired rule was a **TSF-billing exclusion**, so
+copying it keeps a dropped scholar in the allowance roster; the ADR makes dropout an enrollment
+outcome. And `max_absences` is gone from both tables, so nothing holds `4` any more — but `4` is
+not usable as a percent: cast to `4.00` it drops a scholar one absence into a 45-session batch
 instead of allowing nine.
 
 ## Where the rule lands in storage
@@ -311,11 +311,11 @@ cases (an empty embed, and a null `total_sessions`), `tests/unit/dashboard-domai
 `null`/cap behaviour of `sessionProgress()` and the KPI average that excludes untracked batches.
 Nothing touches `excused`, `max_absence_percent` or a dropout boundary. Rule 35's standing
 convention is that domain layers are tested with fixed as-of dates — `dashboard-domain.test.ts`
-opens by explaining that its own cases are fixed "by construction — no clock is read" — so an
-eligibility suite supplies the as-of date as a fixture parameter. The ADR's own worked example —
-45 sessions, 9 allowed, the 10th dropping — belongs in a fixture beside a
-2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set, and a
-scholar marked past the as-of date.
+builds its clocks "by construction" rather than reading one — so an eligibility suite supplies
+the as-of date as a fixture parameter. The ADR's own worked example — 45 sessions, 9 allowed,
+the 10th dropping — belongs in a fixture beside a 2-consecutive-then-marked case, an
+unmarked-gap case, a shuffle-proof out-of-order row set, and a scholar marked past the as-of
+date.
 
 ## Boundaries of this page
 
