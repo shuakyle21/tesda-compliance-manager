@@ -5,7 +5,7 @@ description: The compliance path from a program requirement catalog to a counted
 tags: [documents, compliance, evidence, adr-004, workflow, gates, billing-readiness]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
@@ -63,7 +63,7 @@ sources:
     resource: repo://tests/unit/doc-compliance.test.ts
   - id: openwiki-source-4029f22d57710f525e978978
     resource: repo://tests/unit/evidence-path.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
 # Workflow: Document Compliance and Evidence
@@ -92,6 +92,7 @@ flowchart LR
   S --> GATE
   MEAS --> P[pct or null]
   GATE --> B[billingGate shut / PacketDoc draft]
+  GATE --> BLK[blocker: reason 'untracked']
 ```
 
 ## Where untracked is produced, and what holds it in place
@@ -110,7 +111,8 @@ Two production shapes keep keys missing:
 - **Partial catalogs.** `DocumentsView`'s columns are `requirementCatalogOf(batches)`, the union across
   every shown program, so a Program A requirement is untracked on a Program B column by construction.
   `docOf` therefore narrows on the batch's own catalog *before* calling `docRecordFor`, so a leftover
-  row for an out-of-catalog key is still rendered "Not tracked" rather than as a live status.
+  row for an out-of-catalog key is still rendered "Not tracked" rather than as a live status. The mapper
+  keeps every row it is given, so such a leftover is real, not hypothetical.
 - **Empty catalogs.** `/table-view` passes no flat catalog at all (each row is measured against
   `batch.documentRequirements`), and the `submitted`-only gate below means an unseeded catalog
   produces no blocker at all.
@@ -151,7 +153,8 @@ legitimate billing evidence.
 `isDocOnFile` rather than counting statuses, which is what keeps the fork from being re-decided per
 call site. `blockingDocuments` collects it, partitions criticals first with two filters rather than a
 comparator, and surfaces `count` and `criticalCount`; `blockingDocumentNames` maps to `label` because
-FR-06 AC-1 forbids rendering a key.
+FR-06 AC-1 forbids rendering a key. An empty catalog yields an empty summary, not a blocked batch —
+the opposite of measurement, where nothing tracked is `null`.
 
 Both halves are pure ([rule 14](../../RULES.md)), no clock and no network, which is what lets the
 fixed-date specs pin a branch at all.
@@ -213,15 +216,17 @@ Wiring it is a per-batch catalog, not one shared list.
   it is unrendered.
 - The count that actually reaches a coordinator is the dashboard KPI's `docMissing`, from
   `deriveDashboardMetrics` → `summarizeOwnCatalogCompliance` → `summarizeBatchDocCompliance`. It counts
-  **tracked-missing only**; an untracked requirement blocks in the strip model but lands in
-  `docUntracked`, which the KPI never prints. The screen under-reports blocking by exactly the untracked
-  count.
+  **tracked-missing only**, and `KpiSummary.documentStatus` checks it before `docPending`; an untracked
+  requirement blocks in the strip model but lands in `docUntracked`, which the card never prints, so a
+  batch with tracked documents hidden by a pending or verified badge still reads clean. `TableView`'s
+  `n/m` cell is the one place untracked does surface — as a title tooltip and a muted cell.
 - `batchAlerts` fires the missing-critical-docs row only when `tracked > 0 && missing > 0`, so untracked
   keys raise nothing and a catalog-less batch is silent for documents. ADR-004 required the
   *critical*-tracked guard so it cannot fire on a non-overlapping catalog.
 - `attentionItems` (`modules/batches/domain/attention.ts`) is the newest consumer and takes the same
   measurement side: its `documents-missing` item filters `docRecordFor(...)?.status === 'missing'`, so
-  untracked requirements never enter the needs-attention queue either.
+  untracked requirements never enter the needs-attention queue either — and that queue, not the
+  blocker strip, is what the admin landing page's cross-school exception list is built from.
 
 ## Evidence: path, upload, signed read
 
@@ -236,9 +241,10 @@ while `FilePreviewModal` renders a simulated paper page rather than signing `fil
    `filename` is user-shaped. The bucket's policies authorize every operation with
    `app_private.can_access_tenant((storage.foldername(name))[1]::uuid)`, so segment 1 *is* the tenant
    check: a filename containing `/` relocates the object into a folder whose first segment is no longer
-   the caller's tenant, and a tenant the caller also belongs to is not denied at all. `document_key` is
-   per-program configured data, so it is shape-checked (`[a-z0-9][a-z0-9_-]{0,63}`) rather than
-   matched against a closed enum.
+   the caller's tenant, and a tenant the caller also belongs to is not denied at all. Percent-encoded
+   separators are rejected for the same reason — a client or CDN that decodes `%2f` re-introduces the
+   separator after a naive check would have passed. `document_key` is per-program configured data, so
+   it is shape-checked (`[a-z0-9][a-z0-9_-]{0,63}`) rather than matched against a closed enum.
 2. **File** (`validateEvidenceFile`). Size is validated before type and `EVIDENCE_MAX_BYTES`
    (52 428 800, the bucket's own `file_size_limit`) is inclusive, matching the bucket. Every entry
    point returns a discriminated result carrying an `EvidenceRejection`, because FR-06 needs *invalid
@@ -256,30 +262,52 @@ while `FilePreviewModal` renders a simulated paper page rather than signing `fil
    trusting segment 4 — a key with extra segments fails `isSafeFilename` instead of signing a shorter
    path than the one validated.
 
+The contract, stated once: **the tenant in segment 1 is the only thing standing between an object and
+another school's folder, and nothing in JS re-checks it.** Both sides therefore have to hold. The
+policy side holds — every object operation is scoped on segment 1, and the DELETE policy added later
+uses the tighter `can_manage_tenant`, since reading and uploading are ordinary trainer work and
+destroying evidence is not. What does *not* hold is the codebase's own account of it:
+`data/evidence.ts`'s header still declares no DELETE policy and exposes no `deleteEvidence` because of
+it, so the one control that would fail closes itself off.
+
 Nothing here is covered by a test beyond the pure half (`tests/unit/evidence-path.test.ts`), which is
 written as separator-injection coverage rather than formatting coverage. The two functions also sit
 behind auth toggles that are still unset (issue #122), where every call fails with an RLS denial
 indistinguishable from a code defect.
 
-Upload alone completes nothing. `uploadEvidence` returns only `{path}`, and no code writes `documents`
-— there is no server action or route handler calling the `documents` table — so the transition to
-`submitted` is a second write the caller owns, and two states can now disagree silently: a `submitted`
-row whose object is missing, or an object whose requirement is still `missing`. Deriving one from the
-other inside the domain layer would put Storage I/O in front of every compliance figure. The
-`DocumentsView` verify flow compounds this today: it applies a `status: 'verified'` override in local
-state and disappears on reload.
+## What an upload does to a catalog-backed requirement
 
-The bucket policy shape outlives the gap: select/insert/update for any member of segment 1, plus a
-DELETE policy added by `20260910120000` gated on the tighter `can_manage_tenant`, since reading and
-uploading are ordinary trainer work and destroying evidence is not. `data/evidence.ts`'s header still
-declares no DELETE policy and exposes no `deleteEvidence`, so the migration has outrun it. On the table
-side, the paired `documents` policies let admins and coordinators manage rows, trainers insert for
-assigned batches, and trainers update only `submitted_by = current_profile_id()` — a trainer's
-transition stops at `submitted`, and `verified` is an admin/coordinator act.
+Upload alone completes nothing. `uploadEvidence` returns only `{path}`, and no code writes `documents`
+— there is no server action or route handler calling the `documents` table — so the row moves only
+when a caller composes the second write. That write is not free-form, and the catalog decides what it
+can be:
+
+- The row is keyed by `(batch_id, document_key)` in practice only: `documents` has no unique
+  constraint on the pair, and `mapDocumentRows` overwrites by key, so a duplicate row resolves to
+  whichever the query returned last rather than an error. Re-uploading therefore has to land on the
+  existing row, not create a second one.
+- `document_key` itself is not validated against the catalog anywhere in the write path. An upload for
+  a key outside this batch's catalog produces a row the mapper keeps (rows overlay keys) but `docOf`
+  and both billing gates never read, because they only ask about catalog keys. The object is stored and
+  unreachable — the "orphan evidence" failure.
+- Only `submitted` is reachable for a trainer. The `documents` policies let a trainer insert for an
+  assigned batch in the `trainer`/`all` audience and update only rows whose `submitted_by` is their own
+  profile, so a trainer's transition stops at `submitted`; `verified` is an admin/coordinator act via
+  `can_manage_tenant`. `'na'` exists in the status enum but no flow in this module writes it, and an
+  `'na'` record is *tracked and not on file* — it inflates the denominator while satisfying no gate.
+- `submitted` clears every gate (`ON_FILE_STATUSES`), so the write is the whole release decision:
+  nothing downstream re-checks the object, so a `submitted` row whose object is missing opens billing
+  just as wide as a good one. Deriving one from the other inside the domain layer would put Storage I/O
+  in front of every compliance figure; the row is authoritative and the object is not.
+
+`DocumentsView`'s verify flow compounds all of this: it applies a `status: 'verified'` override in
+local state and disappears on reload, so even the unblocking act is not stored. Add file to
+`storage_path`, `status: 'submitted'`, `submitted_by`, `submitted_at` — and index that read path, since
+`documents` has an index on `(tenant_id, batch_id)` but not on `document_key`.
 
 ## Failure modes, plainly
 
-- **Letting an absent record satisfy a gate.** The load-bearing case is `requiredTotal > 0`:
+- **An untracked transition that reads as satisfied.** The load-bearing case is `requiredTotal > 0`:
   a plain `verified >= requiredTotal` comparison makes an empty catalog ready, and an unevaluated
   checklist opens billing. The mirror failure is folding untracked into `'missing'`, which shifts
   denominators, makes `batchAlerts` fire on catalogs nobody recorded, and blocks for the wrong reason.
@@ -298,8 +326,11 @@ transition stops at `submitted`, and `verified` is an admin/coordinator act.
   a `Date.now()`-derived branch escapes them.
 - **`upsert: true` on upload, or a trust-the-client key.** Loses the cited object, or lets segment 1
   stop being the tenant.
-- **Letting an upload imply a status.** Treating "an object exists" as "`submitted`" hides the second
-  write that never happened.
+- **An upload with no row write, or a row write with no upload.** Either leaves the batch reading
+  `missing` with an orphaned object, or `submitted` with nothing an auditor can open.
+- **Deleting the `documents` row and stopping there.** The `storage.objects` DELETE policy arrived
+  after the data layer, so nothing currently pairs the two halves; the object under segment 1 is already
+  authorized for deletion and nothing calls it.
 
 ## Where to change what
 
@@ -307,19 +338,23 @@ transition stops at `submitted`, and `verified` is an admin/coordinator act.
   before any number.
 - **Rendering the blocker strip** is the open job: wire `blockingDocuments` (or `blockerCount` for a
   badge) into the batch card, passing `criticalRequirements(batch.documentRequirements)`, and render
-  `label`s, never keys.
+  `label`s, never keys. Until then the strip's untracked count has no screen, and the KPI's
+  `docUntracked` is the cheapest honest stopgap.
 - **Wiring `/billing`'s catalog** comes next. Passing a non-empty list is necessary but not sufficient:
   the list must be each batch's own program catalog, or the gate blocks on another program's documents.
   `buildPacket` and `deriveDocReadiness` take one shared `DocumentRequirement[]` per call, so the
   per-batch shape has to be chosen deliberately rather than defaulted to `requirementCatalogOf`.
-- **A new evidence surface** validates file *and* path before send, then calls `uploadEvidence`, then
-  writes the returned path plus `status: 'submitted'` to the `(batch, key)` row; never composes a key by
-  hand. Persisting that write is what turns the local override into a stored status and lets the
-  verify control reach a real `verified` column value.
+- **A new evidence surface** validates file *and* path before send, checks the key against
+  `batch.documentRequirements` before composing anything, then calls `uploadEvidence`, then writes the
+  returned path plus `status: 'submitted'` to the `(batch, key)` row; never composes a key by hand.
+  Persisting that write is what turns the local override into a stored status and lets the verify
+  control reach a real `verified` column value.
 - **Touching either gate** re-reads the ordering above before the assertion. `deriveDocReadiness` keeps
   its full-set denominator precisely so an untracked key cannot also shrink it; dropping the
   `SUPPORTING_DOC_STAGES` filter would close the same hole a second way and cost the "N of M on file"
   figure its meaning.
+- **Adding `deleteEvidence`** is now unblocked by policy and still absent; it pairs with the row delete
+  added above.
 - **The rule itself** stays in `compliance.ts`; a per-site re-decision is a regression.
 
 Pins: `tests/unit/doc-compliance.test.ts` (D1–D4, `null`-not-zero, alert suppression on a catalog-less

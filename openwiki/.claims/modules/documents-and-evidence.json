@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:47a9011b1af11cb5542763badbf992d6fa65562a8edaa78c1ae321665d989489",
+  "pageVersion": "sha256:3492c7d754c7e62bbf296535d4488a2698688e873fb46bc26baf850b57a046e6",
   "claims": [
     {
       "id": "claim_7e8daf7605864d5c808732ab13c33bfb",
@@ -474,11 +474,11 @@
     },
     {
       "id": "claim_35ec7bc4acbb4fe090130e97c68c645c",
-      "statement": "The evidence surface is written but unwired: no route or component imports `uploadEvidence`, `getSignedEvidenceUrl`, `buildEvidencePath` or `validateEvidenceFile`; the only cross-module mention of the domain half is `modules/batches/ui/ntpPdfText.ts` importing `EVIDENCE_MAX_BYTES`.",
+      "statement": "The evidence surface is written but unwired: no route or component imports `uploadEvidence`, `getSignedEvidenceUrl` or `validateEvidenceFile`, and the only cross-module mention of the domain half is `modules/batches/ui/ntpPdfText.ts` importing `EVIDENCE_MAX_BYTES` to run the same size check client-side.",
       "evidence": [
         {
-          "resource": "repo://modules/batches/ui/ntpPdfText.ts#L1-L5",
-          "version": "repo-lines-v1:sha256:d855efda98c5bf9b51b9af799ea298def6f168866fe38b110c4ae13b7700035a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgzMWQ2M2JjZjhjMTFiZTg5MmU1NmU5YjIzZDg2MTU1YWJjNzU1NzZlYjVkYjI5ZThkMTg1ZTIwODkzZWNhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiZjg3ZmYzNWE3ODc2MGJhMTAxYzk2ZDQ0OTMzMzFlMjdjZmZiMDFiYjJkNTExYzQ5MDkxNzE2MWRmMWVlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBkOTBjYzY0M2UyZGQ3MTk3NjA1MWVlOTcwMTM1OWI0ODlkMjEwODU1Y2I5MTI5MDBiZTU3Y2FjYTNkMDFjMiJ9"
+          "resource": "repo://modules/batches/ui/ntpPdfText.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:acf347cd7977ee6e43bfd17d58ff90ee4191b84c8ac6cd4f71f92e32d1722bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MzFkNjNiY2Y4YzExYmU4OTJlNTZlOWIyM2Q4NjE1NWFiYzc1NTc2ZWI1ZGIyOWU4ZDE4NWUyMDg5M2VjYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OGY3NGZkMDM2YmRmNGRmODJhZmVmOTliOTk1NzYwODY4OGE1NWZhMTg3ODQxNmYyZTE2ODU4MDBlODQzZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjljZGIzZDk4OWU4NzgwZmFiZjRmNTBhYTgzOWY4NDU2ZmRlY2U5ZmRjNTUzNGZiN2U3YzBhODJjNmYzMTcifQ"
         },
         {
           "resource": "repo://modules/documents/data/evidence.ts#L24-L46",
@@ -723,10 +723,28 @@
           "version": "repo-lines-v1:sha256:938e19c8b0572ed173dbc78f3b5fe15b2b3efa5ab4ddb76a5a6631b684100f47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYjc0ZTMxNzdjZDAyMzNhNDUyMjgxNjcwMjM4M2JhNzcxN2E1YWUzYmI4NzdiNWE2MWJlYzMyMGMxZjc1OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYWE1ZTEyZDA0M2Y0MmIzN2MzYTllYjcyYThiMDdkOTU1YjQ0NWI2MWMzZTllNWZjMGU4NTEyMDlkYzJiYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZDRhYTYzZDcwYzhlYzFjZjZlZTg1ZGZkYTU3NTIwY2IxODhjZGRkYjg2ZTg0ZGFhNWJiNDRhYjlkMmFjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxOGM0YjIyM2MwMDA1ZTU0YTliOGMzZGU2MWMwMmUwMjk2NDViNzhmOGQ2MWViY2I5NTdjMjJlZTQ1YTRjNWIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_eb06513860f047fe8134325bcdf7543b",
+      "statement": "`isDocOnFile` is simultaneously the billing release condition and the matrix's on-file notion, so the compliance rule is a cross-module boundary: `deriveDocReadiness` counts it over the critical supporting set while keeping the denominator at the full set, and `buildPacket` labels the untracked status on its projection — meaning a loosened `ON_FILE_STATUSES` silently opens billing readiness for every batch.",
+      "evidence": [
+        {
+          "resource": "repo://modules/billing/data/billing.ts#L44-L59",
+          "version": "repo-lines-v1:sha256:1628a0e51ca1e0861e57722e7e00902361c578274d6e4fc02b3fedd5900910ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjIyNTBhYjE5OThmYzE3NDIzMWNkNTFiOTQzODEyMGZjY2FkZjE2MTcxN2FjY2UzYzJlNWEwMGYyMjExYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5N2MwNGE4Y2E2YmQ2NTY1OThkYzdiNjRmZDBkMzk4ZTM4ZDE5MGJmYjBhYmQ3ZGY2OTU0NWUxOTM0NWIyYmMifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L128-L142",
+          "version": "repo-lines-v1:sha256:345637945b14a314af7754e53165658b439210b97c192361342887129f3f8d7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMTEyOWUwM2NiOGYyZjczMjg5NWI1Y2NhYmQ4MTk1YmVhNWE1NzVmNDVlZWI0MjA4ZDc1ZTk1NmM1MTc1ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZDVjNWQyNjA2ZDA5OTZjZGEyZWRkOWM0OThjZTExYmY2ZDc0YTQ3NTM4ODM2YzA0MDNhM2NhYTAzOTBiZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiOTY3MDc3YTJkYmFiNGFlMzZkNWFjYWFmZWEzNWQ0OGE2YjZmYTNiNWEzODQzNTNhZDE4MWI0ZDIwMDkxODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMjJiMjUwMWRkNDdjYTAyNzVlZjQwMzk0MzI0MTBhZGM5MWQ3ZjE3Y2Y4YWFjMGZlYWFjNWY2YmM1NDU0YzUifQ"
+        },
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L42-L43",
+          "version": "repo-lines-v1:sha256:07eb52f2ae0391617962ee4966228a096a95bc7e8efee2a3a486dfd2cfee55ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IxNDE0NmRmZmM2MjVjYTM1ZjA0NTdkN2ZmYzQ0NTIwZmYyMWQ4NDMxMDc5YTYyMmYzODA2NzZiZTA4OGVlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQyYzc3OTlmMzA0YzUzNjU1ZTZmYjNkNDJhODZhNGUxYTdjNDE1MzA5ZmQ5YmNiNzJlYzIxYjI5ZDY2MTQ2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAyYzQzZDYzOWRmNTRhNTJhYmE5NDI1ZTRiN2Q1NmU3ZGQ4YzI1MjU3OWI3YTIzMmRlYTU2N2M1NjJlNTU0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNhZDQ0NDcxNTQ1ZjI1YzE0NDFlZTJlMDIxMjBiOGM0Nzk4OWI3MjEzMWEyOTk5ZWNlMTM4MGVhZTZmOGZlZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }

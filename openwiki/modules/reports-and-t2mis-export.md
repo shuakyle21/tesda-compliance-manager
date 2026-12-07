@@ -1,13 +1,17 @@
 ---
-type: module
-title: Reports Module — EGACE/Employment Helpers and the XLSX Export
-description: The `{domain,ui}`-only report module — its deliberate lack of a `data/` layer, the EGACE and employment helpers that keep "not recorded" distinct from zero, the T2MIS layout it borrows from `import-export`, the hand-rolled XLSX writer, and the one export unit that new report tooling should copy.
-tags: [reports, egace, employment, t2mis, xlsx, export, trainer-boundary, fr-15, rule-27]
+type: "Reference"
+title: "Reports Module — EGACE/Employment Domain and the T2MIS Terminal Export"
+openwiki_generated: true
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
+  - id: openwiki-source-20d1ca31256bf756f33f5462
+    resource: repo://app/(dashboard)/tenant-scope.ts
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
   - id: openwiki-source-3da0446fc6c5da744a43e0a3
@@ -58,26 +62,25 @@ sources:
     resource: repo://tests/unit/reports-domain.test.ts
   - id: openwiki-source-9643403557bfc8e75aa7f9e4
     resource: repo://tests/unit/t2mis.test.ts
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
-# Reports Module — EGACE/Employment Helpers and the XLSX Export
+
+# Reports Module — EGACE/Employment Domain and the T2MIS Terminal Export
 
 `modules/reports` is FR-15, and it is the only place in this app where a file leaves the system. Two
 framings govern everything here:
 
 - **Producing the file is not a submission.** TESDA SIS/T2MIS/BSRS stay authoritative, so no copy may
-  say a report was *filed* or *sent* (rule 27). The screen builds a working `.xlsx` and the browser
-  downloads it; the employment footnote says schools "must file" with TESDA, not that this app does.
-- **The workbook is split across two modules on purpose.** The 48-column **layout**
-  (`T2MIS_HEADERS`, `buildT2misRows`) lives in
-  [`import-export/domain/t2mis.ts`](import-export.md) — the same
-  header contract the import side parses — while the **writer** is `domain/xlsx.ts` and the
-  **download** is `ui/exportXlsx.ts` here. Reaching a sibling module's `domain/` is the direction rule
-  8 permits.
+  say a report was *filed* or *sent* (rule 27). The layout file states it in its own header — "This is an
+  internal working copy" — and the employment footnote says schools "must file" with TESDA, not that
+  this app does. Keep the file itself labelled a working copy; a `submitted` batch flag elsewhere does
+  not make the workbook one.
+- **The workbook is split across two modules on purpose.** The 48-column **layout** (`T2MIS_COLUMNS`,
+  `T2MIS_HEADERS`, `buildT2misRows`) lives in
+  [`import-export/domain/t2mis.ts`](import-export.md) — the same header contract the import side parses
+  — while the **writer** is `domain/xlsx.ts` and the **download** is `ui/exportXlsx.ts` here. Reaching a
+  sibling module's `domain/` is the direction rule 8 permits.
 
 The end-to-end composition — request, fetch, workbook, download and every failure point along it —
 belongs to [the reporting and export workflow](../workflows/reporting-and-export.md). This page is the
@@ -85,36 +88,41 @@ module itself: its shape, its two domain helpers, the writer, and the export uni
 
 ## No `data/` layer, and that is the decision
 
-The module holds only `domain/` (`xlsx.ts`, `egace.ts`, `employment.ts`) and eight `ui/` files. There
-is no report-scoped snapshot type and nothing here that follows the fetch → map → derive contract of
-rule 17. Rate "no report data layer" as a decision, not drift: every number derives from the shared
-batch snapshot plus the roster `modules/batches/data` fetches and maps, and
-`modules/reports/README.md` lists `data/` under **Planned** — "if report-specific aggregation needs its
-own fetch layer".
+The module holds only `domain/` (`xlsx.ts`, `egace.ts`, `employment.ts`) and eight `ui/` files. There is
+no report-scoped snapshot type and nothing here that follows the fetch → map → derive contract of rule
+17. Rate "no report data layer" as a decision, not drift: every number derives from the shared batch
+snapshot plus the roster `modules/batches/data` fetches and maps, and `modules/reports/README.md` lists
+`data/` under **Planned** — "if report-specific aggregation needs its own fetch layer".
 
-Two reasons it holds. `getBatchesSnapshot` is `cache()`-wrapped precisely so a layout and its page
-share one query per request; the report route is nested under that layout, so it already issues no
-duplicate batch read. A report-scoped `data/` would have to re-fetch and would either miss the
-`cache()` or duplicate it. And the roster it needs is not report-scoped at all — see below.
+Two reasons it holds. `getBatchesSnapshot` is `cache()`-wrapped precisely so a layout and its page share
+one query per request; the report route is nested under that layout, so it already issues no duplicate
+batch read. A report-scoped `data/` would have to re-fetch and would either miss the `cache()` or
+duplicate it. And the roster it needs is not report-scoped at all — see below.
 
-`eslint.config.mjs` lists `reports` in the `domains` array that builds the
-`import/no-restricted-paths` zones, so `modules/reports/data/**` would be private to every other
-module and its public surface is `domain/` + `ui/`. That is exactly what makes importing
-`import-export/domain/t2mis.ts` legal and a `data/`-to-`data/` import illegal; the zone mechanics are
-on [module boundaries and the data pattern](../architecture/module-boundaries-and-data-pattern.md).
-The zone implementation has one caveat worth carrying: `target: './modules/!(${d})/**'` for the entry
-`d = reports` also matches `modules/reports/data/**` itself, so a future `reports/data/` layer must
-not import its *own* `data/` either — the concrete form is to import `modules/batches/domain` or to
-fetch in `app/`.
+`eslint.config.mjs` lists `reports` in the `domains` array that builds the `import/no-restricted-paths`
+zones, so `modules/reports/data/**` would be private to every other module and its public surface is
+`domain/` + `ui/`. That is exactly what makes importing `import-export/domain/t2mis.ts` legal and a
+`data/`-to-`data/` import illegal; the zone mechanics are on
+[module boundaries and the data pattern](../architecture/module-boundaries-and-data-pattern.md). The
+zone implementation has one caveat worth carrying: `target: './modules/!(${d})/**'` for the entry
+`d = reports` also matches `modules/reports/data/**` itself, so a future `reports/data/` layer must not
+import its *own* `data/` either — the concrete form is to import `modules/batches/domain` or to fetch in
+`app/`.
 
 ### Where a new export goes
 
-`ui/exportXlsx.ts` is the first real-tooling export in the repo and the unit the import side can
-reuse. It got that way by extraction, in this order: the writer was moved verbatim out of `ReportView`
-into `domain/xlsx.ts` first, because rule 35 wants `domain/` unit-tested and rule 8 makes `domain/` the
-importable direction; only the DOM adapter stayed in `ui/`. Repeating that order — extract the pure
-part to `domain/`, keep DOM work in one `ui/` function — is the template. A second export *function* in
-`ui/` is right; a second writer is not.
+`ui/exportXlsx.ts` is the first real-tooling export in the repo and the unit the import side can reuse.
+It got that way by extraction, in this order: the writer was moved verbatim out of `ReportView` into
+`domain/xlsx.ts` first, because rule 35 wants `domain/` unit-tested and rule 8 makes `domain/` the
+importable direction; only the DOM adapter stayed in `ui/`. Repeating that order — extract the pure part
+to `domain/`, keep DOM work in one `ui/` function — is the template. A second export *function* in `ui/`
+is right; a second writer is not.
+
+A new export unit also belongs in *this* module for the reason the route exists at all: reports is the
+one surface that may assemble a scholar-level file from a whole-school roster, and `domain/` here is
+already the home of the pure transforms (`egace.ts`, `employment.ts`, `xlsx.ts`) that a second format
+would stand on. Hanging a writer off `billing` or `analytics` would duplicate either the roster access
+or the stringification rules the writer already encodes.
 
 ## The report route
 
@@ -125,7 +133,7 @@ does things in is the contract:
 ```mermaid
 flowchart TD
   A[requireScope] -->|null| Z[render nothing]
-  A -->|scope| B[getProfileSnapshot]
+  A -->|scope| B[getAuthUserId + getProfileSnapshot]
   B --> C[resolveTrustedRole on profiles.role]
   C -->|trainer| T[redirect /trainer]
   C -->|office or null| D[deriveTenantAccess from the same snapshot]
@@ -140,19 +148,22 @@ flowchart TD
   J -->|no| L[ReportView with asOf, tenants, rosterFailed]
 ```
 
-1. **`requireScope()`** (`app/(dashboard)/tenant-scope.ts`) validates the URL's school against the
-   caller's memberships and returns the cached profile with it; null means the segment layout already
-   renders the not-a-member / no-school state. It has its own trainer redirect, but the page re-checks
-   anyway: `requireScope` only returns an `ok` scope and the page's gate must hold regardless.
+1. **`requireScope()`** (`app/(dashboard)/tenant-scope.ts`) resolves the URL's school against the
+   caller's memberships and returns the cached profile, **and it has its own trainer redirect** on
+   `resolved.profile.role` before returning. The route nevertheless re-checks the role by hand, because
+   it resolves the profile snapshot itself to derive membership access rather than calling
+   `requireScope` for a verdict it already needs — and a gate that lives only in a shared helper is one
+   refactor from disappearing with it. Null from `requireScope` means the segment layout already renders
+   the not-a-member / no-school state.
 2. **Trainer redirect, before any fetch,** on `resolveTrustedRole(profiles.role)` — never
    `resolveRouteRole`, which honours a `?role=` preview override a real trainer could request as
    `?role=admin`. The route comment records there was no redirect while the screen rendered mock data;
    now that it reads live scholar-level outcomes it must be server-denied, not merely absent from the
    sidebar. When the profile snapshot is not `ok`, `dbRole` is `null` and no redirect happens — the one
    branch of this gate worth knowing.
-3. **The membership verdict is reused.** `deriveTenantAccess` reads the profile snapshot already in
-   hand and is folded in with `withTenantAccess`, which rewrites only an `ok` batch snapshot, so "you
-   belong to no school" can never mask a real fetch failure.
+3. **The membership verdict is reused.** `deriveTenantAccess` reads the profile snapshot already in hand
+   and is folded in with `withTenantAccess`, which rewrites only an `ok` batch snapshot, so "you belong
+   to no school" can never mask a real fetch failure.
 4. **A separate roster fetch,** awaited after the batch snapshot and hung on the batches with
    `attachRoster`. `syncFailed` combines both statuses and renders an `InfoCallout` above *both* the
    empty branch and the populated report (rule 19's ordering warning). `rosterFailed` also reaches
@@ -170,20 +181,28 @@ announce.
 
 The roster is fetched here and nowhere else because it carries **contact, address and employment** data
 that lives in `learner_details`, a one-to-one table that exists precisely because RLS filters rows and
-not columns (`20261111120000`, whose own comment cites rules 1 and 5). Its read policy names `admin`,
-`coordinator` and `viewer` and omits `trainer`, so **RLS returns no `learner_details` row to a
-trainer** and `mapLearnerRow` blanks every detail cell through `orEmpty`. That is the second reason for
-the redirect, and why rule 5's trainer DTO trim and this screen agree: a trainer who reached the page
-would find the cells they came for empty.
+not columns (`20261111120000`, whose own comment cites rules 1 and 5). Its read policy is `admin`,
+`coordinator` and `viewer` with the comment "Trainers are deliberately absent", so **RLS returns no
+`learner_details` row to a trainer** and `mapLearnerRow` blanks every detail cell through `orEmpty`.
+That is the second reason for the redirect, and why rule 5's trainer DTO trim and this screen agree: a
+trainer who reached the page would find the cells they came for empty.
 
-The blocking constraint is structural, not a TODO. Because `learners` *is* readable by a trainer, and
-RLS filters rows rather than columns, a report-scoped `data/` layer would have to repeat the whole
-`learners` + `learner_details` + facts join before it could hand `attachRoster` a roster. What the
+The same file supplies the qualification-registration facts (`sector`, `cluster`, `registration_status`,
+`copr_number`, `delivery_mode`, `training_calendar_code`) the provider block cannot supply, which is why
+`attachRoster` hangs both `scholars_list` and `t2mis` on a batch. Its fetch pages in 1000-row windows
+because the API caps a response at that size and drops the rest *without an error* — an unpaged read
+would silently shorten a large school's export. Any error in either query fails the whole snapshot
+rather than blanking cells, and **post-training `employmentStatus` is still a hardcoded `''`**
+(`TODO(contract)`): the one cell family the employment section is about has no column.
+
+The blocking constraint on a `data/` layer is structural, not a TODO. Because `learners` *is* readable
+by a trainer, and RLS filters rows rather than columns, a report-scoped layer would have to repeat the
+whole `learners` + `learner_details` + facts join before it could hand `attachRoster` a roster. What the
 module reads of the personal, training and pre-training employment blocks is
-[the data model](../architecture/data-model-and-rls.md)'s subject, as are the migration's own limits —
-coded values are plain text with no CHECK (only `sex` is constrained) because TESDA's value lists are
-unconfirmed, and the file is **not re-runnable** (no `if not exists` on the `create table` or the two
-`add constraint` statements).
+[the data model](../architecture/data-model-and-rls.md)'s subject, as are the terminal columns'
+contract: everything is additive and nullable so a blank means "not recorded", coded values are plain
+text with no CHECK (only `sex` is constrained) because TESDA's value lists are unconfirmed, and the file
+is **not re-runnable**.
 
 ## EGACE as rates over an enrolled base
 
@@ -239,12 +258,12 @@ The table is also where the only dates on this screen are printed, start and end
   unemployed, which would overstate a negative outcome in a TESDA report. `empTone` returns `neutral`
   for it — an absent status is not evidence of unemployment.
 
-Live data hits that bucket because the mapped `ScholarRow.employmentStatus` is a hardcoded `''`
-(`TODO(contract)` — post-training outcome has no column). So today every certified scholar appears as
-certified-but-unclassified: `employmentRate` is `0`, the table prints `—` for the empty status badge
-(`r.s.employmentStatus || '—'`) and dashes occupation/employer for anyone not wage- or self-employed,
-with salary dashed on a falsy value. Only the employed branch prints the occupation/employer pair, so
-an uncaptured row cannot show a stale occupation.
+Live data is entirely in that bucket, because the mapped `ScholarRow.employmentStatus` is the hardcoded
+`''`. So today every certified scholar appears as certified-but-unclassified: `employmentRate` is `0`,
+the table prints `—` for the empty status badge (`r.s.employmentStatus || '—'`) and dashes
+occupation/employer for anyone not wage- or self-employed, with salary dashed on a falsy value. Only
+the employed branch prints the occupation/employer pair, so an uncaptured row cannot show a stale
+occupation.
 
 The live employment cells are therefore all the *pre-training* and *date* side:
 `employment_status_before`, `date_employed`, `occupation`, `employer_name`, `salary_range` from
@@ -293,8 +312,8 @@ rows-to-file seams it calls are what is pinned.
 columns from `Batch.t2mis` (attached from the roster's facts query), and the learner columns from
 `ScholarRow`. `ReportView`'s `tenantOf` falls back to a `{ code: '—', name: '—', region: '' }`
 placeholder, and `buildT2misRows` `?? ''`s whatever the cell cannot find — so a batch from a school the
-caller is not a member of blanks its provider block instead of throwing. The catalog is the caller's
-own membership list, and the prop comment records that no live tenant-listing source exists yet
+caller is not a member of blanks its provider block instead of throwing. The catalog is the caller's own
+membership list, and the prop comment records that no live tenant-listing source exists yet
 (blocked on TES-34), so `tests/unit/t2mis.test.ts` fills `Congressional District` from a hand-built
 fixture where the live route has nothing.
 
@@ -344,15 +363,17 @@ or `app/`), so both roster queries fail the whole snapshot and `42703`, `PGRST20
 The three pins are `tests/unit/reports-domain.test.ts` (non-mutation of the batches it sums, the
 0-instead-of-`NaN` guards, the bucket sum staying below `certified`, `empTone` falling to `neutral`),
 `tests/unit/t2mis.test.ts` (layout order, the 48 count, the round trip, date and age rules) and
-`tests/unit/report-xlsx.test.ts` (the writer's failure modes). None touches the route: the redirect, the
-ordering, the `withTenantAccess` fold and the combined `syncFailed` are asserted only by types.
+`tests/unit/report-xlsx.test.ts` (the writer's failure modes). None touches the route: the second,
+hand-written redirect, the ordering, the `withTenantAccess` fold and the combined `syncFailed` are
+asserted only by types.
 
 - Keep `—` and `0` distinct. Dropping the `hasOutcomes` gate, or defaulting employment to
   `unemployed`, is a copy change with compliance consequences (rule 23).
 - Keep the redirect on `resolveTrustedRole`; switching to `resolveRouteRole` silently re-opens the
   `?role=admin` bypass.
 - Keep the redirect *before* both fetches — it is the only thing stopping `learner_details` work nobody
-  can read.
+  can read. `requireScope`'s own redirect is the first line; this one is the fallback if the route's
+  profile path is ever reworked.
 - Change the layout in `import-export/domain/t2mis.ts`, not here, and only against the header test.
   Touch `20261111120000` knowing it is additive and nullable throughout but not re-runnable.
 - The dataset is unfiltered by `status`, so completed cohorts stay in the report and the workbook.

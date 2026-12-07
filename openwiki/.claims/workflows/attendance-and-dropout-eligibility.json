@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:16d3316d30a21eb44dc590767184e0b036d1f7aa5eed69feff1db5c6473521ab",
+  "pageVersion": "sha256:1be2fc9f30a30a0554833bf95a820a2d5af7c79e10d47f310c2d8a34cbb8ca6e",
   "claims": [
     {
       "id": "claim_064644ff33bb49e58ae20d72de85efc0",
@@ -170,7 +170,7 @@
     },
     {
       "id": "claim_f8b9bbb0d92544ef9760590c3a5d53e9",
-      "statement": "Dropout is a computed signal, not an automated write (Elig-5): crossing a threshold surfaces an at-risk state while flipping `learners.is_active = false` stays a manual registrar action; `is_active` has existed on `learners` since the canonical migration and is read for nothing else yet.",
+      "statement": "Dropout is a computed signal, not an automated write (Elig-5): crossing a threshold surfaces an at-risk state while flipping `learners.is_active = false` stays a manual registrar action; `is_active` has existed on `learners` since the canonical migration and nothing reads it yet.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L53-L53",
@@ -370,15 +370,15 @@
     },
     {
       "id": "claim_2e2e741aa34b44f6baa389612d205bb5",
-      "statement": "The percentage comparison is strict (`absences > floor(total_sessions × percent ÷ 100)`): exactly 20% of a batch's sessions is still eligible and the next absence disqualifies, so the threshold is not an inclusive cap.",
+      "statement": "The percentage comparison is strict (`absences > floor(total_sessions × percent ÷ 100)`), derived in the ADR's rounding note from ADR-001's `actual > allowed` shape with `allowed` moved to a per-batch floor: exactly 20% of a batch's sessions is still eligible and the next absence disqualifies, so the threshold is not an inclusive cap.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L56-L63",
           "version": "repo-lines-v1:sha256:7822d90c5f96970dec8c13ec4d63e64645342b1015eec425e1f5606e20fe20cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVkNWY2ZjQyN2Q3MDEzYmU2MjEyMWMwNjFhZmUwYTUxYTgwYjM1MmQ3ZTkyOTIwMjdjNzNhZTRjOGE3ZWZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE3NjFhOTk1YTFhZDU2MGUwN2M0MDAzMDM4M2QwMzRkMzNkMzc3NWFlZmY3N2NjNGQwOTE2ZjcyYzg0NGUyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAwYjMzNTRlNmJmMDQ4Y2E5MjQzMTI4MWRhOTBkMDQxNTc0ZWZkNzUyYTY0ODZhNzY5Y2JiMmU2NTk0YmJjNiJ9"
         },
         {
-          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L57-L59",
-          "version": "repo-lines-v1:sha256:2724da1d744f434a9b3bdc74bb5a9d74f1d31202cecfbd46b231ce09484b3d16:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZhNGJiOTM2NTlmMjU5ZDMwYzNkZjA3MjZiYjI4ZmM1YTdkNzUzZDg3NzczMGEzN2YxNzQ1MTUzZGYwYTdiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1MjZhNWFhMjE1Y2EyYjlhODI1MjIzYWY3NzYxZWU5YzRiMDEyZGJiMTQzNzZiNDRkNmE3ZWY4NGVmYTlmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBmMzZiZTYxN2ZlZWI5NzU1OTU4MTNhNzUxM2ZiYTYzMmY5MzRhZTY2M2I1ZjViYmVhYTIxY2M4N2Q1YmFmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNkOTEzY2JhOTcwZTBlZDA1NzY1ZjYxM2EwYzAzM2RhNDY1YjU2OTk0YWI2YzY3ZThhZWYwYmJmYmFjNzY4YSJ9"
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L50-L59",
+          "version": "repo-lines-v1:sha256:cb4d06033733edfb997bc8f1c812c152a070e018e4634065c694302cb2e8bc70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNhNGFjY2ZhNWM1NDE5ODM3MzdmMDlhNmJhZmJhMDMzMzIyYTRmNmMwYTAwMzExMDcxMmQ3NTMyYWMxMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NTI2YTVhYTIxNWNhMmI5YTgyNTIyM2FmNzc2MWVlOWM0YjAxMmRiYjE0Mzc2YjQ0ZDZhN2VmODRlZmE5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5M2M5NTFhYTI5NjRkMjZhYTc4ODg5MjNmNzE1MjQzZTJiOTQ2NGI2OTRjZDg2ZDg4M2IyYjgxNmE3MzMyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZDkxM2NiYTk3MGUwZWQwNTc2NWY2MTNhMGMwMzNkYTQ2NWI1Njk5NGFiNmM2N2U4YWVmMGJiZmJhYzc2OGEifQ"
         }
       ]
     },
@@ -557,8 +557,8 @@
       "statement": "The migration shipped additively under a version string its filename did not originally carry, and the migrations README instructs renaming the file to the recorded version so db push cannot re-run it against a database that already has its objects.",
       "evidence": [
         {
-          "resource": "repo://supabase/migrations/README.md#L70-L83",
-          "version": "repo-lines-v1:sha256:92758769f0ff84264ba44f7421efbebece6a1f5157e578ff9ae22a62f1326824:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZDcwYzI4MDQwOGIzN2UyNDJjOTRlYWM5MmMzMDhiNjdhMmUzMzZmZWRjNDM5YmIwMThmOGVmODVmMzZiMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NDI3NjlhNThjZTU0NWNjMzA2ODBlMTQ4MmFjMGZiMzdmYzUyZTlhOWQ1NmViMmM1NjhlN2QyOGVlOWNjYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZTk1NThkZjJkODNhMzMyODIwOTM3N2UyOTNlODQ1MDk4N2JjYjc4Y2U0ZWQ0Nzc0ZDg0NGIxNDIzZjA1OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YzcyZWY2MzI2ZDk3NWJkNmE2MTU5YjBiMDQzNGI1MmU0MDA3YjU0YTVjMDA1OTNlMTlhNjQ1M2E0YjM1N2EifQ"
+          "resource": "repo://supabase/migrations/README.md#L69-L83",
+          "version": "repo-lines-v1:sha256:813e776632e91b5337bf20586502fb6c5873a3984b6bd8de536c442dc10efa37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTQzNmQyYmFiZDYzOGFkZTg2NzkxZTE2MmU3ZGU1YTZiMWIzMTI4YzZhZTllZDkzNTA0ZmJmM2M1M2RjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NDI3NjlhNThjZTU0NWNjMzA2ODBlMTQ4MmFjMGZiMzdmYzUyZTlhOWQ1NmViMmM1NjhlN2QyOGVlOWNjYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMjhmNTk0MDYwMWZlYmQ1NWExMGUzZWFhMDgwZTY5NGY5ZWZkOWViNzVmY2YyMjdjM2VhODI2ZGVlYjJlYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YzcyZWY2MzI2ZDk3NWJkNmE2MTU5YjBiMDQzNGI1MmU0MDA3YjU0YTVjMDA1OTNlMTlhNjQ1M2E0YjM1N2EifQ"
         }
       ]
     },
@@ -591,14 +591,14 @@
       "statement": "The table's uniqueness on (tenant_id, batch_id, learner_id, attendance_date) forces a re-mark of one learner-date to be an UPSERT or merge rather than an INSERT.",
       "evidence": [
         {
-          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql",
-          "version": "repo-file-v1:sha256:ac47eea2061988a695bdf7e4e09fbce960c19f14158cf711679f8520294fa12d"
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L185-L200",
+          "version": "repo-lines-v1:sha256:8efeda4cc5509bacff3dd80c56bb87a8ea180f3b045f1b4417bd6e82cbeb3502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmRhNDgwMmY1ZGZlNGMzMTU3MDkzMzhjOTJhNzUzOThjMmZhZjczNmY4MjQ4ZTJiODMwMWFiZmRkZDk3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2QxODYzNGNhY2I1YWMyMzQ5NTA1OGI2ZTM3ZTA5OWNiNGM2YzI1Mjc5OTQ2M2VlMTZiZTNjNTU2ZjU5MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkODdjNTJjOTgyMGU4OGUyOTk1Y2U5NTE4OGI4NjA5NjM3YTk1ZjgyOTc4NTI4MjIzYTBlYTI1MTAxOTA2OWYifQ"
         }
       ]
     },
     {
       "id": "claim_ad9f478f08054f74817fbddea1f3f8ac",
-      "statement": "No test pins the eligibility side: `tests/unit/batches.test.ts` covers only distinct-date counting and its null cases and `tests/unit/dashboard-domain.test.ts` only the null/cap and KPI-average behaviour, so the ADR's 45-session worked example, a 2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set and a post-as-of marking all need new fixtures.",
+      "statement": "No test pins the eligibility side: `tests/unit/batches.test.ts` covers only distinct-date counting and its null cases and `tests/unit/dashboard-domain.test.ts` only the double-null, cap and KPI-average behaviour, so the ADR's 45-session worked example, a 2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set and a post-as-of marking all need new fixtures.",
       "evidence": [
         {
           "resource": "repo://tests/unit/batches.test.ts#L179-L244",
@@ -632,7 +632,7 @@
     },
     {
       "id": "claim_978093f6d4e74f82be3fc6a065b9702a",
-      "statement": "Eligibility is derived on read from the snapshotted batch state, never stored: `total_sessions` off the batch row is one of the evaluator's inputs and there is no eligibility column or cache. Tests therefore fix a static as-of date by construction rather than reading a clock — `dashboard-domain.test.ts` states this explicitly because `daysToBilling` is precomputed against fetch time — so an eligibility suite supplies the as-of date as a fixture parameter.",
+      "statement": "Eligibility is derived on read from the snapshotted batch state, never stored: `total_sessions` off the batch row is one of the evaluator's inputs and there is no eligibility column or cache. Tests therefore fix a static as-of date by construction rather than reading a clock — `dashboard-domain.test.ts` states its cases are clock-free by construction — so an eligibility suite supplies the as-of date as a fixture parameter.",
       "evidence": [
         {
           "resource": "repo://modules/batches/data/batches.ts#L278-L278",
@@ -692,7 +692,7 @@
     },
     {
       "id": "claim_1a4464d100714be3b49285e9978d29a5",
-      "statement": "Both product documents still teach the retired rule: `docs/MASTER_PRD_SRS.md` states \"a scholar with ≥ 5 absences is excluded from TSF billing\", `docs/TRD.md` §16 assigns eligibility to `modules/billing/domain/*` and its TESDA-fixed constants, and `docs/IMPLEMENTATION_PLAN.md` still plans `absences ≥ 5` — while `modules/billing/domain/` contains amount, packet, readiness and statement math but no eligibility file. Rule 31 ranks both documents below the ADRs.",
+      "statement": "Both product documents still teach the retired rule: `docs/MASTER_PRD_SRS.md` states \"a scholar with ≥ 5 absences is excluded from TSF billing\", `docs/TRD.md` hands eligibility to `modules/billing/domain/*` and calls its tranche constants \"TESDA-fixed constants\" (which is where the flat count came from), and `docs/IMPLEMENTATION_PLAN.md` still plans `absences ≥ 5` — while `modules/billing/domain/` contains amount, packet, rate, readiness and statement math but no eligibility file. Rule 31 ranks both documents below the ADRs.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L143-L145",
@@ -714,7 +714,7 @@
     },
     {
       "id": "claim_2d8ef2ae029b45dda35e5eb969df1007",
-      "statement": "As shipped, billing readiness reads the hand-typed progress rather than attendance: `mapBatchRow` fills `progressPct` from the `progress_percent` column with an `orZero` default, and `isBillingReady` / the packet final-tranche unlock compare that number against 80 — a drift the KPI average avoids because `metrics.ts` takes the attendance-derived pair instead.",
+      "statement": "As shipped, billing readiness reads the hand-typed progress rather than attendance: `mapBatchRow` fills `progressPct` from the `progress_percent` column with an `orZero` default, and both `isBillingReady`/`billingGate` and the packet final-tranche unlock (`PACKET_READY_THRESHOLD`) compare that number against 80 — a drift the KPI average avoids because `metrics.ts` takes the attendance-derived pair instead.",
       "evidence": [
         {
           "resource": "repo://modules/batches/data/batches.ts#L245-L245",
@@ -729,8 +729,8 @@
           "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
         },
         {
-          "resource": "repo://modules/billing/domain/readiness.ts#L24-L24",
-          "version": "repo-lines-v1:sha256:f54bc53226438e7da13aee7c0abbbc3ec8c9fcde25f4acec52904706ae3bd5f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5MDgyMmE0Nzc4OGU4MzI5OTk3Zjk1YmUyNDUwMTkyMWRmYjRiYmUyODlhODc2OGZhNWRhNWUyZjcxN2M2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+          "resource": "repo://modules/billing/domain/readiness.ts#L24-L25",
+          "version": "repo-lines-v1:sha256:6320f9740bda43defa0cfa82bcbd0bd99bb45a301c660252d927ca7b9bc8a50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5MDgyMmE0Nzc4OGU4MzI5OTk3Zjk1YmUyNDUwMTkyMWRmYjRiYmUyODlhODc2OGZhNWRhNWUyZjcxN2M2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmZTg1OTkzMmFkNGRhZDM5OTAzYWFiOTc2NmNlMjE3MDA4NWI2NjMyMGI2YmI2N2ZkNDQ5ZjIxMjZmNmM2NSJ9"
         }
       ]
     },
@@ -760,7 +760,7 @@
     },
     {
       "id": "claim_70ce50355dd347a287a28a6f8f1619c6",
-      "statement": "`database.types.ts` has no `attendance_records` table at all — the table exists in code only as an inline embed shape on the batch query's row type — while it does carry `learners.is_active`, and it hand-carries `batches.billing_deadline` ahead of its record, so a new attendance wrapper must carry `excused` and `max_absence_percent` as possibly absent rather than trust the generated `Row`.",
+      "statement": "`database.types.ts` has no `attendance_records` table at all — the table exists in code only as an inline embed shape on the batch query's row type — while it does carry `learners.is_active`, and it hand-carries `batches.billing_deadline` ahead of its recorded migration, so a new attendance wrapper must carry `excused` and `max_absence_percent` as possibly absent rather than trust the generated `Row`.",
       "evidence": [
         {
           "resource": "repo://lib/supabase/database.types.ts#L308-L312",
@@ -779,6 +779,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-07T03:53:19.438Z"
   }
 }
