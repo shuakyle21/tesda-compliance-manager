@@ -3,11 +3,6 @@ type: module
 title: Tenancy — Membership, Tenant Scope and the School Registry
 description: How tenancy's membership fact and tenant scope are read and folded into every other module's snapshot, how member administration writes through RLS, and why the ADR-006 platform admin reaches the school registry and nothing else.
 tags: [tenancy, membership, tenant-scope, platform-admin, school-registry, rls, domain-layer, module-boundary]
-verified:
-  - by: openwiki<|place_holder_mm_span_0442|>
-    at: 2026-12-05T03:58:21.008Z
-  - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
 sources:
   - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
     resource: repo://app/(dashboard)/layout.tsx
@@ -77,7 +72,9 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
   - id: openwiki-source-fe5bad314b3fc436410eb4b1
     resource: repo://tests/unit/user-access.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-08T07:57:49.887Z
 ---
 
 # Tenancy — Membership, Tenant Scope and the School Registry
@@ -146,15 +143,19 @@ The INSERT always writes `is_default: false`. `user.tenantIds` comes from that s
 
 A platform admin is an operator outside every tenant who provisions schools the way TESDA issues T2MIS/BSRS accounts (ADR-006 P1, superseding FR-02's "Super Admin is not implemented").
 
-It is a separate table, `public.platform_admins`, never a fifth `profile_role` (P2): `profile_role` is a tenant-scoped vocabulary every policy switches on, and platform admin is a different axis — not "a bigger admin", which is also why `/schools/new` is gated on neither `resolveTrustedRole` nor `resolveRouteRole`. The table has RLS enabled and **no policy at all**, so no authenticated statement can read or write it and the role cannot be self-granted through any application path; the deny comes from RLS-with-no-policies, not from withheld grants, which Supabase's default privileges would supply anyway. The Supabase linter's `rls_enabled_no_policy` finding is the design — any policy here is a way in. Conferring the role is a statement against the project directly (rule 36), so "who can create schools" is answered by the table, not the migrations.
+It is a separate table, `public.platform_admins`, never a fifth `profile_role` (P2): `profile_role` is a tenant-scoped vocabulary every policy switches on, and platform admin is a different axis — not "a bigger admin", which is also why `/schools/new` is gated on neither `resolveTrustedRole` nor `resolveRouteRole`. The table has RLS enabled and **no policy at all**, so no authenticated statement can read or write it and the role cannot be self-granted through any application path. The migration is explicit that the deny comes from RLS-with-no-policies rather than from withheld grants: Supabase's default privileges grant every new `public` table to `anon` and `authenticated` regardless, and inserting a real profile id as `authenticated` still fails. The Supabase linter's `rls_enabled_no_policy` finding is the design — any policy here is a way in. Conferring the role is a statement against the project directly (rule 36), so "who can create schools" is answered by the table, not the migrations.
 
 The RPC exists because `public.platform_admins` is unreadable through the anon client: there is no SELECT the application could issue itself. So the app asks through `public.current_user_is_platform_admin()`, a `security definer` wrapper over the `app_private` helper that joins `platform_admins` to an **active** profile — deactivating a profile silently revokes the role. It returns only the caller's boolean, never the membership list, so asking leaks nothing; the helper itself is `stable`, which is what the policies below can call from `using` clauses.
 
-`getPlatformAdminSnapshot` wraps that RPC in `cache()` and reads `data === true` — a false on an unexpected shape shows the smaller surface. `isPlatformAdmin` collapses every failure to `false` for callers where a failed check should *hide* a link: the dashboard layout, which runs the check in `Promise.all` with the profile read and hands the boolean to the Sidebar's `PLATFORM_OPERATIONS` row, and the Sidebar default itself. The route and the action must use the snapshot, because they need `sync-failed` and `denied` told apart (rule 24's six states). Hiding the sidebar row is usability; the route and RLS are the control.
+Every policy on the reach boundary resolves through those two `security definer` helpers and never back into a policy-guarded table, so none of them recurses.
+
+`getPlatformAdminSnapshot` wraps that RPC in `cache()` and reads `data === true` — a false on an unexpected shape shows the smaller surface. `isPlatformAdmin` collapses every failure to `false` for callers where a failed check should *hide* a link: the dashboard layout, which runs the check in `Promise.all` with the profile read and hands the boolean to the Sidebar's `PLATFORM_OPERATIONS` row, and the Sidebar's own default. The route and the action must use the snapshot, because they need `sync-failed` and `denied` told apart (rule 24). Hiding the sidebar row is usability; the route and RLS are the control.
 
 ## The reach boundary
 
 **The reach is the registry and nothing else** (P3, rule 30): `tenants` (SELECT/INSERT/UPDATE, no DELETE), `qualifications`, `tenant_qualifications`, unassigned `profiles`, all membership rows (SELECT), and seating a tenant's *first* member (INSERT). No policy grants `batches`, `learners`, `documents`, `lamr_*` or `activity_log` — `grep is_platform_admin` over the migrations is the check, and today it returns hits in `20260906114735` only, so a hit in any other migration file is a boundary change. Reaching a compliance table, or self-seating into a tenant, needs its own ADR (rule 30).
+
+A registry foreign key is not a reach. `batches.tenant_qualification_id` references `tenant_qualifications` (composite with `tenant_id`, `on delete restrict`), and the operator still reads no `batches` row; `restrict` is what keeps a registry deletion from rewriting a compliance record.
 
 Reaching a new table is not a widening in one direction only: the registry policies carry `with check` as well as `using`, so the operator can write the rows it can read, and `qualifications` is `for all` — read *and* write. There is a `/schools/new` but no screen editing the national qualifications list or an existing school's program list, so those writes are reachable only by statement. `tenant_qualifications` writes are platform-admin-only on purpose (P7); a school admin maintaining its own list is one more policy, not an oversight.
 
@@ -164,7 +165,7 @@ Two sharp edges sit on the seating INSERT.
 
 ## The school-provisioning path
 
-`/schools/new` is the one write path outside a tenant, and unscoped for a structural reason: a school with no members cannot satisfy a membership-scoped `tenants` policy, so there is no tenant to scope to yet. The registry read the form depends on is public reference data — `listQualifications` filters `is_active` rather than a tenant, and an empty list makes the form unsubmittable, because a school must record at least one program. The page enforces that before rendering anything: an empty registry gets a plain "No qualifications are registered yet" state instead of a select with nothing in it. Becoming the platform operator is one statement, `insert into public.platform_admins (profile_id) select id from public.profiles where email = '<operator email>'`, run against the project directly.
+`/schools/new` is the one write path outside a tenant, and unscoped for a structural reason: a school with no members cannot satisfy a membership-scoped `tenants` policy, so there is no tenant to scope to yet. The registry read the form depends on is public reference data — `listQualifications` filters `is_active` rather than a tenant, and an empty list makes the form unsubmittable, because a school must record at least one program. The page enforces that before rendering anything: an empty registry gets a plain "No qualifications are registered yet" state instead of a select with nothing in it. Becoming the platform operator is one statement against the project: `insert into public.platform_admins (profile_id) select id from public.profiles where email = '<operator email>'`.
 
 Failure states map one-to-one onto the form's banners, and three are kept apart on purpose: `denied` is "not the operator", `duplicate-code` is the one failure the operator can fix, and `failed`/`unconfigured` get their own honest screens (`unconfigured` means no Supabase at all; `failed` offers a retry). A thrown error in a Server Action would arrive as an opaque digest and strand the operator, so every arm returns state.
 
@@ -194,7 +195,7 @@ The page gate and the action's `authorizePlatformAdmin` are the operator's inter
 
 `domain/schoolDraft.ts` is the pure validator ahead of any write, and its job is to make refusals land where the operator typed them: it normalizes the code to uppercase with whitespace stripped — `akb` beside `AKB` would be two schools reading as one and the unique constraint would not catch it — rejects a code outside `[A-Z0-9]{2,12}` and a non-numeric provider code, and leaves a blank COPR number valid, since a school is routinely entered while its certificate is still being issued (COPR shape is never checked at all: the format moves by issuing year and office, and rejecting a printed number would block exactly the school the screen exists to onboard). Programs are checked in the draft's own index space: blank rows are skipped as untouched spares, a partial row without a qualification is flagged, a duplicate qualification is caught before the constraint produces an unactionable error, and an unknown id becomes "Choose a qualification from the list" instead of a foreign-key failure. Zero programs is an error. `tests/unit/school-draft.test.ts` pins each of those decisions.
 
-The index space is the subtle half. Row errors are keyed by the index the **form** rendered, not by a position in the compacted `rows` list: blank rows and duplicates never reach that list, so the two diverge the moment either appears, and a check against the compacted list flags an innocent row and reports only the first offender. Two regression cases — an unknown id on row 1 behind a blank row 0, and two unknown ids — hold that. Every optional field also becomes `null`, never `''`, so "not recorded" has one representation.
+The index space is the subtle half. Row errors are keyed by the index the **form** rendered, not by a position in the compacted `rows` list: blank rows and duplicates never reach that list, so the two diverge the moment either appears, and a check against the compacted list flags an innocent row and reports only the first offender. Two regression cases — an unknown id on row 1 behind a blank row 0, and two unknown ids — hold that. The form reads them back by the same index (`errors.programRows?.[index]`), which is what makes the keying visible to the operator. Every optional field also becomes `null`, never `''`, so "not recorded" has one representation.
 
 What the success banner asks for next — "give someone at the school access" — is `/users/new`; the chain is not one screen. ADR-006 records "deliberately not done": no `/schools` list, no edit or deactivate flow, and no way to enrol a new program at an existing school, so a mistyped COPR currently needs a statement. Batch-to-qualification linking (amendment, TES-49) has a column and an export consumer but no screen and no backfill.
 
@@ -206,11 +207,12 @@ What the success banner asks for next — "give someone at the school access" �
 - **An unescaped email lookup.** `_` in an address matches a stranger, and the stranger gets the role and the school.
 - **A second default membership.** Writing `is_default: true` from an RLS-scoped list produces a row-order-dependent wrong-school landing.
 - **Trusting the platform flag as the boundary.** The "seats other people" predicate is the only thing between the operator and tenant-wide visibility.
+- **Keying program errors by the compacted list.** The message lands on a clean row and the offender renders clean.
 - **A new section outside `SCOPED_SECTIONS`.** Reachable, unlinked, and unscoped — it inherits no legacy redirect and appears in no nav row.
 - **A new `is_platform_admin()` policy on a compliance table.** Silently makes ADR-006 P3 false and turns the page's "registry only" rule into a stale comment.
 
 ## Tests that pin it
 
-`tests/unit/tenant-access.test.ts` fixes the three-way verdict and the fold's precedence; `tests/unit/tenant-scope.test.ts` fixes scope-from-membership-only, the default fallback, path round-tripping, and that `resolveTrustedRole` reads `profiles.role` and never Clerk metadata. `tests/unit/user-access.test.ts` covers the assignable role set, the `ILIKE` escaping (including backslash order), and `parseInvitationGrant`'s all-or-nothing parse — load-bearing there because the webhook runs with no RLS above it. `tests/unit/school-draft.test.ts` covers every refusal above.
+`tests/unit/tenant-access.test.ts` fixes the three-way verdict and the fold's precedence; `tests/unit/tenant-scope.test.ts` fixes scope-from-membership-only, the default fallback, path round-tripping, and that `resolveTrustedRole` reads `profiles.role` and never Clerk metadata. `tests/unit/user-access.test.ts` covers the assignable role set, the `ILIKE` escaping (including backslash order), and `parseInvitationGrant`'s all-or-nothing parse — load-bearing there because the webhook runs with no RLS above it. `tests/unit/school-draft.test.ts` covers every refusal above, including both index-space regressions.
 
 Nothing exercises `assignUserAccess` or `createSchool` against a database: RLS itself has no unit coverage, real-Supabase isolation tests are still outstanding, and the seating predicates must be checked by reading the migration, not assumed.

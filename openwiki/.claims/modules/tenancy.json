@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d806aa2afc7bfeafb868c9b311162815142c6974d400525f8438a09406a91dad",
+  "pageVersion": "sha256:3fe53f5db397a91ed76961d1532c984e224322549a69d1c15fd4db82e40579f1",
   "claims": [
     {
       "id": "claim_9a83964e1a614b02a8ab689d0d75af0a",
@@ -941,10 +941,70 @@
           "version": "repo-lines-v1:sha256:4354e412d6de07fdf91efd46823a672bea4dc6f9e897c856171f6fdafd7afcd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MGJhMGMxODg1ODIxMDQyNjJlMjczZTk0ODc4ZDkzYTZmZmI1ZDUyOTExZDJkZjhkZjk3MDhmYzNhZTE2YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0Y2RmZjk1M2E2MzNhNWRkMDQ0ZTg1NGFkMzM2NjgxZWJkNzQ0MzA1ZDliMWIwNjdmMmI1YTkwMGRjMDhmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZjE1NzBiNDBhMTcyMmJmMmFjOWE4YzU3NTBmYzE2YmU4MzExMWU5ZTU3Nzk2OWIyZTc3NTNjNTI0N2Q4YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_2cdcc52369ad417097c695a992aae9ab",
+      "statement": "Platform admin is conferred by inserting straight into public.platform_admins, and the deny comes from RLS-with-no-policies rather than withheld grants: Supabase default privileges grant every new public table to anon and authenticated anyway, so inserting a real profile id as authenticated still fails, and the linter's rls_enabled_no_policy finding is the design.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L82-L93",
+          "version": "repo-lines-v1:sha256:ed77672e5653b97cc8ae15aa35fdbb2165e69198ca5e1a2fd6cc40af017d4b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OGY1Yjk1NGRiNTE0ODYyNGQwMTg0YzIxZmNiMGRhMTQ4NWQ5ZmNlNmVhOTkxMTg3NjNjMTRkOTYxZmVjNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ODlkMWFiMzFhNjg4NmU0ZjgxNTAwMmNhNTYwN2E0OWM5Y2U3NjViNDM4MDc3YTk2MzIwODgxMGUyMDBiZjYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L79-L92",
+          "version": "repo-lines-v1:sha256:bcad00fa75dfc6cb6f89013728467a65c72cf707d996a57a26384b12a4ce33fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmFhYWVhZGE3MWVhZDRiMGZjZjlkZDhkYTAxMzk1ZjAxYjcyYzkxMDdkNzc3ZTk3ZGY4NDc3NTNlNTAyNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYmUxY2NhYTU1MTBlOTk0MTc0ZjQ0N2YyYWY1MmYyMjIxYTdlZDBiMzYyMGY1NzdlNDg2YjhmMDIzNzFiMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMTJmZGNiMDZkMjJkNzI2NTBhYzdhMWY2MzdlZTZlYmNkMmQ0YTUzMzdjOGFhMGUxNDZhOTRhNzhkNDhkMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb9ef58d90dd4730930eff942a5d521d",
+      "statement": "error.code `42501` in data/users.ts and data/schools.ts maps to the `denied` state, because an RLS-blocked statement is not a PostgREST error and only the SQLSTATE distinguishes a refusal from a broken connection.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L137-L144",
+          "version": "repo-lines-v1:sha256:2520fbb7c5695d0d98c7d22de2c7ed282840f8061f1ae45cd956649632542042:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY2NWM2YmJhYzE0ZGQzODgxNjY4ZjA3MjgzY2M0MWRkYjMzMjIwODBjZjU2OWQ5ZGQ5NDgzOTQ4NjVlM2JkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwYjYwYmNjYmM4MDM4ZTRhNTRmNmM2YTU1N2QyNmU2OGUyYjRlYjNjNmI1Mjk5NDcyNTYxODgwNWQ5MGFkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI2MDU0ZDY3ZGQ5Zjc0ZTc0NGJhY2Q2NjFmZTljOGI0M2FkNzU4MDVlNmU4ZmIyNTQ4OTVhNjBkOTRhYTg5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkzMjRlNzVjNjMwMmM0YmYxOGIwNGMxZTkxNzkyYWMyMzBlODFiZmEyYTE0NjhhNzQ0ZTEwMTY2ZjRiYjYzOCJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L26-L27",
+          "version": "repo-lines-v1:sha256:6741aa225ee5416889264ae5d1d12428a992e09bc8a0939373a5308fc4b038b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQwYjc5Yzc3MWFjMWExOWI3MDJlNGJiOWFlMTE4MmY4MDBlYTc2ZTk5MzUwZTI0YjUzOWZhZDc1YjJkY2ZjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE4NDYzNGQ3Y2Y4NDg3MWNkMDFlMjk2ZTQ0ZTNiM2U5NzRjNDQ5YzJiYTY2YjE1NWJjMTcxY2QyNTVhMmM3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg4MjgxM2NhYTVmZTY0NjFhYWZlYTgxMTdlMTIxZmZiOGE1ZGE1MWQ5Y2U2YTZlYzk3ZTI5ODljNzJjZTg1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc4550a5727f4485ab26ecead4554c9a",
+      "statement": "The `/schools` write path lives in app/ (schools/new/actions.ts and page.tsx) and the school form contract in modules/tenancy/ui/CreateSchoolForm.tsx — not in modules/tenancy/data, whose callers are only those two route files — so the module owns the rules and the data adapter while the route owns the entry point.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L16-L23",
+          "version": "repo-lines-v1:sha256:49955cf8d51f82939f19b7884a01c33fb2513c502679b76609c8542a8fdf9f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhkODQ2MDc1ZGQ4YmU0MzM1ZDZkZjk0ODc2YmM3ZmY3MGU5ZTZlNmI5ZWMwNDU3ZDJlODZmNDJiN2JhNDczZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg5OGQ0NWFkY2VhOWNhOTdlYzNlODA4MjE5NmNlOGU0ZjBiNWZmODIzZjE4ZGVjZGVhZDVlNGIyMWJmYzk5OSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L1-L19",
+          "version": "repo-lines-v1:sha256:37a568cab05c9e58882b1c4481177acaf7ed21cb6eb6badf9249c9c4191d34b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZTIxODQxYWNkOGJhOTYyNmFjOTk4NzllY2IwNjQ0NDgwZjBlNTNjNTBjOWU0ZjdhMzY4MjQ2NTRmZWI2MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMjdjNGMxZWQzNDE1MjYwZTVlOTNkYTE1ZDQyMjQzYzdlMDgxOTFmODJhZWNjNjE3NGJlYzVjZDIwZTk5M2EifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:ae62e2d4d4a9498b668f95228f97f363e3fd9087d5e811ba8c45a1b649516baf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOWFhNWMwN2RkZjdkYjFjYjNmNGZlYjU1NTQ4MjNkOGZjNTI5MDM4YmM2ZDNiYzA2ZDkzOTUxMDkzYzk1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYTMwMjMxZGFiNGFjYjhlMjFlNDJhZmZiNzZiNDRlYmI5NjQxY2Y1MGM2MzBlMjI3ZGE3NDJjNWQ4YzhhMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ab319a8389b443796231314f2a6b373",
+      "statement": "The reach policies are all reached through the two security definer helpers and never read a policy-guarded table, which is why none of the platform-admin policies recurses.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L326-L338",
+          "version": "repo-lines-v1:sha256:c1e73bb2738a564e7d1ef9f23e480084ff8ff6ebab72dd5ef8acd2025bc5f247:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWViZTE1NGY3MmI4NTU4ZTlhNWZiZjY1MDIwYmFjOTVhMzE1NDljNTVmZDc5ZWRlNTg0YjY4MWEyOGE4MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2UwZDdlMDY5NzM2YzU2MTdhN2JlN2IwNjU2NmQ1M2FjNjIyYTE4NTRhZGVkYmVhNWQ1YTExOTRhY2VlNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYjJiYTE1N2M5MWY0YWI4MjQyMTQ2OWNmMzE5MTliOWFmNTU5YzIxOGJhMjE1NGIwNzJjMTBjYzdhMjU5NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YjIyODAwMDI5ZTc3NmUyN2ZjZTMwODI1NDY0ZTQ0NmZlMzE1Y2JiN2I3ZWJmZWY2NjFhODFkNDJjYWM5MGEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L93-L126",
+          "version": "repo-lines-v1:sha256:929ea3b008a0c1ca2cbd5fe97e04c4b9391598712414cae049faf7fd8797311a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDJiMjkwNzlmZDYzOWQxOWIxYjc5M2QyYzQ3ZGFlMjE4MjY1OTA5MTY3YzQxMTFhMDM0ZDkxM2U2OGQ3YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZjVlMjBkNWEzMTliYjkwN2NhNDk3ZWI3OWQzZjg4NjIzYjU1ZGEwMzE4OTAwOWRiODIwMzRhZjJkOTA2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNDRmZTc4MTAyNjdiODQwMDhhNTI4Yzc2MWUzNzM5OTRjZWNmOWZhNmIzOTFhNzAzYTc3MDYzODk4MjA2NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMjdmZWYxOTU1Y2UzYzkwNzAwZWI4ZDZiMTA3ZTQwNWFhYjE1NGQ2NjVkOTgwOWM4ZjliNGMwYmM0NmU4M2MifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-08T07:57:49.887Z"
   }
 }

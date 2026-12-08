@@ -1,79 +1,21 @@
 ---
 type: workflow
 title: "Workflow: Attendance and Dropout Eligibility (ADR-007)"
-description: "The ADR-007 dropout rule exactly as code must implement it — the two independent triggers, the excused flag's safe default, the consecutive-recorded-row reading with its unmarked-date limit and as-of cap, why dropout stays a computed signal with a manual is_active flip, and why the attendance module is still README-only."
+description: "The ADR-007 dropout rule as schema and as a contract for code that does not exist yet — the two independent triggers, the safe `excused` default, the recorded-row reading with its unmarked-date limit and as-of cap, why dropout stays a computed signal with a manual is_active flip, and the guarded migration pair the rule reads."
 tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "not-built"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-sources:
-  - id: openwiki-source-8f796c53c61a2ef746e1465c
-    resource: repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx
-  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
-    resource: repo://app/(dashboard)/trainer/page.tsx
-  - id: openwiki-source-6c5e30490a0c4602d7931405
-    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
-  - id: openwiki-source-9c4f624af786337110d6df8a
-    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
-  - id: openwiki-source-a201158b72d575d540d15779
-    resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
-  - id: openwiki-source-dc20addc30fb71fa529c13bd
-    resource: repo://docs/IMPLEMENTATION_PLAN.md
-  - id: openwiki-source-8a6c0551a16158d1dff7cf82
-    resource: repo://docs/MASTER_PRD_SRS.md
-  - id: openwiki-source-c9205861c1590a2b4149e28b
-    resource: repo://docs/TRD.md
-  - id: openwiki-source-2fda883e9b76745f69f487f7
-    resource: repo://eslint.config.mjs
-  - id: openwiki-source-bac9ca9767a57004b7fbd175
-    resource: repo://lib/supabase/database.types.ts
-  - id: openwiki-source-6787d888d949c1ba35fe2037
-    resource: repo://modules/analytics/ui/AnalyticsView.tsx
-  - id: openwiki-source-203c5b1d1075c30ddbcc761a
-    resource: repo://modules/attendance/README.md
-  - id: openwiki-source-2aff630ed0688d80b1b707c8
-    resource: repo://modules/auth/data/provisioning.ts
-  - id: openwiki-source-fa1460427741e716baf8631a
-    resource: repo://modules/batches/data/batches.ts
-  - id: openwiki-source-ad910b8b276ad30bfcde3f16
-    resource: repo://modules/batches/data/learners.ts
-  - id: openwiki-source-6af3f09918cb46eabe775144
-    resource: repo://modules/batches/domain/metrics.ts
-  - id: openwiki-source-025412e1495434dbc439962f
-    resource: repo://modules/batches/domain/progress.ts
-  - id: openwiki-source-11143d90a0b8c4cf26c3fe0d
-    resource: repo://modules/batches/ui/BatchCard.tsx
-  - id: openwiki-source-24135802ec9b42acc8123951
-    resource: repo://modules/billing/domain/packets.ts
-  - id: openwiki-source-59b33492a169d8eadf1c8ad1
-    resource: repo://modules/billing/domain/readiness.ts
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-d9a6154810528b0710445f92
-    resource: repo://shared/types.ts
-  - id: openwiki-source-03656dd9cbbc89345a506c19
-    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
-  - id: openwiki-source-9db8826ef803807be7854211
-    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
-  - id: openwiki-source-79c2984b4ebc22667b81e541
-    resource: repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql
-  - id: openwiki-source-acb73c82b90d7c0325351e5f
-    resource: repo://supabase/migrations/README.md
-  - id: openwiki-source-2020074c6fdeab02aae020b7
-    resource: repo://tests/unit/batches.test.ts
-  - id: openwiki-source-4b1944144311805b722ef6ef
-    resource: repo://tests/unit/dashboard-domain.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-08T07:57:49.887Z
 ---
 
 # Workflow: Attendance and Dropout Eligibility (ADR-007)
 
-Attendance is the most load-bearing fact in this product and the least built. It is what progress
-is supposed to mean and what decides whether a scholar stays enrolled, yet the only attendance
-code in the repository is one embedded read inside the batch mapper. The dropout rule is locked,
-stored in three columns, and **evaluated by nothing**: `modules/attendance/` holds a `README.md`
-and no other file, so there is no `domain/eligibility.ts` to extend, only a design to implement
-from scratch.
+Attendance is what progress is supposed to mean and what decides whether a scholar stays enrolled,
+yet the only attendance code in the repository is one embedded read inside the batch mapper. The
+dropout rule is locked, stored in three columns, and **evaluated by nothing**: `modules/attendance/`
+holds a `README.md` and no other file, so there is no `domain/eligibility.ts` to extend, only a
+design to implement from scratch. Recording is correspondingly sparse — no marking screen exists;
+until one does, rows can only enter through the database.
 
 ## The rule
 
@@ -82,8 +24,8 @@ from scratch.
 **20% of the batch's `total_sessions`** — allowed absences `⌊total_sessions × percent ÷ 100⌋`,
 the `(n+1)`th absence disqualifying — **or (b)** the scholar accumulates **3 consecutive
 unexcused absences**, whichever trips first. It is a locked domain fact in
-[`RULES.md`](../../RULES.md) (rule 30 coordinates the ADR chain), stated in the same
-"not rules about code, but constants that code must not contradict" list as the progress formula.
+[`RULES.md`](../../RULES.md) (rule 30 makes ADR-007 the authority; the same line sits beside the
+progress formula in the "not rules about code, but constants that code must not contradict" list).
 The retired rule was a flat `absences ≥ 5` (stored `max_absences = 4`) and a *payment* exclusion,
 not an enrollment outcome.
 
@@ -161,7 +103,8 @@ canonical migration; `getBatchLearnersSnapshot` deliberately returns every learn
 it and leaves the exclusion policy to the caller. The app's only *write* of an `is_active` today
 is `profiles` deactivation (`deactivateProfileFromClerkUser`, when a Clerk user is deleted) — a
 different table and a different directory, so `learners.is_active` is untouched by access
-management and a registrar's dropout cannot be conflated with it.
+management and a registrar's dropout cannot be conflated with it. Nothing reads
+`learners.is_active` yet either.
 
 **Progress is not eligibility.** `sessionProgress()` returns `null` when either half of the pair
 is missing and caps the percentage at 100; `describeSessionProgress()` renders that null as
@@ -177,8 +120,9 @@ Two columns hold the number, and precedence is the program default with a per-te
 `program_billing_rules.max_absence_percent numeric(5,2) not null default 20.00`, checked
 `> 0 and <= 100`; `tenant_settings.max_absence_percent`, same CHECK, **nullable with no
 default**, so null means "inherit the program rule" and an override cannot be born accidentally.
-A consumer resolves `tenant ?? program`, treats a null in both as the program default, and never
-hardcodes a second 20.
+Both are batch-scoped only in the sense that they are a share of a per-batch denominator — the
+stored number is one row per program or per tenant, so a consumer resolves `tenant ?? program`,
+treats a null in both as the program default, and never hardcodes a second 20.
 
 **Needs confirmation:** no code resolves either column, so the precedence is what the ADR and the
 migration comments describe, not shipped behaviour.
@@ -276,9 +220,9 @@ Rows stay editable in place, with no lock flag, even after billing (ADR-001 **X2
 `attendance_records` policies from `20260910120000` encode it: INSERT and UPDATE admit
 `can_trainer_write_batch(batch_id)` **or** `can_manage_tenant(tenant_id)`, DELETE is
 `can_manage_tenant` only — a trainer corrects by updating `present`/`excused`, not by deleting
-evidence. The existing policies already cover `excused`; ADR-007 adds no policies. Each
-correction should append an `activity_log` event (X2), but **no trigger writes one** — a new
-attendance write path has to author its own event or the audit trail quietly stops.
+evidence. The existing policies already cover `excused`; ADR-007 adds none. Each correction should
+append an `activity_log` event (X2), but **no trigger writes one** — a new attendance write path
+has to author its own event or the audit trail quietly stops.
 
 ## What a builder has to create
 
@@ -309,13 +253,12 @@ There is no test to inherit on the eligibility side: the existing pins are all p
 `tests/unit/batches.test.ts` fixes distinct-date counting and the two null `completedSessions`
 cases (an empty embed, and a null `total_sessions`), `tests/unit/dashboard-domain.test.ts` the
 `null`/cap behaviour of `sessionProgress()` and the KPI average that excludes untracked batches.
-Nothing touches `excused`, `max_absence_percent` or a dropout boundary. Rule 35's standing
-convention is that domain layers are tested with fixed as-of dates — `dashboard-domain.test.ts`
-builds its clocks "by construction" rather than reading one — so an eligibility suite supplies
-the as-of date as a fixture parameter. The ADR's own worked example — 45 sessions, 9 allowed,
-the 10th dropping — belongs in a fixture beside a 2-consecutive-then-marked case, an
-unmarked-gap case, a shuffle-proof out-of-order row set, and a scholar marked past the as-of
-date.
+Nothing touches `excused`, `max_absence_percent` or a dropout boundary. The standing convention
+is that domain layers are tested with a fixed as-of date supplied as a fixture parameter, not a
+read clock, so an eligibility suite supplies the date the same way; the ADR's own worked example
+— 45 sessions, 9 allowed, the 10th dropping — belongs in a fixture beside a
+2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set, and a
+scholar marked past the as-of date.
 
 ## Boundaries of this page
 

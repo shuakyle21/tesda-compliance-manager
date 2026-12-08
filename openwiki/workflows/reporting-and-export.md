@@ -54,8 +54,8 @@ sources:
     resource: repo://tests/unit/t2mis.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-08T07:57:49.887Z
+generated: { by: "openwiki/0.9.0", at: 2026-12-07T03:53:19.438Z }
 ---
 
 # Workflow: Report Build, Terminal Rows and XLSX Export
@@ -195,12 +195,17 @@ repeated per scholar, and used only there: `BatchT2misFacts` is written exclusiv
 `attachRoster` then folds scholars and facts onto the batch whose `id` equals its `batch_code`, and
 leaves a batch with no entry untouched.
 
-**Qualification cells depend on that join, and on nothing else.** `tenant_qualifications` is reached
-through `batches.tenant_qualification_id`; a batch with no link blanks its six registration columns
-in the layout (`batch.t2mis?.ctpr ?? ''` and friends) rather than borrowing any of them from
-`batches` or `qualifications` directly. `tests/unit/t2mis.test.ts` carries a hand-built
-`tenant_qualifications` fixture, so the test fills columns the live route leaves blank until the
-batch is linked.
+**Qualification cells depend on that embed, and on nothing else.** `mapTenantRoster` reads sector,
+cluster, registration status, `copr_number`, delivery mode and training calendar code out of the
+`tenant_qualifications` join, and the layout writes those six cells in `T2MIS_COLUMNS` with
+`batch.t2mis?.ctpr ?? ''` and friends — blank until the batch is linked. ADR-006's amendment made
+that link a real one, `batches.tenant_qualification_id` with a tenant-inclusive foreign key and
+`on delete restrict`, but **no screen writes the link and no batch is backfilled**, so the columns
+are blank on live data. The title column is the exception and the reason to keep the split straight:
+`Qualification Program Title` still comes from `batch.qualification`, the free-text display title,
+not from the registry, which is why renaming a registry row never renames a sheet. The test fills
+the six cells from a hand-built `tenant_qualifications` fixture and pins the empty case: with no
+facts rows the same cells come back as `''`.
 
 **Dates are computed in Asia/Manila.** `todayInManila()` formats through
 `Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' })` and that string becomes the roster's
@@ -216,7 +221,7 @@ one. That toleration is what let migration `20261111120000_add_t2mis_terminal_re
 purely additive and needed no version detect: no `code === '42703'`-style carve-out survives in
 `modules/` or `app/`.
 
-## Hop 3 — EGACE and employment rollups before the sheet
+## Hop 3 — EGACE and employment rollups without a source
 
 Both tabs are derived inside `ReportView` from the joined tree, by pure helpers (rule 14):
 `domain/egace.ts` and `domain/employment.ts`. The view sorts by `tenantId` then batch `id` first, so
@@ -236,11 +241,22 @@ the figures and the exported line order are stable between reloads.
 `tests/unit/reports-domain.test.ts` pins the rollups, both zero-denominator guards, and the
 non-summing buckets.
 
+Only one of those two inputs has a source, and the split is asymmetric in a way a reader has to
+hold. `egace` is a live batch block. `employmentFollowUp` and the per-scholar employment *status*
+have neither a column nor a mapper — nothing in `modules/` or `app/` assigns either, and
+`mapLearnerRow` hardcodes `employmentStatus: ''` behind a TODO. `selectEmploymentCohorts` therefore
+returns `[]` on live data and the Employment tab renders its "no cohorts due" state, status badge
+dashes included, while the employment *before training* columns in the sheet (`Employment Status
+Before the Training`, `Date Of Employment`, `Occupation`, `Name of Employer`, `Address`,
+`Classification`, `Salary`) do map out of `learner_details` in full. A live workbook thus carries
+pre-training employment data and no post-training status, with nothing in the artifact marking which
+is which.
+
 ## Hop 4 — the missing-source rule, and where the screen and the sheet part
 
-Rule 23 carries two clauses that a reader will meet in this file's neighbourhood: dates always print
-the year, and **a metric with no source renders `—` plus what is missing, never `0`**. The second is
-the harder one, and it is where the screen and the sheet diverge farthest.
+Rule 23 carries two clauses a reader meets everywhere in this neighbourhood: dates always print the
+year, and **a metric with no source renders `—` plus what is missing, never `0`**. The second is the
+harder one, and it is where the screen and the sheet diverge farthest.
 
 On screen the rule is applied three ways, none of which the sheet inherits:
 
@@ -250,8 +266,8 @@ On screen the rule is applied three ways, none of which the sheet inherits:
 - `EgaceOutcomesTable` dashes a per-row cell whose own batch has no block, and dashes the TOTAL row
   when no batch does; a batch that has an `egace` block with a stage missing still reads as a bare
   `0`, and the footnote says so.
-- `EmploymentReportTable` dashes a blank status, occupation, employer and salary cell and gives the
-  unknown status the neutral tone.
+- `EmploymentReportTable` dashes a blank status, a blank occupation/employer pair and a blank
+  salary, and gives the unknown status the neutral tone.
 
 In the workbook there is no EGACE or employment-status column at all. Every one of the 48 cells is a
 string column fed by the mapper, so a blank prints as blank and no cell can print `0` on a guessed
@@ -265,19 +281,10 @@ why `tests/unit/reports-domain.test.ts` states the limit at the value level — 
 '0 employed' from 'employment not tracked'". The same test file pins the `ageOn` boundary the `Age`
 guard rides on.
 
-The screen's own dashing is also only as honest as its inputs, and the employment inputs are the
-weakest: `employmentFollowUp` is read by `selectEmploymentCohorts` and written by nothing in
-`modules/` or `app/`, so the Employment tab renders empty on live data. Worse, the three employment
-*column* groups in the sheet — `Employment Status Before the Training`, `Date Of Employment`,
-`Occupation`, `Name of Employer`, `Address`, `Classification`, `Salary` — do come from
-`learner_details` and do map, while the outcome this screen is built around does not:
-`mapLearnerRow` sets `employmentStatus: ''` behind a TODO, since `learner_details` has only the
-before-training `employment_status_before`. A live sheet therefore carries pre-training employment
-data in full and no post-training status, with nothing in the artifact marking which is which.
-
-Tone never carries the signal alone: the sheet has no fills at all, so status is the words
-themselves, and `ULI` stays the row's reconcilable key (the locked permanent learner key, and the
-header the import parser requires) for the day someone reads the file back in.
+Tone never carries the signal alone: rule 23 forbids colour as the only channel, and the sheet has
+no fills at all, so status is the words themselves. `ULI` stays the row's reconcilable key — the
+locked permanent learner key and the header the import parser requires — for the day someone reads
+the file back in.
 
 ## Hop 5 — building the rows
 
@@ -301,8 +308,8 @@ reasoning inverted — testable as pure logic and importable as the module's sur
 route seeds the view only with `resolved.profile.tenants` — the schools the *caller* belongs to —
 and the `tenants` prop defaults to `[]`, so a batch from a school the caller is not a member of
 exports its whole provider block, `Congressional District` included, blank. In the same quiet
-family, `congressional_district` is fetched by `getProfileSnapshot`'s `select('*')` and mapped, but no
-tenant surface renders or sets it, so its column has a mapper and no author. Both are blanks from
+family, `congressional_district` is fetched by `getProfileSnapshot`'s `select('*')` and mapped, but
+no tenant surface renders or sets it, so its column has a mapper and no author. Both are blanks from
 the data, not from the query, and both need a reader-side expectation before anyone fills them.
 
 ## The year-carrying date format
@@ -343,9 +350,10 @@ called `TESDA-T2MIS-EGACE-Employment-Report.xlsx`, clicks and removes it, and re
 at column 27, and the truncated sheet name.
 
 **The copy boundary.** Rule 27, locked by `docs/adr/ADR-001-billing-and-domain-model.md` and stated
-as the running decision in `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md`, forbids
-any copy implying approval or submission: TESDA SIS/T2MIS/BSRS stay authoritative and every artifact
-is an internal working copy. Nothing reachable in the flow says so.
+as the running decision in `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md` — "Exports
+read as internal working copies … never 'Export to TESDA'" — forbids any copy implying approval or
+submission: TESDA SIS/T2MIS/BSRS stay authoritative and every artifact is an internal working copy.
+Nothing reachable in the flow says so.
 
 | Surface | Text | Where it lives |
 | --- | --- | --- |
@@ -357,9 +365,9 @@ is an internal working copy. Nothing reachable in the flow says so.
 Every string a reader actually meets is TESDA-prefixed, so someone opening the sheet has no cue that
 it was not filed. The sibling `BillingStatementModal` does carry the cue ("Internal working copy ·
 TESDA SIS and BSRS remain authoritative"), which makes the mismatch concrete. The cheapest fix is
-the same line in the toolbar meta or the toast; it needs no change to the writer. "T2MIS-compatible
-layout" is the honest claim — a matching header says nothing about the file's standing, and marking
-a batch `submitted` elsewhere in the app does not make the download a submission.
+the same line in the toolbar meta or the toast; it needs no change to the writer. A matching header
+says nothing about the file's standing, and marking a batch `submitted` elsewhere in the app does
+not make the download a submission.
 
 ## The failure this flow is most exposed to
 
@@ -388,6 +396,11 @@ parameter, and the rollups take their vocabulary as an argument. A helper readin
 called in the loader, never in the mapper, for exactly that reason, and the one `Intl` in the file is
 pinned to a timezone.
 
+The fact that `mapTenantRoster` and `attachRoster` live in `batches/data/` is the seam worth naming:
+the mapper is pure but its caller is a `data/` layer, so the test imports `batches/data/` directly
+and nothing else may — the public surfaces of `batches` and `reports` meet by contract, not by
+re-export, and the qualification join above is the shared shape both are now written against.
+
 The writer sits at the edge already: it builds a `Blob`, so it is pure only in touching no network,
 no clock and no DOM — everything arrives as arguments. The first `URL.createObjectURL` or
 `document.*` moved into `xlsx.ts` collapses the `ui/`/`domain/` distinction the split exists for.
@@ -400,6 +413,7 @@ no clock and no DOM — everything arrives as arguments. The first `URL.createOb
   `requireScope`'s own redirect, since the page-level check can be skipped on a non-`ok` profile.
 - Keep the roster paged and its ordering total; a single `select` re-introduces silent truncation.
 - Keep a roster or facts error `sync-failed`, and add the dash-plus-reason marker before adding any
-  EGACE or employment-outcome column to the sheet.
+  EGACE or employment-outcome column to the sheet. Give the employment status a column and a mapper
+  before trusting the Employment tab on live data.
 - Keep the guard order: combined `syncFailed`, callout above the empty branch and checked first.
 - Keep the copy conservative — rule 23 for dates and dashes, rule 27 for standing.

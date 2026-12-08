@@ -5,7 +5,7 @@ description: How TVI-CAMS splits code into app/, modules/<domain>/{data,domain,u
 tags: [architecture, module-boundaries, data-layer, ddd, import-direction, eslint, supabase, snapshots, no-tenant-access, enum-bridge, write-path, guard-ordering]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
+    at: 2026-12-08T07:57:49.887Z
 sources:
   - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
     resource: repo://app/(dashboard)/layout.tsx
@@ -165,6 +165,8 @@ sources:
     resource: repo://tests/unit/tenant-access.test.ts
   - id: openwiki-source-15e8a5a27099d775d1c019e1
     resource: repo://tests/unit/tenant-scope.test.ts
+  - id: openwiki-source-9d1f0a2b3c4d5e6f70819233
+    resource: repo://tests/unit/rqm.test.ts
 generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
@@ -192,7 +194,7 @@ The request path these rules protect is [overview.md](overview.md); the schema a
 | `shared/` | leaf types, presentational primitives, vocabulary, text and date helpers | `shared/` itself; nothing under `modules/` or `app/` |
 | `lib/supabase/` | the external data boundary | external packages only |
 
-Each rule closes a specific failure. `modules/tenancy/data/tenancy.ts` reaches `profiles` through a mapper no other module can see, while screens import `getBatchesSnapshot` and never `mapBatchRow`. A `shared/ui/` primitive that starts reading data or encoding a module rule has outgrown `shared/` (rule 15) and belongs in the owning module. Raw DB types stay behind the mapper, so a column rename never escapes `data/`.
+Each rule closes a specific failure. `modules/tenancy/data/tenancy.ts` reaches `profiles` through a mapper no other module can see, while screens import `getBatchesSnapshot` and never `mapBatchRow`. A `shared/ui/` primitive that starts reading data or encoding a module rule has outgrown `shared/` (rule 15) and belongs in the owning module — `NoTenantAccessState` is the boundary case: it is props-only and holds only copy, so it stays in `shared/ui/` while every page decides *when* to render it. Raw DB types stay behind the mapper, so a column rename never escapes `data/`.
 
 The same reasoning covers the `Relationships: []` stubs in `database.types.ts`: supabase-js cannot infer embedded joins from them, so `as unknown as` row casts survive across the write-lookup and read mappers of `activity.ts`, `batches.ts`, `learners.ts`, `tenancy.ts`, `users.ts`, `schools.ts` and `documents.ts`, plus `learnerImport.ts`. The casts are a boundary seam, not a hole: all of them live in `data/`, and the header records adopting the generator's real `Relationships` as the way to retire them.
 
@@ -213,11 +215,12 @@ flowchart LR
     APP["app/"] --> MOD["modules/&lt;domain&gt;/{ui,domain,data}"]
     MOD --> SH["shared/"]
     MOD -- "only data/" --> LIB["lib/supabase/"]
-    SH -.-x MOD2["another module's data/"]
-    MOD2 -.-x APP2["nothing below reaches app/"]
+    MOD -. "cross-module data/ (blocked)" .-x MOD
+    SH -. "blocked" .-x MOD
+    MOD -. "blocked" .-x APP
 ```
 
-Solid arrows are legal directions; the crossed dashed edge is the rejected one.
+Solid arrows are legal directions; every crossed dashed edge is a rejected one.
 
 ### The four forbidden edges
 
@@ -230,7 +233,7 @@ RULES rules 7–10 promise never means never:
 | `shared/ → modules/` | `shared/` would stop being a leaf and start a cycle | same |
 | `shared/, modules/ → app/` | `app/` is the composition root | same |
 
-One more edge is written down and unenforced: `shared/ → lib/supabase/server` (a client, distinct from the row types). [`shared/README.md`](../../shared/README.md) and RULES rule 7 state the `shared → lib/supabase` direction, but no zone pairs `./shared/**` with `lib/supabase/server.ts` and no `shared/` file imports it — so a primitive that started querying would lint clean.
+One more edge is written down and unenforced: any `shared/ → lib/supabase` client import (a client, distinct from the row types). [`shared/README.md`](../../shared/README.md) and RULES rule 7 state the `shared → lib/supabase` direction, but no zone pairs `./shared/**` with `lib/supabase/server.ts` and no `shared/` file imports it — so a primitive that started querying would lint clean.
 
 ## `data/` — private, and the only fetch layer
 
@@ -248,7 +251,7 @@ The `catch` is load-bearing: [`lib/supabase/server.ts`](../../lib/supabase/serve
 
 Beyond member privacy, `data/` is also where a module keeps contracts that must not be loaded elsewhere. The learner roster is a separate file (`learners.ts`) for that reason: it selects contact and employment columns, so the report route that consumes it is trainer-denied and folds the roster into the batch list at the route. T2MIS projection is the mirror image — `shared/types.ts`'s `ScholarRow` is shaped as a terminal-report row fed from `learner_details`, and `mapLearnerRow` is the only bridge from the DB `LearnerRow`.
 
-Mappers are exported for tests and mark schema gaps with `TODO(contract)` defaults guarded by `orEmpty`/`orZero`, so a runtime null cannot put `NaN` into a progress bar. Derive-layer sentinels keep bad dates out of downstream math: `daysUntil` returns `Number.POSITIVE_INFINITY` for a missing or unparseable date (the "no known deadline" sentinel that sorts last and never trips `urgencyTier`), and display formatters return `''` rather than `Invalid Date`.
+Mappers are exported for tests and mark schema gaps with `TODO(contract)` defaults guarded by `orEmpty`/`orZero`, so a runtime null cannot put `NaN` into a progress bar. Derive-layer sentinels keep bad dates out of downstream math: `daysUntil` returns `Number.POSITIVE_INFINITY` for a missing or unparseable date (the "no known deadline" sentinel that sorts last and never trips `urgencyTier`), and `shared/dates.ts`'s formatters return `null` for a missing or unparseable value, leaving the copy to the caller.
 
 ## `domain/` — pure rules, the only cross-module surface
 
@@ -270,7 +273,7 @@ The alternative is hand-kept duplication: `batches/data/batches.ts` re-implement
 
 `shared/` is a fixed set: `shared/types.ts` (the single hand-written UI domain type file, with `Batch` a hub referencing several other domains), `shared/ui/` (props-only primitives), `shared/vocab.ts` (closed TESDA vocabulary), `shared/text.ts` (`pluralize`, `initials`), `shared/dates.ts` (ISO parsing and display, each form carrying the year and pinned to UTC so a date never shifts). It imports no module, no `app/`, no `database.types.ts` and — despite the model's arrow — nothing from `lib/`.
 
-Two pieces of drift sit in `shared/`: `README.md` still lists a `mocks/` directory that the mock-data retirement deleted, and `types.ts`'s header still calls the types a contract with the removed seed dataset while every mapper now binds them to generated rows. Rule 16's blocker (the seed dataset) is gone, so a per-module split is unblocked; `Batch`'s hub role is the remaining argument for one file.
+Two pieces of drift sit in `shared/`. `README.md` still says `shared/` is the layer *above* `lib/supabase` in the direction, which is why no `shared/` file has ever needed a client; and `vocab.ts` says the closed sets live here because `shared/` may not import `modules/` and `modules/reports/ui` consumes `EMPLOYMENT_STATUSES`. `types.ts`'s header still calls the types a contract with the removed seed dataset while every mapper now binds them to generated rows. Rule 16's blocker (the seed dataset) is gone, so a per-module split is unblocked; `Batch`'s hub role is the remaining argument for one file.
 
 ## The snapshot union: `ok` | `sync-failed` | `unconfigured` (plus `no-tenant-access`)
 
@@ -311,9 +314,9 @@ Rule 19 is satisfied by *wrapping* the fetch in the fold, not by ordering alone 
 
 Every DB `Row` field a domain type names differently is translated in the mapper through a **total (non-`Partial`) map**, so a new DB enum variant fails compilation until its UI treatment is settled (rule 18). `DB_TO_UI_STAGE` in `batches.ts`, typed `Record<DbLifecycleStage, LifecycleStageKey | null>`, is the canonical example and the one rule 18 names: `null` is itself a decision, and its two entries differ — `deriveLifecycle` reads `completed` as everything done and `blocked` as nothing active. The same file handles the bridge asymmetries: `entre` is a UI-only stage present in `UI_PIPELINE` and absent from the map (so it renders `done` for every batch past `training`, which the comment above the map's "omitted" wording understates), and DB `blocked` surfaces as UI `pending` through a hand-written `normalizeStatus` ternary with a `TODO(contract)`.
 
-The discipline repeats in three flavours — DB → UI label/role maps (`ASSESSMENT_RESULT_TO_UI`, `DB_TO_UI_ROLE`, activity's action→tone map), a UI → DB write map (`UI_TO_DB_ROLE`, which is why the UI-only `owner` role cannot be written at all), and coverage maps inside `domain/` (`EVIDENCE_REJECTION_COPY`, so a new rejection reason cannot ship without copy). Direction is a decision: a total DB → UI map accepts the DB enum as the contract's vocabulary, while a total UI → DB map puts the burden on the new UI value; a `Partial` there would silently drop it.
+The discipline repeats in three flavours — DB → UI label/role maps (`ASSESSMENT_RESULT_TO_UI`, `DB_TO_UI_ROLE`, activity's action→tone map), a UI → DB write map (`UI_TO_DB_ROLE`, which is why the UI-only `owner` role cannot be written at all), and coverage maps inside `domain/` (`EVIDENCE_REJECTION_COPY`, so a new rejection reason cannot ship without copy). Direction is a decision: a total DB → UI map accepts the DB enum as the contract's vocabulary, while a total UI → DB map puts the burden on the new UI value; a `Partial` there would silently drop it. `documents.ts` carries the same bridge under a different name, `STAGE_TO_UI`, and stays total.
 
-The deliberate exception is configured data rather than a closed enum: `DOCUMENT_ICONS` is a `Partial` map with a generic fallback because `document_key` is per-program configured, and `Record<string, …>` is the right type for the qualification-keyed billing tables.
+The deliberate exception is configured data rather than a closed enum: `DOCUMENT_ICONS` is a `Partial` map with a generic fallback because `document_key` is per-program configured, and `Record<string, …>` is the right type for the qualification-keyed billing tables. `documents.test.ts` pins both halves — a known key gets its dedicated icon, an unrecognized key falls back — so the asymmetry stays a decision rather than drift.
 
 ## Writing data
 
@@ -333,7 +336,7 @@ Form states are declared in `domain/`, not in the action, because a `ui/` form n
 
 `modules/batches/data/batches.ts` is the file to copy: a private join-row type, a pure exported `mapBatchRow` as the only place a column name appears, the date and lifecycle helpers, the `cache()`d snapshot with an optional `tenantId` (selection on top of RLS), the display adapter, and the write half beside the mapper that reads the same column. `cache()` matters because a layout and its page may both ask within one request; it keys on the argument, so a page must not assume the unscoped call warmed its school's snapshot. `getProfileSnapshot` and `getPlatformAdminSnapshot` are cached for the same reason, and the latter is asked at two resolutions in that one request — a boolean for the nav, the full status on `schools/new`'s page and action — so the helper's docblock forbids the boolean form in those two places. Neither cache makes an answer trustworthy for a write: actions re-read through `authorizePlatformAdmin` or `resolveRouteScope`, and RLS stays the boundary.
 
-[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts) exercises the reference end to end: a fixture typed `Parameters<typeof mapBatchRow>[0]` so it follows the signature, per-field assertions, an unavailable value asserted `null` rather than a fabricated zero, both halves of the `completedSessions` contract, and `selectBatchesForDisplay` asserted to return `[]` for `unconfigured`/`sync-failed` while an `ok` snapshot with zero rows stays authoritative. `tenant-access.test.ts` pins the fold directly — `not-found` → `none`, failures → `unknown`, and a real failure left untouched. `rqm-action.test.ts` drives the action with each module's `data/` mocked and pins the refusal ordering and the `logFailed` degradation, though it stubs the write so `conflict-or-denied` is never exercised.
+[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts) exercises the reference end to end: a fixture typed `Parameters<typeof mapBatchRow>[0]` so it follows the signature and never restates the join row, per-field assertions, an unavailable value asserted `null` rather than a fabricated zero, both halves of the `completedSessions` contract, and `selectBatchesForDisplay` asserted to return `[]` for `unconfigured`/`sync-failed` while an `ok` snapshot with zero rows stays authoritative. `tenant-access.test.ts` pins the fold directly — `not-found` → `none`, failures → `unknown`, and a real failure left untouched. [`rqm.test.ts`](../../tests/unit/rqm.test.ts) drives `setBatchRqmCode` against a mocked query chain: zero rows → `conflict-or-denied`, `23505` → `duplicate`, any other error → `sync-failed` whose JSON contains no raw message.
 
 What is *not* pinned is the guard order: no test renders a page, and no adapter test covers `no-tenant-access`. That is the second failure mode this page exists for.
 
@@ -369,6 +372,7 @@ What is *not* pinned is the guard order: no test renders a page, and no adapter 
 
 - [Data model and RLS](data-model-and-rls.md) — schema, the ULI index, the RLS helpers the snapshot states rest on, and the `database.types.ts` regeneration contract (rule 20).
 - [Overview](overview.md) — where these layers sit in a request.
+- [Next.js routing and the request path](nextjs-routing-and-request-path.md) — `requireScope`, the four-way `resolveRouteScope` and the layout that renders each non-`ok` arm.
 - [Tenant isolation and RLS](tenant-isolation-and-rls.md) — why an unattached caller reads empty rather than failing.
 - [Batches and lifecycle](../modules/batches-and-lifecycle.md) — the reference implementation in context.
 - [Tenant scoping and role authority](../workflows/tenant-scoping-and-role-authority.md) — the rendering side of the guard order.

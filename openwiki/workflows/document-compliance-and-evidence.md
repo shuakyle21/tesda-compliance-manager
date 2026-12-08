@@ -5,7 +5,7 @@ description: The compliance path from a program requirement catalog to a counted
 tags: [documents, compliance, evidence, adr-004, workflow, gates, billing-readiness]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
+    at: 2026-12-08T07:57:49.887Z
 sources:
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
@@ -102,9 +102,8 @@ Both producers of `Batch.documents` backfill first, overlay second: `mapDocument
 write `MISSING_DOC` for every key of the batch's *own* catalog, then overwrite with real rows. "No
 submitted row" is settled at the data layer ([D1](../../docs/adr/ADR-004-untracked-document-semantics.md)),
 so untracked is not a synonym for "not synced" — it is strictly "this batch's catalog never listed this
-key". The duplication is deliberate: another module's `data/` is private
-([rule 8](../../RULES.md), [lint](../../eslint.config.mjs)), so the mapper is kept in step by hand
-rather than imported.
+key". The duplication is deliberate: another module's `data/` is private ([rule 8](../../RULES.md),
+[lint](../../eslint.config.mjs)), so the mapper is kept in step by hand rather than imported.
 
 Two production shapes keep keys missing:
 
@@ -112,7 +111,8 @@ Two production shapes keep keys missing:
   every shown program, so a Program A requirement is untracked on a Program B column by construction.
   `docOf` therefore narrows on the batch's own catalog *before* calling `docRecordFor`, so a leftover
   row for an out-of-catalog key is still rendered "Not tracked" rather than as a live status. The mapper
-  keeps every row it is given, so such a leftover is real, not hypothetical.
+  keeps every row it is given (`rows` overlaid after the backfill), so such a leftover is real, not
+  hypothetical.
 - **Empty catalogs.** `/table-view` passes no flat catalog at all (each row is measured against
   `batch.documentRequirements`), and the `submitted`-only gate below means an unseeded catalog
   produces no blocker at all.
@@ -120,7 +120,8 @@ Two production shapes keep keys missing:
 `getDocumentRequirementsSnapshot(programId)` exists but `/documents` does not call it: there is no
 program id on the route to pass, so its columns are the union of the catalogs already mapped onto the
 batches. The rows themselves come from `mapBatchRow`'s embedded
-`scholarship_programs.program_document_requirements` join, not from that function.
+`scholarship_programs.program_document_requirements` join, mapped by `mapRequirementRows`, not from that
+function.
 
 `DocumentsView` also short-circuits on an empty column list into a "Document requirements unavailable"
 state before rendering the grid, because headers with zero rows would read as "this batch requires
@@ -138,23 +139,28 @@ numerator and denominator, so nothing tracked yields `null` from `pct()`
 satisfied, because a gate must never open on evidence nobody recorded
 ([D4](../../docs/adr/ADR-004-untracked-document-semantics.md)).
 
-`tests/unit/doc-blockers.test.ts` pins the disagreement end to end: one verified requirement plus one
-untracked measures `onFilePct: 100` while `blockerCount` returns 1. "100% compliant and still blocked"
-is the correct answer, so aligning the two is the regression to watch.
+`tests/unit/doc-blockers.test.ts` pins both halves. One verified requirement plus one untracked
+measures `onFilePct: 100` while `blockerCount` returns 1 — "100% compliant and still blocked" is the
+correct answer, so aligning the two is the regression to watch. It also pins **ordering**: blockers are
+partitioned critical-first with two filters (catalog order preserved inside each group), `criticalCount`
+counts only the critical subset, and a caller that narrows with `criticalRequirements` gets a
+three-item list, not five. A comparator would pass today's assertions and still not state the intent.
 
 On the gate side, `isDocOnFile` is `record !== null && ON_FILE_STATUSES.has(record.status)` with
-`ON_FILE_STATUSES = {verified, submitted}`. `submitted` clears a gate without ever being verified, so
+`ON_FILE_STATUSES = {verified, submitted}` (`tests/unit/doc-compliance.test.ts` tabulates all four
+statuses plus the untracked case). `submitted` clears a gate without ever being verified, so
 **verification is not a release blocker** — a document that slips back down the ladder costs no gate
 anything. The ADR-001 §7.2.4 reading behind it is that an uploaded manual daily attendance sheet is
 legitimate billing evidence.
 
-`blockerReasonFor` is the inverse and returns its own narrow vocabulary — `'untracked' | 'missing' |
-'pending'`, not a `DocStatus` subset, because `untracked` is a state no row can carry. It reads through
-`isDocOnFile` rather than counting statuses, which is what keeps the fork from being re-decided per
-call site. `blockingDocuments` collects it, partitions criticals first with two filters rather than a
-comparator, and surfaces `count` and `criticalCount`; `blockingDocumentNames` maps to `label` because
-FR-06 AC-1 forbids rendering a key. An empty catalog yields an empty summary, not a blocked batch —
-the opposite of measurement, where nothing tracked is `null`.
+`blockerReasonFor` is private to `compliance.ts` and returns its own narrow vocabulary —
+`'untracked' | 'missing' | 'pending'`, not a `DocStatus` subset, because `untracked` is a state no row
+can carry. It reads through `isDocOnFile` rather than counting statuses, which is what keeps the fork
+from being re-decided per call site. `blockingDocuments` collects it and surfaces `count` and
+`criticalCount`; `blockingDocumentNames` maps to `label`, the function a screen should call, because
+FR-06 AC-1 and [rule 6](../../RULES.md) forbid rendering a key — the spec asserts no name equals any
+catalog key. An empty catalog yields an empty summary, not a blocked batch — the opposite of
+measurement, where nothing tracked is `null` (D3).
 
 Both halves are pure ([rule 14](../../RULES.md)), no clock and no network, which is what lets the
 fixed-date specs pin a branch at all.
@@ -176,6 +182,10 @@ the readiness denominator — it can never make `requiredTotal` unmet — yet it
 The two surfaces can disagree about *which* documents block while agreeing that the batch is not
 ready.
 
+The two stage filters also exclude `assess`/`bill` unchanged, so the outputs of billing cannot gate the
+inputs to billing. That is why the generate-gate is not circular, and why the gate reads a *filtered*
+catalog rather than every requirement on the batch.
+
 The empty-catalog guard sits in both halves, one layer apart:
 
 - **`billingGate`.** `docsVerified` is `docs.requiredTotal > 0 && docs.verified >= docs.requiredTotal`,
@@ -194,7 +204,8 @@ identical risk is expressed differently on each half — a `> 0` first operand, 
 the empty list is counted — and both are load-bearing rather than incidental. **A refactor that reorders
 `requiredTotal > 0` behind the comparison, or moves `requirementsUnavailable` below the `else if`,
 closes the gap between "no documents" and "gate open" without failing any existing readiness test** —
-`billing-readiness.test.ts` asserts the outputs, but nothing pins which branch produced them.
+`billing-readiness.test.ts` asserts the outputs, but nothing pins which branch produced them. No spec
+calls `buildPacket` at all, so its ordering has no test in front of it.
 
 ## One catalog convention underneath
 
@@ -206,6 +217,8 @@ property of how the catalog is produced, which is why `/billing` still passes
 `const documentRequirements: DocumentRequirement[] = []` — `Batch` carries no program id to fetch a
 real one with, and `buildBillingCard`'s own doc comment says callers pass `[]` until it does. Every
 billing batch therefore reads "catalog unavailable" and no gate opens: degrade-correct, not yet useful.
+The queue still shows each packet's documents as `untracked` and the Preview button disabled, because
+`selectedGenerable` is `selectedCard.gate.ready`.
 
 Wiring it is a per-batch catalog, not one shared list.
 
@@ -217,16 +230,20 @@ Wiring it is a per-batch catalog, not one shared list.
 - The count that actually reaches a coordinator is the dashboard KPI's `docMissing`, from
   `deriveDashboardMetrics` → `summarizeOwnCatalogCompliance` → `summarizeBatchDocCompliance`. It counts
   **tracked-missing only**, and `KpiSummary.documentStatus` checks it before `docPending`; an untracked
-  requirement blocks in the strip model but lands in `docUntracked`, which the card never prints, so a
-  batch with tracked documents hidden by a pending or verified badge still reads clean. `TableView`'s
-  `n/m` cell is the one place untracked does surface — as a title tooltip and a muted cell.
+  requirement blocks in the strip model but lands in `docUntracked`. After the `docCompliancePct === null`
+  guard, no branch prints `docUntracked`, so a batch whose only outstanding documents are untracked reads
+  "All required documents on file" beside a percentage — five of five documents unrecorded shows `0%`
+  with that same clean sub-line. `TableView`'s `n/m` cell is the one place untracked surfaces, as a cell
+  title and an `info-circle`; the cell itself prints `—` when nothing is tracked.
 - `batchAlerts` fires the missing-critical-docs row only when `tracked > 0 && missing > 0`, so untracked
   keys raise nothing and a catalog-less batch is silent for documents. ADR-004 required the
-  *critical*-tracked guard so it cannot fire on a non-overlapping catalog.
+  *critical*-tracked guard so it cannot fire on a non-overlapping catalog; D2 keeps untracked out of
+  `missing` as well.
 - `attentionItems` (`modules/batches/domain/attention.ts`) is the newest consumer and takes the same
   measurement side: its `documents-missing` item filters `docRecordFor(...)?.status === 'missing'`, so
-  untracked requirements never enter the needs-attention queue either — and that queue, not the
-  blocker strip, is what the admin landing page's cross-school exception list is built from.
+  untracked requirements never enter the needs-attention queue either — and that queue, not the blocker
+  strip, is what the admin landing page's cross-school exception list is built from.
+  `tests/unit/dashboard-domain.test.ts` pins the exclusion ("not untracked or optional ones").
 
 ## Evidence: path, upload, signed read
 
@@ -264,16 +281,17 @@ while `FilePreviewModal` renders a simulated paper page rather than signing `fil
 
 The contract, stated once: **the tenant in segment 1 is the only thing standing between an object and
 another school's folder, and nothing in JS re-checks it.** Both sides therefore have to hold. The
-policy side holds — every object operation is scoped on segment 1, and the DELETE policy added later
-uses the tighter `can_manage_tenant`, since reading and uploading are ordinary trainer work and
-destroying evidence is not. What does *not* hold is the codebase's own account of it:
-`data/evidence.ts`'s header still declares no DELETE policy and exposes no `deleteEvidence` because of
-it, so the one control that would fail closes itself off.
+policy side holds — every object operation is scoped on segment 1, and the DELETE policy
+(`20260910120000_add_adr001_billing_domain.sql` §9) uses the tighter `can_manage_tenant`, since reading
+and uploading are ordinary trainer work and destroying evidence is not. What does *not* hold is the
+codebase's own account of it: `data/evidence.ts`'s header still declares no DELETE policy and exposes
+no `deleteEvidence` because of it, so the one control that would fail closes itself off.
 
 Nothing here is covered by a test beyond the pure half (`tests/unit/evidence-path.test.ts`), which is
-written as separator-injection coverage rather than formatting coverage. The two functions also sit
-behind auth toggles that are still unset (issue #122), where every call fails with an RLS denial
-indistinguishable from a code defect.
+written as separator-injection coverage rather than formatting coverage — the `.`/`..`, `%2f`/`%5c`,
+control-character, wrong-id and 200-character cases all resolve to a rejection, and one case pins the
+tenant id as the *first* thing checked. The two functions also sit behind auth toggles that are still
+unset (issue #122), where every call fails with an RLS denial indistinguishable from a code defect.
 
 ## What an upload does to a catalog-backed requirement
 
@@ -293,8 +311,9 @@ can be:
 - Only `submitted` is reachable for a trainer. The `documents` policies let a trainer insert for an
   assigned batch in the `trainer`/`all` audience and update only rows whose `submitted_by` is their own
   profile, so a trainer's transition stops at `submitted`; `verified` is an admin/coordinator act via
-  `can_manage_tenant`. `'na'` exists in the status enum but no flow in this module writes it, and an
-  `'na'` record is *tracked and not on file* — it inflates the denominator while satisfying no gate.
+  `can_manage_tenant`. `'na'` exists in the status enum and `DocumentsView` has a status label for it,
+  but no flow in this module writes it, and an `'na'` record is *tracked and not on file* — it inflates
+  the denominator while satisfying no gate.
 - `submitted` clears every gate (`ON_FILE_STATUSES`), so the write is the whole release decision:
   nothing downstream re-checks the object, so a `submitted` row whose object is missing opens billing
   just as wide as a good one. Deriving one from the other inside the domain layer would put Storage I/O
@@ -313,6 +332,9 @@ local state and disappears on reload, so even the unblocking act is not stored. 
   denominators, makes `batchAlerts` fire on catalogs nobody recorded, and blocks for the wrong reason.
 - **Branch order in `buildPacket`.** Counting `unsatisfied` before checking `requirementsUnavailable`
   turns the visible reason into "0 documents", which reads as a passed check.
+- **Reordering the blocker list.** Critical-first is emphasis, not decoration: the strip's first names
+  and its count badge are what a coordinator acts on, and a comparator rewrite that drifts from catalog
+  order makes the list's tail arbitrary.
 - **A catalog from the wrong program.** Passing the cross-program `requirementCatalogOf` union to a
   billing gate silently blocks Program B on Program A's documents; nothing in either gate rejects it.
 - **Printing `0` or `100` over an untracked set.** ADR-004 names both prior sites: an "absent ⇒
@@ -328,9 +350,8 @@ local state and disappears on reload, so even the unblocking act is not stored. 
   stop being the tenant.
 - **An upload with no row write, or a row write with no upload.** Either leaves the batch reading
   `missing` with an orphaned object, or `submitted` with nothing an auditor can open.
-- **Deleting the `documents` row and stopping there.** The `storage.objects` DELETE policy arrived
-  after the data layer, so nothing currently pairs the two halves; the object under segment 1 is already
-  authorized for deletion and nothing calls it.
+- **Deleting the `documents` row and stopping there.** The `storage.objects` DELETE policy now exists,
+  so the object is already authorized for deletion, and nothing calls it.
 
 ## Where to change what
 
@@ -338,8 +359,9 @@ local state and disappears on reload, so even the unblocking act is not stored. 
   before any number.
 - **Rendering the blocker strip** is the open job: wire `blockingDocuments` (or `blockerCount` for a
   badge) into the batch card, passing `criticalRequirements(batch.documentRequirements)`, and render
-  `label`s, never keys. Until then the strip's untracked count has no screen, and the KPI's
-  `docUntracked` is the cheapest honest stopgap.
+  `label`s, never keys. Until then the strip's untracked count has no screen, and `KpiSummary`'s
+  sub-line is the cheapest honest stopgap — a branch for `docUntracked` before the "All required
+  documents on file" fallthrough.
 - **Wiring `/billing`'s catalog** comes next. Passing a non-empty list is necessary but not sufficient:
   the list must be each batch's own program catalog, or the gate blocks on another program's documents.
   `buildPacket` and `deriveDocReadiness` take one shared `DocumentRequirement[]` per call, so the
@@ -353,20 +375,21 @@ local state and disappears on reload, so even the unblocking act is not stored. 
   its full-set denominator precisely so an untracked key cannot also shrink it; dropping the
   `SUPPORTING_DOC_STAGES` filter would close the same hole a second way and cost the "N of M on file"
   figure its meaning.
-- **Adding `deleteEvidence`** is now unblocked by policy and still absent; it pairs with the row delete
-  added above.
+- **Adding `deleteEvidence`** is unblocked by policy and still absent; it pairs with the row delete
+  added above, and `evidence.ts`'s header should be corrected in the same change.
 - **The rule itself** stays in `compliance.ts`; a per-site re-decision is a regression.
 
 Pins: `tests/unit/doc-compliance.test.ts` (D1–D4, `null`-not-zero, alert suppression on a catalog-less
-batch), `tests/unit/doc-blockers.test.ts` (untracked blocks; the deliberate disagreement),
+batch), `tests/unit/doc-blockers.test.ts` (untracked blocks, critical-first order, the deliberate
+disagreement), `tests/unit/dashboard-domain.test.ts` (attention items skip untracked and optional),
 `tests/unit/billing-readiness.test.ts` (zero-requirement catalog never auto-ready),
 `tests/unit/evidence-path.test.ts`, `tests/unit/documents.test.ts` (row mapping: `storage_path` wins
 over `external_url`, timestamps fall back verification → submission → update),
 `tests/unit/batches.test.ts` (backfill before overlay). No test touches the bucket round trip, and none
-pins either gate's *branch order*. RLS and the #122 toggles are unverified.
+pins either gate's *branch order* or calls `buildPacket`. RLS and the #122 toggles are unverified.
 
 Companions: the document module and matrix screen on
 [Documents and Evidence](../modules/documents-and-evidence.md); the packet lifecycle after the verdict
 on [Billing](../modules/billing.md); the catalog's batch side on
-[Batches and Lifecycle](../modules/batches-and-lifecycle.md); the snapshot contract and rule-19 guard
+[Batches and Lifecycle](../modules/batches.md); the snapshot contract and rule-19 guard
 ordering on [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).

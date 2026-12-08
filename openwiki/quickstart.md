@@ -3,69 +3,6 @@ type: Quickstart
 title: "Quickstart: Routing a Task, the Verification Loop, the Invariants"
 description: "Entry point before changing TVI-CAMS: the route from a task shape to the page that owns it, the invariant index cited by RULES.md rule number and enforcement level, the ordered verification loop and what each step can and cannot prove, and the rule 36 gate on the single live Supabase project."
 tags: [quickstart, routing, invariants, verification, workflow]
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-sources:
-  - id: openwiki-source-10906e03e3f3530d2d51e5ab
-    resource: repo://.claude/hooks/protect-static-dirs.sh
-  - id: openwiki-source-1fe463fcf07912e5cdbb5a91
-    resource: repo://.claude/settings.json
-  - id: openwiki-source-5f5b95b3d6a215fa02ceb945
-    resource: repo://.env.example
-  - id: openwiki-source-164e2da859b5277df81c7d94
-    resource: repo://.github/workflows/ci.yml
-  - id: openwiki-source-a8f82cfd8b3b550b92770944
-    resource: repo://app/(dashboard)/legacy-redirect.tsx
-  - id: openwiki-source-e054b37cac907dbf9b531bbf
-    resource: repo://app/(dashboard)/report/page.tsx
-  - id: openwiki-source-75140e138296a68cc258200e
-    resource: repo://app/(dashboard)/schools/new/page.tsx
-  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
-  - id: openwiki-source-a2371d6362e5db4bc834ad03
-    resource: repo://CLAUDE.md
-  - id: openwiki-source-39c3295efc089133e87a9c80
-    resource: repo://CONTEXT.md
-  - id: openwiki-source-aa73e0f7c001cde7c90e254e
-    resource: repo://docs/adr/ADR-003-billing-packet-queue.md
-  - id: openwiki-source-9c4f624af786337110d6df8a
-    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
-  - id: openwiki-source-852d3a9765c4d719dcd1ae2c
-    resource: repo://docs/adr/ADR-006-platform-admin-and-school-registry.md
-  - id: openwiki-source-a201158b72d575d540d15779
-    resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
-  - id: openwiki-source-6274a82a4962ca0eff3e198d
-    resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
-  - id: openwiki-source-77b021311c7cb4c8d8432fb2
-    resource: repo://e2e/auth.spec.ts
-  - id: openwiki-source-2fda883e9b76745f69f487f7
-    resource: repo://eslint.config.mjs
-  - id: openwiki-source-e6f02f5d20be6272be761347
-    resource: repo://lib/supabase/server.ts
-  - id: openwiki-source-5b54a58d1b51cd490b0e7162
-    resource: repo://package.json
-  - id: openwiki-source-5e753d9d77984cb67aae1517
-    resource: repo://playwright.config.ts
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-bde01a456257d0b7caf19920
-    resource: repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql
-  - id: openwiki-source-10f9f8c998debff047489862
-    resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
-  - id: openwiki-source-acb73c82b90d7c0325351e5f
-    resource: repo://supabase/migrations/README.md
-  - id: openwiki-source-2020074c6fdeab02aae020b7
-    resource: repo://tests/unit/batches.test.ts
-  - id: openwiki-source-e251531b107f39bce86744e7
-    resource: repo://tests/unit/rqm-action.test.ts
-  - id: openwiki-source-763cabdcd60de0e5da8f9a60
-    resource: repo://tests/unit/supabase-server.test.ts
-  - id: openwiki-source-b58f839a189d87a7e1f37d39
-    resource: repo://vitest.config.mts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 
 # Quickstart: Routing a Task, the Verification Loop, the Invariants
@@ -100,13 +37,13 @@ hope:
   matters daily.
 - **`[lint]` / `[types]`** — fails `pnpm lint` or `pnpm exec tsc --noEmit`.
 - **`[rls]`** — enforced by Postgres row-level security, not by application code.
-- **`[review]`** — nothing automated catches it. Most security rules are here.
+- **`[review]`** — nothing automated catches it. Most security rules are here, which is why
+  rule 37 requires a read-only reviewer to be the thing that looks.
 
 ### Where UI rules live
 
-There is no design-system page in this wiki and no `design-system.md` in the repo. UI questions
-route to **`RULES.md` §4 (rules 21–26)** for the rules and **`docs/DESIGN.md` §18** for token and
-component amendments.
+There is no design-system page in this wiki and no `design-system.md` in the repo — only the
+`ui` half of each module page. UI questions route to **`RULES.md` §4 (rules 21–26)**.
 
 ## Task routing
 
@@ -140,6 +77,12 @@ Route by the system and runtime domain that owns the code, not by the path you h
 editing: routing, data layer, schema/RLS, billing, documents, reporting, tenancy and roles. A
 file under `app/` that fires a billing computation is a billing task.
 
+`app/(dashboard)/t/[tenantCode]/actions.ts` is the live example of all of the above at once: a
+Server Action that re-resolves the route scope, denies a non-member (`{ status: 'denied' }`), keeps
+"could not load the profile" distinct from a denial by returning `error`, denies a viewer before any
+write, and only then delegates. `tests/unit/rqm-action.test.ts` pins all four arms and asserts the
+writer was never called on each refusal.
+
 ## The invariants that gate every change
 
 The full list is `RULES.md`. These are the clusters that decide most diffs.
@@ -159,22 +102,22 @@ The full list is `RULES.md`. These are the clusters that decide most diffs.
   service-role key lives only in `lib/supabase/service.ts`.
 - **4–6, role authority and error shaping** (`[review]`). Viewer is denied *server-side*, trainer
   DTOs omit billing deadline, billing preparation, NTP lag, BSRS and financial fields
-  server-side, and raw SQL errors never reach the UI. CSS hiding is not compliance. Server
-  Actions carry the same duty as screens: `setBatchRqmCodeAction` re-resolves the route scope,
-  denies a non-member *and* a viewer before any write, and keeps "could not load the profile"
-  (an error) distinct from "not a member" (a denial).
+  server-side, and raw SQL errors never reach the UI. CSS hiding is not compliance. See also the
+  action contract in the routing section above.
 - **7–10, import direction** (`[lint]`). `app → modules → shared → lib/supabase`, never
   backwards. `eslint.config.mjs` closes **each of the 14 domain modules'** `data/**` to every
   other module while `app/` may still fetch from any of them, and restricts
   `lib/supabase/database.types.ts` to data layers. Details:
   [module boundaries](architecture/module-boundaries-and-data-pattern.md).
-- **18, the enum bridge lives in the mapper** (`[types]`). `DB_TO_UI_STAGE` is a total map; a new
-  DB enum variant fails compilation until its UI treatment is chosen. Adding the variant to the
-  generated types is not enough — mapper and domain type need it too.
+- **18, the enum bridge lives in the mapper** (`[types]`). `DB_TO_UI_STAGE` in
+  `modules/batches/data/batches.ts` is a non-`Partial` `Record` over the DB union, so a new DB
+  enum variant fails compilation until its UI treatment (a stage, or explicit `null`) is chosen.
+  Adding the variant to the generated types is not enough — mapper and domain type need it too.
 - **19, snapshot guard order** (`[review]`). `ok` / `sync-failed` / `unconfigured`, plus
   `no-tenant-access`, which `withTenantAccess` folds in over an `ok` snapshot only. A guard that
   tests "empty" before `sync-failed` silently swallows the banner whenever a failure yields zero
-  rows. `tests/unit/tenant-access.test.ts` exists solely to stop that "simplification".
+  rows, and folding over `sync-failed` overwrites a real failure with a tidier wrong explanation.
+  `tests/unit/tenant-access.test.ts` exists solely to stop that "simplification".
 - **15, 24, 25 — the cross-cutting ones** (`[review]`). Every data screen implements all six
   states; reuse primitives instead of forking them; and a `shared/ui` component that starts
   reading data or encoding rules moves into its owning module.
@@ -206,16 +149,17 @@ pnpm build               # the only step that compiles Server Components
 3. **test** — `vitest run`; the `include` glob `tests/unit/**/*.test.ts` in `vitest.config.mts` is
    the only guard against a spec placed elsewhere. Time-dependent behavior is frozen with
    `vi.setSystemTime` on a fixed as-of date (`batches.test.ts` uses `2026-06-01`), and rule 34's
-   prose still says there is no runner — it is stale by 32 specs.
+   prose still says there is no runner — it is stale by 33 specs.
 4. **build** — a page can typecheck perfectly and still break the RSC boundary.
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck and unit tests on every PR and on `main`, on
 Node 22, needing no secrets. Node 22 is mandatory: Vitest 4's rolldown throws
-`ERR_INVALID_ARG_VALUE` before any test loads on Node 21 or older. CI runs neither `pnpm build`
-nor Playwright. `pnpm test:e2e` is opt-in and local: `playwright.config.ts` boots `pnpm dev` and
-`e2e/auth.spec.ts` uses a Clerk testing token to assert `/dashboard` redirects to `/sign-in`,
-exercising the `requireAuthenticatedUser()` gate rather than `proxy.ts`. `@clerk/testing` supplies
-the token and `.env.example` supplies the `pk_test_*`/`sk_test_*` pair plus a seeded test user.
+`ERR_INVALID_ARG_VALUE` before any test loads on Node 21 or older, and `package.json`'s `engines`
+says `>=22`. CI runs neither `pnpm build` nor Playwright. `pnpm test:e2e` is opt-in and local:
+`playwright.config.ts` boots `pnpm dev` and `e2e/auth.spec.ts` uses a Clerk testing token to assert
+`/dashboard` redirects to `/sign-in`, exercising the `requireAuthenticatedUser()` gate in
+`app/(dashboard)/layout.tsx` rather than `proxy.ts`. `@clerk/testing` supplies the token and
+`.env.example` supplies the `pk_test_*`/`sk_test_*` pair plus a seeded test user.
 
 ### What a green loop cannot prove
 
@@ -264,6 +208,7 @@ paper over.
 
 - Issue on the Linear team `TES` only; it two-way syncs with this repo, so creating on both
   duplicates (rule 32). Branch `klynejoshua13/tes-NN-…` (rule 33).
-- Reviewers are read-only agents committed under `.claude/agents/` whose `tools:` list omits
-  `Edit`/`Write` (rule 37) — `tools:` is what enforces it, not the session-wide deny. They keep
-  `Bash` deliberately so they can run the loop and reproduce your claim.
+- Reviewers are read-only agents committed under `.claude/agents/`
+  (`code-reviewer`, `tvicams-reviewer`) whose `tools:` list omits `Edit`/`Write` (rule 37) —
+  `tools:` is what enforces it, not the session-wide deny. They keep `Bash` deliberately so they
+  can run the loop and reproduce your claim.
