@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fc8c2e2c952de6ff2d39c547b72d01a2c6d9c750c46a0e831c8b080d03f83a58",
+  "pageVersion": "sha256:2b64a5c759ef773321f4ac93ddf162590e40aa16d642f1b412da707a1e60ffd0",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -858,7 +858,7 @@
     },
     {
       "id": "claim_8995bf71bfa84bc880b419da94858be9",
-      "statement": "`resolveDisplayRole` is exported from modules/auth/data/role.ts but has no caller anywhere in `app/` — its only consumers are tests/unit/display-role.test.ts — while `resolveRouteRole` has one live caller, the billing page, whose `?role=` result goes through `toOfficeRole` so an override can only select an office variant of the rendered queue and never the redirect.",
+      "statement": "`resolveDisplayRole` is exported from modules/auth/data/role.ts but nothing in `app/` imports it — no app/ file references it at all — and its only consumer is tests/unit/display-role.test.ts; `resolveRouteRole` has one live caller, the billing page, whose `?role=` result goes through `toOfficeRole` so an override can only select an office variant of the rendered queue and never the trainer redirect.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L61-L67",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "claim_167bd54204124d4fafbb9a09a12cb84a",
-      "statement": "Legacy unscoped paths (/batch-cards, /documents, /dashboard and others) redirect to the caller's default school through the legacyRoute() factory, preserving search params, and render a state only when no school or an unreadable profile exists.",
+      "statement": "Legacy unscoped paths (/batch-cards, /documents, /dashboard and others) redirect to the caller's default school through the legacyRoute() factory in app/(dashboard)/legacy-redirect.tsx, preserving search params, and render a state only when no school or an unreadable profile exists.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/legacy-redirect.tsx#L17-L34",
@@ -1233,10 +1233,40 @@
           "version": "repo-lines-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_cdb9dbd7ac764b53bdc2c6b3a241108c",
+      "statement": "`docs/adr/` holds eight ADRs — ADR-001 through ADR-007 Accepted, ADR-008 Proposed — and they outrank docs/MASTER_PRD_SRS.md → docs/TRD.md → docs/IMPLEMENTATION_PLAN.md (RULES rule 31), which makes plain that no ADR covers alert resolution: alerts are computed on read and the locked domain facts fix that, not an ADR.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L114-L115",
+          "version": "repo-lines-v1:sha256:93263ecb4c361bd757b1a0042bf5d2d1a34be5744a9aa9c252a35b23040acc60:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFmNjI0NDQ4YjY4M2ViOGVlNDk3MjVlZWQzYjE1ZGM0YmM2NTIxZjFlMGNkNzM3MmM5ODg0OWM0M2QyM2I4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY3ZmExNGIzMGJkNjUwMjlhYTNiNGQyYTIwNzAzMDkzMmU0ZGE5MWUzMTliNDNiYTQ0Y2ZjNWQ3YjFhMjU2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRiZDRkMDcyOGJiOGVmYjkzZmQ0NjY3ZGEzNmMxYzVhYmFmYzExZGQ0NGEwYWYyYTczM2QxOTYwMGY3OWExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJjNzRjODJmZWVkZDhlMTliNDg2NTcxZjc0MGZmNWRjMDk1Zjg5MWU0OTJkMzk0MWU2YTBjMzVmOWM3Mjc4MyJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L166-L174",
+          "version": "repo-lines-v1:sha256:7386cec4749a095c21086f811041595b879b16682e58d4c4ae666cf23eead4ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNlYmJlMjc0ODQxNGE3M2Q0ZTg3Y2VlNTMxYzYxNzgzNDU4MjgwY2NhZDRjMzFkMjVlYTYyNGIzOGM5ZjcwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA3YjdlOGJjNmFjNjI4NzdhZWVkMmE1MmYzMGMzZjBiMjhkOTkxYjZjMjQxYmY1YzdmODY0MjJhYTQ1NGFjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZiMjhiMmY4MzhjZWJhYWE0NGZhM2VjYzIxMGJhYWE0YzEwMWFmMGI3ZDBkMTg0NTlmZjQ0YTcxZGVkNGIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L1-L4",
+          "version": "repo-lines-v1:sha256:4805fafc27179da9cdf7688a4ede6c8148533b8edaeb794784d2f36cfd0fc633:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYxYjg1Yzk1YjUxNGJhNWFlZGUzYzcxMjI2YmMyZTRiYWJhZmM0MGFkODhkMDM0MDZjNDZhY2I4MjI2ZWU2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRjNzFlZjhhNGEyMWYwNjZmMmFiZGM3NzAxYjJkMjIyY2JjY2Q5ZWI3NDQ2ODc5NzNlOGVhNDI0YWM4YWZiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTAyOWM1ZmNiMDQzM2UwNmJhYTM4MGE1ODZkNjNkODkzNWVlNzkyODRlYWZiYWRiYWU1MzIxOThmZDVlMGNmNSJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L1-L4",
+          "version": "repo-lines-v1:sha256:5a93e5a71fb928676b335a56f46deb97958aba1c111953d6f980abbbe01d3e78:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JjNjc2ZWQ4ODc5MmExZjcxMWFhZmZjMzk4ZTBhZDMzMjUxNGYzN2M5YjIxYmIyMmYwMGFiNjc1N2E5M2Y0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNhOTVjOWZlMzUxNGQ4NzU4ZWNiODkwZTNkYmVkZjAwNzI4MzI1MmE1YTVmNjdmN2E1YWM3Yzc2MDY0N2VkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI0ZDkxZTViYzNjNmI5Y2NmNzNiOTdhZmMzZDk2NDAyMTY1M2JjNDIwM2JhYTNhZTdiZTVhZTRhYjhmNDg5NiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L1-L8",
+          "version": "repo-lines-v1:sha256:2504b48f91d3b284610ec0aca21a0f9fe007dc183942527adfdee15cdaaff1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmZjkwZGQzMDgyY2E4ZDg0Yjk0MzgzMmZiNzczMjk1MzkyOTllNDJmNGRjZmQ4YTBjZTVkNmViZmRmMWU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiMTI3MzQ4MzNkY2U2YTY2ZjMxZjdhOTFkNTE5NzY0MTdmM2E0MTIyZjgzMTkwODA3MjMxZTljODRkYWU4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L8",
+          "version": "repo-lines-v1:sha256:d5936ce85da1cc2a5e79ba75a039289d1fc18cfc055f35ff6c2baf6c26e2ffb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RkNjRiMzJkZjhiNjEyNmEwYjY5MjhkYzdiZDhlYzA2ZjUxN2I2Mjc0YzVlMWUyZWQ1ZGU4ZGU4ODhmZmEwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-09T07:19:42.407Z"
   }
 }

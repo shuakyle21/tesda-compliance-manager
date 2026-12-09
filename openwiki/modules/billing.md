@@ -5,7 +5,7 @@ description: Billing as a document-generating engine under ADR-001 and its ADR-0
 tags: [billing, packets, readiness-gate, statements, adr-001, adr-003, adr-008, fr-09]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T03:58:21.008Z
+    at: 2026-12-09T07:19:42.407Z
 sources:
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
@@ -59,6 +59,8 @@ sources:
     resource: repo://tests/unit/bill-tone.test.ts
   - id: openwiki-source-9fbefbe8f4ad257f300bdc09
     resource: repo://tests/unit/billing-readiness.test.ts
+  - id: openwiki-source-b4f1c0d2a7e39516cd8f2a04
+    resource: repo://tests/unit/batches.test.ts
 generated: { by: "openwiki/0.9.0", at: "2026-12-05T03:58:21.008Z" }
 ---
 # Billing — Document Engine, Rates and the Packet Queue
@@ -189,11 +191,11 @@ The screen labels the states to match: `draft` prints "Awaiting docs", `settled`
 
 `buildBillingCards` drops completed batches (their billing is history) and sorts ready-first, then by descending progress. It maps `visible`, not `batches`, so a forced-empty preview empties the queue *and* the gate lookups together — one array, no chance of a card whose packet is missing.
 
-**The catalog gap is mostly vestigial.** The route still passes `const documentRequirements = []` (and an empty `schoolCodes` map) while `Batch` now carries `documentRequirements` from the embedded `scholarship_programs.program_document_requirements` select, and the documents route builds its catalog with `requirementCatalogOf(batches)` over the same field. Until billing reads it, the gate and every packet blocker stay closed for every batch on a live database; the closed gate is what disables both generate actions, so a live queue merely *looks* calm.
+**The catalog is now on the batch, and billing still ignores it.** `Batch` carries `documentRequirements`, mapped from the embedded `scholarship_programs.program_document_requirements` select, and the documents route already collapses it into one catalog with `requirementCatalogOf(batches)`. `data/billing.ts`'s own doc comment still says no per-program source is wired and callers pass `[]` — and the billing route does exactly that, so the gate and every packet blocker stay closed for every batch on a live database. The closed gate is what disables both generate actions, so a live queue merely *looks* calm; switching the two call sites in the route (and the empty `schoolCodes` map beside them) to the shared helper is the whole fix.
 
 ## Route and access
 
-`app/(dashboard)/t/[tenantCode]/(sections)/billing/page.tsx` is a thin Server Component — sequence: `requireScope`, profile snapshot, the trusted-role redirect, tenant-access fold-in, `getBatchesSnapshot`, then packets and cards. Packets are built from `selectBatchesForDisplay(snapshot)` (which is `[]` on any non-`ok` snapshot) and cards from the same array, so the queue and the gate lookups can never disagree about which batches exist. `/(dashboard)/billing` is only a `legacyRoute('billing')` forwarder to the caller's default school.
+`app/(dashboard)/t/[tenantCode]/(sections)/billing/page.tsx` is a thin Server Component — sequence: `requireScope`, profile snapshot, the trusted-role redirect, tenant-access fold-in, `getBatchesSnapshot`, then packets and cards. Packets are built from `selectBatchesForDisplay(snapshot)` (which is `[]` on any non-`ok` snapshot) and cards from the same array, so the queue and the gate lookups can never disagree about which batches exist.
 
 **The trainer denial** runs on `resolveTrustedRole(dbRole)` — `profiles.role` only — and `redirect('/trainer')` fires **before** the batch fetch, so no billing figure is ever serialized into a trainer's payload (rule 5, the omission half; see [tenant scoping and role authority](../workflows/tenant-scoping-and-role-authority.md)). `?role=` is presentation only: `toOfficeRole(await resolveRouteRole(params, dbRole))` runs *after* the redirect and picks the render variant, so a real trainer adding `?role=admin` still lands on `/trainer`. `toOfficeRole` narrows anything that is not an office role — including a previewed `trainer`, for which the view has no variant — to read-only `viewer`.
 
@@ -201,11 +203,11 @@ The view is a thin client island over these two projections. It owns selection (
 
 Both actions land on the same modal, and the modal's footer offers only "Close preview" — there is no save or generate step behind it. The header's "Export summary" button is wired to the same preview opener with no explicit selection fallback and does not download anything (the download path is [reporting and export](../workflows/reporting-and-export.md)); the panel's "Review documents" and "Flag for follow-up" have no handler either, so P4's in-app follow-up is copy today, not behaviour.
 
-`canWrite` (`role !== 'viewer'`) hides Generate and Preview, and a viewer also gets an inline read-only banner. RLS is the boundary and is stricter than the gate: the `billing_records` policies grant SELECT to an explicit `admin, coordinator, viewer` allowlist — deliberately **not** `can_read_batch`, which would admit an assigned trainer whom rule 5 keeps away from financial fields — and INSERT only to `can_manage_tenant`, with no UPDATE or DELETE policy, so append-only is enforced by the database rather than convention. The migration comment anticipates the usual "tidy-up": adding either policy back turns a generation log into a mutable ledger.
+`canWrite` (`role !== 'viewer'`) hides Generate and Preview, and a viewer also gets an inline read-only banner. RLS is the boundary and is stricter than the gate: the `billing_records` policies require `can_access_tenant` **and** an explicit `current_role() in ('admin', 'coordinator', 'viewer')` allowlist on SELECT — deliberately **not** `can_read_batch`, which would admit an assigned trainer whom rule 5 keeps away from financial fields — and allow INSERT only to `can_manage_tenant`, with no UPDATE or DELETE policy, so append-only is enforced by the database rather than convention. The migration comment anticipates the usual "tidy-up": adding either policy back turns a generation log into a mutable ledger.
 
 Guard ordering follows rule 19: the `forcedState === 'denied'` preview returns first, then `syncFailed && batches.length === 0` returns the retry state **before** the "No batches to bill yet" and `no-tenant-access` branch, so a failed fetch can never read as an empty queue. `?state=` forces `denied`/`empty`/`sync-failed`/`stale`; an `ok` snapshot that is genuinely non-empty still falls through to the view's inline sync-failed banner.
 
-Footer copy carries the rule rather than the design's framing: the preview footer reads "Internal working copy · TESDA SIS and BSRS remain authoritative", the modal subtitle is "internal working copy", and the queue's closing callout explains that generation appends a snapshot and never overwrites one. Any new copy here inherits ADR-003 **P3** — no TESDA approval or official-submission implication.
+Footer copy carries the rule rather than the design's framing: the preview footer reads "Internal working copy · TESDA SIS and BSRS remain authoritative", the modal subtitle is "internal working copy", and the queue's closing callout explains that generation appends a snapshot and never overwrites one. Any new copy here inherits ADR-003 **P3** — no TESDA approval or official-submission implication. Note the callout's second clause ("the scholar count matches the batch record") names a condition the gate does not actually check: `billingGate` compares no count.
 
 ## Failure modes worth knowing
 
@@ -223,7 +225,7 @@ Footer copy carries the rule rather than the design's framing: the preview foote
 
 - Any writer for `generated`: `.docx` population (ADR-001 §W1) and the append-only `billing_records` snapshot. The table, its unique `(tenant_id, batch_id, billing_type, tranche, version)` key and its policies are checked in; no code queries or writes it.
 - The 20/50/80 (`7.2.3`) TSF and 5.1.x Training Cost tranche ladder with per-tranche checklists (**LL1**); the screen shows one compound gate.
-- Billing reading `Batch.documentRequirements`, a real tenant list and school-code map, a roster on the batch, a `billing_records` fetch behind the same `BillingCard` shape, FF2 absence deduction, a settings-sourced progress threshold, and signatory/letterhead population from `tenant_settings`.
+- Billing reading `Batch.documentRequirements` (or `requirementCatalogOf`), a real tenant list and school-code map, a roster on the batch, a `billing_records` fetch behind the same `BillingCard` shape, FF2 absence deduction, a settings-sourced progress threshold, and signatory/letterhead population from `tenant_settings`.
 
 Tests: `tests/unit/billing-readiness.test.ts` pins the gate matrix, `tests/unit/bill-tone.test.ts` pins the billing-block tones, and `tests/unit/batches.test.ts` covers the `billing_deadline` mapper (including the `Infinity` null and unparseable cases) plus one `buildStatement` assertion (a real RQM code, or `null`). Nothing tests `pesosInWords`, `tsfAmount`, `buildPacket`, `buildStatement`'s per-track math or `summarizePackets`, so the arithmetic that reaches a document and the overdue tally are unpinned — a golden-file fixture per track is the cheapest real protection.
 

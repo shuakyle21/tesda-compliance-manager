@@ -1,7 +1,7 @@
 ---
 type: module
 title: Import-Export — CSV Parsing, ULI Reconciliation and the T2MIS Layout
-description: The import-export module's pure domain layer (RFC 4180 scanner, header aliasing, row validation, ULI-keyed reconciliation) and write pipeline, the T2MIS column layout the export builds from, and the honest state of the half-built CSV import — a tested validation core and contagion-point result kinds behind a modal kept honest by a regression test.
+description: The import-export module's pure domain layer (RFC 4180 scanner, header aliasing, row validation, ULI-keyed reconciliation), the write pipeline behind it, the T2MIS column layout the export builds from, and the honest limits — a typechecked but never-executed import write path behind an unwired modal.
 tags: [import-export, csv, learner-intake, reconciliation, uli, write-path, validation, fr-10]
 sources:
   - id: openwiki-source-ce194fb513f902915fafa99b
@@ -42,10 +42,6 @@ sources:
     resource: repo://tests/unit/sidebar.test.ts
   - id: openwiki-source-9643403557bfc8e75aa7f9e4
     resource: repo://tests/unit/t2mis.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
 ---
 
 # Import and Export
@@ -60,12 +56,12 @@ explains why `app/` owns that seam.
 
 **Status, stated plainly.** `ui/ImportCsvModal.tsx` is the module's only UI file and it is still a
 static refusal: no file input, no column list, no preview, no result summary, no `unconfigured`
-branch in it. Nothing in `app/` calls `importLearnersCsv` either — the export's triggers live in
-`modules/reports/ui/`, the import's Server Action does not exist — and no write has ever run
-against tenant data, so the write path is typechecked only. The module's own `README.md` is the
-authority for what is outstanding: its Planned list names `TES-49` (wire the modal) and the export
-triggers, though its Scope paragraph still describes a `learners`-only import, which is stale — the
-code writes `learner_details` too.
+branch in it. Nothing outside the module's own test imports `importLearnersCsv` — the export's
+triggers live in `modules/reports/ui/ReportView.tsx`, the import's Server Action does not exist —
+and no write has ever run against tenant data, so the write path is typechecked only. The module's
+own `README.md` is the authority for what is outstanding: its Planned list names `TES-49` (wire the
+modal) and the export triggers, though its Scope paragraph still describes a `learners`-only
+import, which is stale — the code writes `learner_details` too.
 
 Because `domain/` is where nearly all the substance lives, [rule 14](../../RULES.md) governs the
 module's shape: business rules stay pure there (rule 14 is **[review]**, so nothing mechanical
@@ -83,11 +79,11 @@ exists but sits unused for this modal, unlike `SettingsModal`, which gets props 
 
 It is reachable, via a path that never names it: `Sidebar.tsx` maps the Operations list entry
 `{ label: 'Import records', op: 'import' }` onto `NavRow`'s `onOp`, which closes the drawer, sets
-`activeOp`, and lets `SidebarOverlays` render the modal. `resolveOperations` filters that list to
-`o.op === 'settings'` on a trainer route, so **Import records is office-only** — the same boundary
-the learner read policy draws. The caller is `modules/shell`, not a route. `Sidebar` also suspends
-its own Escape handling while `activeOp` is set, precisely because it expects the op modal to own
-Escape; a rewired modal that stops doing so leaves Escape dead.
+`activeOp`, and lets `SidebarOverlays` render the modal. `resolveOperations` keeps only
+`o.op === 'settings'` from the Operations list on a trainer route, so **Import records is
+office-only** — the same boundary the learner read policy draws. The caller is `modules/shell`, not
+a route. `Sidebar` also suspends its own Escape handling while `activeOp` is set, precisely because
+it expects the op modal to own Escape; a rewired modal that stops doing so leaves Escape dead.
 
 ## The pipeline, in order
 
@@ -128,9 +124,10 @@ flowchart TD
   S --> R["ok, partial or sync-failed"]
 ```
 
-An insert failure skips the update step entirely, so a broken insert never also half-applies
-updates; the update step is passed a literal `{ saved: 0, error: null }` rather than the failed
-result, so the insert's error is the one `summariseWrites` reports.
+An insert failure skips the update step entirely (`const updated = inserted.error ? { saved: 0,
+error: null } : await updateLearners(...)`), so a broken insert never also half-applies
+updates; the update step is passed a literal rather than the failed result, so the insert's error is
+the one `summariseWrites` reports.
 
 Steps 1–3 and 6 are pure functions, which is why so much of the pipeline is directly unit-tested.
 `summariseWrites` is even *exported* from `data/` — the one symbol the I/O file exposes for test —
@@ -223,9 +220,9 @@ The import takes a `batchId` and files every row under it, with no per-row batch
 whole-school T2MIS export would therefore be mis-filed whole, so a file whose `training calendar
 code` — or, failing that, `qualification program title` — carries **more than one distinct value**
 is rejected as `multiple-batches`, naming the values. Splitting the sheet is the operator's job.
-(ADR-001 R2/R-S1 describe a richer single-file commit and a parse → enrich → commit wizard; what
-ships is the narrow single-batch form, and it shrinks the blast radius of the rules being
-application-side rather than a database contract.)
+(ADR-001 R2/T2 describe a richer single-file commit and a mandatory preview; what ships is the
+narrow single-batch form, and it shrinks the blast radius of the rules being application-side
+rather than a database contract.)
 
 ## Two accepted shapes, one narrow write
 
@@ -247,8 +244,9 @@ all: `writeDetails` returns before the query when the object is empty.
 Row fields are read into a draft (`ParsedLearnerRow`) and only mapped into insert/update shapes at
 the query site. The split is not cosmetic: `learner_details` needs its own readers, and RLS filters
 rows, not columns, so on `learners` a trainer's `can_read_batch` read would put contact details,
-birth dates and salary ranges one API call away. The details table is `can_manage_tenant` only; the
-full policy argument is [the data model](../architecture/data-model-and-rls.md)'s topic.
+birth dates and salary ranges one API call away. The details table is office-roles-read and
+`can_manage_tenant`-write; the full policy argument is
+[the data model](../architecture/data-model-and-rls.md)'s topic.
 
 ## The T2MIS layout: one ordered list, two consumers
 
@@ -399,12 +397,12 @@ the write path as verified.
   input, bytes to text, `importLearnersCsv(batchId, text)`, an `unconfigured` disable, and a
   renderer for each of the five result kinds above. Nothing changes in `data/` for this — the
   Server Action seam is `app/(dashboard)/t/[tenantCode]/actions.ts`, which today holds
-  `setBatchRqmCodeAction`: it validates through domain code, writes through a module's `data/`,
-  returns a discriminated state and never throws, which is the shape an `importLearnersAction`
-  should copy, and it sits in `app/` because an action composes several modules' data layers that
-  may not import each other ([rule 7](../../RULES.md)). Easiest first cut:
-  `SidebarOverlays` already holds the resolved `tenant`, so the action can resolve the target
-  batches from it.
+  `setBatchRqmCodeAction`: it resolves the route scope and role first, validates through domain
+  code, writes through a module's `data/`, returns a discriminated state and never throws, which is
+  the shape an `importLearnersAction` should copy, and it sits in `app/` because an action composes
+  several modules' data layers that may not import each other ([rule 7](../../RULES.md), lint-
+  enforced). Easiest first cut: `SidebarOverlays` already holds the resolved `tenant`, so the
+  action can resolve the target batches from it.
 - **Pick the batch deliberately.** The batch is not resolved anywhere today — the modal opens from a
   global sidebar with no batch context, so the wiring also has to choose one. `SidebarOverlays`'
   toast plumbing (`useState<ToastData>`) already sits there for `SettingsModal`'s `onSaved`; the
@@ -419,12 +417,14 @@ the write path as verified.
   holds only because the update literal omits the keys; any per-row delete or full-replace would
   break attendance and document history that hangs off `learners.id`.
 - **Keep hooks out of `domain/`** ([rule 14](../../RULES.md)) and keep `data/` the only Supabase
-  layer ([rule 10](../../RULES.md)). New columns land in `learner_details` and `DETAIL_COLUMNS`,
-  never on the fixed `learners` literal, or a names-only re-import starts blanking data.
+  layer ([rule 10](../../RULES.md), lint-enforced). New columns land in `learner_details` and
+  `DETAIL_COLUMNS`, never on the fixed `learners` literal, or a names-only re-import starts blanking
+  data.
 - **Adding a column means a migration first**, then `lib/supabase/database.types.ts`, then the
   parser map ([rule 20](../../RULES.md)). The schema this depends on (migration `20261111120000`)
   is **APPLIED**; coded values are plain `text` with no `CHECK` on purpose, since a wrong value
-  list would reject rows T2MIS accepts.
+  list would reject rows T2MIS accepts (`sex` is the one exception, `check (sex in ('Male',
+  'Female'))`, which is why `SEX_ALIASES` normalises before the write).
 - **A header change is a two-sided change.** It belongs in `DETAIL_COLUMNS` *and* `T2MIS_COLUMNS`,
   spelled identically, or `tests/unit/t2mis.test.ts`'s header and round-trip cases are what catch
   you — which is the point of the shared contract, not an inconvenience to route around.

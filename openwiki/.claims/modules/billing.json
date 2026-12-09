@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0417cca728ea9cce4f84eb6c63bea4199fa78ea6fdcb6cea5db04980b8167b8e",
+  "pageVersion": "sha256:1c7258ebaca5b02054fb4387b924e2247637c6bfdb3451e8641ef7ca7c56ee78",
   "claims": [
     {
       "id": "claim_737a5d3688c3427ca37f8019809eb686",
@@ -833,10 +833,56 @@
           "version": "repo-lines-v1:sha256:884d4de2e2d01ab8a31d596f987b6a1bc59e802614bf8b6df49d517f7c3c7241:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_1ab76a5a4e004c0eb8ea0a7f7abb7753",
+      "statement": "Batches now carry a per-program documentRequirements catalog (mapped from the embedded scholarship_programs.program_document_requirements select, with requirementCatalogOf collapsing it elsewhere), but the billing route still passes an empty array to buildPackets and buildBillingCards, and data/billing.ts still documents callers passing [] — so on a live database the gate and every packet blocker stay closed until the two route call sites read the batch field.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L120-L137",
+          "version": "repo-lines-v1:sha256:d333d799b641debb04ccc2cc5d4e3b62a3ff16c15f3e61ae6b2fcc0c303bbdde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ZTNkYjg4YTIyMWQxZjQ5MzA0MzlhMmY2NDRmNTg4NTI0ZTYzZGVmZTY4NWVmNDU4MGEzNzk3ZTJlMzA0MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MjkwMmU4MzY5MzNjYWIyYWI4YzM1YTBhZWE1ZTQxYzg2YzAyZjQyNmJmZGMzZjVhNTJjYmU2ODEyNWVmYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OTg4YWUwMGQ4MjU2NjFhNWI2NjRmYTM4NmQ1MzY3MmE4YjhlMDg0MzFlNTE0MDU5ZmUzMzkwZTUyZmI0ZmQifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L260-L270",
+          "version": "repo-lines-v1:sha256:9ffc869aa5fec7ecbe1b2579ce961c5942014f81d8fee6a81ec90a4429a475e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjIxMGVkZGRlMWU5YzA0NGZmNDY4N2EzYWVhNGM5YzRlOTE4NmVlYzg4MjQzZjllMmJiNDRkMzk1YzYzM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OTk5M2NmOTMxNzhjMTljNmY2YzhiNjBmZmJiNTRlNWZjNjI3M2NjMzA3MmNmOTZhYmViMmEzMjkzOGI5YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxYWM5NzBhOTI4ZjE0ZjU2N2IzYTk3YjcwYjhjNGI1ODA2MDYyNzE3MTI0OGRhMjRiZDQyMTliMDEyYjk1MjkifQ"
+        },
+        {
+          "resource": "repo://modules/billing/data/billing.ts#L80-L95",
+          "version": "repo-lines-v1:sha256:0fc60ddf5598404dfb441c69790699076aae62222ac28a79ed2dc3b049f7ccc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmM2EwN2YxZTQ1MjhlOGU5MmY1NDlhZmY1ZjNjODZlNzZjN2VhNjc1NWZhN2E4NjRkNjA3NjAxNzFlNzlmODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMGUyNDVmYWQ3MzMwNWY0YzAyZDM5OTQ3NWFjNjhmOWZkN2Y4N2JkZDFjNTI4MjIzMzVhZDZhNTY5YjE1MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4M2E5ZGFmMjVlMmY4MDBkYzUwZTQ0ZmZhNmViNmU0ZGVlNTE4Nzg0MTM2Y2FhOTY0N2I5ZTRhMGViNzBlMGQifQ"
+        },
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L176-L186",
+          "version": "repo-lines-v1:sha256:628581766899cb4f3f59de94a8ebe6fbd98360c665cd18577ba3242d452370b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYmI3NjA1M2ZhZWQ3ZWVmYjI5YTBiZDJmN2Q1Y2VlN2U3Y2I3NDMwYTBmNTU5ODNhOTU3ZTYzYmJmMzBjYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNDA4NjA3Y2NiYWQ0Y2Y1OGU4OWRkMTI0MjExYjM1ZWQ0NzliMjIwOTA1ZDQxYTRkNDEwODQ2ZWEwYzkwZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MmM1YjQ5N2ZjMzVlMzhkZmEwMzUxNmFiZmNkZjAzMGJiZWYzNzUzZTIxMDU4ZGM0MWNkM2E0NjJjODgxZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74abae167ab44bb98beb7d8e9594aab2",
+      "statement": "The billing queue's closing callout claims a packet is generatable only once its supporting documents are on file and 'the scholar count matches the batch record', but billingGate compares no scholar count — the matching is claim-only, not a checked condition.",
+      "evidence": [
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L58-L70",
+          "version": "repo-lines-v1:sha256:ae3151bfa7bd1fe560b8f7dee3cc16f87b70393b58ee0cd0d0d1f7a594cfe128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYjk1Y2VlZDc4N2MzZmY0MmUwNTU5YTU5NDkxMTg5NjEwZWJlM2MwMWZhZDc3YzYzY2ZhYmRmZWFhZGQyMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMDQ3ODc4OGFiYmY0NDEzYjA5ZTljNjczNjkxYmQ2ZjIxMGU0MzZmYTIzZTcyNDczODA2MTg4ODYyNjYwYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://modules/billing/ui/BillingQueueView.tsx#L461-L466",
+          "version": "repo-lines-v1:sha256:bec0bf59fad32c62e505c9c3350db03cd735e1344952de30e64012732a9bf40d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3ZTBjZDg3NjQyOTgzYTU4MzllZDEyNGE2N2NmZDdiNzdlYWVhZjIwZGE5MzVkNGM5OThkMDA1M2Q4NDIwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkzMmZhNjBmYzBiYTljOTdmYmNkZGY0ODUxMmZkYmQxNTRlZGI0MjllNjQzYzM5MjAzMTFjZmZkNGNhOGQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRmMjk5NThjNDE3ODMxMmVkZTY0ZDNlYjc3ZDM1NzliZGRlNTcwN2Q1MzA2NjQ5ZmNmYjI3ODAzZGMzZDRmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ecce649c6f849a18ccb742fab1b9640",
+      "statement": "The billing_records SELECT policy requires both can_access_tenant and an explicit current_role() allowlist of admin/coordinator/viewer (readable through the migration), so trainers are excluded by role rather than by can_read_batch; INSERT alone is granted to can_manage_tenant.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L520-L546",
+          "version": "repo-lines-v1:sha256:084248d95612cc0ee8ca9f64a38832f2b51c807ac0ee28ecf078fbffd1d880b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NDA0ZGI5NGFiYWU5Y2NkMzhiYTA0NzE3ODI0ODZjZjAzZWYwMTgxYTEwMmE2OGM5YWMwMWJiOGE2YmZjNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDlhYmZkYjQ3ZWEzYjEyMTJhMGI4YzFlYjJkNjZjYjgxYjMzZDRkM2Q2OGU4ZTRmMGVmMzVmYWI4ZjA2NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkOTE5YWZlMmYxODY0MzViZGFmMTE4MDEwNGMwZDhlYTg0MzA0YTJhNzA4YzE3YjMxNGE5YjA4ZmEzZmUzYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MDE2OWJkZTRjNDJmODcyYTFjZjM4NzZhYTkxNzJmNjBhYzhmNmIyYmU3OWVjM2ViMDc0YjNkOTM2MWQ1YWQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T03:58:21.008Z"
+    "at": "2026-12-09T07:19:42.407Z"
   }
 }

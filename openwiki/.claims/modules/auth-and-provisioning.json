@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cdeb4b8a658b79f4c74ba28fc2192b8930b7f1201f0ecc4d3d81d5831cdfe135",
+  "pageVersion": "sha256:10441eceef0ab8164b2a8bb37230fe678d7701b014f815f76084f5b31dd139c8",
   "claims": [
     {
       "id": "claim_22a949120d3740e686590c9a89a48a6c",
@@ -13,42 +13,6 @@
         {
           "resource": "repo://proxy.ts#L10-L16",
           "version": "repo-lines-v1:sha256:e057ebff65b2b132e5bd2ce1e9d322ae27c7a7ec01e486043a5ac05f48e673b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmZjc3N2Y0YzIyMGNhMjZhZDJjZTM2ZDllYzg1NjViYWVmMmU2Y2JlZDRmNmRjOWU0Mzg0OTMxZDhhMDY4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY3YmZmYTAyOWE2MGNkNzQ5YzQyNDJmOWJiNTJhYmI2MWE0YTkwZTFjNjMwNWQxZjRiODM2ZDY3ZmZmNmVkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_7c12cf183ba24c128a77734f94cbd289",
-      "statement": "`requireAuthenticatedUser()` lives in `modules/auth/data/auth.ts` — a `data/` layer that is private to its module — so only `app/` may call it, and the only two callers are the `(dashboard)` layout's first statement and `app/api-docs/page.tsx`, which sits outside the route group; a route outside `(dashboard)` stays unauthenticated until it adds its own call.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/layout.tsx#L12-L13",
-          "version": "repo-lines-v1:sha256:03a2a7eb120ac2eb659e2270c1c55ce88c159ad78399bcc67c3ed3760240e099:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjMxNzRkMzE1Y2E1M2FkM2M2NjE1OWQ0YWRjYWViZGFjMDAxMTBjNjljMzhjMzgxNGI5ODFlZmZlZTk3MzcxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM3NWFiZTk1NWQzMGM5NWZlZGZlNzM2YTc1NzBjZTdlMmJkMTliN2VlNzYxZjA4ODBjMjcxMzIwZGI5N2NiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWEwMGM1ZWM5NmQzNGJhYjhmN2JjMGIzZmYwY2IyZmYwNzRiMmQ4MTA3OTAxZTUxNGVlY2UyZTk2ZWM2N2Y4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA4MTBkNGY3ZTljODY5ZmUxOTVjZjMzNjhjMjBiNjY5ZjMyN2RiYzgzZDIwMzcwZWJjMTYxMzdmZjQ5NTcwMiJ9"
-        },
-        {
-          "resource": "repo://app/api-docs/page.tsx#L5-L5",
-          "version": "repo-lines-v1:sha256:6e1dff89777e029ad270af8d6c9df9ff192a587ada284d3856b1417a3ffac44f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE3ZjE1YjcxNGQyOWUyM2ExYzBjNTA5MDcxYjhiOWE3MDVjYjY2ZDA0YzY1YzI3ZmEyODI4NTM5MDUxNTdhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEzNDU1NWI5NGY3NzQzNDFiYzkyNzMwNjZlOTZhYTcwMWI2ZThiNzM5Mzc2YmNkOWZiMTJmMzlhOTQ5YWJlYiJ9"
-        },
-        {
-          "resource": "repo://eslint.config.mjs#L38-L44",
-          "version": "repo-lines-v1:sha256:303316133cc2c24d30f2b04dd7ba50bf5dbe0a67dc08dea17e4d59839bdbc9cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY4ZTE1NWFhNjIzNWI0Zjg4ZWQ1MjYwYjVhZjI0MDZlMTZlMTI4Y2E4NTk0NjhjMDQwZDcxYjk3NTRmYzZkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1N2RlYmE4YzlhZmMyY2JiZmM0ZTExNWMzMzk3ZDJlZmIzMzBmYzhiNDIyMmNjODcxZmUxYzlhNTAwNjNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYwODU1NTU1YjM3ODBiYzMzOTA4NWZmOWQ3NDI2MzAwNDFmNDJhOGVjZjc1MWI4M2IzNDg4M2YwNGFkNWIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ2ODU4YjBiNzMxMTgxY2IzNTk1N2VlYWIwOTc3ZWE1YzA2YjIzMDJjNWJjNTI0YmMzN2RiMWRhODE4YTBkOCJ9"
-        },
-        {
-          "resource": "repo://modules/auth/data/auth.ts#L18-L22",
-          "version": "repo-lines-v1:sha256:6dd0b8f3c373549355647376410cb511684c807ee101e010f9cf6bf7fc16ce39:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJlNzQyZWViMDAyZTliY2M1ZDc4ODQ5OTAzYzBmNWI0ZTE1N2NlYjdhODg1MDgxYmRmYjM0MGY2NDYzMTkxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVhYzY2NWNkYWQ4ZTIzZTYwZDEwYzk4MWI3MmQ4MTBiNmYyYTk2MWY3ODc3N2NlNzlmZTZiZWZlM2VlYWM4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_45f9afcc5db94bf2b20613f403917d29",
-      "statement": "A signed-in user with no `profiles` row has no role: `getAuthUserId()` still returns an id and an inactive profile still resolves for the layout, but `current_profile_id()` returns NULL so every RLS predicate fails and reads return zero rows — which is why deactivation is not a sign-out and why a fresh sign-up reads as an empty dashboard.",
-      "evidence": [
-        {
-          "resource": "repo://modules/auth/data/auth.ts#L9-L22",
-          "version": "repo-lines-v1:sha256:0d361974614b714bdbd4abd28c58a4267882c244543f019216c8c4bf4d7c9b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMjIzYzdmY2E5ZjFiYmMxY2IwNTcwOTU0ZWFkODVhYjA3MTM4YzgyYTI1ZGFhOTVmNjAwY2U1NjM1M2MyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ODQzMGQ2ZjFiOTdiZjMzZWY4ZTcyNDRlNzlkMGQzMWMzMDA0ZGI2YTA1OWIyZjBhZDNiZWFjODg1NGRkNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql",
-          "version": "repo-file-v1:sha256:ac47eea2061988a695bdf7e4e09fbce960c19f14158cf711679f8520294fa12d"
         }
       ]
     },
@@ -81,42 +45,16 @@
       ]
     },
     {
-      "id": "claim_befb8d42937545848223107727fe030e",
-      "statement": "`app/sign-up/[[...sign-up]]/page.tsx` has no screen of its own: it forwards to `/sign-in?sign_up=1`, which opens the `SignUpModal` island from the sign-in card; the modal deliberately does not activate the new session because an administrator must still assign school and role.",
-      "evidence": [
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L47-L47",
-          "version": "repo-lines-v1:sha256:272e2523ecc257522f015ef0bc157582cfd7ba708ea8a7446c9a72e9ac556555:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcyZTI1MjNlY2MyNTc1MjJmMDE1ZWYwYmMxNTc1ODJjZmQ3YmE3MDhlYThhNzQ0NmM5YTcyZTlhYzU1NjU1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcyZTI1MjNlY2MyNTc1MjJmMDE1ZWYwYmMxNTc1ODJjZmQ3YmE3MDhlYThhNzQ0NmM5YTcyZTlhYzU1NjU1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMzYmZkNGNiYzZlZDdlZGVmYzc3YjIwNDlmZDNiMjQxOTBlMWMwNzdhYTVjZmFiNDUyYmI3YmMzMjM5ZDhjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMwMjg5OWY0NGRjOGQ3YzU4MWFlNTQ1NTUwZDEzNDE2NDc1NzFmNzAzNTQ2N2MzYzk5N2QwZjUxMDc3YmFiZiJ9"
-        },
-        {
-          "resource": "repo://app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx",
-          "version": "repo-file-v1:sha256:af8044d85350c8bf12db08faa8b0be77c8433a1d361beea4330c96a6e3198424"
-        },
-        {
-          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L16-L22",
-          "version": "repo-lines-v1:sha256:5b8ecd3f8a0cc390cf3e495c693e263e45b9fd02e85a9c164263fc6b2eeff52d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE3NzdmYzY0MTBmZmE0ZGRlOGEwZDUzOTI5YzlmNTE0ZWU3YzUzZjJjYTAzYmRlNzhkMzIxZTI4MTY5NzBmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE4OWEzZWRmNGE2ODYwYmIwN2M2NjU0MDM5OTJmNzIwNGZlNzRkMjVmYTY3Mjg5NmJmYzhhODM2ODgyNzY1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDVjYmQ3YmRkMzRhYjEwNDRjM2M5MDA1MzgwYmI3ZDZmYzE4YTliZTQxNjA1YzE2ZWQyNjJiMzQ4YzJkODFmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzIwNjgzNjQ1Y2YwMTg1MjhkZjUxY2FjNDE3OGY5MGIwMjdlNTgzNWEwN2Y1MzIyYWYyOGM1NGI3ZWRlMjgxMiJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_6c58a22185b94707a70c9ee141494d01",
-      "statement": "`sanitizeRedirectUrl` closes the open-redirect failure — signing in against the real app and then being handed to an attacker's site — by rejecting every form the browser resolves off-site (absolute URL, protocol-relative `//host`, a backslash after the leading slash, a `javascript:`/`data:` scheme); `SignInCard` applies it to one sanitized value that is used both for the signed-in destination and for the `redirectUrl` given to Clerk's OAuth start, so there is one place to get it right.",
+      "statement": "`sanitizeRedirectUrl` closes the open-redirect failure — signing in against the real app and then being handed to an attacker's site — by returning `/` unless the trimmed value already starts with a single slash; that rejects the absolute-URL, protocol-relative `//host`, backslash-after-slash and `javascript:`/`data:` scheme traps *and* scheme-less hosts such as `evil.com` or `dashboard`, all pinned by `tests/unit/redirect-url.test.ts` together with the whitespace trim and the `/batches?tab=2` pass-through.",
       "evidence": [
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L100-L100",
-          "version": "repo-lines-v1:sha256:fba19c43f2288e0e17bdbe8f1aacb84c88a53ee122adf4af7bffa7fa0e1acc7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJhMTljNDNmMjI4OGUwZTE3YmRiZThmMWFhY2I4NGM4OGE1M2VlMTIyYWRmNGFmN2JmZmE3ZmEwZTFhY2M3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJhMTljNDNmMjI4OGUwZTE3YmRiZThmMWFhY2I4NGM4OGE1M2VlMTIyYWRmNGFmN2JmZmE3ZmEwZTFhY2M3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNhNmM3YjU2ZWUxOWNlYzJkNGM4MzE5MGE0ODA0NWI5NTA1YzI2ODJmOGU1NDkwMGRiNGVlN2NiOTA4ZDQ5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFmZWZjOWY2MTAwM2NlZTgwY2EwODU5ODJmMGI3M2M2ZmMxZWU1NTkxYTYxYTg0NmE5NDE3ZDI1MGZhZjE0YiJ9"
-        },
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L39-L42",
-          "version": "repo-lines-v1:sha256:b925c0feef7e1e77f24424b4670fe9a6e46ae4d22ba6b1159d57f91a040508f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNlNDQ3MTU2OTE3YzljNjYyZTRiZWQ1NmQ4NDQyOTRmMjI1NTgzNDI1ZTZkY2NhMGNmZTE2ZjEwOGQxNDZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcwMGI5ZDdiNGZlMDA5YWZiNmFkZmFlZTc1ODcxYmZlZGZhM2Q2ZDJhZTExMGZhMmE0ZmVkYmJmZDUxOGUxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM3MDY5NWUyNmUxNDFkMmRjNjVjOWE0NDZlNDcxZmU4YzFmZDVjYzQ5MzJlY2MxYzY2Y2Y2OGNkMWYyMjg5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJmNTc0NGRmZDY1ZTZiNzA3NWE2M2EwMzY2ZjMyMmJjNDNjZjQ0ZjYyMjA4N2RkNWU5ZTlkNmQ5OGFkMDkxMyJ9"
-        },
         {
           "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
           "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://tests/unit/redirect-url.test.ts",
-          "version": "repo-file-v1:sha256:e3a03c2e79cc4d9b167dffa8f14e36793e0086f5d729fbd232e8df6188450cdb"
+          "resource": "repo://tests/unit/redirect-url.test.ts#L1-L42",
+          "version": "repo-lines-v1:sha256:e3a03c2e79cc4d9b167dffa8f14e36793e0086f5d729fbd232e8df6188450cdb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOGU0NjkxYmE2NTMxNDg4YmZlMTMzOTYzZTJjYzI1OTkzMGI0MWYwZjU1YWI1ZTVjZWEyYWQ2MTFkODQxODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -178,7 +116,7 @@
     },
     {
       "id": "claim_82171aac095642d08fe57cbe95bb76f0",
-      "statement": "`requireAuthenticatedUser()` is the one hard gate and has exactly two callers — `app/(dashboard)/layout.tsx` as its first statement and `app/api-docs/page.tsx`, which sits outside the route group — while every other consumer (dashboard `tenant-scope.ts` and `tenant-access.ts`, `/schools/new`, `/users/new`, billing, report, the sign-in layout, `/api/openapi.json`) uses the soft `getAuthUserId()` and handles `null` itself, so a rendering Server Component must hard-redirect and an identity-to-status caller must not.",
+      "statement": "`requireAuthenticatedUser()` is the one hard gate and has exactly two callers — `app/(dashboard)/layout.tsx` as its first statement and `app/api-docs/page.tsx`, which sits outside the route group — while every other consumer (`tenant-scope.ts`, `tenant-access.ts`, `/schools/new` page and action, `/users/new` page and action, billing, report) uses the soft `getAuthUserId()` and handles `null` itself, and `app/api/openapi.json/route.ts` uses the soft read only to answer `401` because a redirect is meaningless to a machine.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/layout.tsx#L12-L13",
@@ -193,16 +131,16 @@
           "version": "repo-lines-v1:sha256:1329ed48b74b0079c01c8e6489fc0b513f7dc5a64c7c401e8874b5b10f64140a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMyOWVkNDhiNzRiMDA3OWMwMWM4ZTY0ODlmYzBiNTEzZjdkYzVhNjRjN2M0MDFlODg3NGI1YjEwZjY0MTQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMyOWVkNDhiNzRiMDA3OWMwMWM4ZTY0ODlmYzBiNTEzZjdkYzVhNjRjN2M0MDFlODg3NGI1YjEwZjY0MTQwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIwYTgxOTFkNGQ4N2U1NTQ3ZGQ1YzE5ZDIyMTU5MzIxOGNiYjU1NjlkNjFiMGY3NjIyMGYxYzIxZGM4OTZiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdkNGNmMjcwZWJkMzI4ODY0MDUyMTU3ZjhmNTY4ZDAyNTkxZTE0ODdiMDI0MjNlZmZjNGI2MGIwMjFjM2FlMCJ9"
         },
         {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L57-L57",
+          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTMxYjE2YjZhNmQ3ZjYxNDNiOGI1NDM5YzFhM2JjMjI0ODkxYzkzOTkyNjFlYzY5NDcwYTBjY2U2NWQxYzQ3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU2NzY2OWRjZTZmMmM0MmRmOWZkZmYwNjgyMmI4M2E0ZjI0NjcxN2M5NGZiYjA0NTk1MTFjMGZlZWQzNzhjZCJ9"
+        },
+        {
           "resource": "repo://app/api-docs/page.tsx#L5-L5",
           "version": "repo-lines-v1:sha256:6e1dff89777e029ad270af8d6c9df9ff192a587ada284d3856b1417a3ffac44f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE3ZjE1YjcxNGQyOWUyM2ExYzBjNTA5MDcxYjhiOWE3MDVjYjY2ZDA0YzY1YzI3ZmEyODI4NTM5MDUxNTdhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEzNDU1NWI5NGY3NzQzNDFiYzkyNzMwNjZlOTZhYTcwMWI2ZThiNzM5Mzc2YmNkOWZiMTJmMzlhOTQ5YWJlYiJ9"
         },
         {
-          "resource": "repo://app/api/openapi.json/route.ts#L6-L6",
-          "version": "repo-lines-v1:sha256:c1df6e0751fce5714b321da3f9837eba2cff71b5eb2a3b38f691d8c491d4334a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFkZjZlMDc1MWZjZTU3MTRiMzIxZGEzZjk4MzdlYmEyY2ZmNzFiNWViMmEzYjM4ZjY5MWQ4YzQ5MWQ0MzM0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFkZjZlMDc1MWZjZTU3MTRiMzIxZGEzZjk4MzdlYmEyY2ZmNzFiNWViMmEzYjM4ZjY5MWQ4YzQ5MWQ0MzM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJjNWIxM2Y4YjExYmY2YzFlMWExM2EzNWFlNTJmMzFlZDZlYmQ4M2I4ZmI3NDE1NzE4NDBlNzY1NGFhNGM1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGViYmIwY2EyZmQ0NmVjNzNjNDliY2QwMDNiNWQ0OTlkZjNlMDUxZWUwMDZlMTJlMTJjMDZmNTkwZDIwYjgzZCJ9"
-        },
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx#L12-L13",
-          "version": "repo-lines-v1:sha256:0ee14f5d32d78322198299bf79fed87f7b399c09b3d7981b7ce1b44e72fe2888:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiYTQwY2FlZjc3YjFhYTE2YTI2OTA2NTE0YjQ4YTFlMzQzZjc2NTAwMDE3MDhlZTc4MmRhNTIwYWQxMTNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE5NmU1ZmExMjc3MzU2MTFmNjhiNmFiOTQ3Y2IxZTlmNDI1MzQ2MWE0M2RlNGMxOTVhYzhjMzY2NWE2Mzc5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA5MTc3ZTZkNTM2ZjFiMjczMTZjZDI4ZGQyMjIyYWIxZmM3ZWRkMjk1NmJmZWZmOWZlOGQ5Y2VmY2M1MmM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFlZGNiNjNjYzEzM2MyNDIzNjQ3ZmY4NjkxNjQ5ZDQwY2QyZTk1NDNlMDBjYjA1OTIwNzMyMjI5NzI1ZDhlNiJ9"
+          "resource": "repo://app/api/openapi.json/route.ts#L5-L9",
+          "version": "repo-lines-v1:sha256:b48861f6cf158fea18cbc945f1d8f1528ecb2b8411a9b9e6d6dbf12fd0b7b94e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg0YWFhMTdiOTJiNjY4MTY3ODc3OTQyMGNlYzJkNWRhN2YxMThjNmFjYjk2MTQyMDM5NmZkZWFiMGY0MTVhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM1YzQ2Njk3Mzk1NzMxMTU1NDc0NTRkMzQ4ODFhYzFjMTEwODY4ODk2MzZlMGIwNTQ3ZTA2NDRkMDM2MjhlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRiMmE4MDE1NjM5ZTAyYmE1NWQ4N2JiYzBhMWQ1MDM2YmVhMWY4OWU4MjY5OTQzNzQwNzk3ZTg0MmJjYmE2ZSJ9"
         },
         {
           "resource": "repo://modules/auth/data/auth.ts#L9-L22",
@@ -230,15 +168,15 @@
     },
     {
       "id": "claim_f90e50b76d7d4fec96f2f87f055152cb",
-      "statement": "`lib/supabase/service.ts` is deliberately the only reader of `SUPABASE_SERVICE_ROLE_KEY` and throws when it or the Supabase URL is missing rather than falling back to `anon`, because a silent anon fallback would surface as a much less obvious RLS write failure; the module therefore owns the whole no-session surface and a new `provisioning.ts` caller outside the webhook is a security change, not a refactor.",
+      "statement": "`lib/supabase/service.ts` is deliberately the only reader of `SUPABASE_SERVICE_ROLE_KEY` and throws when it or the Supabase URL is missing rather than falling back to `anon`, because a silent anon fallback would surface as a much less obvious RLS write failure instead of a boot-time throw; the module therefore owns the whole no-session surface and a new `provisioning.ts` caller outside the webhook is a security change, not a refactor.",
       "evidence": [
         {
-          "resource": "repo://RULES.md#L28-L31",
-          "version": "repo-lines-v1:sha256:71f90cb3feb2c8df6b0f35a6a15fc9e46fc69b6bc22ca4a455d2f41cef988eec:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU0MTc1MDIzNjkyOWExY2FiNDRlOTFlNzAyZmNhNjQyOGYxYTVmODZlNjY3YWJkODhkZjU1MWQ1Zjk4Y2Y1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ1NDZlN2U3MzEzNTk0MTU5NGM4NDU0NjAzNzVjZjQ3MWI3MDRjZjY4ZDQzNWQyNTU3N2FhNWU5NTk3YzZkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNlZDJkMjliYjAwOTRlMDFmZGU1MjEyY2ViZmNlYzgwMTA5YjU5NWIzNTJlNWNiODQzMzBmNTFlOGQ4YzMzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc3MDUzMzBjNDIwMzVkZGQ1YzU0Y2IzMTJmMDg1OTNhZjdjZDc0ZDI0ZjA5ZmQ5MDQ3NTcxZjQ4NDEzMDdiYSJ9"
+          "resource": "repo://RULES.md#L26-L33",
+          "version": "repo-lines-v1:sha256:d7395e7ba0984af3019fddb309a66d6caacec37b5d219578124e2870d329d40c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjZTkzNGFhMmMwNWRkMDRmMjYzMTMzODcxYTFlNmU4ZGZjZGJjNzM3Zjk2OWQyYTkzYmNiMmJmYzczYWRkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMyNjI3Mzk2MzhkZTlhZTBiZGZkMjk3MDBjMzEzZWZkMWFjZjg4YjZkODM4ZWQ4MWJkNjE5NzZkNTc0ZTIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RkNDQzNGM5M2FlMDg1MTZiNzViMzFlNGZkYzdkMDY3NThmNzc4ZjI4NDA3ZTVkOWY0MjU3NzczZDE1ODY2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNWRiYjI5YmRjMDg5ZTg4N2I0ZDdkYmU5MGI5NmI0NjNjY2FlMDBjMjg5MjkzYzE5YjZmNzE1N2ZhM2YzNyJ9"
         },
         {
-          "resource": "repo://lib/supabase/service.ts#L12-L24",
-          "version": "repo-lines-v1:sha256:db469f446f6887814a3fc226df69f3ceefe6d4a01161b46dee7685f22fc560a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjY3ZDEwNDM1MThlZDBjMmY0OWU1YjY4ZTY0ZWZmMTgyMGFlZDRjMmJiY2ZlOGI5Y2Q4MjVlMThkMTBmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMGQ4ZjAzODk1MGE3Njk1MDdmMTkyY2JmNzBlZWI5ZTcwODRmMjM4NGEwOWRlMzYyNzFhODlkZGQ1YjIwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMzZiYzBmZmFmYTVlNzU2NjA2MjZkMzdmNDgxN2NhNTA5MTcxMDk5MTYzZTcyZWM2MzdmMDAyN2IyNTIyNzIifQ"
+          "resource": "repo://lib/supabase/service.ts#L5-L24",
+          "version": "repo-lines-v1:sha256:f46aca2e0b8b492272d1b1e3c8b7ef9e116bce06756aef9a8014315897fdcb95:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMWNlNzgyNTM2ODg5ZWZhNDU5NjIxYzQ2MzEyMjZjNTU3ZDIyOGY0NTJiZWUzMzVjZWQ1ZDk4NWYyOTJlOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZDM3NjZiNjAyMjEzMzZiY2RiN2E2NmQ0N2FkNjU1MjcyZWQzOGI0OTMyYmJjNzhhZGEzZjVkZjgzODljZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMzZiYzBmZmFmYTVlNzU2NjA2MjZkMzdmNDgxN2NhNTA5MTcxMDk5MTYzZTcyZWM2MzdmMDAyN2IyNTIyNzIifQ"
         },
         {
           "resource": "repo://modules/auth/data/provisioning.ts#L1-L18",
@@ -317,38 +255,6 @@
       ]
     },
     {
-      "id": "claim_5f789ec81f0d42a3aea1e8fcc47919c9",
-      "statement": "Only two places hard-redirect at all: the `(dashboard)` layout gates, and the sign-in layout redirects `/` when a session already exists, while `app/sign-up/[[...sign-up]]/page.tsx` owns no screen and forwards to `/sign-in?sign_up=1`, which seeds the modal's open state.",
-      "evidence": [
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx#L12-L13",
-          "version": "repo-lines-v1:sha256:0ee14f5d32d78322198299bf79fed87f7b399c09b3d7981b7ce1b44e72fe2888:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiYTQwY2FlZjc3YjFhYTE2YTI2OTA2NTE0YjQ4YTFlMzQzZjc2NTAwMDE3MDhlZTc4MmRhNTIwYWQxMTNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE5NmU1ZmExMjc3MzU2MTFmNjhiNmFiOTQ3Y2IxZTlmNDI1MzQ2MWE0M2RlNGMxOTVhYzhjMzY2NWE2Mzc5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA5MTc3ZTZkNTM2ZjFiMjczMTZjZDI4ZGQyMjIyYWIxZmM3ZWRkMjk1NmJmZWZmOWZlOGQ5Y2VmY2M1MmM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFlZGNiNjNjYzEzM2MyNDIzNjQ3ZmY4NjkxNjQ5ZDQwY2QyZTk1NDNlMDBjYjA1OTIwNzMyMjI5NzI1ZDhlNiJ9"
-        },
-        {
-          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx#L46-L47",
-          "version": "repo-lines-v1:sha256:c186bb622b6038e05e29a5f1b90537364ac9c4b84183f78cd8541baa2474c0ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY5YTk0Y2Y3NzUyMjllZTViN2NhN2Y2YjA2OTRiYWI2YWU0ZDcxYjVmNjkzMGY1YTU2MzMxYTI0ODI5MTRmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcyZTI1MjNlY2MyNTc1MjJmMDE1ZWYwYmMxNTc1ODJjZmQ3YmE3MDhlYThhNzQ0NmM5YTcyZTlhYzU1NjU1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJmNTc0NGRmZDY1ZTZiNzA3NWE2M2EwMzY2ZjMyMmJjNDNjZjQ0ZjYyMjA4N2RkNWU5ZTlkNmQ5OGFkMDkxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMwMjg5OWY0NGRjOGQ3YzU4MWFlNTQ1NTUwZDEzNDE2NDc1NzFmNzAzNTQ2N2MzYzk5N2QwZjUxMDc3YmFiZiJ9"
-        },
-        {
-          "resource": "repo://app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx#L4-L4",
-          "version": "repo-lines-v1:sha256:eb97d61a7414caef241aee9977fd062a0ad1ae215dc97bc699daea0c7205472e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI5N2Q2MWE3NDE0Y2FlZjI0MWFlZTk5NzdmZDA2MmEwYWQxYWUyMTVkYzk3YmM2OTlkYWVhMGM3MjA1NDcyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI5N2Q2MWE3NDE0Y2FlZjI0MWFlZTk5NzdmZDA2MmEwYWQxYWUyMTVkYzk3YmM2OTlkYWVhMGM3MjA1NDcyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjcwZWVlMGFiM2U1ZGRjOTdhOGFjMThmOWM2MDQ5YjM1MzQyMjkwN2FiZWFkYThhZDdhNWFhZjc0NzFmNDVjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_890a3c5f7ec4423bb1c0c6a272628cf6",
-      "statement": "`sanitizeRedirectUrl` trims surrounding whitespace and accepts only values that already start with a single slash, so a bare hostname like `evil.com` or `dashboard` also falls back to `/` alongside the scheme, protocol-relative and backslash traps.",
-      "evidence": [
-        {
-          "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
-          "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://tests/unit/redirect-url.test.ts#L11-L41",
-          "version": "repo-lines-v1:sha256:a979429bbfd9cb20efe7dc9032caecaee278593edcdb779d120fdb093eb8197b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NWQzZjA0ZmNhMGE2Mzc2MjBkN2M1ZmYyY2E0ZTlhNjFlYTY0MDRiMzNjOTNjOTNkNzRjZTFkMzZmYjFlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMTQxMDA2MTAxYmMyN2RjN2NjMWFlZDIzYzljN2JjNjA4ZmY2YmY4Yjk4NmFiZjdlZDViMmU5ZjdiYzRjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_9b18f18cce04428d9cf69e325cbeee92",
       "statement": "`SignUpModal` completes `attemptEmailAddressVerification` into a `done` step without calling `setActive()`, deliberately leaving the session inactive because an administrator must still assign the new profile's school and role.",
       "evidence": [
@@ -377,16 +283,6 @@
       ]
     },
     {
-      "id": "claim_c09bdc29bae447f38bc89a6d204181be",
-      "statement": "`createSupabaseServiceClient()` throws when `NEXT_PUBLIC_SUPABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY` is missing rather than degrading to an anon client, so a misconfiguration fails as a boot-time error instead of as a confusing RLS denial later.",
-      "evidence": [
-        {
-          "resource": "repo://lib/supabase/service.ts#L16-L24",
-          "version": "repo-lines-v1:sha256:26bd4d0d989fc11c826b31a50159f6f272b2584be0f44acb8274fa347fed61b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY5ZjQyZWIyMjIwMTY0ODlmOTc3OWUzZTQ4Njk4ZDMwZmQwMDNlNjFkMzViMGQ3OWI2MDJhNThiZDJlOGJiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I1N2E0MTE5NWJjMWY5OTdkNTkyYzVkYTgxOWViOTAyNGU3MzMyOThkNjEwMjViNzY0MjQ5MjY1YzZiZTM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMzNmJjMGZmYWZhNWU3NTY2MDYyNmQzN2Y0ODE3Y2E1MDkxNzEwOTkxNjNlNzJlYzYzN2YwMDI3YjI1MjI3MiJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_f72032d87384409992f93ab25649f7a3",
       "statement": "The service-role key isolation is enforced only by review (`RULES.md` rule 3 is `[review]`), not by a lint zone in `eslint.config.mjs`; therefore a second importer of `lib/supabase/service.ts` is a review obligation and a security change, and any new caller of `data/provisioning.ts` writes with RLS fully bypassed, where the client's own `where` clauses are the only narrowing left.",
       "evidence": [
@@ -405,66 +301,12 @@
       ]
     },
     {
-      "id": "claim_ad7281787de14a39a92cd60d78942096",
-      "statement": "The webhook is at risk of the permanent-unprovisioned state specifically on the membership insert: `ensureTenantMembership` logs and rethrows non-`23505` errors, which makes the POST route answer `500` so Clerk retries, and `user.updated` re-reaches the same helper and repairs the gap a `200` would have sealed.",
-      "evidence": [
-        {
-          "resource": "repo://app/api/webhooks/clerk/route.ts#L26-L44",
-          "version": "repo-lines-v1:sha256:c817def723c897083c427bfab73db8b56d5bdb6291745d1684a129da6c43f37b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkOGM4ZTcyYjViYmFmNjY4NzlhNGI4YTUyMjdkNWI3ZjA0YjVjODE0MjM4M2IxNDFmNDFjZmU3ZmE5M2RhZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZDg1MmRmYjhmYWYxOWRhZWM3Mjc4MjUwZGY0ZDMxMWUwYzg2YmE2NGFhNTRmMDc2ZDk5ZmEzMGQzNDhhNGEifQ"
-        },
-        {
-          "resource": "repo://modules/auth/data/provisioning.ts#L95-L148",
-          "version": "repo-lines-v1:sha256:081570cc54274c145d226ae790ac0cffcd8d82867a6f3f77ebcee4a36abdfaf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZmI1MWUwMzMxYTRmNzRlM2U0NmRhNjkyN2Q0MzMzM2M2OGY4MGY5NGNkOGZmYmVlOTJhNTlkZDlkZmUwNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5OTc0MWQyMWIzOWNlYmQzMTQwMTRmMzNkMjQyZjFiZTM4Y2MxNmZiZWY0ZjdlYTcyZmJjNzIyZjFiZGEwMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiYjU5OWZiYTkxZTBhMGU5MWU4MzA1MDU2M2M4ZTI2NDVkOTAxZjY2OWYxNTFlODBiNTAxOTM0ODhjMDFhNWMifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_6532774493164b9183b496d8542cec6a",
       "statement": "`authorizeAdminCaller` on `/users/new` treats a `not-found` profile snapshot as `denied`, so a signed-in user with no profile row cannot reach the Clerk invitation branch that has no RLS behind it.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/users/new/actions.ts#L56-L81",
           "version": "repo-lines-v1:sha256:73023cb8d76514c2161f490fa71fd25bd69760470c75ea2e000c3e07f85d7b2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjhjOTE4MDYyZTBjMDVjNTk1MWQ5YTg4OWJmYTNhMWI3MTI4NjBhZjYzYWEzYjA0YzE1ZDQ2NWE1Y2E0MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YTEyMjYxYTQ1YWRmZjZjOTc0MjY4NWRkOGJiN2JkOGY5OGFjYjIxN2RjYWY3ZGEyNTc4YzkwNDFmOTZhOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzkzNGE5ODY2NzdhZTJkOWVhZWI4YmIxZTBjMGIzZTFjMDQ5NDg4ZjBlZTQ5MGUwM2UzZTdlNGZjY2FjYTAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_f65846e8de45430f8aca245ad8ee89d6",
-      "statement": "Besides `app/(dashboard)/layout.tsx` and `app/api-docs/page.tsx`, the soft `getAuthUserId()` is used by `/schools/new` (page and action), `/users/new` (page and action), the billing and report pages, and `tenant-scope.ts` / `tenant-access.ts`, all of which handle `null` themselves.",
-      "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L74-L74",
-          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJjZWUyZTYwYTA3MWFmNmIyMjlkYTQ0NzYzMWZhOTUwOTAyNmQ2NzI5N2ZkMWY5OWQ4NTc2ODA4MzFhNzc5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkMGZkZjI3YjI2NzI2NjZmZWIzMTIxZWQzZjMxYzk5YThiY2NmMGU3MzdiZDEwOTI5OWUyNjMyYWE2YjE5NCJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L82-L82",
-          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzMjE0OGI5MThkYjM0N2I0OGViNmQ0MDlkMjI2MzFkODBkZTUxNjZlM2UyN2NiYzZmYTc1ZWUwZDNiMzRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MTA4YjRiYjU2Y2ZjMTI0YWNiMGVhNWMzYjI0YjU0MzNkZmQwN2Y3MjY0ODRmYjViMGFlYmVlMmFmODQyNiJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L47-L47",
-          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzMWFiYTM5YzUwOWNhNmEzY2I5ZDIxNWRjMzAyNDYxM2NmYjcyZjFmMThiMzVhYWYxZmI2Y2VmODdjY2U3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1YWYxN2ZkOWZkMjQ5YTBiNTdkZGMwNzBkMGUyNWZjNTkyNGYzYzVmNTRhOWVmNDM4ZjIxNTllOGU5MjQ2NyJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L52-L52",
-          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI2MjUxZTgwOWFiMjQzM2E5N2U0NmZjZDllOGE5YWI5ZDYyNWI0Zjc4YzY4OThmNzU3NWU1YTJkOGIzZGVmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYWJlYTNiY2NlYjhhMjlmNGJmODhkZTgwMjVhY2U1M2YzNzNjOTI3MmU5N2JhNDk0NGU5MWU0NjU2NDdjZSJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/users/new/page.tsx#L38-L38",
-          "version": "repo-lines-v1:sha256:44cc486b4f510f8dda0f39552c455f07757f5586ba395486cd10d693d46d7be9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjYzQ4NmI0ZjUxMGY4ZGRhMGYzOTU1MmM0NTVmMDc3NTdmNTU4NmJhMzk1NDg2Y2QxMGQ2OTNkNDZkN2JlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA3OTQ0YTBlNDMwMGEyNjVjNWU0YTlhOGMzOGZiMjdiYmFlMmE4YzhiMTk2ODVhN2RhMWVlODRjOWY4M2ZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4MTA4YjRiYjU2Y2ZjMTI0YWNiMGVhNWMzYjI0YjU0MzNkZmQwN2Y3MjY0ODRmYjViMGFlYmVlMmFmODQyNiJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_8fbf9181f5a946cb958322141a1467f4",
-      "statement": "`sanitizeRedirectUrl` accepts only a trimmed value that starts with a single slash, so a scheme-less host such as `evil.com` or `dashboard` also falls back to `/` alongside the scheme, protocol-relative and backslash traps; the same rejection rules are pinned by the unit test, including the whitespace trim and the `/batches?tab=2` pass-through.",
-      "evidence": [
-        {
-          "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
-          "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://tests/unit/redirect-url.test.ts#L11-L41",
-          "version": "repo-lines-v1:sha256:a979429bbfd9cb20efe7dc9032caecaee278593edcdb779d120fdb093eb8197b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NWQzZjA0ZmNhMGE2Mzc2MjBkN2M1ZmYyY2E0ZTlhNjFlYTY0MDRiMzNjOTNjOTNkNzRjZTFkMzZmYjFlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMTQxMDA2MTAxYmMyN2RjN2NjMWFlZDIzYzljN2JjNjA4ZmY2YmY4Yjk4NmFiZjdlZDViMmU5ZjdiYzRjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
     },
@@ -488,23 +330,23 @@
     },
     {
       "id": "claim_e73ef3afa4fd4ccca32043167763b2a8",
-      "statement": "Only two callers hard-redirect through `requireAuthenticatedUser` — the first statement of the dashboard layout and `app/api-docs/page.tsx` — while every other consumer uses the soft `getAuthUserId()` and handles null, and `app/api/openapi.json/route.ts` answers 401 rather than redirecting.",
+      "statement": "The rule that separates the two helpers is about the caller's shape, not its location: a Server Component that renders under a denial calls `requireAuthenticatedUser`, while a caller that converts identity into a status or snapshot calls `getAuthUserId` — swapping the soft read into a rendering page lets the tree render before the gate resolves.",
       "evidence": [
         {
-          "resource": "repo://app/(dashboard)/tenant-scope.ts#L29-L33",
-          "version": "repo-lines-v1:sha256:f1270d27c677fd0bf5e86916292ac0021d02b3a537b5b19b0656d5eab79bf9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg2ODRhOTI4MGQzMzg3ZjQyZjdhYTNlM2MwZTZiZjQ1NDgzNWI4YTRlNDUwMDNlNmJhOGFmYzA2MzYzOGU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI4NDdiMDc4ZDFjYTM3NWYwYWNhOWNhNzg4ZGVlN2ViZDQ3MmFhZGY3YmMxYjMwNzcxOWQyZDA1MTQ5ZGQzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RlZjhiMmM0YmMyMTRhY2EzN2UzMzgxN2RhMzhmMTk3OWYzY2JmZjFmZTFkZDNiNDBjZjM5MTNjMTBkZjI4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI5OGMzYTQzMDA5ZGJmOTc3YmRjMTA1MjhkNjhiMDM4OTE3YjNiNzBiOGFjYmQ0ZTdkNDAxMDQwOWU0N2JjMCJ9"
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L29-L39",
+          "version": "repo-lines-v1:sha256:907cecbaa7cffabec08db26bc4afd8cf61252dace0f66335b049a2836a8833a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Njg0YTkyODBkMzM4N2Y0MmY3YWEzZTNjMGU2YmY0NTQ4MzViOGE0ZTQ1MDAzZTZiYThhZmMwNjM2MzhlNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjllZDQ4Yjc0YjAwNzljMDFjOGU2NDg5ZmMwYjUxM2Y3ZGM1YTY0YzdjNDAxZTg4NzRiNWIxMGY2NDE0MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZWY4YjJjNGJjMjE0YWNhMzdlMzM4MTdkYTM4ZjE5NzlmM2NiZmYxZmUxZGQzYjQwY2YzOTEzYzEwZGYyOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZDRjZjI3MGViZDMyODg2NDA1MjE1N2Y4ZjU2OGQwMjU5MWUxNDg3YjAyNDIzZWZmYzRiNjBiMDIxYzNhZTAifQ"
         },
         {
           "resource": "repo://app/api-docs/page.tsx#L5-L5",
           "version": "repo-lines-v1:sha256:6e1dff89777e029ad270af8d6c9df9ff192a587ada284d3856b1417a3ffac44f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxZGZmODk3NzdlMDI5YWQyNzBhZjhkNmM5ZGY5ZmYxOTJhNTg3YWRhMjg0ZDM4NTZiMTQxN2EzZmZhYzQ0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE3ZjE1YjcxNGQyOWUyM2ExYzBjNTA5MDcxYjhiOWE3MDVjYjY2ZDA0YzY1YzI3ZmEyODI4NTM5MDUxNTdhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEzNDU1NWI5NGY3NzQzNDFiYzkyNzMwNjZlOTZhYTcwMWI2ZThiNzM5Mzc2YmNkOWZiMTJmMzlhOTQ5YWJlYiJ9"
         },
         {
-          "resource": "repo://app/api/openapi.json/route.ts#L6-L6",
-          "version": "repo-lines-v1:sha256:c1df6e0751fce5714b321da3f9837eba2cff71b5eb2a3b38f691d8c491d4334a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFkZjZlMDc1MWZjZTU3MTRiMzIxZGEzZjk4MzdlYmEyY2ZmNzFiNWViMmEzYjM4ZjY5MWQ4YzQ5MWQ0MzM0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFkZjZlMDc1MWZjZTU3MTRiMzIxZGEzZjk4MzdlYmEyY2ZmNzFiNWViMmEzYjM4ZjY5MWQ4YzQ5MWQ0MzM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJjNWIxM2Y4YjExYmY2YzFlMWExM2EzNWFlNTJmMzFlZDZlYmQ4M2I4ZmI3NDE1NzE4NDBlNzY1NGFhNGM1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGViYmIwY2EyZmQ0NmVjNzNjNDliY2QwMDNiNWQ0OTlkZjNlMDUxZWUwMDZlMTJlMTJjMDZmNTkwZDIwYjgzZCJ9"
+          "resource": "repo://app/api/openapi.json/route.ts#L5-L9",
+          "version": "repo-lines-v1:sha256:b48861f6cf158fea18cbc945f1d8f1528ecb2b8411a9b9e6d6dbf12fd0b7b94e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg0YWFhMTdiOTJiNjY4MTY3ODc3OTQyMGNlYzJkNWRhN2YxMThjNmFjYjk2MTQyMDM5NmZkZWFiMGY0MTVhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM1YzQ2Njk3Mzk1NzMxMTU1NDc0NTRkMzQ4ODFhYzFjMTEwODY4ODk2MzZlMGIwNTQ3ZTA2NDRkMDM2MjhlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRiMmE4MDE1NjM5ZTAyYmE1NWQ4N2JiYzBhMWQ1MDM2YmVhMWY4OWU4MjY5OTQzNzQwNzk3ZTg0MmJjYmE2ZSJ9"
         },
         {
-          "resource": "repo://modules/auth/data/auth.ts#L13-L21",
-          "version": "repo-lines-v1:sha256:a1ca0b0f032585ad2645c008d81f52b92a3bad499b94e90b822cbae39d3ca525:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZhZjBhNjk4NGU4NjI4ODA2Y2I1YzFiMjlkM2Q4OTg4YWE4YzIzMmE2N2Q0OTMyZWNkYmU5YTRjMWU0MmMzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk4NDQ1YTQ0MjZiYjVlNGNlNWUwODE1YjY0ZDYwMWYwYmZlYjcwOTBiYTBkYzhhZjQwYTk4MWExOGM5ZmUwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI0MTJhMDIyMGQ3ZDMzODNkZmY5MzY5OWU1ZWRlYmVkY2VmMGU4ZDU3ODMzMTA3YzU2MzIzMTYwNjQzYjNjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+          "resource": "repo://modules/auth/data/auth.ts#L9-L22",
+          "version": "repo-lines-v1:sha256:0d361974614b714bdbd4abd28c58a4267882c244543f019216c8c4bf4d7c9b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMjIzYzdmY2E5ZjFiYmMxY2IwNTcwOTU0ZWFkODVhYjA3MTM4YzgyYTI1ZGFhOTVmNjAwY2U1NjM1M2MyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ODQzMGQ2ZjFiOTdiZjMzZWY4ZTcyNDRlNzlkMGQzMWMzMDA0ZGI2YTA1OWIyZjBhZDNiZWFjODg1NGRkNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -558,7 +400,7 @@
     },
     {
       "id": "claim_979e88e968ef4246b1d76500cb49ea3a",
-      "statement": "`resolveRouteRole` is documented for presentation only and is wired on the billing page alone (`toOfficeRole(await resolveRouteRole(params, dbRole))`); every other dashboard page uses `resolveTrustedRole` or raw `profile.role`, so the `?role=` preview is inconsistent across the dashboard.",
+      "statement": "The `?role=` preview is inconsistent across the dashboard rather than universal: `resolveRouteRole` is wired on the billing page alone, while the documents and dashboard pages narrow the trusted role with `toOfficeRole` and the billing and report trainer redirects and `authorizeAdminCaller` gate on `resolveTrustedRole` directly.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L67-L67",
@@ -569,8 +411,12 @@
           "version": "repo-lines-v1:sha256:f9d60512b3459985113bff2c653de629102077b0cab5dd885f5f2839e5ceeba0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjlkNjA1MTJiMzQ1OTk4NTExM2JmZjJjNjUzZGU2MjkxMDIwNzdiMGNhYjVkZDg4NWY1ZjI4MzllNWNlZWJhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjlkNjA1MTJiMzQ1OTk4NTExM2JmZjJjNjUzZGU2MjkxMDIwNzdiMGNhYjVkZDg4NWY1ZjI4MzllNWNlZWJhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUwMjg1MzNmN2FkNGIyZjFkZGJjYjRiZTZjNDBiNTljZGM5MmY3NjY1YWU1ZGFmMjhhZTNiNWVjYTYxY2RhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM3NmVjODkwZWRhMGZlOTliNjk3ODA5YzlhNDNlNTdjOWU1MDI5NDY2YWZjNTNmNmQ4ZmQ1YzRmMTBiMmJlNCJ9"
         },
         {
-          "resource": "repo://modules/auth/data/role.ts#L99-L113",
-          "version": "repo-lines-v1:sha256:3ec0e590a620f8a75d2aa4cae3c5a2b60114a91c26c9321db680d3dd018e840d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNjkyOTRjOWE3MDJkNzg0Y2I2YTA3MWRkNTM1ZTc4MjVhMGU3OWYzZjJjNTIxZDViMGRkZTYzMjVhY2Y2NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4YTFjODQzNzc5YmJjMWJjOGUzM2FkZGEyNzYxNWRhZDJkY2FkY2Y1NzU5NWYxZmM1ZTlkZTUxMDk2YmE4MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNjRmMTFkYTVmYWZiNjY4MzMyMzQ0MmRjMDJhNjY2MGZkMjg0ZWY0ZjYzYzgwOTFmNjg3ZGI5YjhhNWY4NDMifQ"
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L49-L58",
+          "version": "repo-lines-v1:sha256:22385b4f098cb83c975f38e27262fa5b7d87c28288d40d00103db6c907a0dc09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzM2ODY3ZDFlODc0N2FhYzUzMWY3MDExZGM3MDYzMTA5NzE5Y2FkYzgzYzM4MmFmNjQ3ODNjNzI4ZjU0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYTIxN2NmNzgyM2NkOWE1MTFlNDFlYWQ2NmRiN2YyNDZkY2Y3MjlhYjY0NzQxNmQ5NzM5N2UwZTcwNDJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGUzOTI3ZTY3NGE3OGJmMTI1MmYxMTk2MzQ0NWFlYzc0NzFjNTY2YWY4MGM3NTUwM2M3YjI0MzU5N2U5MzgifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L76-L79",
+          "version": "repo-lines-v1:sha256:7b3b85b8c6095702f163400afb4e250810005684b62226d4933ca200b50f68a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFhOWMwZjU3MTVmZjE2OWI0ZGI1ZWM1OTlmNTUwYTcwOTIzZmZjNDMwNjUyYjA4MTFhNWM3YjVhZWI4NDUwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA4MmZiZjYwMGU2NGFiN2YwNjI2YzAwZWQ3NjlkZDZlMTdhODZmN2Q4NzllYmQ3MzI0NzA0NGNkN2NmYTZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
         }
       ]
     },
@@ -594,21 +440,21 @@
     },
     {
       "id": "claim_186aab7999a0449ba0f32744e3d208e5",
-      "statement": "Role authority and role presentation are separate helpers in one file: `resolveTrustedRole` is what redirects and writes must gate on, while `resolveRouteRole`, `resolveDisplayRole` and `toOfficeRole` layer the `?role=` preview on top and must not be treated as authority.",
+      "statement": "Role authority and role presentation are separate helpers in one file: `resolveTrustedRole` is what redirects and writes must gate on, while `resolveRouteRole`, `resolveDisplayRole` and `toOfficeRole` layer the `?role=` preview on top and must not be treated as authority; only the billing page consumes `resolveRouteRole`, and it narrows the result through `toOfficeRole` so an override can never widen past an office variant.",
       "evidence": [
         {
-          "resource": "repo://modules/auth/data/role.ts#L59-L64",
-          "version": "repo-lines-v1:sha256:57ba6f23c00217db336c01893de758c608e02c351cc3be9e1093418f9136ba65:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAxZDZjNDVmNTgzZTAyMjQ0MWMyOWY3NDBlOWJhNzY5ODlmNTJhNDBmZWYxMmFiNDU5ODkxYjY2ZGNkYmI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhhMDA4NDM0NzQ4ZDA3MzU4Y2Q4Y2FjNzMxMmIzM2EyMjM4NGRkYzMyNDQ0M2VmMTZiOTI1YTA4MjA3ZmUxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQyMzMxMTY5YmQ3Zjk1ZGIzOTAwNmI3OGQyZGM4NWNkMTQxZTI4ZGI2ZTE1ZjlmNGU0ZDY1ODAwNTU5ZDVlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L53-L67",
+          "version": "repo-lines-v1:sha256:c237537e6c0b2d2e76ef3e98732060a54144c4f153821b11fc1010657c13f6cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjAyODUyN2I2ZTdiNmExNzg0OTg4OGMyMWU5OGQ2MWIxNDRmNGVjODJjOGNmMmM4OWMzMzg2MzM1NTA4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjhhMGIyMWMzYjNmZTVjYTU0NTYyMDFmOTYzYmRmNDM5NzQ2ZmMyMTA4YmYxNjllNDZlOTY2Y2ZiMTM3OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNTBlOGIyNWNkNzc1ZGM2ZDY5YjQxNDAyNjczNzkyMWRlNTRjZGQ0M2E0MTZhNGE3OGE1MDYyNjBiYmQ5N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGUzOTI3ZTY3NGE3OGJmMTI1MmYxMTk2MzQ0NWFlYzc0NzFjNTY2YWY4MGM3NTUwM2M3YjI0MzU5N2U5MzgifQ"
         },
         {
-          "resource": "repo://modules/auth/data/role.ts#L66-L113",
-          "version": "repo-lines-v1:sha256:6b53314f21cd42fb8138dc9e40092753b05ae6fcd66b023f1c35863994030280:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ODUyNjA5YzI5OWE1OTVkY2E2NDZiMDVmNDYzZTNjMWZiN2E3YTVkOTBlYWRlMmVkNzUxNWQ1NGU3OWQyMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNjRmMTFkYTVmYWZiNjY4MzMyMzQ0MmRjMDJhNjY2MGZkMjg0ZWY0ZjYzYzgwOTFmNjg3ZGI5YjhhNWY4NDMifQ"
+          "resource": "repo://modules/auth/data/role.ts#L45-L113",
+          "version": "repo-lines-v1:sha256:b892455c52eb75a117418c3b0fca4d5a454d61c223625f1e84f110204396c895:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYzkxNWE0MGFlMzY3NDc0MDRlMDE2YTEwMjMyNjgxYWMwYjIwZWNiNjU2Y2QyZWU4YWZkY2MxMGFhMGYwNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNjRmMTFkYTVmYWZiNjY4MzMyMzQ0MmRjMDJhNjY2MGZkMjg0ZWY0ZjYzYzgwOTFmNjg3ZGI5YjhhNWY4NDMifQ"
         }
       ]
     },
     {
       "id": "claim_f4cf6b03bd1a42e3b10f96fe8bdf8e24",
-      "statement": "`resolveDisplayRole` has no live caller — only `tests/unit/display-role.test.ts` exercises it — whereas `resolveTrustedRole` is used by the dashboard layout and `authorizeAdminCaller` and `toOfficeRole` narrows the trusted role on the documents and dashboard pages.",
+      "statement": "`resolveDisplayRole` has no live caller — only `tests/unit/display-role.test.ts` exercises it — whereas `resolveTrustedRole` is used by the dashboard layout, `authorizeAdminCaller` and the billing/report redirects, and `toOfficeRole` narrows the trusted role on the documents and dashboard pages.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/layout.tsx#L26-L26",
@@ -650,15 +496,15 @@
     },
     {
       "id": "claim_632a7883570345bcb4274d619207925e",
-      "statement": "The sign-up modal promises an admin assignment rather than activating a session: the done step does not call `setActive()` and reads \"An administrator will assign your school and role. You can sign in now.\", which keeps the promise honest only while self sign-up provisions nothing.",
+      "statement": "The sign-up modal promises an admin assignment rather than activating a session: the done step does not call `setActive()`, and its copy reads \"An administrator will assign your school and role. You can sign in now.\" — the promise is only honest while provisioning grants nothing on self sign-up.",
       "evidence": [
         {
           "resource": "repo://modules/auth/ui/SignUpModal.tsx#L14-L19",
           "version": "repo-lines-v1:sha256:30cd6c5a712975d4a3d0c08e787ec0d7a5390cf1206f88ab50b812ed7d3da068:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUzNmRkZjcyNjI0NzZhZThiZjg0Nzg3ODA2YTMyNTVlNjNjYzMyNDhiNDY2YWZlZGFlYzU0MzRiYmI5MGM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY1ZjAzZmMxZTA3NGUzYmZhNGM4OTJmZGRiMTkzODIyMzMyMzY4MWNhYWUwMGUwZGRiNDNiZDg4ODE1ZTI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JjODEwNjc2YjcwM2RjN2IwY2MyOGUwMWQ3NGYzYjhhNWQxNmM2ZmJiNzNjMWI4ZTZmYjYxOWJiMjZkZjgzMyJ9"
         },
         {
-          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L377-L377",
-          "version": "repo-lines-v1:sha256:ac36166ab73470e55b9d226e7616ea4aaaa748c39a016a98d52f9155e5f55c7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMzNjE2NmFiNzM0NzBlNTViOWQyMjZlNzYxNmVhNGFhYWE3NDhjMzlhMDE2YTk4ZDUyZjkxNTVlNWY1NWM3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMzNjE2NmFiNzM0NzBlNTViOWQyMjZlNzYxNmVhNGFhYWE3NDhjMzlhMDE2YTk4ZDUyZjkxNTVlNWY1NWM3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkzY2E0MTE2MmFkYjRjZTMxMGM3ZDFiNzRmZjc3OWNmNzA2YmE2YTVlNzI4OTk3MDA5ZTBiYzVlYTJlZDI1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIwYmViNDdiMTc3Y2Q2ZmM1Y2UwMGRlNzY5YjQ0NDQ4NjBhMTdkMzdjOTlhMjE2ZDhlZmFkM2U0YWVmYTNhYiJ9"
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L369-L380",
+          "version": "repo-lines-v1:sha256:6b22e19fab57d580336e04f5e9561673d63103e4abb4de85b43f494f2ded74b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYmRjZGM0ZDEwNGQzNTZjNWNhMmVjMWVlZGUwODFmNmYyODU2NDgwYjQ4YTc4ODYyOWU1ODgxNDc0MmViNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MzY1ZDRkNTZhMzFhMzY1ZWRiNmMyNjRjNWM3NmY3OTdmZGM5YjRjY2NlYmQ4OTM0MWYxOThiYTQ0NTM5MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZDg0NzYwNWU4ZTAwOGRlNTQxZDJmMDcwZDVjZDY0Y2E0OWVlMjBlY2IwMGZiOTVkYjQ0MmFiMDdmMzBkMjQifQ"
         }
       ]
     },
@@ -702,11 +548,11 @@
     },
     {
       "id": "claim_c5683ac19a4a48afaa2de26d5e9a773e",
-      "statement": "`isSessionExistsError` tolerates non-Clerk and empty values — a bare `Error`, `null`, `undefined`, and an empty `errors` array all return false — and matches `session_exists` even when it is not the first error.",
+      "statement": "`isSessionExistsError` treats Clerk's `session_exists` as a forwarding case rather than an error and is deliberately tolerant: it matches the code even when it is not the first element of `errors[]`, and returns false for a bare `Error`, `null`, `undefined` and an empty array.",
       "evidence": [
         {
-          "resource": "repo://modules/auth/domain/sessionExists.ts#L9-L12",
-          "version": "repo-lines-v1:sha256:0dde28b5d8fc345be4a32d2bd7cb4e59927f8551ddf1d4cf0599fe0ad763781c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWViZGIxNTRmNTgyNThjZThkZWMzODVhNGE2NmJiYjk2MjE3NzJlZmE5OWQ2NTIwODAzMWIwZjA1MmMxNWNkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhhMzVkMDVhNDg3MjJlOWY2ZGE3NTI1Y2JkNTdiNmQxNTVhNDM5MjI0MGJhZDQxNmY3YjZlOTMzMjZmZmFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://modules/auth/domain/sessionExists.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:68957454f80dfbbdf6764336853c726ff8d8fa653c0c74f17a43cd6f3d14abed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://tests/unit/session-exists.test.ts#L1-L23",
@@ -715,22 +561,22 @@
       ]
     },
     {
-      "id": "claim_0f76819ba2a442648001ed6e28ee5e6a",
-      "statement": "`authorizeAdminCaller` gates the invite branch on `resolveTrustedRole` against `'admin'` because `inviteUser` writes to Clerk and never touches a Postgres policy; a `not-found` profile snapshot, and every non-ok snapshot, is `denied`.",
+      "id": "claim_d9ebb419989541f09142faed19200ba5",
+      "statement": "The registration screen is owned by this module, not by a `/sign-up` route: `SignUpModal` in `modules/auth/ui/` is a three-step (`form` → `verify` → `done`) island launched from the sign-in card's sign-up link, and `app/sign-up` holds no page file at all, so the link's state is the only thing that opens it.",
       "evidence": [
         {
-          "resource": "repo://app/(dashboard)/users/new/actions.ts#L56-L82",
-          "version": "repo-lines-v1:sha256:16124d1577be58b9cb9f816d47e463d5bd8f714b5db893c169cdd58c08333d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjhjOTE4MDYyZTBjMDVjNTk1MWQ5YTg4OWJmYTNhMWI3MTI4NjBhZjYzYWEzYjA0YzE1ZDQ2NWE1Y2E0MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YTEyMjYxYTQ1YWRmZjZjOTc0MjY4NWRkOGJiN2JkOGY5OGFjYjIxN2RjYWY3ZGEyNTc4YzkwNDFmOTZhOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NmY2MmYyM2M2Mzc4OTc0YzM3YTA4ZDEyODZiZTM2ZWRjMzYwMGEwOTkzMTViZWNkYjJmMmNiMDExMDY2ODIifQ"
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L1-L31",
+          "version": "repo-lines-v1:sha256:115b8453202e423541bfdf03e80d88adc2cea2dfdd1130dd0566f48fc40f1359:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YmU0MjVlZTg4MTQxODhjNDBiOWIyNjlmOGRkYTQ3MDA2NWVmYTljMGM1NTQzOGRjOTY3MjQwZjg3YjFjNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ODVkYmVlODlhZDI3NzM3MWNkOWYzMzg3YzdhY2Q3ZTU2ZDFiNDdhNTc1NjI1NDRiYzI2ZjQzYWFkMGE5ZDYifQ"
         },
         {
-          "resource": "repo://modules/auth/data/invitations.ts#L3-L13",
-          "version": "repo-lines-v1:sha256:03f2e33ea8a9a90991ecafe078d915a4c650b16e598d7c81b9d2b2d865a3eae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZjIxZWZiM2ZjNTIwYzQwNDM5NjdjY2RlNTZkYWQ0NTJjYzMwY2NkMjJhNDEzZDY2YTQwYjZkNDMwZGMxZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzk5ZjY2Y2FmMWE1YTllMTkwYmI2Y2M0ZDJhOWEyODNlNjZiMGU4Y2U4NTRiNjVjNDllZTRlOGJhODZiZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMzQ1ZGUwMjRkNzdlOGU5YmY1YjY4OWY4MzdjNWQ2YWNmNjlkMzU3ZWJhNWJjZjA3NzQxMWYxYjZkNzdmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYzM0OTlkNWViMTY2OGRiYjc5YzFjZTZmNTU5ODU0ZGUwOWUwZGMxNzQ1OWQ4ZDcxYzRhYzdiY2QzYmIyYTUifQ"
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L386-L386",
+          "version": "repo-lines-v1:sha256:9c55bd1f10291f82ec998e5629898172b61dd2f7c5298e2c883d78e3e44df0f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1NWJkMWYxMDI5MWY4MmVjOTk4ZTU2Mjk4OTgxNzJiNjFkZDJmN2M1Mjk4ZTJjODgzZDc4ZTNlNDRkZjBmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1NWJkMWYxMDI5MWY4MmVjOTk4ZTU2Mjk4OTgxNzJiNjFkZDJmN2M1Mjk4ZTJjODgzZDc4ZTNlNDRkZjBmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGUyNmY2NzU0ZmZhYzM1NzBjMzliZTkwOGE4NTQ3ODljNDAxZTZmMWQxOGRjNDdkODc0YmMxOWM5YTIzYWIwMSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-09T07:19:42.407Z"
   }
 }
