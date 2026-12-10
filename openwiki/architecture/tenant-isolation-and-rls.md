@@ -5,95 +5,7 @@ description: The runtime half of the security boundary — how a request becomes
 tags: [security, rls, tenancy, authorization, failure-modes, invariants]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-sources:
-  - id: openwiki-source-c6dae8084d42ad61957f6c24
-    resource: repo://app/(dashboard)/overview/page.tsx
-  - id: openwiki-source-0555213af97e8aa00bf4b119
-    resource: repo://app/(dashboard)/schools/new/actions.ts
-  - id: openwiki-source-a91e40a49a660ad476d08b65
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx
-  - id: openwiki-source-b20398739f9d1bb1e83b20b2
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/batch-cards/page.tsx
-  - id: openwiki-source-c30669730475f4aa9f33c2b1
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
-  - id: openwiki-source-79e2020a0930b43798845956
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
-  - id: openwiki-source-ce194fb513f902915fafa99b
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
-  - id: openwiki-source-fac1d0830b5bfbb903fdd40f
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
-  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
-  - id: openwiki-source-34483bdeb5950b355468581b
-    resource: repo://app/(dashboard)/tenant-access.ts
-  - id: openwiki-source-20d1ca31256bf756f33f5462
-    resource: repo://app/(dashboard)/tenant-scope.ts
-  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
-    resource: repo://app/(dashboard)/trainer/page.tsx
-  - id: openwiki-source-6e6cc525e98e274ad6c10b29
-    resource: repo://app/(dashboard)/users/new/actions.ts
-  - id: openwiki-source-c0ad955c03733d7d70ef6ec6
-    resource: repo://app/api/webhooks/clerk/route.ts
-  - id: openwiki-source-624c50c8276ea1f31b187ca3
-    resource: repo://docs/adr/ADR-005-demo-account-tenant-scoping.md
-  - id: openwiki-source-852d3a9765c4d719dcd1ae2c
-    resource: repo://docs/adr/ADR-006-platform-admin-and-school-registry.md
-  - id: openwiki-source-e6f02f5d20be6272be761347
-    resource: repo://lib/supabase/server.ts
-  - id: openwiki-source-4afc6c67d0142492979e14f5
-    resource: repo://lib/supabase/service.ts
-  - id: openwiki-source-2aff630ed0688d80b1b707c8
-    resource: repo://modules/auth/data/provisioning.ts
-  - id: openwiki-source-3da0446fc6c5da744a43e0a3
-    resource: repo://modules/auth/data/role.ts
-  - id: openwiki-source-fa1460427741e716baf8631a
-    resource: repo://modules/batches/data/batches.ts
-  - id: openwiki-source-ad910b8b276ad30bfcde3f16
-    resource: repo://modules/batches/data/learners.ts
-  - id: openwiki-source-6af3f09918cb46eabe775144
-    resource: repo://modules/batches/domain/metrics.ts
-  - id: openwiki-source-2cad937ecfecf0d996572e65
-    resource: repo://modules/batches/ui/KpiSummary.tsx
-  - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
-    resource: repo://modules/shell/ui/MetricsRow.tsx
-  - id: openwiki-source-3f1f3f4919f6d868d27df2e3
-    resource: repo://modules/tenancy/data/platform.ts
-  - id: openwiki-source-2e2d8e1af455c1b26b721663
-    resource: repo://modules/tenancy/data/schools.ts
-  - id: openwiki-source-6d398bd6713150c971d852b0
-    resource: repo://modules/tenancy/data/tenancy.ts
-  - id: openwiki-source-5b30b77204ee0533570c731e
-    resource: repo://modules/tenancy/data/users.ts
-  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
-    resource: repo://modules/tenancy/domain/access.ts
-  - id: openwiki-source-b5e9a80328ba1dcd462db5c3
-    resource: repo://modules/tenancy/domain/scope.ts
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-03656dd9cbbc89345a506c19
-    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
-  - id: openwiki-source-6d151b9adff3e78556c9a327
-    resource: repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql
-  - id: openwiki-source-fc8bca54fd802af39662de6c
-    resource: repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql
-  - id: openwiki-source-13117a840913dd27670d0422
-    resource: repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql
-  - id: openwiki-source-10f9f8c998debff047489862
-    resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
-  - id: openwiki-source-ab3c62d5452f5df905bfc01d
-    resource: repo://supabase/seeds/dev_profile_memberships.sql
-  - id: openwiki-source-4b1944144311805b722ef6ef
-    resource: repo://tests/unit/dashboard-domain.test.ts
-  - id: openwiki-source-a44fada99b4a2a21da27cb2e
-    resource: repo://tests/unit/rqm.test.ts
-  - id: openwiki-source-763cabdcd60de0e5da8f9a60
-    resource: repo://tests/unit/supabase-server.test.ts
-  - id: openwiki-source-0fd3605db2590862922583b6
-    resource: repo://tests/unit/tenant-access.test.ts
-  - id: openwiki-source-15e8a5a27099d775d1c019e1
-    resource: repo://tests/unit/tenant-scope.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-10T10:57:46.489Z
 ---
 
 # Tenant Isolation at Runtime — Scope Selection, the Empty-Read Fold and the Bounded Exceptions
@@ -129,29 +41,22 @@ supabase.from('batches').eq('tenant_id', scope.tenantId)   // selection, on top 
 
 `tenant_id` never appears in `app/` code. Pages hand `scope.tenantId` to a module's `data/` function and the filter is written only in the query, under a comment naming it as selection ([`getBatchesSnapshot`](../../modules/batches/data/batches.ts#L330-L345), [`getTenantRosterSnapshot`](../../modules/batches/data/learners.ts#L238-L285)). The roster is the one place the filter is mandatory rather than optional: it is the only scoped read with no unscoped caller.
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-A scope *can* be redundant and still be right. `getBatchesSnapshot(tenantId?)` and `getActivitySnapshot(limit, offset, tenantId?)` append the filter only when an id is passed; a read that legitimately spans the caller's schools passes none and is correct because a policy already narrowed the rows ([`batches.ts`](../../modules/batches/data/batches.ts#L331-L345), [`activity.ts`](../../modules/activity/data/activity.ts#L113-L124)). `/overview` is the office screen that must not be scoped by path: it reads every school the caller belongs to, groups the figures by school so nothing is summed under one school's name, and labels the groups from `profile.tenants` while the row set stays RLS's ([`overview/page.tsx`](../../app/(dashboard)/overview/page.tsx#L14-L45)).
+A scope *can* be redundant and still be right. `getBatchesSnapshot(tenantId?)` and `getActivitySnapshot(limit, offset, tenantId?)` append the filter only when an id is passed; a read that legitimately spans the caller's schools passes none and is correct because a policy already narrowed the rows ([`batches.ts`](../../modules/batches/data/batches.ts#L331-L345), [`activity.ts`](../../modules/activity/data/activity.ts#L113-L124)). `/overview` is the office screen that must not be scoped by path: it reads every school the caller belongs to and labels the groups from `profile.tenants` while the row set stays RLS's ([`overview/page.tsx`](../../app/(dashboard)/overview/page.tsx#L14-L45)).
 
 ## Composition, and what a missing scope means
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 `app/(dashboard)/tenant-scope.ts` is the composition point, not a new rule: it lives in `app/` because it joins `modules/auth` identity to `modules/tenancy` profile data and a module may not import another's `data/`. `resolveRouteScope` is `cache()`-wrapped so a layout and its page share one profile read per request, and it collapses the profile snapshot into a `RouteScope` verdict in which `unknown` stays distinct from `no-tenant-access`; a non-member gets the caller's `defaultScope` as a `fallback` for the link, not as a substitute scope ([`tenant-scope.ts`](../../app/(dashboard)/tenant-scope.ts#L39-L54)).
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 The segment layout turns each non-`ok` verdict into a rendered state instead of a 404, including a "couldn't verify" state for `unknown` ([`layout.tsx`](../../app/(dashboard)/t/[tenantCode]/layout.tsx#L22-L49)). Pages use `requireScope`, which returns `null` for any non-`ok` verdict — **a page with no scope has no tenant id to query with** and renders nothing beneath the layout. Security never rests on that `null`; it rests on RLS. Only the eight screens in `SCOPED_SECTIONS` may take a scope, which is why `/overview`, `/users` and `/trainer` are absent ([`scope.ts`](../../modules/tenancy/domain/scope.ts#L22-L34)); copying `requireScope` into an unscoped screen silently narrows a read that is meant to span schools.
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 `requireScope` is also where signed-in trainers are redirected to `/trainer`, in the page path rather than the layout because a layout does not re-run on every navigation ([`tenant-scope.ts`](../../app/(dashboard)/tenant-scope.ts#L61-L72)); the trainer field trimming that redirect exists for is on [Next.js Routing and the Request Path](nextjs-routing-and-request-path.md).
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 Freshness beats re-use once identity can be forged by URL. Role authority is `profiles.role` through `resolveTrustedRole` ([`role.ts`](../../modules/auth/data/role.ts#L57-L67)), resolved again inside the write path — never `?role=`, which is a preview override ([`resolveDisplayRole`](../../modules/auth/data/role.ts#L78-L96)). [`t/[tenantCode]/actions.ts`](../../app/(dashboard)/t/[tenantCode]/actions.ts#L99-L116) re-resolves the school from the URL code **on the server** — no tenant id is ever read from the form — and records that both checks are "defence in depth and usability; the boundary is the `batches` UPDATE policy". On this path `unknown` returns `SAVE_FAILED` while `not-a-member` returns `DENIED`: a failure to check is not a refusal. Everyone who passes is left to the policy, whose zero-row update surfaces as the single status `conflict-or-denied`, shared deliberately with a concurrent edit ([`setBatchRqmCode`](../../modules/batches/data/batches.ts#L386-L412)).
 
 ## Two reach-arounds, both bounded
 
 "Selection, never authorization" is not a licence to stop checking. Two paths do what RLS cannot, and neither one uses the service client.
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 **The unassigned-profile pool.** Administrators are admitted to `/users`, `/schools` and `/overview` by `resolveTrustedRole(profile.role) === 'admin'`, not by a policy ([`users/new/actions.ts`](../../app/(dashboard)/users/new/actions.ts#L56-L83), [`overview/page.tsx`](../../app/(dashboard)/overview/page.tsx#L29-L32)). RLS keys permissions on `profiles.role` rather than on `can_access_tenant`, and the *pool* an admin may touch — profiles belonging to no school — is readable only because of that role. A promotion that half-applied (role written, membership insert failed) leaves the person able to read and re-role the pool with no school of their own; the compensating `UPDATE` in `assignUserAccess` exists to close that window and says so ([`users.ts`](../../modules/tenancy/data/users.ts#L205-L243), [rollback](../../modules/tenancy/data/users.ts#L318-L345)). Because PostgREST blocks an RLS-refused `UPDATE` by returning zero rows instead of an error, the layer's two failure readings mean opposite things: *no rows* is `denied`, *error code `42501`* is also `denied`, anything else is `sync-failed` ([`setTargetRole`](../../modules/tenancy/data/users.ts#L251-L268)).
 
 **Platform admin — the bounded exception.** `public.platform_admins` is a separate table with RLS enabled and **no policy at all**, so every operation is denied for `authenticated` and the role cannot be self-granted through any application path; the deny comes from RLS-with-no-policies, not from withheld grants, which is why the linter's `rls_enabled_no_policy` finding is the design ([migration](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L65-L90)). The app learns the answer through `public.current_user_is_platform_admin()`, a `security definer` function returning only a boolean about the *caller* ([functions](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L94-L122), [ADR-006](../../docs/adr/ADR-006-platform-admin-and-school-registry.md#L86-L98)) — the registry is its only reach, and adding `is_platform_admin()` to a compliance table needs its own ADR (rule 30).
@@ -160,17 +65,13 @@ Three properties keep the carve-out from becoming god-mode, and each has a mecha
 
 - **The reach is enumerated.** No policy grants `batches`, `learners`, `documents`, `lamr_*` or `activity_log`; `grep is_platform_admin` over the migrations should match only the registry tables, `profile_tenant_memberships` and unassigned `profiles`. The seating policy carries two predicates — the operator may not seat *itself*, and only into a tenant with no members — because `can_access_tenant` resolves purely from memberships, so an operator who could insert `(any tenant, own profile_id)` would hand itself every compliance table in one statement ([policy](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L294-L337), [ADR-006](../../docs/adr/ADR-006-platform-admin-and-school-registry.md#L107-L123)).
 - **The write is still RLS.** `create_school` is `security invoker`, so atomicity is bought without moving the boundary; a non-operator gets a policy violation, not a privilege ([function](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L376-L437), [ADR-006 P6](../../docs/adr/ADR-006-platform-admin-and-school-registry.md#L145-L156)). [`createSchool`](../../modules/tenancy/data/schools.ts#L123-L169) maps `42501` to `denied` and a null return to `sync-failed`, because a function that "returns uuid" and returns nothing must never read as success.
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 - **An unresolved answer shows the smaller surface.** Only a literal `true` from the RPC counts; `sync-failed` and `unconfigured` keep the smaller surface and keep the route's own distinct screens ([`platform.ts`](../../modules/tenancy/data/platform.ts#L38-L48)). The routes tell the two apart — [`schools/new/actions.ts`](../../app/(dashboard)/schools/new/actions.ts#L72-L82) returns `unconfigured`, `failed` and `denied` as three form states — while the layout only needs a boolean, through the `isPlatformAdmin()` convenience where hiding a row is the right degradation ([`platform.ts`](../../modules/tenancy/data/platform.ts#L55-L66), [`layout.tsx`](../../app/(dashboard)/layout.tsx#L25-L36)). A platform admin is a member of *nothing*, so `/overview` sends it on to `<NoTenantAccessState>` rather than pretending it has schools ([`overview/page.tsx`](../../app/(dashboard)/overview/page.tsx#L32)).
 
 ## Scoping is not "may this person read anything at all"
 
-On the RLS-scoped client a legitimate empty result and a membership-less caller look identical, so the tenant-access verdict is folded into every scoped snapshot — `withTenantAccess` rewrites **only** an `ok` snapshot to `no-tenant-access` and lets `sync-failed` and `unconfigured` through untouched, because the tidier story would otherwise hide a real error ([`access.ts`](../../modules/tenancy/domain/access.ts#L38-L57), pinned in [`tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L1-L12)). Every scoped page funnels its snapshot through the fold before rendering; it appears in all eight screen routes and nowhere else. The verdict itself is derived, not read: `not-found` maps to `none` and both failure statuses map to `unknown`, so "we could not check" is never rendered as a fact ([`deriveTenantAccess`](../../modules/tenancy/data/tenancy.ts#L167-L178)).
+On the RLS-scoped client a legitimate empty result and a membership-less caller look identical, so the tenant-access verdict is folded into every scoped snapshot — `withTenantAccess` rewrites **only** an `ok` snapshot to `no-tenant-access` and lets `sync-failed` and `unconfigured` through untouched, because the tidier story would otherwise hide a real error ([`access.ts`](../../modules/tenancy/domain/access.ts#L38-L57), pinned in [`tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L1-L12)). Every scoped page funnels its snapshot through the fold before rendering; it appears in all eight screen routes and nowhere else. Which access value a page feeds it is pinned by the verdict the page already holds: the segment pages call `tenantAccessOf(profile)` ([`table-view/page.tsx`](../../app/(dashboard)/t/[tenantCode]/(sections)/table-view/page.tsx#L33)), while billing and report, which fetch the profile anyway for the trainer redirect, call `deriveTenantAccess` on that snapshot ([`report/page.tsx`](../../app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx#L61-L64)). The verdict is derived, not read: `not-found` maps to `none` and both failure statuses map to `unknown`, so "we could not check" is never rendered as a fact ([`deriveTenantAccess`](../../modules/tenancy/data/tenancy.ts#L167-L178)).
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-Precedence inside the dashboard guard follows the same order: `?state=denied`, then a failed fetch with zero rows, then no-tenant-access, then empty ([`dashboard/page.tsx`](../../app/(dashboard)/t/[tenantCode]/dashboard/page.tsx#L131-L161)). Putting "empty" before "failed" swaps a broken read for a plausible, wrong explanation.
+Precedence inside the dashboard guard follows the same order: `?state=denied`, then a failed fetch with zero rows, then no-tenant-access, then empty ([`dashboard/page.tsx`](../../app/(dashboard)/t/[tenantCode]/dashboard/page.tsx#L145-L170)). Putting "empty" before "failed" swaps a broken read for a plausible, wrong explanation.
 
 ## The leak classes a reviewer looks for
 
@@ -179,7 +80,6 @@ Each of these compiles, lints and passes the suite; none fails on its own:
 - **A tenant filter copied out of a `data/` function into a route.** Harmless while the policy holds; the moment a policy widens, two spellings of the filter exist and neither is authoritative.
 - **A service client in a page.** The page now reads across every school in the database, so a missing `tenant_id` filter becomes a cross-school read with no policy to catch it, and an empty membership list stops meaning "could not check".
 - **A membership check re-implemented in JS** ("is the code in `profile.tenants`?") instead of `scopeForCode`, so case-folding and the never-broaden rule get re-derived per route and diverge.
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 - **A vendor value trusted as identity in a place `data/` would have narrowed it.** The report view takes `resolved.profile.tenants` from the page-level read with no filter of its own ([`report/page.tsx`](../../app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx#L90-L99)) — correct today only because the layout already gated the segment.
 - **`is_default` written `true` on a path with an RLS-scoped view of memberships** — the symptom is a silent wrong-school landing, not an error.
 - **A resolved-empty array instead of a `push`.** `mapProfileRow`'s `.map().filter()` discards a membership whose joined `tenants` row RLS hides and keeps the rest, so one filtered read cannot widen a caller — a hand-rolled `map` there would break that with no type change ([`tenancy.ts`](../../modules/tenancy/data/tenancy.ts#L80-L87)).
@@ -190,8 +90,7 @@ ADR-005 exists because RLS correctly returns zero rows to a user nobody assigned
 
 **ADR-005's one-membership premise no longer holds, and the conclusion survives without it.** The grant block is an unconditional delete-then-insert, so a re-run converges rather than accumulates, and the header says so up front ([seed](../../supabase/seeds/dev_profile_memberships.sql#L68-L100)). The seed as written keeps ADR-005 §1 exactly — demo holds AKB only ([seed](../../supabase/seeds/dev_profile_memberships.sql#L112-L121)) — but the dev database does not: the developer account keeps AKB + J3ED + NEN, recorded as an open deviation against PR #174 ([deviation](../../supabase/seeds/dev_profile_memberships.sql#L167-L176)).
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-The premise is not merely untidy there; it is live on one account, and `can_access_tenant` is unchanged, so that account still sees three schools merged into one unscoped list. What the decision buys at runtime is not "the account sees one school" — it is that the *scoped* path exists and is what the account is tested through, and the mechanism is the URL scope plus the per-school filter, not the membership count. Its "five seeded batches, one visible" assertion therefore only means anything on `/t/akb/dashboard`, and only on the `ok` path: the fallback narrows for every role except `viewer`, which is exactly what demo is ([`dashboard/page.tsx`](../../app/(dashboard)/t/[tenantCode]/dashboard/page.tsx#L74-L90)). Seeing the other four there is the fallback, not a scoping regression — a test that reads "four visible" as a pass has learned nothing.
+The premise is not merely untidy there; it is live on one account, and `can_access_tenant` is unchanged, so that account still sees three schools merged into one unscoped list. What the decision buys at runtime is not "the account sees one school" — it is that the *scoped* path exists and is what the account is tested through, and the mechanism is the URL scope plus the per-school filter, not the membership count. Its "five seeded batches, one visible" assertion therefore only means anything on `/t/akb/dashboard`, and only on the `ok` path: any non-`ok` snapshot renders empty, because `selectBatchesForDisplay` substitutes no mock data ([`batches.ts`](../../modules/batches/data/batches.ts#L310-L314), [`dashboard/page.tsx`](../../app/(dashboard)/t/[tenantCode]/dashboard/page.tsx#L76-L90)). Seeing a batch from another school there is a scoping regression; seeing *none* there is a failed read.
 
 ## Extending safely
 

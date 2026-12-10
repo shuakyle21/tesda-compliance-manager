@@ -84,7 +84,7 @@ sources:
     resource: repo://tests/unit/sign-in-verification.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
+    at: 2026-12-10T10:57:46.489Z
 generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 ---
 # Auth Module — Identity, Trusted Role and Service-Role Provisioning
@@ -132,8 +132,10 @@ Consequences worth internalising:
   `getProfileSnapshot` and `resolveTrustedRole`; a failed read yields `dbRole = null`, an honest
   menu, and nothing widened (rule 1: hiding is usability, RLS is the boundary).
 - `createRouteMatcher` is deprecated in favour of this per-render shape, which is why
-  [`proxy.ts`](../../proxy.ts) only stamps `x-pathname` and gates nothing. A route outside
-  `(dashboard)` is unguarded until it adds its own call.
+  [`proxy.ts`](../../proxy.ts#L1-L16) only stamps `x-pathname` and gates nothing. Its matcher
+  nevertheless includes `/(api|trpc)(.*)`, which is how the webhook route receives unauthenticated
+  POSTs without an exclusion list. A route outside `(dashboard)` is unguarded until it adds its own
+  call. The redirect itself is pinned end-to-end by `e2e/auth.spec.ts`.
 
 ```mermaid
 flowchart TD
@@ -151,7 +153,8 @@ flowchart TD
 `SignInCard` in `app/sign-in/[[...sign-in]]/sign-in-page.tsx` is driven by Clerk's `useSignIn()`: the
 UI is owned here, Clerk owns the auth. The layout above it is the mirror case — it reads
 `getAuthUserId()` and `redirect('/')` when the visitor already holds a session. `/sign-up` owns no
-screen: its `page.tsx` forwards to `/sign-in?sign_up=1`, which seeds the modal's open state.
+screen: its `page.tsx` forwards to the sign-in route, which seeds the modal's open state, and that
+is also where `inviteUser`'s `redirectUrl` sends an accepted invitation.
 
 `SignUpModal` deliberately does **not** call `setActive()` when verification completes; at `status
 === 'complete'` it switches to a `done` step reading "An administrator will assign your school and
@@ -159,8 +162,8 @@ role. You can sign in now."
 ([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L560-L568)). A fresh self sign-up has
 neither role nor school, so activating a session into an empty dashboard would explain nothing —
 and the promise is only honest while provisioning grants nothing on self sign-up. (An optional
-invite-code field behind `NEXT_PUBLIC_REQUIRE_INVITE_CODE` is recorded as `unsafeMetadata`; it is a
-gate, not the invitation grant.)
+invite-code field behind `NEXT_PUBLIC_REQUIRE_INVITE_CODE` is recorded as `unsafeMetadata`
+([L487](../../modules/auth/ui/SignUpModal.tsx#L487)); it is a gate, not the invitation grant.)
 
 ### Redirect sanitization
 
@@ -182,7 +185,8 @@ which a browser resolves off-site:
 [`tests/unit/redirect-url.test.ts`](../../tests/unit/redirect-url.test.ts) pins each trap, the
 whitespace trim, and the pass-through of `/batches?tab=2`. The sanitized value is the single place to
 get right: `SignInCard` uses it for both the post-sign-in `router.push` destination and the
-`redirectUrl` handed to Clerk's OAuth start.
+`redirectUrl` handed to Clerk's OAuth start, and `sign-in-verification.test.ts` asserts the fallback
+end-to-end through the card (`redirect_url=https://evil.com` → `push('/')`).
 
 ### `session_exists` is a forwarding case, not an error
 
@@ -192,9 +196,12 @@ Showing it puts a red wall in front of a user who is in fact signed in.
 [`isSessionExistsError`](../../modules/auth/domain/sessionExists.ts#L9-L12) scans `errors[]` and
 returns `false` for a bare `Error`, `null`, `undefined` and an empty array
 ([test](../../tests/unit/session-exists.test.ts)). `SignInCard` checks it across its handlers and
-forwards rather than setting the error string. `tests/unit/sign-in-verification.test.ts` is the
-regression net for that component; it calls the card as a plain function with `useState` stubbed, so
-its `SLOTS` list is positional — inserting or removing a `useState` re-points every assertion.
+forwards rather than setting the error string.
+
+`tests/unit/sign-in-verification.test.ts` is the regression net for that component. It calls the card
+as a plain function with `useState` stubbed, so there is no renderer and no DOM: `SLOTS` names each
+`useState` position, is checked against both the slot count and each initial value on every render,
+and therefore must be updated whenever a hook is added, removed, or reordered.
 
 The Google path is orchestrated by [`startGoogleSignIn`](../../modules/auth/domain/oauthSignIn.ts#L26-L39)
 with a fake-able client. Its load-bearing detail: a stale `status` from an abandoned attempt must be
@@ -203,14 +210,25 @@ non-empty status and surfaces no error. [`tests/unit/oauth-sign-in.test.ts`](../
 models the mutable field rather than call order, so an un-awaited `reset()` fails as it did in
 production.
 
+### The mocked boundary
+
+Both component-level suites replace the client they talk to, so a green run proves the branch, not
+the chain. `sign-in-verification.test.ts` mocks `@clerk/nextjs`, `next/navigation` and `react`'s
+`useState`; `auth-provisioning.test.ts` mocks `@/lib/supabase/service` wholesale and hands back a
+hand-written `from`/`rpc` shape. Nothing in either suite would catch a Clerk field rename, a
+PostgREST builder whose method order changed, or an RPC signature drift — the RPC-name and
+argument-shape assertion in `auth-provisioning.test.ts` is the only thing tying the unit tests to the
+SQL. Note also that the dashboard (`layout.tsx`, `api-docs`) and the file paths above are
+`(dashboard)` / `[[...sign-in]]` routes, whose bracket characters some directory listings here do
+not surface — grep for a symbol rather than trusting a bare `ls`.
+
 ## The webhook: unauthenticated by design, signed by Clerk
 
 [`app/api/webhooks/clerk/route.ts`](../../app/api/webhooks/clerk/route.ts#L20-L26) has no session to
 check — Clerk is calling. It verifies the body signature with `verifyWebhook()` against
-`CLERK_WEBHOOK_SIGNING_SECRET` and answers `400` on failure. The middleware matcher already covers
-`/api(.*)`, so no `proxy.ts` exclusion is needed. Signature verification is the whole authentication
-story, which is why the route is safe without the gate: without it the endpoint would be a public
-"write me a profile" API.
+`CLERK_WEBHOOK_SIGNING_SECRET` and answers `400` on failure. Signature verification is the whole
+authentication story, which is why the route is safe without the gate: without it the endpoint would
+be a public "write me a profile" API.
 
 | Event | Effect |
 | --- | --- |
@@ -338,6 +356,8 @@ sequenceDiagram
 - **A redirect value passed to navigation unsanitized.** Open redirect.
 - **A new route outside `(dashboard)` without its own gate.** Unauthenticated until someone adds the
   call; nothing in `proxy.ts` catches it.
+- **A green unit suite read as proof.** The Clerk and Supabase clients are mocked on both sides of
+  this module; only the e2e redirect test and a real deployment exercise the chain.
 
 ## Where not to look for authority
 
