@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cdeb4b8a658b79f4c74ba28fc2192b8930b7f1201f0ecc4d3d81d5831cdfe135",
+  "pageVersion": "sha256:b683bb20bd2c81091b310ed33df133b5972f253c45ec51b18df799dfe0ffb28f",
   "claims": [
     {
       "id": "claim_22a949120d3740e686590c9a89a48a6c",
@@ -727,10 +727,84 @@
           "version": "repo-lines-v1:sha256:03f2e33ea8a9a90991ecafe078d915a4c650b16e598d7c81b9d2b2d865a3eae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZjIxZWZiM2ZjNTIwYzQwNDM5NjdjY2RlNTZkYWQ0NTJjYzMwY2NkMjJhNDEzZDY2YTQwYjZkNDMwZGMxZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzk5ZjY2Y2FmMWE1YTllMTkwYmI2Y2M0ZDJhOWEyODNlNjZiMGU4Y2U4NTRiNjVjNDllZTRlOGJhODZiZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMzQ1ZGUwMjRkNzdlOGU5YmY1YjY4OWY4MzdjNWQ2YWNmNjlkMzU3ZWJhNWJjZjA3NzQxMWYxYjZkNzdmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYzM0OTlkNWViMTY2OGRiYjc5YzFjZTZmNTU5ODU0ZGUwOWUwZGMxNzQ1OWQ4ZDcxYzRhYzdiY2QzYmIyYTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_806a65d3b3994f53adfee92c2a5c991f",
+      "statement": "`sign-in-verification.test.ts` stubs `react`'s `useState` and calls `SignInCard` as a plain function, so its `SLOTS` list is positional: the suite asserts the stub's call count and each slot's initial value on every render, and must be updated whenever a hook is added, removed, or reordered.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/sign-in-verification.test.ts#L180-L196",
+          "version": "repo-lines-v1:sha256:272461c91df4c45cceb4b903f60feb5e84a1e7a0c27f7a4918a374ac47832512:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZWJmYjI3M2UxZmQxNjY1MTE4ZTBjNjRjNTE0ZDEyZTM2ZmIzNDY3ZWZjYmYzNDk0Nzg5NDcwZTUzMDU3YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZTFkMDgwOWIyOTVlMTBjY2Y4NzE0MTY1ZDAyMmQ4NjAyNzdjNGQzMTRiNjcxOWFhMzUxNDcxYTdkMWI4YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZDQ1YzlkZWRkMzNjN2I0M2U2MDZkODk5MDQ0MjY1ODEyMDdhMGZiYTBiOWYyNjYxYmRkY2NhNTU5OWJkOWMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sign-in-verification.test.ts#L55-L120",
+          "version": "repo-lines-v1:sha256:026ec3b4280a42785cd9736b32a3994f9b1e26f783175360e7365c3a9195b023:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkOGNmOGUyYTc3NGViNzYxNDlkNDc1MWZmMjQ1NmI5ZDRlZmVkZDQ5NjQxMmVmYTlhOTAzOWQ3ODYwNjQ4MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNjMxOTlkZmIwYmJmZWE4MTNiNmJlNDhkNzMzMTlkNTMwYzgzZjI4NzI3ZjZkN2IyYWVjNzk4N2YwZTVmZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkN2FmNjJhZmYzMWI1ZjMwMWY3Nzc2MWNmZDc3YTExNzRmZjM4ZTQ4NDQ3ZTBkM2U3MDgyZjU3ZmMxMzA2YjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d40c2090cc4f424bbc5935ff186a60d4",
+      "statement": "Both suites `sign-in-verification.test.ts` and `auth-provisioning.test.ts` mock their client boundary (`@clerk/nextjs`, `next/navigation`, `react`, and `@/lib/supabase/service`), so a green unit run proves the branch rather than the chain; only the RPC-name and argument-shape assertion ties the provisioning tests to the SQL, and only `e2e/auth.spec.ts` exercises the real redirect.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/auth.spec.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/auth-provisioning.test.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:c619ae18290268696be7ec675e9c7fcb4b8675bb80f4e7381dd1c873638cb12e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMjdiOTcyM2JjNWNhM2ViNDJmNTM5OWEzOGVjZjM1YTAyZWFlMzU1OTgxZjVmOTI4YTc4ZmNmZjI1YzY4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MWE0MDBlMWQzNzQwMzZiYjA3Yjg0MzU2ZjgwNGNhNTJiMDU4OWE5Y2ZiNzI2NGU5Zjc0NWQ0ODA1M2RjZDAifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sign-in-verification.test.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:18e84daa6d2220866c208af9f65a49177b030eeb9400e21d6078e37c96318492:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YWI5YmU0YWIzYzZiNDhmOGMyMjg0YmEwMTQ0MDk4MTdkZmU5MDUzNjZkNWUxYTQwZGYzY2QxNGY0MjM0ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlZjNiMTY4NmJlZGUzMjc1ZWNiMGQ4Yzk5ZDE0MWY1OTFiNGI5MmM0NmFmMmVhMjVkMzYxMjg5N2RkMWEzNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10960a1c27e748cb9fa556c164deb10a",
+      "statement": "The `clerkMiddleware` matcher in `proxy.ts` includes `/(api|trpc)(.*)`, which is how the unauthenticated Clerk webhook route receives Clerk's POSTs without an exclusion list, while the middleware itself still gates nothing and only stamps `x-pathname`.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L8-L19",
+          "version": "repo-lines-v1:sha256:8a249ad5700cc464a72bde9c7c3c653e1114c394fae4f518e7a40da1d1be32aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ODQ5NjM5NTc5YjdmN2NkNzRiMmZhZGJhM2IxNjIzNGEwOGVhYWFjM2QzNDRmNTU0ODJjZTBkNGNmMDQ3NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNmUwZTcwOWU3YzU1MjFjODM5NmEyYzg0Yjk3OWE0NDQyNzlhNTlmMDdkODBiMzdlYjVhOWJlMzQ4ZjgwMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczODk2NmRjMWFkNDNiYmMzNTZmMGM3YTRiMjQxM2Y5MWFlYzIxMWMzZDc4YWZmNTc4NDM5YjE1OTRlODE0OTYifQ"
+        },
+        {
+          "resource": "repo://proxy.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:752f9f04c9af66fb0002d8d54cabe218ee5c8788e143f5b1e679a548062728f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYmI2NzBiYzEzZDJmMzcxYjVlYWI1Zjc4YmEyODVlYjRkMDE5ODVlYzZhOWU2ZjJmNGRiYTMyZWM1NWNjYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_672ef8bef2704bcfbdaa87a95970847d",
+      "statement": "`SignUpModal` records the optional invite-code field on the Clerk user as `unsafeMetadata`, which nothing reads back, whereas the grant that provisions role and school travels in `publicMetadata` written only by `inviteUser`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/domain/invitationMetadata.ts#L27-L50",
+          "version": "repo-lines-v1:sha256:8dcafc5a977399b49812cb3ceda852ce46a0a884dabb8945ffe4a4fd12372454:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MDQyNThlZDVmYmU5OWU1ZWFlNTEyYTZhM2EwODQ5OTk3MzRmMjY3MTZlNGEyMTMyOWJhYmFhZTkyMzdjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMTNlOTFiODRkMTEzNjc1ZDg0N2I2NzY0ODNmNzg1ZDcwNmVlNGUyMmIxZmUyZjFlOGY4ZWE3NjI0Y2UxYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4Y2M1NjY5MDk1ZTc3NTRhOWU0MmU0YTgwOTZjZTAwYmQzODM1NTQyMGQ2MmYzYjNmMWI4ZWUwMjdmZWY0MDMifQ"
+        },
+        {
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L480-L495",
+          "version": "repo-lines-v1:sha256:154cb0f4ba39458151181e4790edb22909696ab52fb9d272af2a70e16d89a8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMmYyY2FhNjNjYzI0M2E3NjM2NjAyNWY2MDZiNjMwYjU4ZTYwMGIyMThmZGE2NTkwYzZlNTU5ZjhiMWY3NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDc0OTk3Y2UyNWZkZTdlOTkyZDc5MTg4YTk2NTAyZjVkMDg2YWRlOTJiODRiZGZiNzdhZmNkNDQxOTFhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMGIwNDFkMjkyNDdiM2JlOGFlNDNkOTFhZDEwYzZjMGJlZTg4YTJjN2U4ZTZjMGVhMTkyYzkwNTE3M2MzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjYWIxZWVhZjNkN2ZjYWU3NDIwNjM3MzgwMDJhMDA1OTI0ZjA5ZGYzMmUyZWYwZGQyZmUyZmM5NmU2YTJiMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b53d99349f8549a585ba7c760f87a427",
+      "statement": "`sign-in-verification.test.ts` asserts the sanitized redirect end-to-end through the card: a cross-origin `redirect_url` makes the post-sign-in `router.push` fall back to `/`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
+          "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sign-in-verification.test.ts#L245-L266",
+          "version": "repo-lines-v1:sha256:9305293b5662c87209a4be9fdca5180369ac71c6a53d45a5acb1cde0731f3581:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjE2ZTcxZmJkNmQ2MTVlN2U0YWFiN2U1YWU3MTY1ZGJmNmQ2MDNkNDg3NTdhNzlmM2I4ZWMzOTNjYTQxODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ODRjNmY5ZGUwNDA4Yjc4NmNlNDVmYzgxNTM3NTRmY2EwM2ZjZjhjNmIwMDc5Njc0MmZlOThjYzFhOWU3ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNjA4NjMxMjg0YTZiMDU4OTM3NDE1MjNhM2NiZGU4ZDg5Y2FhNDdmMzdkNTM2ZWZkMjZiMTEwZTZjMTg2OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ODcyNjZmMjBmNzU3YmM1ZWFlZjkxNDliM2EyNDBlZjQ0ZGJlOTc5ZWI5ZTUxMmQ5NDMyODBjOWY5OTNmNmIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-10T10:57:46.489Z"
   }
 }

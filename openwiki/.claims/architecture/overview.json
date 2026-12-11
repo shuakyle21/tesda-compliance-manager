@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fc8c2e2c952de6ff2d39c547b72d01a2c6d9c750c46a0e831c8b080d03f83a58",
+  "pageVersion": "sha256:1a169224fd832ffdf9ef2008c135a97539fd4b04caacdf0e49968fd9257d62f9",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -1233,10 +1233,54 @@
           "version": "repo-lines-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_ef8f743e30cd4f36adb950ce0aac81b0",
+      "statement": "`app/api/health/route.ts` returns `{status: \"ok\"}` with no authentication check, making it a non-`(dashboard)` route that never calls the gate and is unguarded in practice, alongside the by-design `openapi.json` self-check and signature-verified Clerk webhook.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L9-L13",
+          "version": "repo-lines-v1:sha256:21175209e1e5c06a9497bd0867f679df22d44ca347825b55864d0c766c52d27f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZkYzJhMTI0MmM5OTM1ZDFlNGY3ZGNhZWRhNmI5MmY1YzdlMzdlNTVhN2UwOTQzZTA1NjZmNjkzNmY0NjNiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyYzM0MzZlMTZlNGM2YzJiNzRmYWMwYTgyYTI5Y2YyNzE1YTI0NWY4MjAzYWMyNmQzMWJiNzdmNGY2Y2Q3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRmMDQ2ZmVkMWE4ZTk4NTJkYTlmODJiMTljMDgxZmM5MDg5YWI3MWQ5ZGNmNDgzYzBiMDczZmQ5NzRlZDk1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMzMmQxZmM2YTE3MWQxZmRkZGY2ZDA3NDMxZTY1Zjk0YjZmNzIwNDE1YmNmN2MzMGMzOTYwOWJhYWJjNWY2NyJ9"
+        },
+        {
+          "resource": "repo://app/api/health/route.ts",
+          "version": "repo-file-v1:sha256:201bb4f213e20a5a1dd573a93483ac1df25af97a10f7e9b6539b4d0ebe8be4b6"
+        },
+        {
+          "resource": "repo://app/api/openapi.json/route.ts",
+          "version": "repo-file-v1:sha256:695b3c723dacc6e293676066d5f2d2e2670a2445912a5dae51325fabd755d5f9"
+        },
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts",
+          "version": "repo-file-v1:sha256:7b4c9ac7138c3fe507d75e48b0ada7f303f2b35284b42566d94352ff22adcbd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_a430d81fc93f45fca44ca7178a3f4fca",
+      "statement": "`/users/new` refuses non-admins and billing/report redirect trainers using `resolveTrustedRole` rather than `resolveRouteRole`, so authority on every role-gated screen comes from `profiles.role` alone and a `?role=` override can only select a presentation variant.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L50-L67",
+          "version": "repo-lines-v1:sha256:e271c509529863659a7283a25e6d27ee4c9e82b355737f5f3fa1a94a58e68e87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjhhMGIyMWMzYjNmZTVjYTU0NTYyMDFmOTYzYmRmNDM5NzQ2ZmMyMTA4YmYxNjllNDZlOTY2Y2ZiMTM3OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZmU3OTNjODA5NWVhYTJjYjMwM2IxNmY2Mjg2YzkxZDQ0YWE3YmNhZjFmYTI4OTgzZjg1Nzk0YjcwYzA2YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGUzOTI3ZTY3NGE3OGJmMTI1MmYxMTk2MzQ0NWFlYzc0NzFjNTY2YWY4MGM3NTUwM2M3YjI0MzU5N2U5MzgifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L49-L59",
+          "version": "repo-lines-v1:sha256:4bb2343e5cd1368f1e58481d232676ddff3c6a19105a04f2d110daedcb3c6094:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzM2ODY3ZDFlODc0N2FhYzUzMWY3MDExZGM3MDYzMTA5NzE5Y2FkYzgzYzM4MmFmNjQ3ODNjNzI4ZjU0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYTIxN2NmNzgyM2NkOWE1MTFlNDFlYWQ2NmRiN2YyNDZkY2Y3MjlhYjY0NzQxNmQ5NzM5N2UwZTcwNDJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNmM5MjZhYjUyMTE1NWMxMWYzMzIwYmNkYzJjZWU4YmNjMDEwYTYyZTBhMzlhMmY3Nzk4YzNmOGE0N2IxODIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L92-L108",
+          "version": "repo-lines-v1:sha256:150c7fb1946fe513be4c71bf5287a6cc858e7417628753a619cb2bfa2a55bbab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZjFiYjIzMWE3MjRhYWE5MDk5YWY5ZTdjMmFmYjM0MjU3OTViY2RmZTY5ZDYwYzRlMjcwYmU0YzNiN2I1ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwNDg1NDQwMTQyYjI5Y2NlYTA3ODllYzE1YjQ1MzY3MzllNWYwMDliNDI5N2Q3ZWY2MzJkOTYxM2ZiNjViMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YmM2ZWQxNjcyYWVlYmMyYzdhYTQ1MjU2Y2JiMDM5ZjViYjE0NTRhOGYyN2VmNDlhZWY0MGRhMzczNmQ4ZmYifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/role.ts#L58-L96",
+          "version": "repo-lines-v1:sha256:64fafe6396999f52b66a84f98840fddafa12411f8e052af9a5c76b97d959ddee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYTY5M2I2MWRmMjQ2MDA2OGFmNWU1OTAyYWVkZTY2YmRiNmEzMzBhY2FmZTUyNTNmNjU2YzI3Njk2ZDRlNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZjdjNjdlMDRjMjk3Mjg2ZjkyODJkYTBmZWE1ZDRiNDYzMWZmNjU1OWNhYTNlNzE2YjZmZWNiMDdlOGMzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NzBjMTQ5NmQ5ZmJjYWFiNTRjNmZiNzU5MDQwZjRlOWI0YjAxMTNiMWRiNDUzYzkyMmQ5NTUzZDJiNTNhNWYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-10T10:57:46.489Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9df48dfd55a3e1951a2fe648ca3bc867c2559b723bea8470edd297c83ab3dbd6",
+  "pageVersion": "sha256:8d53b4eaae79004ca34981d98e19fd480a16a1bdb2bb2ebbead08d48d89c59ff",
   "claims": [
     {
       "id": "claim_aa666939cb5145cab6c67242e475bbe9",
@@ -207,20 +207,6 @@
         {
           "resource": "repo://modules/activity/ui/RecentActivityPanel.tsx#L33-L56",
           "version": "repo-lines-v1:sha256:76a008d8bd6a9519d86a651f90ef362ef6ce0380bdd67c2193db9a6fcf6ea8ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OTAyNDI3NDBlZjM1ZjE5MzNlNjE0NmFmNTAxOTYyYTRlZTExZjA0NzE2YmI0NTQ5ZTc2MjNjNjMyMjY3OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYWNlODhhNGM3ZWQxYzc4NjJkNTIzZjczNWM1MTRjOTgzMWZiMWY1MmY4ZGU2M2ZjZjkxY2ZjNTdkOWY2YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMDA4NTlhZmNmODA2ODdkODkwZDg1YTY0Mzg4OGIzYTljZjcwMGFjZmY2MWJmNzE2ZjMyN2ZmMWM5NmYyODkifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_6e341caca9b44c0baff7064cf783a0e7",
-      "statement": "Settings ships only a client overlay, ui/SettingsModal.tsx, opened from the Sidebar's Operations group and mounted in SidebarOverlays; beside the real workspace and identity values handed down from the layout there is no SettingsModal import anywhere in app/.",
-      "evidence": [
-        {
-          "resource": "repo://modules/settings/ui/SettingsModal.tsx#L1-L48",
-          "version": "repo-lines-v1:sha256:7770ba52c938c681712f0ef2530aee7c9728e366ebc3d98fd1bce449589b3c52:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYjI4NjI2OTJiZjg1OWMzMTU1OGMwOWVlZjJmZDU0NDIwNjM2YmU3NmY2OTkxNTFlZWFlZDg4ZmJkNjY1N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZThjOTQwZDIyZGUzZjZkMmFhZmRlZWE4YWY0NjlhZDM4NTBjZWNhYThiMTdkZmI5ZTExNzZkZTlmNDMzMzkifQ"
-        },
-        {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L393-L421",
-          "version": "repo-lines-v1:sha256:89c7b83b0429d66e4479d3da0805d3521a8c08379edfbe798f56fb0b7b5e58a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NzcxNDFkMTkyMzAxM2VhZTZmYzM5YTE0NGZhNDI2NDNjOWZlYjVlMzQ3NmFkOTc5MjAyOGMxYzEzYTcyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMzRlNjM5YzU2OGVhNzEyZmU5ZWUyNGU0MjAxMmZiOTAxZDBmMjQwODU3MDllNzY3ODRmYTdkYjhkNDYxZmIifQ"
         }
       ]
     },
@@ -481,20 +467,6 @@
         {
           "resource": "repo://app/(dashboard)/trainer/page.tsx#L1-L29",
           "version": "repo-lines-v1:sha256:c2f30601b14a6ace0e83605447e818dd70f9239992303c7a9e00540bd9ef41b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_1408f2e1e6d948e89aa29450fe64e55a",
-      "statement": "Server Actions in app/ compose three modules' data layers (tenancy scope, batches, activity) precisely because modules cannot import each other's data/, which is the reason the write path and its audit call live in the route folder rather than in modules/activity.",
-      "evidence": [
-        {
-          "resource": "repo://RULES.md#L41-L42",
-          "version": "repo-lines-v1:sha256:5f034bc284a9888b9a6b7cb639f998478d24eaf0338e5d53d152f5f41214e045:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjNTU2ZWZjODIxYjExNzgwNzY3ZGUyMzgzN2E2ODYxMzhmMWU3NGVhMzEwOWJmNjdlZmRlZGMxZmI5NzBiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgyM2E4ZDM4ODU0ZTFiYjBiZWE3YmU5ZDJiODY1OWQzMzFhNDA5NThmYjlmY2MxZjYxZTE2NWQyMmYwOTVjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM3YjY1NDBiZDJiNGVhNjE2YmU2OGI4NjliYjRmNWU0ZDVhNWEzZmYxYWEwY2Y4OGFiNmFjM2IwNzUxNTZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIzMDY3MGQyN2Y4ODFlYTU4NTFlM2ZlNzY2ZTBiMzBhYWFhYjY5MDhhZTk4ZjdhNjVhNzg4NWQ3ZTk5MGVhZiJ9"
-        },
-        {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L1-L29",
-          "version": "repo-lines-v1:sha256:638f2be8c426d2e70c3dfb266933e4d5a258feb67259a69519ba31312436c552:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTI3YjI4MjZmNmIwZDJlMDZiODYxMDc5N2JiYmVmZTQwZGE1ZTQ1NGMwNmI0Y2IyYWVhOGNhNDBlMGVmNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTdkYjFiZGY0ZjkwZWYzZTQ4ZGJmNzc5YjYxNDFjYzkwMzE2ODc1ZDFmY2M3ZTAyMWFlODZkMzg2ZWYwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NzNiYWQwOTBiYjAyM2Y0NDJjNTVmNmM5YmMxNmYzNTQ0Y2VlYzhiNmIyNzZjMmQxMWJiMTg3NTY3ODUyMjQifQ"
         }
       ]
     },
@@ -933,10 +905,100 @@
           "version": "repo-file-v1:sha256:0b3ad7f52bf70db937b8478e32bbe6d1c5bf18ac1c5e1fb8436cc58834954dd0"
         }
       ]
+    },
+    {
+      "id": "claim_02584bfc342d4fd1bcde40723e7dfed1",
+      "statement": "The four modules split along `domain/`/`data/`/`ui/`: `modules/activity/data/activity.ts` is the only `data/` file here, `AnalyticsView` and `SettingsModal` are pure `ui/` that read no rule of their own (every number is handed in or comes from another module's `domain/`), and `shell`'s nav policy (`resolveOperations`, `resolveActiveSchool`) lives in its `ui/` because `shell` has no `data/` or `domain/` — which is why `sidebar.test.ts` is where that policy is pinned.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L7-L11",
+          "version": "repo-lines-v1:sha256:da77bfa448cb4f4cef8bcde7f52948c753c37e23db2918c0cb54c55876b81936:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkNTcxZDMzNDRkZjM3YTkxMjczOTg2NGI2Yjc2NmM3MmYwYjFlMzI1ZTBhZmY0MTUyZWM1NjRiZGRjMDExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5ODk3MjJkZGFkMjdiY2FmNjdjMmNiMGQ3M2ExMWMxYjNjODI2YjI5MDgzOTQ2NDVkZThmM2E1MjI3ZDdjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        },
+        {
+          "resource": "repo://modules/activity/data/activity.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:72b562bc1dcde29c5739b33a1a63e63aa8b129ae033fb30e85ba8ee2a6095280:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhY2U2Y2MzNGZiODZlMjc3NmFjMDFlOGE0NjcxMGYyZjkyN2Y2MmQwNmQ2ZTNjZmM2YWMyYjlmMWI3NDk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I0YmVkN2VkOGE3NjMwMjQ3NDA4MWIwOGFmZWMzYmQyMWNiMDUyODhiYTdmNzA5Nzk3MGU0MDA3ODU1NjFkMyJ9"
+        },
+        {
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L20-L31",
+          "version": "repo-lines-v1:sha256:d90b9b9b49ff7e38a4b1c9d2eef2739e345ab5f7cdd8e57fb44405b3a6e37a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOWIxMGJkODk5NGQ1NjRjNjQ0MDA2ODNkNDkwMWU0MGU3ZGNkZDc3ODU0ZWRhNjNhYmFjNTc1NWYzYzA5M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOWI4YjIyMzgyMGVjYTg3YzkyMTYyMjBmZTc0YzlhYjU1YmM4MjA1NWUyZjhhZjA4OTdhNzU1YmJiMTM2NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYjAwMDJjZDU3NzM4NTc3ZTBlM2QzM2NkZDRjMTM5MTNjMjVmYzhiOTg5ZDExNDVkYWZlMmIwYjhlNzE1ZjAifQ"
+        },
+        {
+          "resource": "repo://modules/settings/ui/SettingsModal.tsx#L28-L53",
+          "version": "repo-lines-v1:sha256:fb00361cc44fa4d6b8f79a4df47b256162b2902b758f1ca18a83373d5a1df1fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyODkzNDkxNmVkMDkwNmQxODhkZWZlZDJmYjlkZmQ0MDMwZDQxZTBkOWM3MTJjNWYxNjczMmQ5NDBkMTU5YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMWYyNDlhOWY3NTJmZGNlYzRmYTMwN2ZjYzllMDdhZTdjNDI5YjMzNDc1ODVhYWIxMDQ0YTVkMGQxODc2NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNzlmYjgyNTlkYTg5MGQ4NTM1NDU0Y2ExY2YxNTUyODk0M2MwNjE3ZTY1N2ZhYmYyMzQ3MzEwMjVjZGRlMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYTM5YTE4MTJlOTk3YzgyYWQ3NzgxNWEyNDRhZDAxZGE2MzhkZTFiMzNlNzMyNWFmNzMwZjMzMWIxMDY3YzEifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L127-L135",
+          "version": "repo-lines-v1:sha256:ec53b5ea0290d4eddfa171c01620117ee6bd3458a6316b29e86736e99ac9ecbf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIyMTViNDljY2EzZDY3MTJiZGFiZDJmYTRmMmE0M2E5MzVjMzk5YWUyOWM5YzFlYmNjNDhjOGRjOTg1MzFlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI4OTc2ZGQzOWQ0MjhhYmE1OTdkY2JiMTg0ZTc0ODE3MTJjMjgzYWNmYWI3MWJjOTU5ZmFmOTExYmIzZjIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlNDhiNWJlOTlhN2FiOGQzMzI3ZjE3MDhmMzYxNmE5OWExZTY4MDdmMDkwNGEzZjAxNzMyZDQxYzdjMDFmNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_96612a107eb143d3884136a0316d2e8b",
+      "statement": "`appendActivity` sits in `app/` rather than in `modules/activity` because its caller `setBatchRqmCodeAction` composes three modules' `data/` layers — tenancy scope, batches and activity — and another module's `data/` is private to every module (rule 8), so only `app/` may call all three.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L41-L42",
+          "version": "repo-lines-v1:sha256:5f034bc284a9888b9a6b7cb639f998478d24eaf0338e5d53d152f5f41214e045:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjNTU2ZWZjODIxYjExNzgwNzY3ZGUyMzgzN2E2ODYxMzhmMWU3NGVhMzEwOWJmNjdlZmRlZGMxZmI5NzBiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgyM2E4ZDM4ODU0ZTFiYjBiZWE3YmU5ZDJiODY1OWQzMzFhNDA5NThmYjlmY2MxZjYxZTE2NWQyMmYwOTVjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM3YjY1NDBiZDJiNGVhNjE2YmU2OGI4NjliYjRmNWU0ZDVhNWEzZmYxYWEwY2Y4OGFiNmFjM2IwNzUxNTZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIzMDY3MGQyN2Y4ODFlYTU4NTFlM2ZlNzY2ZTBiMzBhYWFhYjY5MDhhZTk4ZjdhNjVhNzg4NWQ3ZTk5MGVhZiJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L118-L131",
+          "version": "repo-lines-v1:sha256:a87b29671ed5bccd7d8530db15fd073c05e6a5f09ff3ed2aa0a85e5d5b97951f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxM2VmMDg2NzZjM2VlNGZmZjAyZWRlYjI3MTlkOTRjZGU4YzMyOWQ3YzA0Zjk5ZjcxZDNlOGJkNjNjOWYxMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZTk4Mzg2OWJlYTRhZWY1M2FmMGY1ZDYxM2M4MGVjOTU1MmQ5NzYyZDQ4NGZjMTgyMDExNDhjOWQ4MDg5ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MWNiYmEwZGQzNGVkMzdmNTczNjYwMTlkNDFkODI5NDVkNjZkMmE5OWUyMGEwYmE1YjllZGZlNDg3NGQyZTcifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L20-L29",
+          "version": "repo-lines-v1:sha256:71eb8a2e7d3b11b22d506d2f882f8caaa82691bffda71ac8c040a00345fd85b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTdkYjFiZGY0ZjkwZWYzZTQ4ZGJmNzc5YjYxNDFjYzkwMzE2ODc1ZDFmY2M3ZTAyMWFlODZkMzg2ZWYwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMGQ5YmFkNjBlOTM4YjU0ZThhYWY5ZTE1MDYyZjI4ZmE2MjI3YzUxYTc2NTM1MDYzMzk3ZWQ3MzQxM2ZlYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NzNiYWQwOTBiYjAyM2Y0NDJjNTVmNmM5YmMxNmYzNTQ0Y2VlYzhiNmIyNzZjMmQxMWJiMTg3NTY3ODUyMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c392c4ca2c7404a9207806ee3714d83",
+      "statement": "`tenant_settings` gained a nullable `max_absence_percent` override in the ADR-007 migration (null inherits the program rule) on top of its ADR-001 columns, so the migrated settings schema already holds live rule configuration that no data layer or UI reads.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L261-L275",
+          "version": "repo-lines-v1:sha256:4fe21fb0733c75706cd3618ee068a3c7978fb2560f335dff89ef4c892a10d28c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMTVlMTNjZTNjMjgzMjA5YmQ0OWM2MmRkN2I2YWY5NTNhZTlhMjRmOTcwZTJhN2Y5ODZjOThjZjUyN2FmNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZTI5ZTY5OGYxYzNiMjRlZmJjM2VkODA5OTEzNWU4ZWNmYjJhNDNhODZlMzc0MzE2M2E3YmViN2QzMmIzODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjEwMjljYTgzNjIwNTUxMTA5MTcyZTA5OGQxMDljMTY2OTM0NTNlMmNhNWFkYzU4MDdjMmNjZThhNWNhZTcifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L62-L93",
+          "version": "repo-lines-v1:sha256:4f5ac0438f26dcef1147b3484607c18c6b5f20a3f4a4d4aa20f91286e1f29b09:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYjhlYzM1YTM2ZWUzYzFkMTgxODM2ZDM0NWQ0ODczMmFmYTE5ZTNjMzAwMWRmOTYxZDZkNTcxNjMwNThmMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMjliNmM2Njg3NWU5YzIyM2ZkNTZhZjUwNGNlNThmZGIxZGYwZjNmMGUyNWYwMWNjOGViZTQwZTQ5ZjgyNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliZTQzZTVhNzk5ZmM2ODRiNTgyZjY3MmZkNmNjMjYwMzQ5NDdmNjU5NTNmZWRlZTZkZWVmZmQ4NzlmNGMxNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2OTI5YmJlYTc3MTZkMzA0NjM2NGE0N2ZkMzczNDFmMzM1ZWMyOTUyYjYxNDNhYWU1ODEyMmMyZWFkNDFhNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1f1e6aff206414b8b7ff62365f5510a",
+      "statement": "The school dashboard renders `KpiSummary` itself with its `attention` count and the same `metrics` object as its `billing` prop, whereas `MetricsRow` passes only `metrics` and `links` — so the attention card is dashboard-only (the shell row has no queue to point at) and the billing card renders only because `billing` is supplied.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L107-L113",
+          "version": "repo-lines-v1:sha256:f9db43c978fdf53e825d9a44cbbb0b8f6d5cf87ef4da460a7912dbbe2e7592da:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE2MGMwODViNjRkN2ZmMzJkNDZkYjdiMTBkOTNlOTMxNjBiMjQ3YWM0MGI2MjVhZGZkYWFjNmIxNWI1NmQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWIzMGZmZWRlODZlOTI4YmI0M2JkMTkyNWNkNjZjZGNlZGE0NGNiMDU0ZjI2MDlkNDk1MTQ0NzQ5NTA3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRiNTE4YmM3MjQ3NGFjOTA5ODY3Y2I0ZTEyNTFlMTg1MjkxNDI0ZmZjYjg4NTIwOTljYjdkOGNkMjRhNGI1YiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/ui/KpiSummary.tsx#L133-L155",
+          "version": "repo-lines-v1:sha256:1e93fdb525772d4a144418a763e5e066aabab0c742d370f12a14d1442c6c2d77:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxOWFhZmY2ZDY5YWUxZWQwNzdjNDMyYjBlYjJmOWU3ZGFhMzdlNTQ1OWJkMjBhNTk5Y2ZhOTZjMmZkOGVlZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3YzBhOTlkNTViNTkzYTQ3N2M1MGI5MDJhMjdmZWU5ZTVhNzRlNGQzNTQ5ZjIwMWMwNDVhOTEzNjI3ZTk0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/MetricsRow.tsx#L13-L23",
+          "version": "repo-lines-v1:sha256:067e126a83c12ae25ff838d94d2a9a094b45eaaa641668447dd8d6694091435a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOGYwMmYwMDczMWJiOWIwMmQ4OWZjN2UzMDIxMTJlMGY1Y2Q4MzM1ZWQyODVkM2I0NTE0MzI5ODY2ZGZhYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNTYzMDRiMGVlYWJkODhhZDRjYmRkNjBiZGY0NjY1MWFkODU3YWQxZTAxMDRlNDJhYmZmNmIwNDNhZThlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNjM3ZTlkMDYwOTNiM2NlNDYyNGVlZjI5Mjc5ZWY5NzNlYjY2NGI4ZjVkYmVkZDNlZDA4ZWNkMGJjYjNmOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c756be0e133045e59fc0f055796d2692",
+      "statement": "`shell/` carries no `data/` directory, so its `domains` entry in `eslint.config.mjs` generates an inert private zone while `activity`'s entry actively hides `modules/activity/data` from every other module; the boundary is enforced by folder existence, not by the module being listed.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L36-L42",
+          "version": "repo-lines-v1:sha256:c7f09529e30e6d9522446efc4013b3e62912ffd2dcdabd90353c0c73aeb690a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5ZjYxMDY5YmU4ZDU3ZTg3YTEzM2MyNmRiZmQ1MjQ4OWQxMWJkYWQ4NjYzNmQ1N2VkMTNjOTk4ZTg1MGIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExYjQxOGU3NzUyNTc0ZGMzYTRhOTA1NjZlNGExZGY1NTMzOTgzZGMyNzlkMGRjZTg0YjVhZjc0ZWZjNzcyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVkOGIxM2YzMTFhY2VmOWFhZTUyNTY0OTQyY2VhYmRiMzFjZTBkYjk1M2RhNDUxNTViYzU4MWIwNmEwY2ZkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhlYTJiN2U1OGY5NmRiY2M5NGU4ZmY1ZGMzMmJjOTczN2E0MDAyNDJlYWQ1MTFjZWY5YzY1N2RmNDZlZmRkYSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L7-L11",
+          "version": "repo-lines-v1:sha256:da77bfa448cb4f4cef8bcde7f52948c753c37e23db2918c0cb54c55876b81936:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkNTcxZDMzNDRkZjM3YTkxMjczOTg2NGI2Yjc2NmM3MmYwYjFlMzI1ZTBhZmY0MTUyZWM1NjRiZGRjMDExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5ODk3MjJkZGFkMjdiY2FmNjdjMmNiMGQ3M2ExMWMxYjNjODI2YjI5MDgzOTQ2NDVkZThmM2E1MjI3ZDdjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-10T10:57:46.489Z"
   }
 }

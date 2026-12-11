@@ -1,96 +1,12 @@
 ---
 type: "Reference"
 title: "Analytics, Activity Log, Settings and App Shell"
-openwiki_generated: true
+description: "Chrome and observability modules: the analytics chart layer over the batch snapshot, the append-only activity log and its single writer, the toast-only settings overlay, and the shell's nav curation — which parts hold business rules and which are pure rendering."
+tags: ["analytics", "activity-log", "audit-trail", "settings", "app-shell", "navigation", "module-boundaries"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-sources:
-  - id: openwiki-source-8b8ccbee2926d1d4e2880059
-    resource: repo://app/(dashboard)/activity-log/page.tsx
-  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
-    resource: repo://app/(dashboard)/layout.tsx
-  - id: openwiki-source-a91e40a49a660ad476d08b65
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx
-  - id: openwiki-source-f58ae64a916f7cb6fffb67c4
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx
-  - id: openwiki-source-ce194fb513f902915fafa99b
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
-  - id: openwiki-source-fac1d0830b5bfbb903fdd40f
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
-  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
-  - id: openwiki-source-20d1ca31256bf756f33f5462
-    resource: repo://app/(dashboard)/tenant-scope.ts
-  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
-    resource: repo://app/(dashboard)/trainer/page.tsx
-  - id: openwiki-source-6c5e30490a0c4602d7931405
-    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
-  - id: openwiki-source-9c4f624af786337110d6df8a
-    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
-  - id: openwiki-source-a201158b72d575d540d15779
-    resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
-  - id: openwiki-source-2fda883e9b76745f69f487f7
-    resource: repo://eslint.config.mjs
-  - id: openwiki-source-bac9ca9767a57004b7fbd175
-    resource: repo://lib/supabase/database.types.ts
-  - id: openwiki-source-4976e2df62af98c2fbd74920
-    resource: repo://modules/activity/data/activity.ts
-  - id: openwiki-source-35eb0a67f789d85bafadb3ef
-    resource: repo://modules/activity/ui/RecentActivityPanel.tsx
-  - id: openwiki-source-9f5cba7a8936b6015f479258
-    resource: repo://modules/analytics/README.md
-  - id: openwiki-source-6787d888d949c1ba35fe2037
-    resource: repo://modules/analytics/ui/AnalyticsView.tsx
-  - id: openwiki-source-9244ced37838980939ffbdc8
-    resource: repo://modules/batches/domain/alerts.ts
-  - id: openwiki-source-6af3f09918cb46eabe775144
-    resource: repo://modules/batches/domain/metrics.ts
-  - id: openwiki-source-2cad937ecfecf0d996572e65
-    resource: repo://modules/batches/ui/KpiSummary.tsx
-  - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
-    resource: repo://modules/batches/ui/RqmCodeEditor.tsx
-  - id: openwiki-source-7af2656f640bd3970ebcbd6c
-    resource: repo://modules/notifications/README.md
-  - id: openwiki-source-e54269333553bf2d86431b33
-    resource: repo://modules/settings/README.md
-  - id: openwiki-source-43fc612be62686095244f140
-    resource: repo://modules/settings/ui/SettingsModal.tsx
-  - id: openwiki-source-ba13cf29306de2b7b8f8a402
-    resource: repo://modules/shell/README.md
-  - id: openwiki-source-acb2b8116e598d468e5e7b0c
-    resource: repo://modules/shell/ui/AuthHeader.tsx
-  - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
-    resource: repo://modules/shell/ui/MetricsRow.tsx
-  - id: openwiki-source-db7ba2f4f82647195d728010
-    resource: repo://modules/shell/ui/MobileHeader.tsx
-  - id: openwiki-source-b555f591bc861d20d79832b8
-    resource: repo://modules/shell/ui/NavDrawerProvider.tsx
-  - id: openwiki-source-7cb0b5f9c6ed9ed4128872a0
-    resource: repo://modules/shell/ui/Sidebar.tsx
-  - id: openwiki-source-a73ad3d1378cdffc9904678c
-    resource: repo://modules/shell/ui/Topbar.tsx
-  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
-    resource: repo://modules/tenancy/domain/access.ts
-  - id: openwiki-source-f7ae5e0747518115ed202c7e
-    resource: repo://RULES.md
-  - id: openwiki-source-a4e0261d1d83ecd919690ff7
-    resource: repo://shared/README.md
-  - id: openwiki-source-03656dd9cbbc89345a506c19
-    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
-  - id: openwiki-source-9db8826ef803807be7854211
-    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
-  - id: openwiki-source-e1c58fb209c8aac5e0abb15d
-    resource: repo://tests/unit/display-role.test.ts
-  - id: openwiki-source-e251531b107f39bce86744e7
-    resource: repo://tests/unit/rqm-action.test.ts
-  - id: openwiki-source-0a5743f3b49f658216da5228
-    resource: repo://tests/unit/sidebar.test.ts
-  - id: openwiki-source-bd488927017b83e124fb024a
-    resource: repo://tests/unit/status-render.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-10T10:57:46.489Z
 ---
-
 
 # Analytics, Activity Log, Settings and App Shell
 
@@ -113,6 +29,30 @@ whole reason `shell` is a module; see
 [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md)
 for the direction itself.
 
+## Where the rules actually live
+
+The four modules split cleanly along `domain/`, `data/` and `ui/`, and that split is what decides
+where a change belongs.
+
+- `modules/activity/data/activity.ts` is the only `data/` file here. Fetch → map → derive is its
+  whole shape (rule 17), and the action-to-tone bridge is a rule, not styling, so it lives in the
+  mapper rather than in a component.
+- `modules/analytics/ui/AnalyticsView.tsx` and `modules/settings/ui/SettingsModal.tsx` are pure
+  `ui/`. Every number `AnalyticsView` draws is handed in or derived from another module's
+  `domain/` (`alertCategoryCounts`, `criticalRequirements`, `displayBatchId`) — it aggregates over
+  an already-propsed `Batch[]` and invents no rule. `SettingsModal` reads nothing and writes
+  nothing.
+- `modules/shell/ui/` is chrome that nevertheless encodes nav policy (`resolveOperations`) and
+  school resolution (`resolveActiveSchool`) inside a client component. That is allowed because
+  shell has no `data/` or `domain/`, but it puts the policy in `ui/` where the tests can reach it —
+  which is why `sidebar.test.ts` is the coverage for it.
+
+The direction new code must not take is downward into `shared/`: a chrome affordance belongs to
+`shell` and reuses its primitives (rule 25); a component that needs a profile, a tenant or a fetch
+has already left `shared/` (rule 15). The docblock and README of each module, plus
+`docs/adr/ADR-004-untracked-document-semantics.md`'s "untracked is unknown, not zero" rule, are
+what keep `AnalyticsView` in the chart layer instead of deciding compliance itself.
+
 ## Analytics: a chart layer over someone else's snapshot
 
 `app/(dashboard)/t/[tenantCode]/(sections)/analytics/page.tsx` resolves the school scope with
@@ -121,14 +61,15 @@ for the direction itself.
 is no analytics table — the snapshot *is* the analytics source.
 
 The consequence worth knowing is that counts cannot drift. The alerts donut is built from
-`alertCategoryCounts(batches)`, the same function the dashboard's alerts surface uses on the
-same rows, and there is no stored alert-count table (alerts are computed on read, a locked
-domain fact). A second, persisted alert count would be the way this breaks. The same holds for
-document compliance: `AnalyticsView` scores each batch against *its own* program catalog through
-`criticalRequirements`, and ADR-004's untracked rule means a batch tracking no critical
-requirement is filtered out of the ranking rather than plotted at 0% — unknown is not zero.
-When nothing at all is scored the card says which of the two causes applies (no requirements
-defined at all, or no batch tracking one) instead of leaving an empty titled frame.
+`alertCategoryCounts(batches)`, the alert engine's category roll-up over the same class of rows
+the dashboard's Needs-attention queue consumes, and there is no stored alert-count table (alerts
+are computed on read, a locked domain fact). A second, persisted alert count would be the way this
+breaks. The same holds for document compliance: `AnalyticsView` scores each batch against *its
+own* program catalog through `criticalRequirements`, and ADR-004's untracked rule means a batch
+tracking no critical requirement is filtered out of the ranking rather than plotted at 0% —
+unknown is not zero. When nothing at all is scored the card says which of the two causes applies
+(no requirements defined at all, or no batch tracking one) instead of leaving an empty titled
+frame.
 
 Analytics is the deliberate exception to the app's hand-rolled chart primitives: Tremor renders
 through Recharts, so `AnalyticsView` is a `'use client'` island while the route stays a Server
@@ -202,6 +143,11 @@ re-saving an identical code skips the entry, otherwise it records `action: 'upda
 A successful edit with a failed append is therefore *silent* on the dashboard and the activity
 log, and visible only where the edit happened.
 
+That single call site also explains why the append sits in `app/` rather than in
+`modules/activity`: the action composes three modules' `data/` layers (tenancy scope, batches,
+activity), and another module's `data/` is private to every module (rule 8), so only `app/` may
+call all three.
+
 The rest of the write surface is the gap: no other route, action or module calls
 `appendActivity`, and there is no Postgres trigger on `activity_log`. Batch edits, uploads,
 verifications and deletions that go through their own data-layer writes leave no event, and the
@@ -253,15 +199,15 @@ inside `SidebarOverlays`. It shows the real signed-in name, role, school name an
 from the layout, so the Workspace section is truthful. Nothing else persists:
 
 - `tenant_settings` *is* migrated (ADR-001 §11: signatories, letterhead, `partial_billing_enabled`,
-  `max_absences`, `progress_threshold_percent`) with a `can_access_tenant` read policy and a
-  `can_manage_tenant` write policy — but it has no data layer and no UI here, so the modal still
-  has nothing to write. Only ADR-001's migration references it; no `modules/*/data/` file does.
-  The modal's own docblock still says the table is "not yet migrated", so the comment is the stale
-  part, not the behavior.
+  progress threshold, and — since ADR-007 — a nullable `max_absence_percent` override) with a
+  `can_access_tenant` read policy and a `can_manage_tenant` write policy — but it has no data layer
+  and no UI here, so the modal still has nothing to write. Only the ADR-001 and ADR-007 migrations
+  reference it; no `modules/*/data/` file does. The modal's own docblock still says the table is
+  "not yet migrated", so the comment is the stale part, not the behavior.
 - "Save changes" calls `onSaved`, which closes the modal and shows a `Settings saved` toast.
 - The one Preferences row, compact density, is local `useState` — a reload resets it; the `Switch`
-  is wired to the flag and `.density-compact` is applied nowhere, because applying it would mean
-  lifting the flag above the Server Component layout.
+  is wired to the flag and the `.density-compact` class its docblock reserves is applied nowhere,
+  because applying it would mean lifting the flag above the Server Component layout.
 - The design's "Email notifications" and "Weekly digest" toggles are deliberately dropped: alerts
   are computed on read with no cron and no email, so the rows would promise a delivery mechanism
   that does not exist. That is also why the `notifications` stub stays empty.
@@ -276,7 +222,7 @@ resolves, and that the toast is set only after a save.
 
 ## Shell: chrome with no FR
 
-`modules/shell/` is<|place_holder_mm_span_0442|>navigation chrome, not a PRD feature domain. It is a module rather than
+`modules/shell/` is navigation chrome, not a PRD feature domain. It is a module rather than
 `shared/` because its components carry tenant and data context — and `shared/` must never import
 `modules/` (rule 9); anything that starts reading data or encoding a rule belongs to its owning
 module instead (rule 15). All that enforcement runs off `eslint.config.mjs`'s `domains` array:
@@ -345,23 +291,25 @@ hand or not at all.
 
 **Why the KPI row is not in the layout.** A root layout does not re-render on client-side
 navigation, so a metric row placed there kept the *previous* school's numbers after a school
-switch. Only two surfaces render one: the school dashboard composes `KpiSummary` itself with an
-`attention` count, while the trainer page derives `deriveTrainerMetrics` and passes the result
-through `MetricsRow` — the bare `.shell-kpis` placement wrapper whose docblock records exactly
-this split. Neither computes a metric in the browser; the rule 5 isolation contract is
+switch. Only two surfaces render one: the school dashboard composes `KpiSummary` itself, passing
+its `attention` count and reusing the same `metrics` object as its `billing` prop, while the
+trainer page derives `deriveTrainerMetrics` and passes the result through `MetricsRow` — the bare
+`.shell-kpis` placement wrapper whose docblock records exactly this split. Neither computes a
+metric in the browser; the rule 5 isolation contract is
 [Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md).
 
-The trainer omission is in the DTO, not in<|place_holder_mm_span_0442|> CSS and not a prop switch: `deriveTrainerMetrics`
+The trainer omission is in the DTO, not in CSS and not a prop switch: `deriveTrainerMetrics`
 destructures `nextBilling`, `openBillingObligations`, `billingDeadlinesMissing` and
-`overdueBilling` off the dashboard summary before returning, and `KpiSummary` renders its billing
-card only when `billing` is supplied — so the trainer row is active-batches, documents and
-session-progress alone. **The trainer dashboard is a deliberate placeholder**:
-`app/(dashboard)/trainer/page.tsx` renders the KPI row and a title/subtitle/link block and nothing
-else, and fetches `getBatchesSnapshot()` with no tenant argument because `can_read_batch` already
-limits rows to batches assigned to the caller. Its copy promises attendance and training
-progress, which is why it is self-contained — the `attendance` module is still a stub, so the page
-is sized to grow into an attendance home rather than growing panels it would have to re-source.
-Trainers are redirected here from `/t/<code>/dashboard` and from Billing.
+`overdueBilling` off the dashboard summary before returning, so the keys are gone from the object
+itself, and `KpiSummary` renders its billing card only when `billing` is supplied — so the trainer
+row is active-batches, documents and session-progress alone. **The trainer dashboard is a
+deliberate placeholder**: `app/(dashboard)/trainer/page.tsx` renders the KPI row and a
+title/subtitle/link block and nothing else, and fetches `getBatchesSnapshot()` with no tenant
+argument because `can_read_batch` already limits rows to batches assigned to the caller. Its copy
+promises attendance and training progress, which is why it is self-contained — the `attendance`
+module is still a stub, so the page is sized to grow into an attendance home rather than growing
+panels it would have to re-source. Trainers are redirected here from `/t/<code>/dashboard` and
+from Billing.
 
 `sidebar.test.ts` is the coverage for the nav and identity contract — escape ordering (school menu
 before drawer, nothing while an op modal owns Esc), the switcher's locked and not-set states, the
