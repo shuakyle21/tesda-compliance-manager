@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1be2fc9f30a30a0554833bf95a820a2d5af7c79e10d47f310c2d8a34cbb8ca6e",
+  "pageVersion": "sha256:34663f4a2b21b2aa419c53cc4f6d611c2d61910dba948537d8a73b1a944fdd0b",
   "claims": [
     {
       "id": "claim_064644ff33bb49e58ae20d72de85efc0",
@@ -775,10 +775,158 @@
           "version": "repo-lines-v1:sha256:0928d63c16a32b537273e5debe8ad87be469f16812eaa3693d66893198976593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjEwNjU3ZjM5NzM3NzFmZDk0Y2U2Zjg1YzIzMmExYzIwNTlmZTE0YWNkMjBhMGYzNzExY2U4NTIyNTNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MWJmNzIyYzRlZjQ1MDUyMWQ2Nzc3YWNiNThkNWY4MzQ3YTZiMDRmMjA3YTg4M2ZiOGUxM2JmMzZkOGE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI4NmFhNDFkNWFjNmU0ODMzNWY4Y2YxMzUyNTg1OWNiYWI4ZjM2NmIwY2ZjYWU2ZDhhODg2NzZhNzg1ZDYyYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_a4dd9edb9d10475e803ccfa1e914177e",
+      "statement": "The `attendance` entry in eslint.config.mjs's `domains` array gives modules/attendance a live import boundary before any of its code exists: every other module's `data/` is private against modules/attendance and modules/batches is private against it, with app/ the only layer allowed to reach a module's data/.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L20-L29",
+          "version": "repo-lines-v1:sha256:44fc79cdafb9e074681ff16fefb162addc24777f93c2778f567b06aef60b66e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYWIzZTQxNTdiNzA1ZWU5Y2FiYzRhYzI2N2UzYzkyZmUxNjY3ZWU4NjA4NDk4OTVjMjk4M2RkOTVhMGI0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjU0ZTYxMzMwZTlhNDZmOTQwN2ZhYjFiNTBlZjNiNDYyYzk2NDMzOGNkMTlhZGJhZDg5Nzg1MjgyMzUzMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZWIwYTEwMGE4MDQxNjEzMTk1MTRlZDMxZjY4YjMyOWFiNmY5ZTlkODM2YTRlMzQwODkwZDU5MzRmYzYzOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MjI5MmZkNzMyMzA2MzRhMmNkNTdkY2U4MDJhNmViOGY2NGRhOGMzNWNmMWM4NzkyYjgwY2MyY2QxNGRiMDEifQ"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L5-L42",
+          "version": "repo-lines-v1:sha256:19ac08fb405194f9ec2004d3dbeed217ece87d4009bb379be55f1dfebf5a9f44:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OGZmZjA4MzAxYTJhOGYwODk0ZTZiOTI5ZmY3MzVmZmE1NGQxZWRkZmEwZDI1ODM0NWU4ODZmZDBlMmQyYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMWI0MThlNzc1MjU3NGRjM2E0YTkwNTY2ZTRhMWRmNTUzMzk4M2RjMjc5ZDBkY2U4NGI1YWY3NGVmYzc3MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmODQyNDQ1YjQyN2JkNDQ4ZGUwMjVmNzM5MDI4ODlhNzEzOThjZDJmZWE2MDVhNTVlMzYzY2UyNWRiYWRjODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZWEyYjdlNThmOTZkYmNjOTRlOGZmNWRjMzJiYzk3MzdhNDAwMjQyZWFkNTExY2VmOWM2NTdkZjQ2ZWZkZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06342454e7b44d7e826ed739609e9f52",
+      "statement": "`todayInManila()` is called once, in `getTenantRosterSnapshot`, and the as-of value is threaded through the pure mapper `mapTenantRoster(rows, facts, asOf)` — the injection shape an eligibility evaluator should copy so no `new Date()` appears in a domain layer.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L186-L191",
+          "version": "repo-lines-v1:sha256:1fd33b904a2595b94f1e460472f08464ce6e9654b9f54a14a63bcb0dbb093e29:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM1YjI0YjdjM2M5NDg5M2NlNzNmNWU2NjE5YTkyNmM2ZjRjYzRiZThjODczZWMzMGZjYWZmY2YxZjJkZGI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE5ZWNjMDYxMDY2ZmZkOThlNWZjMGY0ZTBhMzMwZTJkMWY2YmI0MjhjM2U4OGZiMTdmMGE0MTQzOTc0OWIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUzOTA3OTVhYWIzNzhjNjJlNzdjZmNhNzMzODNiZTkwMmMzZWZlNGVhMmY1N2JmMTUxM2U1MGQ0ZDUwMWYzZCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L193-L205",
+          "version": "repo-lines-v1:sha256:7436730c9c41229f8755e0d10a309238eec88d0f2ec4b9b68b20c86567a6d73f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNjA0N2Y3MzFlNDY4YzUzMDY1ZTZmMWY1NWE4OTIwN2Q2MTNhM2Q3MTM4Y2VjZmYxZmQyNjM2YTE1NmE0NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzVhYWMyMTI5ODg3MTBkMDM2MDlkN2MyNThiZjNkYzk4Y2JjZjg0MTA5OTM2ZjY0NGEyZDcxODFiOWZiMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZTliZjU1YTg5YjRiOGJkNDZmY2MxYjM5MjcwY2IyNzE5NTVkMDI5MjhiNmRlY2U5MWNlZmQ1MjgxMTM3MDAifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L287-L287",
+          "version": "repo-lines-v1:sha256:35250b765eb26eeca8d8b55a20d5032139482463f6f59ba812f65c1cacb06f24:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNTBiNzY1ZWIyNmVlY2E4ZDhiNTVhMjBkNTAzMjEzOTQ4MjQ2M2Y2ZjU5YmE4MTJmNjVjMWNhY2IwNmYyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNTBiNzY1ZWIyNmVlY2E4ZDhiNTVhMjBkNTAzMjEzOTQ4MjQ2M2Y2ZjU5YmE4MTJmNjVjMWNhY2IwNmYyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBiNzFlZjE0NjhlNjg3MTlmZTYwOTM3MjQ0OGY0ZmYyNTFmMWNjNmY0OWE3Yjk1Zjk0Yjg5OGRmMjc2ZmMyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmYyMzEwZGFkN2EwNjU2YTNjYzQxM2NhMzlkOTFkOTE3NGU0MTI1M2FjYjIwYTMwNmM0MjY4YTVlMzQ2MzYyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a433cf09cccb49028366243125fb9e70",
+      "statement": "`learners.is_active` is carried by the canonical migration, but neither `shared/types.ts` nor `database.types.ts` exposes it, so no UI has a field to branch on for a dropped scholar until one of them does.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L124-L135",
+          "version": "repo-lines-v1:sha256:306635ccbaf18fb51007bf1009e47da53c823348fca40bc6219c1290b9d88d0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDM0MGI0MTNkYzUxODJlNTRlNDEyYmZlZmFkNzI1MjczMzcxMmQxOGY1NzgyOTZlMGRhNjNmYjI2NGY4NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMTczOGEyZDQ2NzEyYzZjNjQxZDQ3MWQ2N2QwOWMxOGZlNjk3OTkwMzY2ZWNkZTNjODE0M2Q1ZjNlMmUyNDEifQ"
+        },
+        {
+          "resource": "repo://shared/types.ts#L180-L230",
+          "version": "repo-lines-v1:sha256:633976af9305a8601edb2464de8971a80cf3bd18173d8572411508926a970770:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjA0YjhmMDM0OTU1NGMwZjJmZWY2NmMzMGQ4OWU3MTcyMGQ0ZmY5NmIwOTU4YjcwNzYxZGQ2ODQ2ODQyYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODExMjM4YjJlNDcwNTM3YzM1OGE5Njg4YWY0NjZkZGI0NDA1MjhiNjNhYmNiNWNkZmFlZmZkNGU5YjVlN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMWRmN2JiMGM4NTc3N2M4NzZmOTk4MmQ2NzI0MDA3MjAxMzk4ZTQ2ZDQ1YWQ0OWFkNmJlYzk2ODg3ZTUyMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1648d28997e24e7b8e8662f0ef7ec1dd",
+      "statement": "The batch query's select is `'*'` over `batches` plus the `attendance_records(attendance_date, present)` embed, so a per-learner attendance read is a new query rather than a widened select, and `excused`/`notes` stay unread.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L337-L341",
+          "version": "repo-lines-v1:sha256:260fc9a2ab905f740cd6cb03980e3f754cc5625c0ac15647f8b22e7dd159dbe4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ZWE5NDFjZTgxZThiZWZmMjNlNTM0NDQ0YzdiNzNkM2RiZDAxMmZjZGEwMTFhMzk3NTRhZGRmMGM4NWJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJiMmU1YTAzMzcxYzVhYTg2M2UxZDY3YTcyNDBmMDg3Y2U4OGIzODRiMDRhNTY1M2ViOTk2ZTk2NWRkMTAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiZTMyODU2ZDQzMDBmMzNlOTk3MWFkOTg5YjcxZjU0NjUyN2U4YWFhNmYwN2YzOWUwZTEyNzYyNTVlYTMwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVmNjQ3ZGMzYjgwZmVkMjM0YjA3MGJjOWNjYjYwNGQ1ZTcyN2IzMjNhMTBlYTBlNjIyYmVkYTQ1Y2Q2MzI3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e436966b48cb4b51b0987a2c15e1b85a",
+      "statement": "The type file is hand-maintained, not purely generated: `batches.billing_deadline` appears in `database.types.ts` ahead of any migration recording for it, which is the precedent for hand-writing the ADR-007 columns optionally rather than trusting the generated `Row`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L308-L340",
+          "version": "repo-lines-v1:sha256:a7880a41bec0e0968c71dc0929f10b854843f78d134013211b66f5f3f1c17e48:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4M2Q0Y2EyNGM2MzE0ZTVjMjJiYTUyNGIzNTI4MTNhMjFiNGIzMDdlMzgzZjY0OGEyZDVjNmYxNGI1MWZiZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYWNkNWFjNWU1NWM1NTViZDZjOGZjZjA2OTljMTA4OWQxMjU3OGM4ZmU4YTE2MTUzOWZhZmUyNjU0ZGEzMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5OGQ0MDVhNTk1Y2Y5MGI0YWVlODBjOTRlZDA5ZThmYjc1ZGMyZjExMzdjNzhmOTYwOWE1ODQ2NDgwOWZiZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZDQ1ZWEwNTAzMGE2NjdmZDIwOTc3MTk1ZjQ2NDE2MzlhNjFkNTJiOWZjNzhhZDU5OWNkNjNlZGJhYmYxOWYifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L258-L260",
+          "version": "repo-lines-v1:sha256:0f41b3de59a368c6c83bfc7fccf40feec805d98d267323db213193087dcd3ea6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY0YjM4NmEyMGUwY2VhZWUwZGNjNmQ2Yzc2NTAzMTZkM2I1ODQ0NDFiYjRjMzIxN2YxOTgyNmEzMjliZjI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmMjEwZWRkZGUxZTljMDQ0ZmY0Njg3YTNhZWE0YzljNGU5MTg2ZWVjODgyNDNmOWUyYmI0NGQzOTVjNjMzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyNzRhZDIxMTA0MzdkODYzNjU0MjYxNzIyZWZmMjlmNWQwYjQxM2I3ZjdkODAyOTg0MWUzM2NmZjg3ZjJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNjMTczNzY2MDI4Zjg1NGMwZmYyNWMxNTVmMTg3ZTM0MTRmOGUyODcwMmEzYmU0MWYxZWNjOTYyMGRhNzBjZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b21d0812e7f144be843cffc079634204",
+      "statement": "The UI repeats the unavailable-progress state as the literal copy \"Attendance not recorded yet\" in BatchCard, BatchModal and KpiSummary, so its text+icon convention (rule 23) is the precedent a dropout signal surface must follow.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/ui/BatchCard.tsx#L180-L184",
+          "version": "repo-lines-v1:sha256:c0cbed2fc1095c87f4a2d878c9af02bb8313b36a0027d455144e9317842e23d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMyNDlhMzk2ZDhmMjdkZGQ0NjViZjMzNjNjNmZkMzZkNWMwNjA0OGE0YWNjNzQwZmM0MGUwNjU5ZDM4ZDI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzllNjVlMjFjZDU3Y2ZhMjBkYzk5OWNkZjA0NTQzOGEwZTI3NjM5Njk1NDMzNTBmYThmNTUzNjZhNmQ5YzEwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxNDJhYzU1NjIyZGM2OTlhODgxNGNhMGYzMjBiMzcwNTIzYTVjODE3M2JkNTNjMmE5MDdiMmNiMjdmOWUwYSJ9"
+        },
+        {
+          "resource": "repo://modules/batches/ui/BatchModal.tsx#L225-L225",
+          "version": "repo-lines-v1:sha256:e4899ed18b2a0bdc40c431fdfb9b68025dc108d649c342b97a155ee39d252aae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4OTllZDE4YjJhMGJkYzQwYzQzMWZkZmI5YjY4MDI1ZGMxMDhkNjQ5YzM0MmI5N2ExNTVlZTM5ZDI1MmFhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4OTllZDE4YjJhMGJkYzQwYzQzMWZkZmI5YjY4MDI1ZGMxMDhkNjQ5YzM0MmI5N2ExNTVlZTM5ZDI1MmFhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1NjI0NzZiMWQxNTY1YzRlN2Q4NGM3YzNkMzRiNjI4MmEzYTA1ZTE3NmMyNzA4MTJkZDFkNWQ1NzRiN2M0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIyMDJmZmJhZWM4NjkzYjU1N2Y4NzE1ZTUzZDNhOWMzMTg3NGY0YWViMzE0OGQ4ZjM1MDdhNWYwODAxYTI2NiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/ui/KpiSummary.tsx#L117-L120",
+          "version": "repo-lines-v1:sha256:4edc05c093590ac98acf5d9e341e61ff9fd43f91609197817321b1f13fb89174:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJmZGNmOTNhYjEzNTA0Y2RjMDUxMjk2NjY4YjcyODg1ZjhmYmM4NWVjMjY1ZjgyN2MwNjI2YjZmZDA1OTY2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhNTJhMTBkNzczMGJhODg4ZTUyNjQzYmI1YTk3NTFmNTg3YTIyMDFhZmE3ZjBlYjBlZGZkMWVkNWNiOTgwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1OTgyODI1MDNhNWZkODYyOTk1MjA3YTQyMTk1ZWY4NWFlNDI3ZGU3Y2M3NGRlMjY5ZDc1MzU0YjMxNDE3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJkMmY2NDJlZjhiMzc3ZTVkMDIxNDIyMjA3NTRkYjJhNmU3YmNhYzlkODkxNjM4MjYxYjJhZjM1YTZlYWRjNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_81f28fde00124676a2a3210699985926",
+      "statement": "Five rules govern where eligibility code lands and how it is tested: rule 14 keeps domain/ pure, rule 17 mandates fetch → map → derive for contracts, rules 7 and 8 carry the import boundary, and rule 35 requires domain layers to be tested with fixed as-of dates — the first four are [review], the boundary is [lint].",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L131-L134",
+          "version": "repo-lines-v1:sha256:d8c75842d66ed6b0c5e898432e713042db4ab3f01c99746db2e1d5e9abe2bf3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU2MTNiMWM1NWY3MzkxMDMyOWI2MTE4OWUyZTBiMThmZWI0NWVmZWUxMzI0YWRjYjBkZWI2MzFkZGVlMGM0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg4YmRjY2I2MDRlNzAzODc1ZjA2MDdmMzE4ZWZmNDk2MzkxZDI1YWVmNmY5ODZmMTE5MzBiNjVmODMzYTJlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmYzNTI2Y2U0OWUzNGM1ZTA3N2MwYTQ2ODU5OWI5N2EzNTI0NWY2YzkzZmMxZGJhZDliY2MxYmQ0NzliNTQ1YiJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L20-L45",
+          "version": "repo-lines-v1:sha256:6d6a37cdaa73899e9be3dd9476bfc156aa938b4bf02c3e80c99cc3ddee9b01f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYWIzZTQxNTdiNzA1ZWU5Y2FiYzRhYzI2N2UzYzkyZmUxNjY3ZWU4NjA4NDk4OTVjMjk4M2RkOTVhMGI0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0N2Y3ZDE1NGRjNmExMGY2OTAwNjYwOGNjZmQ0ZmFjOTk3MmI2NGE2ODk3YWZjYmMwY2Y2NGIwMWViNWMzN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZWIwYTEwMGE4MDQxNjEzMTk1MTRlZDMxZjY4YjMyOWFiNmY5ZTlkODM2YTRlMzQwODkwZDU5MzRmYzYzOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MDVhZTA0ZmNjOTcyYzFmNWNhYmMzZjBjMjFiMzNhYmY3MjRlYmJlZDc0M2ZkY2MzMzg2ZjlmNmE3NjJlOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_572cfcbb1dd44876b5dfb015dc571274",
+      "statement": "`attendance_records` carries a unique constraint on `(tenant_id, batch_id, learner_id, attendance_date)` plus an `updated_at` trigger, so a second write for one learner-date must be an UPSERT or merge rather than a blind INSERT.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L185-L200",
+          "version": "repo-lines-v1:sha256:8efeda4cc5509bacff3dd80c56bb87a8ea180f3b045f1b4417bd6e82cbeb3502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmRhNDgwMmY1ZGZlNGMzMTU3MDkzMzhjOTJhNzUzOThjMmZhZjczNmY4MjQ4ZTJiODMwMWFiZmRkZDk3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2QxODYzNGNhY2I1YWMyMzQ5NTA1OGI2ZTM3ZTA5OWNiNGM2YzI1Mjc5OTQ2M2VlMTZiZTNjNTU2ZjU5MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkODdjNTJjOTgyMGU4OGUyOTk1Y2U5NTE4OGI4NjA5NjM3YTk1ZjgyOTc4NTI4MjIzYTBlYTI1MTAxOTA2OWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L364-L368",
+          "version": "repo-lines-v1:sha256:f2b250eb4ed8e7cf34fbc962f1687610d3b9210379597d0f5d94f4d42baa1c61:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE3MzZkMjA3YjZiYTQ1YmNiOWMzMzJiNzZhODhhMzc4NTgyMzljMzRkZjFmYzgzMjI1Yjg0OTAwN2Y2ZThlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRlNWEwYWViMjI5ODdjNWNlYTk1ZmZkYjU4OWJiOTA2ZTMzN2JhNDg4MjVmMzc4OTNmZGIxMzAyY2JhMWFmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ5NzUxMTJkYWE2N2VhZTE0ODdjODJlY2JiY2MxOGQ2NWU1ZWEyOWRlYmFlYjcwMWZmODJhMzI1Mjk1NmM2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIyMWY2NWIxMmY1ZTIwMzM0M2Y4MTVhNzM3YzMyMjFkM2RiMDhjZTkzNmY1OTMwOTU4YTNlMWM1ZGU3OGU1ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd5e99eec3654b8b94c2c7baaa491b11",
+      "statement": "docs/IMPLEMENTATION_PLAN.md is the third stale site but the least misleading: it names eligibility in the billing phase while both modules/attendance/README.md and ADR-007 place the file in the attendance module.",
+      "evidence": [
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L404-L406",
+          "version": "repo-lines-v1:sha256:23af5f666e8c56c42b163ab688444666337acee177aca2818f1741e0658cca9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ExMGJlNjYxMjNkYzdkNDIyNzMzZGRhMWNlNTFjMGQyMjgzYzUwYzQwOTNlMDIyN2M1YTg4NDgxNGY4MDc4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTcxYzY1N2EwNmRiZTIyNDdmZGQ1M2FhNWY3YmVhNDA4OWU1ZWIzYTY2NjJiYjRlMGNiNjZkMTM4NmYwNDA2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMxOWNjMGYyNWFmMzVjNWU1YTMwNDNhZjIzODY5YWNmNzg5MTgyMTQ1ODZlMGYwODk5OTRiNzEyYmQ0YjIzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEwZDcwYTQ1ZTQ2MzY2MGJiYWUzZTliYzg2MzIwZWY5ODAyMjQ2NTYwZThjOTVlZmNiMGJhMGVhYzRkYzViNyJ9"
+        },
+        {
+          "resource": "repo://modules/attendance/README.md#L5-L8",
+          "version": "repo-lines-v1:sha256:c7e1c7ac7a2343f2b08e6dc123ebd0c83cdb1168e0fed43825374d61ab0742ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ0NzQzMGFkNTJjNzNjNzNhZmYwZDc0NzkyNzVkZjhlYmNjYzBlMWE2OGZmZWIyMGU4MTM4NzdlNDRlNGIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhOGZhYzA0ZjkxMDAwODQ3NDU0NWQxMmIzMGZkY2RhYzZlMzdjMTZlYTIwNTBhNjM3NjYzNDBkMGViYzBkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk1OTRhYTFlMTY4OTM2ZjRiNWM1NDE1ODJmNmU2NzY4ZDk4MDA3MzhjYmFjOTgxY2VlNzEyZjRmZDk1NDdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_975dc79d03164789b22ce68422998453",
+      "statement": "`modules/billing/domain/packets.ts` defines PACKET_READY_THRESHOLD = 80 and compares the hand-typed batch.progressPct against it, while modules/batches/domain/metrics.ts averages the attendance-derived pair — the drift the gate box caveat warns about.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L13-L30",
+          "version": "repo-lines-v1:sha256:51228d77f2efe33288d0827a1cf690e96455ebe8b8e2efb5d3053d1428c8901a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNWRiOGQ5NzRkOTUyZjZhYjY4ZmZkMzUyYmZjNWRhOTFhMmNmODdhMjg0ZjdhNWRiNzQ4NGM0YzM5ZWU5OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMGNiMjg0ZGRmYTQ3YzBiNmYzMWMxOTU1ZjRlNzJiODQ3OTAyMzI0YzMzZDkwMDBmN2E0NGVlOWM2MjkwMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMjcwYjVmNjY1ZDRlZmE5MGRlNzk4Y2FlOWViNzMyOWI0YjE0YTE0NDk5ZWU2ZWVmYTIwNTMzN2ZjZjNjNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNGE0ODNjMzU3ZTljYjI0MjgxN2ZkNGJlODJhNmJkZDgwMTM1ZTk5NWQ4MDVhOWMxM2M2NzhmNjFkZDAxNzgifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L140-L152",
+          "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L29-L29",
+          "version": "repo-lines-v1:sha256:bc30b6fb6880e813c3b7ce2b127dafe1549afc1c174deb803d55f2eb74fb76c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMzMGI2ZmI2ODgwZTgxM2MzYjdjZTJiMTI3ZGFmZTE1NDlhZmMxYzE3NGRlYjgwM2Q1NWYyZWI3NGZiNzZjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMzMGI2ZmI2ODgwZTgxM2MzYjdjZTJiMTI3ZGFmZTE1NDlhZmMxYzE3NGRlYjgwM2Q1NWYyZWI3NGZiNzZjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE4Y2Y5NDY3ZGFmOTc0MGY0NzIwZjFjZjBiNmVlZTQ2MjA3Nzc3NGM2NjVlOWUxMzE3NWJiOWRhZjQwYTgwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjNTY3MmMxZTc0NDE2ZmZkMjA3MDVjODkzMWEyMmRlOGEyODkyZmFlNDgyNjlmZWEwODdkYWU5MmNkZjg2YiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-11T11:52:07.506Z"
   }
 }

@@ -1,7 +1,7 @@
 ---
 type: "Reference"
-title: "Verification Loop and Test Strategy"
-description: "The ordered verification loop, what each step uniquely proves, the fixture and fixed-as-of-date habits the suite depends on, why Node 22 is mandatory, what CI runs and omits, and the four things the loop structurally cannot prove — RLS coverage first."
+title: "Verification, Tests and CI"
+description: "The ordered verification loop, what each step uniquely proves, the fixture and fixed-as-of-date habits the suite depends on, why Node 22 is mandatory, what CI runs and omits, the local-only SQL policy and concurrency suites in supabase/tests, and the four things the loop structurally cannot prove."
 tags: ["testing", "ci", "verification", "vitest", "playwright", "rls"]
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
@@ -20,6 +20,8 @@ sources:
     resource: repo://docs/adr/ADR-005-demo-account-tenant-scoping.md
   - id: openwiki-source-dc20addc30fb71fa529c13bd
     resource: repo://docs/IMPLEMENTATION_PLAN.md
+  - id: openwiki-source-2c2bee480a0d8469c64bf3d6
+    resource: repo://docs/security/VERIFICATION_REPORT.md
   - id: openwiki-source-77b021311c7cb4c8d8432fb2
     resource: repo://e2e/auth.spec.ts
   - id: openwiki-source-2dca4e2a28dbda97e3884837
@@ -42,12 +44,20 @@ sources:
     resource: repo://qodana.yaml
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
-  - id: openwiki-source-8c9d0d27b7b3e6a1f0c2d4e5
-    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-d81538d8891efe37053aeccb
     resource: repo://supabase/config.toml
+  - id: openwiki-source-acb73c82b90d7c0325351e5f
+    resource: repo://supabase/migrations/README.md
   - id: openwiki-source-ab3c62d5452f5df905bfc01d
     resource: repo://supabase/seeds/dev_profile_memberships.sql
+  - id: openwiki-source-c60dfc38cf2db74c9a788a69
+    resource: repo://supabase/tests/profile_membership_concurrency.test.sh
+  - id: openwiki-source-ed98be7f7e2df3acabd22362
+    resource: repo://supabase/tests/profile_membership_hardening.test.sql
+  - id: openwiki-source-6ed4e46d555aa396c0204adb
+    resource: repo://supabase/tests/README.md
+  - id: openwiki-source-c25ad52388e27abc8c91b43f
+    resource: repo://tests/unit/auth-provisioning.test.ts
   - id: openwiki-source-2020074c6fdeab02aae020b7
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-4b1944144311805b722ef6ef
@@ -58,6 +68,10 @@ sources:
     resource: repo://tests/unit/learner-import.test.ts
   - id: openwiki-source-e251531b107f39bce86744e7
     resource: repo://tests/unit/rqm-action.test.ts
+  - id: openwiki-source-a44fada99b4a2a21da27cb2e
+    resource: repo://tests/unit/rqm.test.ts
+  - id: openwiki-source-5840c4db50eac7206a874ca9
+    resource: repo://tests/unit/sign-in-verification.test.ts
   - id: openwiki-source-763cabdcd60de0e5da8f9a60
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-0fd3605db2590862922583b6
@@ -70,17 +84,23 @@ sources:
     resource: repo://vitest.config.mts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T03:35:17.637Z
+    at: 2026-12-11T11:52:07.506Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
-# Verification Loop and Test Strategy
+# Verification, Tests and CI
 
 `RULES.md` §9 is headed "Testing (when the runner exists)" and its first rule is stale. Rule 34 still
 says there is "no test runner yet" and that `pnpm test` is a placeholder; [`package.json`](../../package.json)
 defines `pnpm test` as `vitest run` over 31 specs in `tests/unit/`, and rules 7–10 are already
 enforced by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). Read rule
-34 as history, not status. Rule 35's substance — fixed as-of dates, no mocks for RLS — is the
-governing rule and is what this page documents.
+34 as history, not status.
+
+Rule 35 is the governing rule and is what this page documents: **fixed as-of dates for mappers and
+`domain/` layers, and RLS/tenant-isolation tests against real Supabase with no mocks.** Half of it is
+satisfied by the unit suite (see the clock and fixture sections); the other half is satisfied only
+outside `tests/`, by the two plain-SQL suites in `supabase/tests/` — on a throwaway local database,
+never the hosted project.
 
 ## The loop, in order, and what each step defends
 
@@ -118,6 +138,10 @@ is not spent on a diff that lint would reject.
    not run it**, which makes it a local obligation on any diff touching a Server Component or a route
    file.
 
+Two out-of-band steps sit beside the loop and are not part of CI either: the Playwright spec
+(`pnpm test:e2e`, below) and the SQL policy/concurrency suites in `supabase/tests` (further down),
+both of which need a running server or database and therefore a decision to start one.
+
 ## What CI does and does not run
 
 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) is the only workflow that gates code. It
@@ -143,14 +167,17 @@ closes idle issues, and `qodana.yml` runs the JetBrains `qodana-js` starter prof
 findings but, because `qodana.yaml` leaves `failureConditions` commented out, has no severity
 threshold to fail a run. `ci.yml` is the only file whose red blocks a merge.
 
-Two things the job deliberately leaves out, and one it cannot do:
+Three things the job deliberately leaves out, and one it cannot do:
 
 - **`pnpm build` is not a CI step.** Only App Router compilation catches some Server Component
   errors, so a green PR proves `tsc` and the suite, never that the app builds.
 - **`pnpm test:e2e` is not a CI step.** It boots a dev server and needs Clerk testing keys and
   Supabase env; nothing in the workflow provides them. It remains a permission-gated local run.
+- **`supabase/tests/**` is not a CI step.** The policy and concurrency suites need a local Postgres
+  with every migration applied; the workflow starts no database and installs no Supabase CLI.
 - **No CI step can prove RLS.** Everything the job runs is offline against `database.types.ts`; the
-  policies underneath are never consulted (see the gap section below).
+  policies underneath are never consulted (see the gap section below). The `supabase/tests` suites do
+  consult them — they just run on your machine, not on the PR.
 
 So "CI is green" means lint, types and units — a real claim, and a narrower one than "it works".
 Log a red test's exact command and output in the PR rather than asserting it passed, and run the
@@ -193,6 +220,9 @@ Two habits follow. **Prefer the domain shape to the timer shape**: if a function
 as-of date as input, fixtures become literals with no setup to forget. **Pin holiday and boundary
 dates, not today's**: [`tests/unit/status-render.test.ts`](../../tests/unit/status-render.test.ts#L23-L26)
 asserts `-313` renders `313D OVERDUE` and `0` renders `TODAY` — calendar truths that stay true.
+
+The SQL suites obey the same rule in their own idiom: every persona is a fixed fake UUID and every
+email ends `@example.test`, so nothing depends on who happens to be signed up.
 
 ## Fixtures: derive the shape, do not invent one
 
@@ -269,6 +299,7 @@ prior project and calls `clerkSetup()` once to obtain a Clerk Testing Token; the
 `waitForURL(/\/sign-in/)`. **What it proves is the gate's location.** `proxy.ts` only copies the
 pathname into an `x-pathname` header and redirects nothing; the redirect comes from
 `requireAuthenticatedUser()` as the first statement of
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 [`app/(dashboard)/layout.tsx`](../../app/(dashboard)/layout.tsx#L13-L14), and the spec's own
 header comment names both. A move back to middleware gating — or a route group accidentally placed
 outside `(dashboard)` — is exactly what this catches: rule 1 makes RLS the boundary, and
@@ -286,32 +317,86 @@ the production instance ([ADR-005](../../docs/adr/ADR-005-demo-account-tenant-sc
 no CI job supplies the secrets, an e2e run is always a local, announced act, never something a PR
 check will do for you.
 
-## Four things the loop structurally cannot prove
+## The SQL policy and concurrency suites in `supabase/tests`
+
+This is the only place in the repository where real RLS policies, column privileges and triggers are
+executed — rule 35's "no mocks" satisfied seriously, if not conveniently. Two files, both run by
+hand:
+
+- [`supabase/tests/profile_membership_hardening.test.sql`](../../supabase/tests/profile_membership_hardening.test.sql)
+  covers migration `20261117120000_harden_profile_and_membership_policies.sql` (security remediation
+  item 1.1, findings F-01/F-02): profile and membership read/write policies, column privileges on
+  `public.profiles`, the identity-column trigger and the one-default-per-profile index.
+- [`supabase/tests/profile_membership_concurrency.test.sh`](../../supabase/tests/profile_membership_concurrency.test.sh)
+  covers section 8 of the same migration: the first-membership race between two admins adding the
+  same unassigned person at once.
+
+**Both run against a throwaway local database and must never touch the hosted project** (rule 36).
+The reason is not tidiness: the SQL file commits nothing but *does* assume a database built by
+`supabase db reset`, and the shell script commits its own fixture rows (tenants `CONC_A`/`CONC_B`,
+three `*.example.test` profiles) before deleting them on exit. Neither cleans up sensibly against the
+one production project, and neither will record the migration in its history.
+
+The SQL file is plain SQL, not pgTAP — pgTAP is not installed on the local test cluster — and its
+idiom is one `PASS:`/`FAIL:` notice per case plus a summary that raises `FAIL: % of % cases failed`
+so `psql -v ON_ERROR_STOP=1` exits non-zero ([`summary`](../../supabase/tests/profile_membership_hardening.test.sql#L521-L543)).
+Each case impersonates a persona exactly as PostgREST would: `set_config('request.jwt.claims', …)`
+then `set local role authenticated` or `service_role`, so the real policies and column privileges are
+what decide, inside a sub-transaction that is always rolled back. `sees_exactly` compares the *set* of
+selectable profile ids against an expected array, which is how it catches under- and over-permission
+in one assertion. A denial has to be of the expected **kind** — `deny_zero` for a row hidden by a
+`USING` clause, `deny_rls` for a `WITH CHECK` refusal (`42501` "row-level security"), `deny_perm` for
+a missing column/table privilege, `deny_unique` for `23505` — *and* has to leave `profiles` and
+`profile_tenant_memberships` byte-identical to a snapshot taken before the cases ran, so a policy that
+refuses the second statement of a half-applied write cannot pass.
+
+The script is the part a single psql session cannot express, and it takes no timing guesses. A third
+session (`conc_gate`) holds an advisory lock; session A inserts as school A's admin and parks on that
+gate with its insert uncommitted; B inserts as school B's admin. The script polls `pg_stat_activity`
+until B is seen blocked **on A specifically** (`pg_blocking_pids`), then kills the gate and lets A
+commit. What it asserts is that exactly one membership exists, that A succeeded, and that B failed
+with SQLSTATE `42501` and the trigger's message. Every wait gives up after 10 s and reports `TIMEOUT`
+— "setup problem, rerun", not "trigger broken" — and every probe call is capped at 5 s so a dead
+connection cannot hang the failure path.
+
+The self-proof in both files is the reason to trust them: run the SQL file against a database built
+*without* `20261117120000` and every security case must fail, or drop the trigger and the concurrency
+script must report two memberships. [`docs/security/VERIFICATION_REPORT.md`](../../docs/security/VERIFICATION_REPORT.md#L105-L120)
+records the measured numbers (89 → 91 cases as the trigger cases were added; 42 → 43 failures without
+the migration) and the three consecutive script passes, and also its limits: plain Postgres 16 with
+small `auth`/`storage` stand-ins, never a real local Supabase stack. [`supabase/tests/README.md`](../../supabase/tests/README.md)
+carries the full run recipe for both the local stack and the stand-in cluster; read it before
+running either file, not after.
+
+## Three things the loop structurally cannot prove
 
 Each is a property of the loop's reach, not a missing assertion someone forgot to write.
 
-**1. RLS has no automated coverage at all.** Rule 35 requires real-Supabase RLS and tenant-isolation
-tests with **no mocks** — two tenants, two users, prove user A cannot read tenant B.
-`docs/IMPLEMENTATION_PLAN.md` §5.3 reserves `tests/integration/`, `tests/e2e/` and `tests/security/`
-for them ("security tests prove isolation", with "CI runs the suite" as the acceptance criterion),
-but `tests/` holds only `unit/`, so every authorization claim in the wiki rests on reading
-migrations. Green means domain and mapper correctness only; **a tenant leak ships green.**
-[`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the closest thing to a
-tenant test and it is pure — it pins the JS selection layer, not the policies underneath it. The
-storage path spec is nearer the boundary, because the first path segment *is* the tenant check
-`can_access_tenant` reads ([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11))
-— but it proves the string the app builds, not that the policy accepts it. Concretely, whatever
-eventually lands in those directories has to cover: a cross-tenant read (tenant A's session, tenant
-B's row), a role a policy should refuse, a storage path outside the caller's folder, and a
-service-key client used where no RLS sits above it.
+**1. RLS has no automated coverage in the PR path.** Rule 35 requires real-Supabase RLS and
+tenant-isolation tests with **no mocks** — two tenants, two users, prove user A cannot read tenant B.
+[`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) §5.3 reserves `tests/integration/`,
+`tests/e2e/` and `tests/security/` for them ("security tests prove isolation", with "CI runs the
+suite" as the acceptance criterion), but `tests/` holds only `unit/`, and neither `supabase/tests`
+file is wired into `ci.yml`. Green CI means domain and mapper correctness only; **a tenant leak
+ships green.** [`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the
+closest thing to a tenant test and it is pure — it pins the JS selection layer, not the policies
+underneath it. The storage path spec is nearer the boundary, because the first path segment *is* the
+tenant check `can_access_tenant` reads
+([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11)) — but it proves
+the string the app builds, not that the policy accepts it. Concretely, whatever eventually lands in
+those reserved directories (or in CI calling `supabase/tests`) has to cover: a cross-tenant read
+(tenant A's session, tenant B's row), a role a policy should refuse, a storage path outside the
+caller's folder, and a service-key client used where no RLS sits above it. Today the hardening file
+covers the first two for `profiles` and memberships only; there is no storage-policy suite at all.
 
 Two things follow. Any test that does call the hosted project walks through rule 36 (`[deny]`): no
 statement against live Supabase without explicit permission, read-only `select` included. And
 because there is no staging and one hosted project, the tests that would prove the security
-boundary are the ones with the highest setup cost — the honest reason the gap persists. The
-policies themselves live in [Data Model and RLS](../architecture/data-model-and-rls.md); setup
-costs are in [Live Supabase and Migrations](live-supabase-and-migrations.md), where missing
-variables make an RLS test fail in a way that reads like a policy bug.
+boundary are the ones with the highest setup cost — the honest reason the gap persists, and the
+reason the answers were put in throwaway local SQL instead. The policies themselves live in
+[Data Model and RLS](../architecture/data-model-and-rls.md); setup costs are in
+[Live Supabase and Migrations](live-supabase-and-migrations.md), where missing variables make an RLS
+test fail in a way that reads like a policy bug.
 
 **2. Every mock boundary is a place a test can pass while the feature is broken.** See the mock
 list above. When you touch a mocked dependency the spec still tells you the code calls the mock the
@@ -323,11 +408,13 @@ the absent `tests/integration/` is a visible promise, broken. The reserved homes
 `tests/security/<area>.test.ts` (RLS refusals), and most of what they would prove needs no app
 change. A PR that adds the first one against the hosted project should say so in its description.
 
-**4. The generated types you compile against can disagree with the live database.** Every green
-test resolves imports through `tsconfig.json`, so `database.types.ts` is assumed true. After a
-migration the file is stale until regenerated (rule 20), and a *hand-copied fixture* containing a
-column that does not exist is invisible to `tsc`; it only shows up as a `sync-failed` in a real run.
-That is the third reason the fixture habits above matter.
+There is a fourth hazard specific to the checked-in types rather than to coverage: every green test
+resolves imports through `tsconfig.json`, so `database.types.ts` is assumed true. After a migration
+the file is stale until regenerated (rule 20), and a *hand-copied fixture* containing a column that
+does not exist is invisible to `tsc`; it only shows up as a `sync-failed` in a real run. The SQL
+suites have the mirror image of the problem: they run against a database built from migrations that
+the hosted project may not have, so their green is evidence about the *intended* schema. That is the
+third reason the fixture habits above matter.
 
 ## Writing a spec that will hold
 
@@ -337,7 +424,9 @@ That is the third reason the fixture habits above matter.
 - **Pin the silent failure first.** Rule 19's guard-order bug produces a page, not an error. The
   test that matters asserts the banner survives, not that the page renders.
 - **Write the header comment for the next reader.** Several specs open with the failure mode they
-  exist to prevent; keep it, and update it when the reason changes.
+  exist to prevent; keep it, and update it when the reason changes. The SQL file and the script both
+  do this — including the exact command that makes each one *fail*, which is the only way a future
+  reader can tell a passing suite from a suite that stopped asserting anything.
 - **Test the refusal, not the happy path.** [`tests/unit/user-access.test.ts`](../../tests/unit/user-access.test.ts#L1-L12)
   says outright that its `parseInvitationGrant` assertions are load-bearing because the webhook runs
   with the service-role client and no RLS above it; `evidence-path.test.ts` exists mostly for
@@ -351,14 +440,19 @@ Node 22. Run them yourself: rule 37's reviewers keep `Bash` precisely so they ca
 command and check a claim rather than take yours, so an unverifiable "tests pass" in the PR costs the
 reviewer a full local run. Where a change is only defended by a `[review]` rule — the guard ordering
 in a screen (rule 19), viewer being server-denied on a write (rule 4), error shaping at the action
-boundary (rule 6) — say which rule you satisfied and how; no automated step will say it for you.
+boundary (rule 6) — say which rule you satisfied and how; no automated step will say it for you. A
+change to a policy, a trigger or a column privilege additionally owes a case in
+`profile_membership_hardening.test.sql` (and a concurrency run if it touches the first-membership
+path), with the with-migration and without-migration results both pasted into the PR.
 
 ## Where to go next
 
 Rules 7–10 in detail: [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md).
-Rule 19's guard ordering belongs with the snapshot union there; the policies the missing RLS suite
-would exercise: [Data Model and RLS](../architecture/data-model-and-rls.md) and
-[Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md). Rule 36 and the hosted
-project: [Live Supabase and Migrations](live-supabase-and-migrations.md). Sign-in, provisioning and
-the mocked Clerk specs: [Auth and Provisioning](../modules/auth-and-provisioning.md). The untested
-write path behind `importLearnersCsv`: [Import-Export](../modules/import-export.md).
+Rule 19's guard ordering belongs with the snapshot union there; the policies the SQL suite exercises:
+[Data Model and RLS](../architecture/data-model-and-rls.md) and
+[Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md). Rule 36 and the run recipes
+for the local stack: [Live Supabase and Migrations](live-supabase-and-migrations.md). Which findings
+these tests close and which are still open: [Audit and Remediation Status](../security/audit-and-remediation-status.md).
+Sign-in, provisioning and the mocked Clerk specs: [Auth and Provisioning](../modules/auth-and-provisioning.md).
+The untested write path behind `importLearnersCsv`: [Import-Export](../modules/import-export.md).
+UI-side rules that no test covers are in `RULES.md` §4.

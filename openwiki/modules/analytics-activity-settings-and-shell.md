@@ -1,10 +1,109 @@
 ---
 type: "Reference"
 title: "Analytics, Activity Log, Settings and App Shell"
-openwiki_generated: true
+description: "The Tremor analytics island, the narrow activity_log contract and its single caller, the session-only Settings overlay, and the shell chrome that carries tenant and identity context."
+tags: ["analytics", "activity-log", "settings", "shell", "audit-trail", "chrome"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T03:35:17.637Z
+    at: 2026-12-11T11:52:07.506Z
+sources:
+  - id: openwiki-source-8b8ccbee2926d1d4e2880059
+    resource: repo://app/(dashboard)/activity-log/page.tsx
+  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
+    resource: repo://app/(dashboard)/layout.tsx
+  - id: openwiki-source-a91e40a49a660ad476d08b65
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/activity-log/page.tsx
+  - id: openwiki-source-f58ae64a916f7cb6fffb67c4
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx
+  - id: openwiki-source-c30669730475f4aa9f33c2b1
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
+  - id: openwiki-source-b6f11838a613d9a90141b89e
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/loading.tsx
+  - id: openwiki-source-ce194fb513f902915fafa99b
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
+  - id: openwiki-source-fac1d0830b5bfbb903fdd40f
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
+  - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx
+  - id: openwiki-source-747647acacf4633e7407bf5a
+    resource: repo://app/(dashboard)/t/loading.tsx
+  - id: openwiki-source-20d1ca31256bf756f33f5462
+    resource: repo://app/(dashboard)/tenant-scope.ts
+  - id: openwiki-source-f8cfb11c14504e1f5bffb66c
+    resource: repo://app/(dashboard)/trainer/page.tsx
+  - id: openwiki-source-850cd942fe1e04537aa0d1df
+    resource: repo://app/layout.tsx
+  - id: openwiki-source-9c4f624af786337110d6df8a
+    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
+  - id: openwiki-source-c06996997d123afe275c62d8
+    resource: repo://docs/security/FINDINGS.md
+  - id: openwiki-source-8758b08542d46f2287a41256
+    resource: repo://docs/security/REMEDIATION_PLAN.md
+  - id: openwiki-source-2c2bee480a0d8469c64bf3d6
+    resource: repo://docs/security/VERIFICATION_REPORT.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
+  - id: openwiki-source-bac9ca9767a57004b7fbd175
+    resource: repo://lib/supabase/database.types.ts
+  - id: openwiki-source-4976e2df62af98c2fbd74920
+    resource: repo://modules/activity/data/activity.ts
+  - id: openwiki-source-6bfb98fa8be1368970e571d9
+    resource: repo://modules/activity/README.md
+  - id: openwiki-source-35eb0a67f789d85bafadb3ef
+    resource: repo://modules/activity/ui/RecentActivityPanel.tsx
+  - id: openwiki-source-9f5cba7a8936b6015f479258
+    resource: repo://modules/analytics/README.md
+  - id: openwiki-source-6787d888d949c1ba35fe2037
+    resource: repo://modules/analytics/ui/AnalyticsView.tsx
+  - id: openwiki-source-9244ced37838980939ffbdc8
+    resource: repo://modules/batches/domain/alerts.ts
+  - id: openwiki-source-6af3f09918cb46eabe775144
+    resource: repo://modules/batches/domain/metrics.ts
+  - id: openwiki-source-2cad937ecfecf0d996572e65
+    resource: repo://modules/batches/ui/KpiSummary.tsx
+  - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
+    resource: repo://modules/batches/ui/RqmCodeEditor.tsx
+  - id: openwiki-source-7af2656f640bd3970ebcbd6c
+    resource: repo://modules/notifications/README.md
+  - id: openwiki-source-e54269333553bf2d86431b33
+    resource: repo://modules/settings/README.md
+  - id: openwiki-source-43fc612be62686095244f140
+    resource: repo://modules/settings/ui/SettingsModal.tsx
+  - id: openwiki-source-ba13cf29306de2b7b8f8a402
+    resource: repo://modules/shell/README.md
+  - id: openwiki-source-acb2b8116e598d468e5e7b0c
+    resource: repo://modules/shell/ui/AuthHeader.tsx
+  - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
+    resource: repo://modules/shell/ui/MetricsRow.tsx
+  - id: openwiki-source-db7ba2f4f82647195d728010
+    resource: repo://modules/shell/ui/MobileHeader.tsx
+  - id: openwiki-source-b555f591bc861d20d79832b8
+    resource: repo://modules/shell/ui/NavDrawerProvider.tsx
+  - id: openwiki-source-7cb0b5f9c6ed9ed4128872a0
+    resource: repo://modules/shell/ui/Sidebar.tsx
+  - id: openwiki-source-a73ad3d1378cdffc9904678c
+    resource: repo://modules/shell/ui/Topbar.tsx
+  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
+    resource: repo://modules/tenancy/domain/access.ts
+  - id: openwiki-source-f7ae5e0747518115ed202c7e
+    resource: repo://RULES.md
+  - id: openwiki-source-a4e0261d1d83ecd919690ff7
+    resource: repo://shared/README.md
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-9db8826ef803807be7854211
+    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
+  - id: openwiki-source-79c2984b4ebc22667b81e541
+    resource: repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql
+  - id: openwiki-source-e1c58fb209c8aac5e0abb15d
+    resource: repo://tests/unit/display-role.test.ts
+  - id: openwiki-source-e251531b107f39bce86744e7
+    resource: repo://tests/unit/rqm-action.test.ts
+  - id: openwiki-source-0a5743f3b49f658216da5228
+    resource: repo://tests/unit/sidebar.test.ts
+  - id: openwiki-source-bd488927017b83e124fb024a
+    resource: repo://tests/unit/status-render.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 
@@ -52,8 +151,8 @@ where a change belongs.
 The direction new code must not take is downward into `shared/`: a chrome affordance belongs to
 `shell` and reuses its primitives (rule 25); a component that needs a profile, a tenant or a fetch
 has already left `shared/` (rule 15). The docblock and README of each module, plus
-`docs/adr/ADR-004-untracked-document-semantics.md`'s "untracked is unknown, not zero" rule, are
-what keep `AnalyticsView` in the chart layer instead of deciding compliance itself.
+[ADR-004](../../docs/adr/ADR-004-untracked-document-semantics.md)'s "untracked is unknown, not
+zero" rule, are what keep `AnalyticsView` in the chart layer instead of deciding compliance itself.
 
 ## Analytics: a chart layer over someone else's snapshot
 
@@ -61,14 +160,14 @@ what keep `AnalyticsView` in the chart layer instead of deciding compliance itse
 `requireScope` — which also bounces a trainer to `/trainer` before any fetch — then fetches
 `getBatchesSnapshot(scope.tenantId)`, folds tenant access, and hands `Batch[]` to the client island
 `AnalyticsView`. No chart data is queried separately and there is no analytics table — the snapshot
-*is* the analytics source.
+*is* the analytics source. The unscoped `/analytics` route is only a `legacyRoute` forwarder.
 
 The consequence worth knowing is that counts cannot drift. The alerts donut is built from
 `alertCategoryCounts(batches)`, the alert engine's category roll-up over the same class of rows
 the dashboard's Needs-attention queue consumes, and there is no stored alert-count table (alerts
 are computed on read, a locked domain fact). A second, persisted alert count would be the way this
-breaks. The same holds for document compliance: `AnalyticsView` scores each batch against *its
-own* program catalog through `criticalRequirements`, and ADR-004's untracked rule means a batch
+breaks. The same holds for document compliance: `AnalyticsView` scores each batch against *its*
+*own* program catalog through `criticalRequirements`, and ADR-004's untracked rule means a batch
 tracking no critical requirement is filtered out of the ranking rather than plotted at 0% —
 unknown is not zero. When nothing at all is scored the card says which of the two causes applies
 (no requirements defined at all, or no batch tracking one) instead of leaving an empty titled
@@ -78,7 +177,8 @@ program catalog, so it is a reachable, routine screen — not an edge case.
 Analytics is the deliberate exception to the app's hand-rolled chart primitives: Tremor renders
 through Recharts, so `AnalyticsView` is a `'use client'` island while the route stays a Server
 Component (rule 26 — client islands only for interactivity, and Recharts needs the browser).
-Tremor's own styling is left alone rather than mapped onto design-system tokens. `AnalyticsView`
+Tremor's own styling is left alone rather than mapped onto the semantic color tokens of
+`app/globals.css` (rule 22); it is scoped to this module by Tremor's own config globs. `AnalyticsView`
 is props-only: each figure comes from the page's snapshot or a module's `domain/`, so nothing
 here is a client-side aggregation over untrimmed rows and the module adds no rule 5 exposure of
 its own — the fields it plots (progress, NTP lag, scholars) are fields the trainer is allowed to
@@ -123,7 +223,10 @@ it), so the overlay props below are pinned there rather than in a component test
 ## Activity Log: what is recorded, and what deliberately is not
 
 The audit trail is narrow on purpose, and the narrowness is the fact a new write has to reckon
-with.
+with. The security audit records this as an open pair of findings: F-11 (anyone in a school can
+insert a log row, in any name) and F-12 (the app barely writes the log at all, and nothing records
+refused actions). Both are still **Open** in the verification report — the write path has since
+been added, but the policy is untouched and one call site is not a trail.
 
 **What is recorded.** `modules/activity/data/activity.ts` is the full fetch → map → derive
 contract (rule 17) and the only `activity_log` writer in the repository. `ACTION_TO_TONE` is a
@@ -140,7 +243,7 @@ happened.
 `profiles` join and renders `who: 'System'`, `role: 'system'`. `toRelativeWhen` turns an
 unparseable timestamp into `''` instead of `Invalid Date`, and displays a future-dated row as a
 date rather than hiding it. Tone is a coloured dot beside text, not the sole signal (rule 23) —
-though the `.activity-dot` / `.tone` classes the dot depends on live in `globals.css`, which is
+though the `.activity-dot` / `.tone` classes the dot depends on live in `app/globals.css`, which is
 not in this checkout, so the dot's colour can only be verified by eye.
 
 **What is not recorded.** `appendActivity(entry)` is the only insert and it is **best effort by
@@ -151,9 +254,9 @@ in a database-less deployment report `logFailed`. The reporting channel is the s
 that calls it, `setBatchRqmCodeAction` in `app/(dashboard)/t/[tenantCode]/actions.ts` — and the
 *event*, not the write, is conditional: re-saving an identical code skips the entry, otherwise it
 records `action: 'updated'` on `entity_type: 'batch'` with `from`/`to`/`source` in `metadata` and
-surfaces `logFailed` so `RqmCodeEditor` can print "The activity log entry could not be written."
-beside the saved code. A successful edit with a failed append is therefore *silent* on the
-dashboard and the activity log, and visible only where the edit happened.
+surfaces `logFailed` so `RqmCodeEditor`'s saved note can append "The activity log entry could not
+be written." beside the saved code. A successful edit with a failed append is therefore *silent*
+on the dashboard and the activity log, and visible only where the edit happened.
 
 That single call site also explains why the append sits in `app/` rather than in
 `modules/activity`: the action composes three modules' `data/` layers (tenancy scope, batches,
@@ -166,20 +269,23 @@ The rest of the write surface is the gap: no other route, action or module calls
 verifications and deletions that go through their own data-layer writes leave no event, and the
 feed renders exactly what the action path recorded. Treat "an action happened" and "an action
 was audited" as different claims until a writer covers them, and add the `appendActivity` call
-in the same change as any new write you want audited.
-`tests/unit/rqm-action.test.ts` mocks `appendActivity` and pins the other half — that a failed
-append still reports the save as saved with `logFailed`, and that an identical re-save never
-calls it.
+in the same change as any new write you want audited. `tests/unit/rqm-action.test.ts` mocks
+`appendActivity` and pins the other half — that a failed append still reports the save as saved
+with `logFailed`.
 
 **Who may write.** The audit intent is append-only, and it is the one place the database enforces
 nothing stronger than membership: `Tenant users can read activity log` is `can_access_tenant(tenant_id)`
-and the insert policy is the same predicate with no role check — so a **viewer** can insert,
-while most writes elsewhere bottom out in `can_manage_tenant()` (rule 4's viewer read-only stance
-is about the entity rows, not the log). Only `select` and `insert` policies exist: no app code
+and the insert policy is the same predicate with no role check — so a **viewer** can insert, while
+most writes elsewhere bottom out in `can_manage_tenant()` (rule 4's viewer read-only stance is
+about the entity rows, not the log). Only `select` and `insert` policies exist: no app code
 updates or deletes an `activity_log` row, and nothing stops one either, because no `update`/`delete`
-policy is defined. ADR-001 X2 leans on this: attendance is mutable in place and every edit is
-supposed to write an `activity_log` event, and ADR-007 Elig-6 handles a late dropout correction
-the same way.
+policy is defined. That combination — any member may insert, nothing validates the actor — is
+F-11's stated impact ("the audit trail cannot be trusted"); the remediation plan
+([`docs/security/REMEDIATION_PLAN.md`](../../docs/security/REMEDIATION_PLAN.md) items 1.6 and 3.5)
+would bar a viewer's insert and stamp the actor from time and session in a trigger, so today's
+`profileId` is whatever the caller passes. ADR-001 X2 leans on this design: attendance is mutable
+in place and every edit is *supposed* to write an `activity_log` event, and ADR-007 Elig-6 handles
+a late dropout correction the same way — with no attendance writer in the app yet.
 
 ### Reading it back
 
@@ -201,19 +307,19 @@ The paged route reads `?page=N` (`PAGE_SIZE = 50`), labels the subline `Page N` 
 first page, and offers "Load older events" only while `hasMore` holds. The link carries `?page=N+1`
 and nothing else, so each older page is re-derived from the URL rather than accumulated
 client-side — which is why the subline is a page label, not a running event count. `page` is parsed
-with `Number.parseInt(pageParam ?? '0', 10) || 0` inside `Math.max(0, …)`, so a garbage or negative
-`?page=` degrades to the first page rather than to a broken `range`. Its render ladder puts
-`no-tenant-access` ahead of "nothing to show": `events.length === 0 && noTenantAccess` renders
-`NoTenantAccessState`, then plain empty renders "No activity yet", then rows. The sync-failed
-banner sits *outside* that ladder with its own retry link, so a failed fetch never reads as an
-empty feed.
+with `Number.parseInt(pageParam ?? '0', 10) || 0` inside the range clamp `Math.max(0, …)`, so a
+garbage or negative `?page=` degrades to the first page rather than to a broken `range`. Its render
+ladder puts `no-tenant-access` ahead of "nothing to show": `events.length === 0 && noTenantAccess`
+renders `NoTenantAccessState`, then plain empty renders "No activity yet", then rows. The
+sync-failed banner sits *outside* that ladder with its own retry link, so a failed fetch never
+reads as an empty feed.
 
 The dashboard's `RecentActivityPanel` is handed six events fetched bounded —
 `getActivitySnapshot(6, 0, scope.tenantId)` — rather than slicing a full feed, and renders its own
 empty sentence. Unlike the feed route, the dashboard does not fold access on the activity read: it
-only runs after its own batch-snapshot guard, so a no-tenant verdict is normally already answered
-there and the panel simply shows no events. The unscoped `/activity-log` route is only a
-`legacyRoute` forwarder.
+only runs after its own `guardState`, and that ladder already returns `NoTenantAccessState` for a
+no-tenant verdict, so the panel can only ever be reached with something to render. The unscoped
+`/activity-log` route is only a `legacyRoute` forwarder.
 
 The Topbar's bell links here and stays inside the current school's scope; there is no read/seen
 column, so it carries no unread badge rather than a fabricated number, and it is hidden on
@@ -226,13 +332,14 @@ inside `SidebarOverlays`. It shows the real signed-in name, role, school name an
 from the layout, so the Workspace section is truthful. Nothing else persists:
 
 - `tenant_settings` *has* been migrated (ADR-001 §11: signatories, letterhead,
-  `partial_billing_enabled`, progress threshold, and — since ADR-007 — a nullable
-  `max_absence_percent` override) with a `can_access_tenant` read policy and a `can_manage_tenant`
-  write policy — but it has no data layer and no UI here, so the modal still has nothing to write.
-  Columns that moved live on the *batches* table beside it (`rqm_code`, `ntp_*`, `total_amount`,
-  `approved_slots`), which is why RQM curation is not a settings surface. Only the ADR-001 and
-  ADR-007 migrations reference the table; no `modules/*/data/` file does. The modal's own docblock
-  still says the table is "not yet migrated", so the comment is the stale part, not the behavior.
+  `partial_billing_enabled`, a `max_absences` override, `progress_threshold_percent`, and — since
+  ADR-007 — a nullable `max_absence_percent` override) with a `can_access_tenant` read policy and a
+  `can_manage_tenant` `for all` write policy — but it has no data layer and no UI here, so the
+  modal still has nothing to write. Columns that moved live on the `batches` table beside it
+  (`rqm_code`, `ntp_*`, `total_amount`, `approved_slots`), which is why RQM curation is not a
+  settings surface. Only the ADR-001 and ADR-007 migrations reference the table; no
+  `modules/*/data/` file does. The modal's own docblock still says the table is "not yet migrated",
+  so the comment is the stale part, not the behavior.
 - "Save changes" calls `onSaved`, which closes the modal and shows a `Settings saved` toast.
 - The one Preferences row, compact density, is local `useState` — a reload resets it; the `Switch`
   is wired to the flag and the `.density-compact` class its docblock reserves is applied nowhere,
@@ -269,7 +376,7 @@ rather than in `Sidebar` because the expand button must sit outside `<aside>` on
 `.sidebar.collapsed` sets it `visibility: hidden`; `useNavDrawer` throws outside the provider
 rather than defaulting, so a stray shell component fails loudly instead of rendering an inert
 control — and `sidebar.test.ts` mocks the hook, which is exactly why the throw has no test of its
-own. `AuthHeader` (Clerk `SignInButton`/`SignUpButton`/`UserButton`) is in `ui/` but rendered by no
+own. `AuthHeader` (Clerk `SignInButton`/`SignUpButton`/`UserButton`) is in `ui/` but imported by no
 layout in this app — the dashboard layout mounts the provider plus three of the four chrome
 components — so treat it as available, not live.
 
@@ -280,9 +387,9 @@ everything but Settings regardless of role. That is why "Add user" (admin-only) 
 usability, but the role is still the trusted one, so the row can be shown to exactly the people
 whose route would accept it. The `All schools` overview row is gated the same way, on
 `isAdmin && !isTrainerRoute`. Workspace rows are never gated — Billing shows for everyone because
-its route redirects a trusted trainer server-side (`redirect('/trainer')` off `resolveTrustedRole`,
-ahead of any preview override), so the row is not a dead end despite being stripped from the
-trainer menu. Who is trusted for what, and which axis wins, is
+its route redirects a trainer server-side (`redirect('/trainer')` off `resolveTrustedRole`, ahead
+of the fetch), so the row is not a dead end despite being stripped from the trainer menu. Who is
+trusted for what, and which axis wins, is
 [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md).
 
 The load-bearing detail is that both flags come from *trusted* sources in
@@ -344,8 +451,8 @@ title/subtitle/link block and nothing else, and fetches `getBatchesSnapshot()` w
 argument because `can_read_batch` already limits rows to batches assigned to the caller. Its copy
 promises attendance and training progress, which is why it is self-contained — the `attendance`
 module is still a stub, so the page is sized to grow into an attendance home rather than growing
-panels it would have to re-source. Trainers are redirected here from `/t/<code>/dashboard` and
-from Billing.
+panels it would have to re-source. Trainers are redirected here from `/t/<code>/dashboard`
+explicitly and from every other office screen through `requireScope`.
 
 `sidebar.test.ts` is the coverage for the nav and identity contract — escape ordering (school menu
 before drawer, nothing while an op modal owns Esc), the switcher's locked and not-set states, the

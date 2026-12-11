@@ -5,7 +5,7 @@ description: "Entry point before changing TVI-CAMS: the route from a task shape 
 tags: [quickstart, routing, invariants, verification, workflow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
+    at: 2026-12-11T11:52:07.506Z
 sources:
   - id: openwiki-source-10906e03e3f3530d2d51e5ab
     resource: repo://.claude/hooks/protect-static-dirs.sh
@@ -15,6 +15,8 @@ sources:
     resource: repo://.env.example
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
+    resource: repo://app/(dashboard)/layout.tsx
   - id: openwiki-source-a8f82cfd8b3b550b92770944
     resource: repo://app/(dashboard)/legacy-redirect.tsx
   - id: openwiki-source-e054b37cac907dbf9b531bbf
@@ -37,6 +39,10 @@ sources:
     resource: repo://docs/adr/ADR-007-attendance-based-dropout-rule.md
   - id: openwiki-source-6274a82a4962ca0eff3e198d
     resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
+  - id: openwiki-source-8758b08542d46f2287a41256
+    resource: repo://docs/security/REMEDIATION_PLAN.md
+  - id: openwiki-source-2c2bee480a0d8469c64bf3d6
+    resource: repo://docs/security/VERIFICATION_REPORT.md
   - id: openwiki-source-77b021311c7cb4c8d8432fb2
     resource: repo://e2e/auth.spec.ts
   - id: openwiki-source-2fda883e9b76745f69f487f7
@@ -57,6 +63,8 @@ sources:
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
   - id: openwiki-source-acb73c82b90d7c0325351e5f
     resource: repo://supabase/migrations/README.md
+  - id: openwiki-source-ed98be7f7e2df3acabd22362
+    resource: repo://supabase/tests/profile_membership_hardening.test.sql
   - id: openwiki-source-2020074c6fdeab02aae020b7
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-e251531b107f39bce86744e7
@@ -65,7 +73,7 @@ sources:
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Quickstart: Routing a Task, the Verification Loop, the Invariants
@@ -117,11 +125,14 @@ lives on the linked page, not here.
 | --- | --- | --- |
 | Orient yourself; start a `/t/<code>` screen | [Tenant scoping and role authority](workflows/tenant-scoping-and-role-authority.md), [tenant isolation](architecture/tenant-isolation-and-rls.md) | 1, 2, 5, 24 (all six states), 26 |
 | Add a route or move a route group | [Routing and the request path](architecture/nextjs-routing-and-request-path.md) | 26 — a group outside `(dashboard)` is unguarded until it calls the gate itself |
+| Add or fix the trainer-facing refusal on an office page | [Routing and the request path](architecture/nextjs-routing-and-request-path.md), [audit status](security/audit-and-remediation-status.md) | 4, 5, 19; remediation 1.11 is unapplied |
 | Add a module data function or an entity contract | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 7–10, 14, 17, 18, 19 (guard order) |
 | Move or rename an import | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md) | 7–10 `[lint]`, 13 |
-| Change the schema, a policy or a migration | [Data model and RLS](architecture/data-model-and-rls.md), [live Supabase and migrations](operations/live-supabase-and-migrations.md) | 1, 20, 30, **36** before touching the project |
+| Add code to a module, or scaffold a module that has only a README | [Module boundaries and the data pattern](architecture/module-boundaries-and-data-pattern.md), [overview](architecture/overview.md) | 11, 12, 14 |
+| Change the schema, a policy or a migration | [Data model and RLS](architecture/data-model-and-rls.md), [live Supabase and migrations](operations/live-supabase-and-migrations.md), [audit status](security/audit-and-remediation-status.md) | 1, 20, 30, **36** before touching the project |
+| Run, write or repair a migration locally | [live Supabase and migrations](operations/live-supabase-and-migrations.md) | 20, 36 (a local `db reset` is allowed; the hosted apply is not) |
 | Change billing rates, readiness or a packet transition | [Billing](modules/billing.md), ADR-001 + ADR-003 + ADR-008 | 27, 30 |
-| Touch auth, a role decision or a Server Action's authority | [Auth and provisioning](modules/auth-and-provisioning.md), [Tenancy](modules/tenancy.md) | 3, 4, 5, 6 |
+| Touch auth, a role decision or a Server Action's authority | [Auth and provisioning](modules/auth-and-provisioning.md), [Tenancy](modules/tenancy.md), [tenant scoping](workflows/tenant-scoping-and-role-authority.md) | 3, 4, 5, 6 |
 | Provision a user or seat a school's first member | [User provisioning and membership](workflows/user-provisioning-and-membership.md), [Tenancy](modules/tenancy.md) | 4, 5, 12, 30 (registry boundary) |
 | Extend the platform-admin school registry | [Tenancy](modules/tenancy.md), ADR-006 | 30 — anything past the registry tables needs its own ADR |
 | Touch attendance or the dropout rule | [Attendance and dropout eligibility](workflows/attendance-and-dropout-eligibility.md), ADR-007 | 14, 30 |
@@ -206,7 +217,7 @@ pnpm build               # the only step that compiles Server Components
 3. **test** — `vitest run`; the `include` glob `tests/unit/**/*.test.ts` in `vitest.config.mts` is
    the only guard against a spec placed elsewhere. Time-dependent behavior is frozen with
    `vi.setSystemTime` on a fixed as-of date (`batches.test.ts` uses `2026-06-01`), and rule 34's
-   prose still says there is no runner — it is stale by 32 specs.
+   prose still says there is no runner — stale since Vitest was stood up.
 4. **build** — a page can typecheck perfectly and still break the RSC boundary.
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck and unit tests on every PR and on `main`, on
@@ -214,14 +225,15 @@ Node 22, needing no secrets. Node 22 is mandatory: Vitest 4's rolldown throws
 `ERR_INVALID_ARG_VALUE` before any test loads on Node 21 or older. CI runs neither `pnpm build`
 nor Playwright. `pnpm test:e2e` is opt-in and local: `playwright.config.ts` boots `pnpm dev` and
 `e2e/auth.spec.ts` uses a Clerk testing token to assert `/dashboard` redirects to `/sign-in`,
-exercising the `requireAuthenticatedUser()` gate rather than `proxy.ts`. `@clerk/testing` supplies
-the token and `.env.example` supplies the `pk_test_*`/`sk_test_*` pair plus a seeded test user.
+exercising the `requireAuthenticatedUser()` gate rather than `proxy.ts`.
 
 ### What a green loop cannot prove
 
 - **No RLS coverage.** There is no `tests/integration/` or `tests/security/`, so rule 35's
   real-Supabase requirement is fulfilled by nothing and every authorization claim rests on
-  reading the migration. Still the most valuable missing test class.
+  reading the migration. Still the most valuable missing test class. The one policy suite that
+  exists — `supabase/tests/profile_membership_hardening.test.sql` — is plain SQL run by hand
+  against a *local* stack, outside `pnpm test` and outside CI.
 - **Mocks at every boundary.** `supabase-server.test.ts` mocks `createClient` and Clerk's `auth`;
   `rqm-action.test.ts` mocks `resolveRouteScope`, proving the action's own policy but not that a
   page hands it a real scope. Those files pin how things are *called*, not that Supabase accepts
@@ -252,6 +264,15 @@ still reads `NOT APPLIED` while its column is live and unrecorded. Because
 `batches.billing_deadline` and *gain* the ADR-007 `max_absence_percent` /
 `attendance_records.excused` columns it omits. Record the drift first —
 [live Supabase and migrations](operations/live-supabase-and-migrations.md).
+
+Two consequences of the stage. First, `supabase db reset` is a *local* command and safe to run;
+the prohibition is the push. Second, a local stack is the only place a migration can be tried, and
+`supabase/tests/` suites are hand-run, so nothing forces them into the loop. Security remediation
+item 1.1
+([`20261117120000`](../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql))
+is written, tested on a throwaway local Postgres and **not applied**: until it is, every other
+remediation item is still open too, so policy work routes through
+[audit status](security/audit-and-remediation-status.md) as well as the migration page.
 
 After any migration: regenerate `database.types.ts`, then fix the affected mappers and domain
 types (rule 20).

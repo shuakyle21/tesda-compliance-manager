@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b65133ab14f9c0e621c30925b0044670b049f967badc4f49c6ad8a071c8ecfa3",
+  "pageVersion": "sha256:43ee17673f3702595662eb6a0e4e23c5dd8717cb206895a59eb4fe5b9eb3d0d4",
   "claims": [
     {
       "id": "claim_3da86a224c694356bf364986c8531316",
@@ -803,10 +803,116 @@
           "version": "repo-lines-v1:sha256:d2df91bed0561156aec1f4d0a244e2c7e8006e43fd054c73c016a40cb319ae8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMzg3ODYxM2NmOGI2M2UzMTk3MTY3Y2E2YzFhNjQ5ZTQyZDE3ZGRlODM4NjIwMTJhYzVhZjc0ZGI0MWNiZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYmY0NWEwZGQ1ZmI0MTZiZjBkNDAyMGFmYzY5M2Q0YTRlMDIyOTcyNjM4ZTU3Y2M3ZmYyMmEzOWU5MjU5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNTRmNDAyMWYxNzRiNjMxY2FkNjFkMWY2YTBjOTdlYjc4NjY0NWUzM2I1YzUwNDY0MDNlNTM4YWNkZjk2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjNzViMDM2YmIwNDU0YmM3MGVjMjc4OGM5YzI2ZmJkNDJkMzAwYjMxMDc5NjBiOThjZmM0MTI3YzZlNGFmOGYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9b37b3395cdf4c30a50bccc321d772b3",
+      "statement": "`modules/reports/domain/xlsx.ts` is pure by construction: `buildXlsx` is the only exported behaviour, and the helper functions `xmlEsc`, `colRef`, `zipStore`, and `crc32` stay in `domain/` beside it, so the DOM adapter in `ui/exportXlsx.ts` is the only impure part of the export path (rule 14).",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:ad62aab7bd9d4bdecace12618b8e1279c50ad182f4566a64809c4792697a7ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZDhhOWRmMmQ2ZGI5NWM4N2Y4YjlkNDE3NzEwMjQxZjljMzVlNzYyMmU5ZTY0OTRiZTgwNWMxMTFmZTNiZTkifQ"
+        },
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L64-L70",
+          "version": "repo-lines-v1:sha256:20411915cf7b065e3f0c1556f42785597dacff26162ac5c13046a17cd3ccae75:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJjNzdkZGMzNzI0YzY5YWM1NmI3MmQyNDk2MjEzNzdjYTFmYjJlZDU5ODE5Zjk4ZDE1NzA2ZTg4MDk1OTM1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FhMWZjNzM1Y2U0Yjc3ZTVjYWEzMDI5YmIwNmM3YmY4NTk4MDAxMjJiZTVlMzE1NTE2MjQ4ZjdlMGU4NTlmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgwM2Q0NTgzNGU2MDc5YmM3MTY0M2NhYzI5N2QzYTNhOWI4ZGI3ZTc0NDhiMzg1MzFjMjdmZjk5ODYyMmI0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBhZDRiNmM1Y2M0ZmE4NTRjYWFmMzhiZDJlYWY3NDcyYjZlZjNkYmE0MzVmMjJhZGJmNDg5ZTAxMTdhMDlkNCJ9"
+        },
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L92-L93",
+          "version": "repo-lines-v1:sha256:5277d146ac6ef6a0e57bed2160503265e853fe6b61848a82d92022dbbc8f9943:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE2NGRiZDcwZjQxN2U2ZWY1ODNiNzQ5N2MzZmM0Mjc4MzZlNDYxYjM2ZGQyMzU2NTRlYmY2NWNjZTAwYjJhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMxNjJmZTY0ZjVjNzVmY2NiMDRhYzU2Y2NmZGUzNzE1MmJjODA1MmQ0NDY5NDI3NDA3OGExODQ1NzkyYTM3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U3ZGUxMDlhYTE3ZjVhNjdjZDQxZDNkMTNhOWM5MDVhNDI5OGY1ODUzNjkzZWNmY2E2NzUwNGJkNDc5NzNmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIyNTgxMmU3OTRkZTAzY2I5YmU3OTQ0NDY2NjlhOWRhNjhmZWE2MDExNmUyZDA3ZTI2Mjk2ZDlmNTE2YWU4OSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:1fde52e11fce83273fde465e40f8816b9af0df0cf343bd9e038fa035610c125e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZmZjg2YzhjNWNlNjIwY2RjOTE4YzlhNWVjYTczOWFlYzE4YjZjYWU0ZjVmYTQzMmZkMzc5MDlhNTZmY2E3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a279df087294126b0af872ea4ce428b",
+      "statement": "The writer's extraction record names rule 35 (module `domain/` must be unit-tested) and rule 8 (a module's public surface is `domain/` + `ui/`) as the reasons it moved verbatim out of `ReportView` into `domain/`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:ad62aab7bd9d4bdecace12618b8e1279c50ad182f4566a64809c4792697a7ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZDhhOWRmMmQ2ZGI5NWM4N2Y4YjlkNDE3NzEwMjQxZjljMzVlNzYyMmU5ZTY0OTRiZTgwNWMxMTFmZTNiZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18444c65610a4b9f87ea973ad0cb800f",
+      "statement": "Report is not the only EGACE surface, but the dashboard panel cannot substitute for it: `EgaceOutcomes` hides itself unless some batch carries an `egace` block and aggregates from its own batch list rather than the report's portfolio selection.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/ui/dashboard/EgaceOutcomes.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:1d450e732daac551e1470f7ffe994ffd754b068256008d52cca5dbc2e8bb88b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMzg3ODYxM2NmOGI2M2UzMTk3MTY3Y2E2YzFhNjQ5ZTQyZDE3ZGRlODM4NjIwMTJhYzVhZjc0ZGI0MWNiZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYWJmMDk1NWQyNjU5NzJkNGEzYTlhNzViYjRiZDc3YzFjMmQ2ZTQzYWQxZDkzZWQ5MTZkMWViNDZmYjM1YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c839afb5ec214bb0b092258f7bf281bc",
+      "statement": "Only `app/` may import a module's private `data/`; the `import/no-restricted-paths` zones generated from the `domains` array also match a module's own `data/` from its `domain/`/`ui/`, so a module's public surface is `domain/` + `ui/`.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L37-L45",
+          "version": "repo-lines-v1:sha256:c80633bcf07fee7f06042aecfcb5c8bf1871bc993a108be4a89195b3b19db68f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJjYjJkMzBmN2JjYTM5ODFiN2IwOTAzMGZkZjhmNTA0ZDc3OThjNGU4ZGY3ZDdjMGNjNjNjNjFlZjdmZGMwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzOWUxNmRjYjVhMDI4OWYxNDQwYmIwY2Y4ZDUyZGJlNTgxZDJhYjY3YjM2YjM0NDBlZGZmNGYxZGY4YWU1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY4ZWMxMjI2MGE2NTEwZDU2NzM0MWJiMGNhZDg4ZTVhOGE0ZjZkNzc4YTNkNmYyZmExNDlmYWI3ZDBmNDg1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFhN2NmZDZmZDg2OWRmODkxMzlkNWMzZDk5NDUwNjI3NTVlYjc3NTZlOWIxMzk1MTU5NWIzODljY2E4OTE3NSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L5-L11",
+          "version": "repo-lines-v1:sha256:291a0e05c972c2f3a2ba73c138ea3ea0e070997cb85a276ac8a6418058addd34:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg4ZmZmMDgzMDFhMmE4ZjA4OTRlNmI5MjlmZjczNWZmYTU0ZDFlZGRmYTBkMjU4MzQ1ZTg4NmZkMGUyZDJhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY4NDI0NDViNDI3YmQ0NDhkZTAyNWY3MzkwMjg4OWE3MTM5OGNkMmZlYTYwNWE1NWUzNjNjZTI1ZGJhZGM4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcbfc60849154ec7b904f9b7d8bc43bd",
+      "statement": "`requireScope` itself redirects a trainer to `/trainer` before returning, so the report route's hand-written `resolveTrustedRole` redirect is a deliberate second gate rather than the only one.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L50-L60",
+          "version": "repo-lines-v1:sha256:a48cf796d5e7e349e474e0c7d90498130f5d57aa88f67d94dd6ac4003ae506a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0YjVhNzYxMThiYmMzYTc4ZDdmNTc2OWI3ZmQzYWZkMGRiNTI2NGYwMDQ0NjI1OTY5YjU5MDZmZDc1OGYxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYTAwNGQzOTJkMDc0MWI0OWI5OWQ1MzM4YWE3NTU0YzgxZmZlNjE0YWJlOTUwMDM4YjMxMDYzY2M3ODQ0NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YmZhMmNlN2I5NDc3NTczN2NiMTY4MWZkODhkYzE5NDQ5MDY0ZTQ1MDI3ZDVlZTFmYjFiZGU2N2FlMWQ3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NDUyODBiNmQ3ZjI0NGJkNDg0MDdlYWI2NzI3YWIwOGIyODQ1ZTY1ZjQ4MzdkMTkyNmVlODBjNjg3NjJiNzUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L81-L90",
+          "version": "repo-lines-v1:sha256:8d0ee457b42cf4e0311faa09ab9f1fcaead515ceb649692a38c9a44a182f839d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYjdlN2Q2NWIyYjJjMjQxYzE5MTljMDY4OGI3NTc3MjJhYzI1MTI5M2E3Njc0YzBkNTBiY2VmZjg2YTJhMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhODVmMTkyNzkzOTg3YTc4Y2MzNzQ4ZDUyZDNmM2FhY2ZmZDI0OWRiMzYzYzNiYjg3YTk1ZDMxNWI5MDc1MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxZDU1YTk2NTgxYmI5ZTc4ZjAxNDY4NDUwNzRmNDkxYTMyOTg2MzVjMWFhMjQ4NDQwNGQxMmE3Zjc3MjAyMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NzIzODMxYTVjODc1ZjhhN2ExYzY5YWEyOGJhYmJlYTRkNGNiNmMyZTRhZDhhNzc4OTU3Y2U1NWFmMDc0YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a3c0e512b3b467f96fd884aa26593fe",
+      "statement": "On a live read the report shows every certified scholar as certified-but-unclassified: the table prints an em dash for a blank status, dashes occupation/employer for anyone not wage- or self-employed, and dashes salary on a falsy value, because the mapped `employmentStatus` is the hardcoded empty string.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L108-L110",
+          "version": "repo-lines-v1:sha256:55db645e22f4937a8339fc82c126edbd9ea92e5fa12e490b1584fbb5686446de:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FjMjk3ZTlmN2QxMzQ2YzI5NWVlZWNhZjBjM2JkYjcwM2E1MGI2YjIwMmRkNjZhMGUzMTJmNjVlNGUzYmM4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVjODNmOTFhZWRjZGMwMDUyOGY5NTliYmFkNmE2MjgxNzEzNWE2M2EyZmIxZjQ1MjVjNjVmZWQyMTYxZTJkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EmploymentReportTable.tsx#L47-L56",
+          "version": "repo-lines-v1:sha256:efab9d799aa85a96c5de0b1c998ce219f509a968669229572706bc42dd540306:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTUwOTlmYmI0MDA5MGNiMDdiZWY4NDY1MmUwMWJlMTZkYjQ3YTkzYjJhYjI1MGMxOTA3ZTNjOTkxNjk1ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YzY0ZTA2MzhlNmYxNGQ2ZTk2MGNlYWE1NDdiNTIyNWU5N2JiMjcwYmNlNzA1MjlhYzg5ZDVmOWY3ZGQxZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNmQ0OGIwMWI1YTkzYTI2YjM1Mjc5NTIyM2EyNDMwMGFhYWYwNTY0OGEwZDg4ODlkOGQ0YzMxODZhNjFhODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlNjdiYWJlMWI2OTM0Y2ZiNTk4ZjQ3NjliNWUxNzEzMWQ4OTU3OGM5NGJkNGY2YjdkNGM0ODBjOGM2NWU5MjIifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EmploymentReportTable.tsx#L76-L86",
+          "version": "repo-lines-v1:sha256:c12c3ad4caf89ca3b9b6d8b6c2733998d0ccafc02312c993692b1d4c0953958b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNmI1NGQwOWJlOTI5ZmY2NDZkMGZjYzllYjdiMWViY2UzZjcwZTJlNjMyNjI0MjBiYzFjM2IwMDA1Mzc4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGY0NTBjYzgxYmY2YWY4YjUzOTI1OGVlY2I1Mzg5Y2FlNzJmMTU4ZmZhZDQyMzJhNjQyMTY0ZjQxNWEwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNWRkNTRjODFmNTlkMGFhMjYwMmU1MDA5OTQzNTJlMWVmNjQ1Mjk2N2UyZjY0MGJiNTVjMGJhZTFmZDk5MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYTUwNGFiMGQ3YzIwNmE2MWJjODYxYWE1ZmRlY2IyZWUzZWZjMTYyNjIxMDlkMzc3MzAyNzU4ODI4MThkYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f10ba4fbf06a4cc9af1bffee2de5e536",
+      "statement": "Module `domain/` files are documented as pure business logic with no I/O — the rule the reports rollups are written to.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L50-L50",
+          "version": "repo-lines-v1:sha256:c7413eaa2fdd625ec8d089883c4e1301382f23513cdefda0d9c2279211fdfc21:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc0MTNlYWEyZmRkNjI1ZWM4ZDA4OTg4M2M0ZTEzMDEzODJmMjM1MTNjZGVmZGEwZDljMjI3OTIxMWZkZmMyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc0MTNlYWEyZmRkNjI1ZWM4ZDA4OTg4M2M0ZTEzMDEzODJmMjM1MTNjZGVmZGEwZDljMjI3OTIxMWZkZmMyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU1ZGY3YWQ0ZmY2NmE3YzliNTM0MGMxNmY0YzAyNzRlNmI2MzY1MWY5OTcwZDYzYTQ4ZDlkYTBhZGU0YWZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMzYWE5OGQyMWYzNmNmMDkzMzAzMjJlYmNkMTMxYzg1YzdhZGU4NTE3OGU0NmQzY2ExNjRkOTM4NzExMzdkZiJ9"
+        },
+        {
+          "resource": "repo://modules/reports/domain/egace.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:0d3c12f8c41f5e02e4290bd307f8d3d01d34b6e257eb6369eacb86cc2d14fe3b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFiMzYzNjQ5MjdhYTlhODdkZWQxNDgzY2RiYzc3ODg4ODIxYThmZGQ2YzIyMmM1MGM3NTA5NGMyOGY3OGQ1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwNjEwNzU3NzBhYTkwZTkxZDVlN2ViMDlhNGE3YjE3YTZmODFlOGE2NWRlNzI2ZThjNjBhMGQxNTkwMjg2YSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/domain/employment.ts#L1-L7",
+          "version": "repo-lines-v1:sha256:e02ed490624580ba254f9e7dca434178cce1fcbf912e23cb6e8ae5c15d9a734f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBiODZlY2VjZmRhYjhkYTcxZjFiOTg2N2FiYzRkMjhlOGNkZGEwMWU1ODkyMTc4MWYwOTc3YjU1MDJhMDJkZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T03:35:17.637Z"
+    "at": "2026-12-11T11:52:07.506Z"
   }
 }

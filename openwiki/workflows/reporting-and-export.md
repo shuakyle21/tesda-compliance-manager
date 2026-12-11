@@ -1,8 +1,8 @@
 ---
 type: workflow
 title: "Workflow: Report Build, Terminal Rows and XLSX Export"
-description: "How the report screen is fetched and mapped server-side, how the T2MIS terminal rows and EGACE/employment figures are shaped, how the XLSX writer packages them, and the honest-dash and delivery invariants a new export unit has to honour."
-tags: ["reports", "export", "t2mis", "xlsx", "roster", "missing-source", "date-formatting", "copy-boundary", "rule-23", "rule-27"]
+description: "How the report screen is fetched and mapped server-side, where the recorded batch billing deadline stops, how the T2MIS terminal rows and EGACE/employment figures are shaped, how the XLSX writer packages them, and the honest-dash and copy-boundary invariants a new export unit has to honour."
+tags: ["reports", "export", "t2mis", "xlsx", "roster", "missing-source", "date-formatting", "copy-boundary", "rule-14", "rule-23", "rule-27", "adr-008"]
 sources:
   - id: openwiki-source-e054b37cac907dbf9b531bbf
     resource: repo://app/(dashboard)/report/page.tsx
@@ -12,12 +12,18 @@ sources:
     resource: repo://app/(dashboard)/tenant-scope.ts
   - id: openwiki-source-cebb8a381f810b2ffea84318
     resource: repo://docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md
+  - id: openwiki-source-6274a82a4962ca0eff3e198d
+    resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
   - id: openwiki-source-bac9ca9767a57004b7fbd175
     resource: repo://lib/supabase/database.types.ts
+  - id: openwiki-source-fa1460427741e716baf8631a
+    resource: repo://modules/batches/data/batches.ts
   - id: openwiki-source-ad910b8b276ad30bfcde3f16
     resource: repo://modules/batches/data/learners.ts
+  - id: openwiki-source-b465e228246df6e8641b81df
+    resource: repo://modules/batches/domain/urgency.ts
   - id: openwiki-source-3b276b9b0a11fce35a33b32e
     resource: repo://modules/billing/ui/BillingStatementModal.tsx
   - id: openwiki-source-4bbff9da266e44025f34a633
@@ -46,16 +52,20 @@ sources:
     resource: repo://RULES.md
   - id: openwiki-source-10f9f8c998debff047489862
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
+  - id: openwiki-source-2020074c6fdeab02aae020b7
+    resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-2f2a720146c933f535328706
     resource: repo://tests/unit/report-xlsx.test.ts
   - id: openwiki-source-f74f903bb060be835aa57c10
     resource: repo://tests/unit/reports-domain.test.ts
   - id: openwiki-source-9643403557bfc8e75aa7f9e4
     resource: repo://tests/unit/t2mis.test.ts
+  - id: openwiki-source-b58f839a189d87a7e1f37d39
+    resource: repo://vitest.config.mts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-11T11:52:07.506Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Workflow: Report Build, Terminal Rows and XLSX Export
@@ -70,9 +80,10 @@ The module and its writer on [Reports, EGACE and the T2MIS export](../modules/re
 the 48-column layout and the reverse import direction on
 [Import, export and the T2MIS layout](../modules/import-export.md), and the roster contract on
 [Batches and lifecycle](../modules/batches-and-lifecycle.md) are the neighbours; this page is the
-composition and stops at their edges.
+composition and stops at their edges. Nothing here renders a design-system element of its own —
+component and token rules live in `RULES.md` §4.
 
-Two framings hold everything below together:
+Three framings hold everything below together:
 
 - **The export is assembled on the server, not in a client island.** The batch snapshot and the
   scholar roster are both read in the route; `ReportView` receives a finished `Batch[]` tree and a
@@ -80,6 +91,9 @@ Two framings hold everything below together:
 - **A short sheet reads exactly like a correct one.** Paging, failing the snapshot on a broken
   qualification read, keeping `''` separable from "not recorded", and grading the zero-row toast all
   exist because truncation and blank filler fail silently, while an error fails loudly.
+- **Nothing reachable from this flow writes.** The screen reads the recorded billing deadline into
+  the `Batch` tree but displays none of it (see [the deadline](#the-recorded-billing-deadline-is-carried-not-shown)),
+  and the only side effect of the click is a file on disk.
 
 ## One direction: read → map → serialize → download
 
@@ -100,13 +114,13 @@ sequenceDiagram
   U->>P: GET /t/code/report
   P->>P: requireScope, then its own trusted-role gate
   P->>DB: getBatchesSnapshot scoped to the tenant
-  DB-->>P: ok | sync-failed | unconfigured
-  P->>DB: getTenantRosterSnapshot - learners paged by 1000
+  DB-->>P: ok or sync-failed or unconfigured
+  P->>DB: getTenantRosterSnapshot, learners paged by 1000
   DB-->>P: scholar rows, then one facts row per batch
   P->>P: selectBatchesForDisplay, then attachRoster
   P-->>V: batches, caller tenants, rosterFailed, asOf
   U->>V: Export to Excel (T2MIS)
-  V->>X: rows (already sorted) and tenantOf
+  V->>X: rows already sorted, and tenantOf
   X->>X: buildT2misRows writes one line per scholar
   alt zero lines
     X-->>V: Export unavailable if rosterFailed, else Nothing to export
@@ -182,11 +196,11 @@ and rule 8 is the `import/no-restricted-paths` zone list in `eslint.config.mjs`,
 ## Hop 2 — the two loaders, and why the roster pages
 
 `getTenantRosterSnapshot` is awaited after the batch snapshot. Inside it, `fetchRosterRows` loops
-`range(from, from + 999)` with `ROSTER_PAGE = 1000` and stops only on a short page. The loop exists
-because the API caps a response at 1000 rows and silently drops the remainder; without it a large
-school would export its first thousand scholars with no error anywhere. Ordering is `last_name`,
-`first_name`, `id` — the surname alone ties, and an unordered tiebreak would reshuffle the walk and
-drop or repeat rows between pages.
+`range(from, from + ROSTER_PAGE - 1)` with `ROSTER_PAGE = 1000` and stops only on a short page. The
+loop exists because the API caps a response at 1000 rows and silently drops the remainder; without
+it a large school would export its first thousand scholars with no error anywhere. Ordering is
+`last_name`, `first_name`, `id` — the surname alone ties, and an unordered tiebreak would reshuffle
+the walk and drop or repeat rows between pages.
 
 The second query in the same function pulls `training_calendar_code` and the composite
 `tenant_qualifications → qualifications` embed, one row per batch, and `mapTenantRoster` hangs it on
@@ -216,6 +230,41 @@ one. That toleration is what let migration `20261111120000_add_t2mis_terminal_re
 purely additive and needed no version detect: no `code === '42703'`-style carve-out survives in
 `modules/` or `app/`.
 
+## The recorded billing deadline is carried, not shown
+
+`getBatchesSnapshot` maps `billing_deadline` into `Batch.billingDeadline` (and its derived
+`daysToBilling`) for every batch, so the report's `rows` already carry the field. Nothing in
+`modules/reports/` reads either one: no report `ui/` component prints a deadline, and
+`T2MIS_COLUMNS` has no deadline header, so the workbook cannot print one either. The report is
+therefore a *reader* of [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) without
+being a *surface* for it.
+
+The ADR is `Proposed` and amends only ADR-003's P5, and only for the batch-level deadline; the
+responsibilities it fixes all sit on the dashboard side:
+
+| ADR-008 term | Where it lands | In this flow? |
+| --- | --- | --- |
+| BD1 — nullable `batches.billing_deadline`, entered by a person | migration `20261024110000`, hand-written into `lib/supabase/database.types.ts` | carried on `Batch.billingDeadline` |
+| BD2 — null means "not recorded", never inferred from `end_date` | mapper reads `row.billing_deadline ?? null`; `null` is the type's own comment for "no deadline recorded" | blank cells are honest, but nothing labels them |
+| BD3 — urgency computed on read from the snapshot fetch time | `daysUntil` inside the mapper, `urgencyTier` in `domain/urgency.ts`, `attention.ts` / `alerts.ts` consumers | not surfaced |
+| BD4 — counts only while a billing obligation is open | `hasOpenBillingObligation` in `domain/urgency.ts` | not applied — the report lists completed cohorts on purpose |
+| BD5 — packet `due_date` still derived per tranche | packet code, untouched | no |
+
+Three consequences for anyone extending this page. First, `daysUntil` measures against `Date.now()`
+at *map* time, not against `snapshot.fetchedAt` — it is the one place in this flow where a clock
+enters a `domain/`-adjacent value, and the one that would move if the report ever prints
+`daysToBilling`. Second, BD2 says every surface renders a missing deadline as an explicit
+unavailable state; a countdown column added to the sheet must therefore dash a null rather than print
+a number derived from `end_date`, which is exactly the mapper bug ADR-008 was written to stop. Third,
+BD4's obligation gate is a dashboard convenience, not a report rule: the report's snapshot is
+deliberately unfiltered by status, so a completed batch must still show its recorded deadline.
+
+Operationally the column is not live everywhere. The ADR's file is "NOT APPLIED" and unrecorded, so
+`select('*')` on a database without it yields `undefined`; the mapper's `?? null` and
+`tests/unit/batches.test.ts` cover that, and pending migration means no batch has a real deadline
+yet. Nobody can enter one either — there is no import or edit path, so the column is a mapper with a
+type, a test, and no author.
+
 ## Hop 3 — EGACE and employment rollups before the sheet
 
 Both tabs are derived inside `ReportView` from the joined tree, by pure helpers (rule 14):
@@ -238,8 +287,8 @@ non-summing buckets.
 
 ## Hop 4 — the missing-source rule, and where the screen and the sheet part
 
-Rule 23 carries two clauses that a reader will meet in this file's neighbourhood: dates always print
-the year, and **a metric with no source renders `—` plus what is missing, never `0`**. The second is
+Rule 23 carries two clauses that a reader will meet in this file's neighbourhood: *dates always print
+the year*, and **a metric with no source renders `—` plus what is missing, never `0`**. The second is
 the harder one, and it is where the screen and the sheet diverge farthest.
 
 On screen the rule is applied three ways, none of which the sheet inherits:
@@ -261,8 +310,8 @@ metric's behalf — with two exceptions, both of which degrade to `''` rather th
 
 That makes the sheet compliant by construction and a *new* export unit precarious: any future sheet
 over `EgaceCounts` or the employment rollup would take `egaceVal`'s zeros without a marker, which is
-why `tests/unit/reports-domain.test.ts` states the limit at the value level — "a caller cannot tell
-'0 employed' from 'employment not tracked'". The same test file pins the `ageOn` boundary the `Age`
+why `tests/unit/reports-domain.test.ts` states the limit at the value level — a caller cannot tell
+"0 employed" from "employment not tracked". The same test file pins the `ageOn` boundary the `Age`
 guard rides on.
 
 The screen's own dashing is also only as honest as its inputs, and the employment inputs are the
@@ -272,7 +321,8 @@ weakest: `employmentFollowUp` is read by `selectEmploymentCohorts` and written b
 `Occupation`, `Name of Employer`, `Address`, `Classification`, `Salary` — do come from
 `learner_details` and do map, while the outcome this screen is built around does not:
 `mapLearnerRow` sets `employmentStatus: ''` behind a TODO, since `learner_details` has only the
-before-training `employment_status_before`. A live sheet therefore carries pre-training employment
+before-training `employment_status_before`, and the loader's own header comment says the
+post-training outcome "still has no source". A live sheet therefore carries pre-training employment
 data in full and no post-training status, with nothing in the artifact marking which is which.
 
 Tone never carries the signal alone: the sheet has no fills at all, so status is the words
@@ -340,12 +390,15 @@ called `TESDA-T2MIS-EGACE-Employment-Report.xlsx`, clicks and removes it, and re
 `tests/unit/report-xlsx.test.ts` pins the writer rather than trusting it: the check vector
 `crc32('123456789') === 0xCBF43926` and `0` for empty, the `PK\x03\x04` local header and closing
 `PK\x05\x06` EOCD, all five part paths, header on row 1 and data from row 2, entity escaping, `AA1`
-at column 27, and the truncated sheet name.
+at column 27, and the truncated sheet name. The declared MIME type is the `…spreadsheetml.sheet` form
+in the same file.
 
 **The copy boundary.** Rule 27, locked by `docs/adr/ADR-001-billing-and-domain-model.md` and stated
-as the running decision in `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md`, forbids
-any copy implying approval or submission: TESDA SIS/T2MIS/BSRS stay authoritative and every artifact
-is an internal working copy. Nothing reachable in the flow says so.
+as the running decision in `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md` — which
+names "T2MIS-compatible layout", never "Export to TESDA" — forbids any copy implying approval or
+submission: TESDA SIS/T2MIS/BSRS stay authoritative and every artifact is an internal working copy.
+Its authority is above this page: rule 23 governs the numbers, rule 14 keeps the derivation
+testable, and rule 27 governs the words. Nothing reachable in the flow says so.
 
 | Surface | Text | Where it lives |
 | --- | --- | --- |
@@ -389,8 +442,11 @@ called in the loader, never in the mapper, for exactly that reason, and the one 
 pinned to a timezone.
 
 The writer sits at the edge already: it builds a `Blob`, so it is pure only in touching no network,
-no clock and no DOM — everything arrives as arguments. The first `URL.createObjectURL` or
-`document.*` moved into `xlsx.ts` collapses the `ui/`/`domain/` distinction the split exists for.
+no clock and no DOM — everything arrives as arguments. The test environment is `node`
+(`vitest.config.mts`), so the `Blob` and `TextEncoder` the writer and its test lean on are Node
+globals, and anything reaching for `document` would have to move to `ui/`. The first
+`URL.createObjectURL` or `document.*` moved into `xlsx.ts` collapses the `ui/`/`domain/` distinction
+the split exists for.
 
 ## Changing this flow
 
@@ -400,6 +456,6 @@ no clock and no DOM — everything arrives as arguments. The first `URL.createOb
   `requireScope`'s own redirect, since the page-level check can be skipped on a non-`ok` profile.
 - Keep the roster paged and its ordering total; a single `select` re-introduces silent truncation.
 - Keep a roster or facts error `sync-failed`, and add the dash-plus-reason marker before adding any
-  EGACE or employment-outcome column to the sheet.
+  EGACE, employment-outcome or billing-deadline column to the sheet.
 - Keep the guard order: combined `syncFailed`, callout above the empty branch and checked first.
 - Keep the copy conservative — rule 23 for dates and dashes, rule 27 for standing.

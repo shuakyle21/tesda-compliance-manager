@@ -1,11 +1,79 @@
 ---
 type: Reference
 title: Documents, Compliance and Evidence
-description: The documents module — the per-program requirement catalog, the two backfill producers of Batch.documents, why ADR-004 turns an absent key into a third state that measures as unknown and gates as unsatisfied, and the path/tenant-segment contract of the private compliance-evidence bucket. Also records the LAMR evidence seam, which is schema plus a README and no code.
-tags: [documents, evidence, lamr, storage, compliance, rls, adr-004, module]
+description: The documents module — the per-program requirement catalog, the two backfill producers of Batch.documents, why ADR-004 turns an absent key into a third state that measures as unknown and gates as unsatisfied, and the path/tenant-segment contract of the private compliance-evidence bucket, whose storage policies are recorded as open finding F-05. Also records the LAMR evidence seam, which is schema plus a README and no code.
+tags: [document, evidence, lamr, storage, compliance, rls, adr-004, module]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T03:35:17.637Z
+    at: 2026-12-11T11:52:07.506Z
+sources:
+  - id: openwiki-source-b2197972d3af51fefd258a4a
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
+  - id: openwiki-source-6c5e30490a0c4602d7931405
+    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
+  - id: openwiki-source-9c4f624af786337110d6df8a
+    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
+  - id: openwiki-source-f40c5e629f69e6ce0839fdf0
+    resource: repo://docs/DEMO_DATA_VALIDATION_PLAN.md
+  - id: openwiki-source-c06996997d123afe275c62d8
+    resource: repo://docs/security/FINDINGS.md
+  - id: openwiki-source-2c2bee480a0d8469c64bf3d6
+    resource: repo://docs/security/VERIFICATION_REPORT.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
+  - id: openwiki-source-fa1460427741e716baf8631a
+    resource: repo://modules/batches/data/batches.ts
+  - id: openwiki-source-9244ced37838980939ffbdc8
+    resource: repo://modules/batches/domain/alerts.ts
+  - id: openwiki-source-1caf7c8c52bb540019284653
+    resource: repo://modules/batches/domain/attention.ts
+  - id: openwiki-source-6af3f09918cb46eabe775144
+    resource: repo://modules/batches/domain/metrics.ts
+  - id: openwiki-source-d21b62c6d3c4c60e842f579f
+    resource: repo://modules/batches/ui/ntpPdfText.ts
+  - id: openwiki-source-9a24e697708df788c06f44e3
+    resource: repo://modules/billing/data/billing.ts
+  - id: openwiki-source-24135802ec9b42acc8123951
+    resource: repo://modules/billing/domain/packets.ts
+  - id: openwiki-source-fed00d96acb205744511b2bb
+    resource: repo://modules/documents/data/documents.ts
+  - id: openwiki-source-05b5b2c042bb4f3b47496b1f
+    resource: repo://modules/documents/data/evidence.ts
+  - id: openwiki-source-764eda3eb972fdc48c5584a5
+    resource: repo://modules/documents/domain/compliance.ts
+  - id: openwiki-source-be3f0a5796d4e999957e9c91
+    resource: repo://modules/documents/domain/evidencePath.ts
+  - id: openwiki-source-525a243a36a2c3f766101dd7
+    resource: repo://modules/documents/README.md
+  - id: openwiki-source-fddaa3a3b7b0306dccc1c813
+    resource: repo://modules/documents/ui/DocumentsView.tsx
+  - id: openwiki-source-8a550cd131fccca9c56dc87b
+    resource: repo://modules/lamr/README.md
+  - id: openwiki-source-f7ae5e0747518115ed202c7e
+    resource: repo://RULES.md
+  - id: openwiki-source-d9a6154810528b0710445f92
+    resource: repo://shared/types.ts
+  - id: openwiki-source-a4d15f880d5422e77435eccd
+    resource: repo://shared/ui/FilePreviewModal.tsx
+  - id: openwiki-source-d81538d8891efe37053aeccb
+    resource: repo://supabase/config.toml
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-9db8826ef803807be7854211
+    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
+  - id: openwiki-source-d888b22083376431bb299336
+    resource: repo://supabase/seeds/20260831120000_seed_dev_operational_data.sql
+  - id: openwiki-source-2020074c6fdeab02aae020b7
+    resource: repo://tests/unit/batches.test.ts
+  - id: openwiki-source-892600aba8a4baaca4ccc7a9
+    resource: repo://tests/unit/doc-blockers.test.ts
+  - id: openwiki-source-dcc0272e0da8a35716ea3b26
+    resource: repo://tests/unit/doc-compliance.test.ts
+  - id: openwiki-source-a018d6d3e536cc944d75e8a4
+    resource: repo://tests/unit/documents.test.ts
+  - id: openwiki-source-4029f22d57710f525e978978
+    resource: repo://tests/unit/evidence-path.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Documents, Compliance and Evidence
@@ -13,26 +81,31 @@ verified:
 `modules/documents` owns FR-06: the requirement catalog a program is audited against, the per-batch
 status map those requirements resolve to, the compliance and blocker arithmetic over both, and the
 `compliance-evidence` bucket. It is the module ADR-004 exists to defend, because the interesting part
-is not the happy path but what happens when a caller asks about a requirement the batch never carried a record for.
+is not the happy path but what happens when a caller asks about a requirement the batch never carried a
+record for. That is the subject of the first half of this page; the storage half is smaller and
+rather more open — the bucket's policies check school membership and nothing else, which is recorded
+security finding **F-05**.
 
 > [!IMPORTANT]
-> **Status.** `domain/compliance.ts` is live and load-bearing: twelve files import it, including
-> both billing gates, the `/documents` route, the dashboard KPI and the attention queue. Everything
-> else in the module is a seam with **no caller** — neither `getDocumentRequirementsSnapshot` nor
+> **Status.** `domain/compliance.ts` is live and load-bearing: twelve application files import it
+> (both billing gates, the `/documents` route and island, the dashboard KPI, the donut, the batch
+> table, analytics, the attention queue and the alert engine), plus two unit suites. Everything else in
+> the module is a seam with **no caller** — neither `getDocumentRequirementsSnapshot` nor
 > `getBatchDocumentsSnapshot` is imported anywhere (the `/documents` route reaches batches through
-> `batches.ts` instead), no component imports `uploadEvidence` or `getSignedEvidenceUrl`, and the
-> three blocker helpers have no importer outside the module and their spec. The README lists
-> evidence upload under *Planned*, and the Storage round trip has never been exercised.
+> `batches.ts` instead), no component imports `uploadEvidence` or `getSignedEvidenceUrl`, and the three
+> blocker helpers have no importer outside the module and their spec. The README lists evidence upload
+> under *Planned*, and the Storage round trip has never been exercised.
 >
 > The sibling LAMR evidence module (FR-08) is further behind still: `modules/lamr/` is a seven-line
 > README, so the four `lamr_*` tables, their policies and the ADR-001 requirement behind them have no
 > code at all. See [LAMR: schema without a module](#lamr-schema-without-a-module).
 
 A batch embeds `documents: Record<string, DocRecord>` keyed by `document_key`, plus its own
-`documentRequirements`. `DocStatus` is a four-member union — `verified`, `submitted`, `pending`,
-`missing` — mirroring the DB `document_status` enum and assigned straight off a row
-([shared/types.ts](../../shared/types.ts)). Column and policy detail behind both is on
-[Data Model and RLS](../architecture/data-model-and-rls.md).
+`documentRequirements`. `DocStatus` is a four-member union — `verified`, `submitted`, `pending`, `missing` — mirroring the DB `document_status` enum and assigned straight off a row ([shared/types.ts](../../shared/types.ts)). The map is built from the batch's
+*catalog*, not from its rows, so it is empty for any batch whose program has no
+`program_document_requirements` entries (or whose program join is null) — and a `documents` row for a<|place_holder_mm_span_0442|>
+key the catalog never listed is carried in the map but reads as untracked downstream. Column and policy
+detail behind both tables is on [Data Model and RLS](../architecture/data-model-and-rls.md).
 
 **Compliance is not a dashboard-only concern.** The same `isDocOnFile` predicate that decides whether
 a matrix cell reads as on file also feeds the billing readiness gate and the packet blocker list, so a
@@ -74,16 +147,26 @@ The duplication is **wider than the mappers**, and the `data/`-privacy rule is w
 making that module's `data/` private to every other module (RULES [rule 8](../../RULES.md)), `[lint]`,
 so `batches.ts` cannot import `documents.ts`. Copied by hand on each side: `MISSING_DOC`,
 `mapDocumentRow`, the backfill loop, `DOCUMENT_ICONS` and the `'file'` fallback, the `?? ''` stage
-default, and the very comment that explains the copy. `domain/` and `ui/` cross the boundary freely;
-only `app/` may fetch across it. The cost is a standing obligation — a change to the backfill, the
-timestamp preference, the `source` label, a note or an icon must land in both files or the two
-producers of `Batch.documents` drift.
+default, and the very comment that explains the copy. `domain/` and `ui/` cross the boundary freely
+(typed imports from `shared/types.ts` are likewise permitted); only `app/` may fetch across it. Both
+mappers keep `database.types.ts` out of components by reading it only inside `data/` (RULES [rule
+10](../../RULES.md)), and `shared/types.ts` itself is still one file — the per-module split rule 16 once
+blocked is now unblocked but not done, so `DocRecord` sits beside every other entity contract. The cost
+is a standing obligation — a change to the backfill, the timestamp preference, the `source` label, a
+note, or an icon must land in both files or the two producers of `Batch.documents` drift.
 
 Both backfill every key in the batch's **own** catalog to `MISSING_DOC` (`status: 'missing'`) before
 overlaying real rows, so "no submitted row" is decided at the data layer rather than in each caller
 (ADR-004 **D1**). A key *still* absent after that backfill is one this batch's catalog never listed —
 the only remaining absence, and the one the domain layer interprets. A submitted row *outside* the
 catalog is kept anyway, so a stale upload survives in the map and the domain layer rules on it.
+
+The consequences of a catalog-driven backfill are worth stating plainly. A batch whose program has no
+catalog rows gets an empty map and therefore zero tracked requirements: measured, that is `null`
+("unknown"); gated, it is zero required and the gate stays shut. And because only the catalog keys are
+backfilled, a `documents` row for a key the program does not list renders as "not tracked" even though
+the row exists — the same code path that keeps a stale upload visible keeps an *attached* file
+invisible on surfaces for which it is untracked.
 
 The three parts of that contract are also structurally identical, which keeps the two copies honest:
 
@@ -112,25 +195,31 @@ attached to no school still reads the same requirements, and an empty catalog th
 instead: a trainer's query never receives admin- or coordinator-only rows, and no data layer
 re-filters by role in JS (RULES [rule 1](../../RULES.md)).
 
-Because no program id is wired to a screen yet, every live caller of `DocumentsView`, `TableView`,
-`AlertsPanel` and `DocumentStatusDonut` passes a **catalog the batch's own program supplies** —
-`Batch.documentRequirements`, mapped in `mapBatchRow` — rather than one fetched from the catalog
-table. `getDocumentRequirementsSnapshot` is therefore reference-only code until a screen has a
-program id to call it with.
+Because no program id is wired to a screen yet, every live screen — `DocumentsView`, `TableView`,
+`AlertsPanel`, `DocumentStatusDonut` — audits against a **catalog the batch's own program supplies**,
+`Batch.documentRequirements`, mapped in `mapBatchRow` from the embedded join, rather than one fetched
+from the catalog table. `getDocumentRequirementsSnapshot` is therefore reference-only code until a
+screen has a program id to call it with. Two consequences follow, and they are not the same thing: a
+*batch with no catalog* is fully empty (untracked, per ADR-004), while a *requirement outside that
+batch's catalog* is untracked even when a `documents` row exists for it. The eight keys the seed
+populates are not the same eight a batch in another program may need.
 
 The catalog is *configured data*, not a closed enum. `mapRequirementRow` resolves an icon from a
 `Partial` key map with a generic `file` fallback, and `buildEvidencePath` shape-validates
 `document_key` rather than checking membership. Anything assuming a fixed key set is wrong at the
-seam. The dev seed leans on the same rule from the other side: it inserts only the eight catalogued
-keys, because `documents.document_key` is plain `text` with no foreign key, so a row for an
-uncatalogued key is an orphan that reads as untracked
+seam. The dev seed leans on the same rule from the other side: it inserts only catalogued keys,
+because `documents.document_key` is plain `text` with no foreign key, so a row for an uncatalogued key
+is an orphan that reads as untracked
 ([seed](../../supabase/seeds/20260831120000_seed_dev_operational_data.sql)).
 
-The same table also owns the only unique index over `documents`, and it lives in the seed rather than a
-migration: `documents_batch_id_document_key_key` on `(batch_id, document_key)`, added so the seed's own
-`on conflict` target is well-defined — with a note that the missing constraint also meant a real upload
-path would silently duplicate rows. A duplicate-key collision would therefore surface as a mapper
-overwrite rather than an error on any database the seed has not run against.
+The same seed also creates the only unique index over `documents` —
+`documents_batch_id_document_key_key` on `(batch_id, document_key)` — so its own `on conflict` target
+is well-defined, with a note that the missing constraint also meant a real upload path would silently
+duplicate rows. Two things follow that are easy to get wrong: the constraint lives in the *seed*, not a
+migration, so any database the seed has not run against (including production paths, until something
+else adds it) still permits duplicates, which then surface as a mapper overwrite rather than an error;
+and because the key is `(batch_id, document_key)` with no filename component, two uploads for the same
+requirement collide on the SQL side even though Storage keeps both objects (`upsert: false`).
 
 Consequently a requirement added after a batch started legitimately diverges from that batch's tracked
 keys: the new row is backfilled on the next read, a stale snapshot — or a requirement from a program
@@ -157,10 +246,9 @@ and `isDocOnFile` (the gate predicate). Both predicates re-derive from `docRecor
 per call site.
 
 Virtualized status has two families. The **four**-value counted vocabulary
-(`verified`/`submitted`/`pending`/`missing`) stays the row-level fact. Two consumer families then
-answer the same batch in opposite directions, and that divergence is the design:
-(`verified`/`submitted`/`pending`/`missing`) stays the row-level fact. Two consumer families then
-answer the same batch in opposite directions, and that divergence is the design:
+(`verified`/`submitted`/`pending`/`missing`) stays the row-level fact; untracked is a fifth thing, and it
+is not a status. Two consumer families then answer the same batch in opposite directions, and that
+divergence is the design:
 
 | Consumer | Function | Untracked answer |
 | --- | --- | --- |
@@ -171,7 +259,8 @@ answer the same batch in opposite directions, and that divergence is the design:
 never `0`, never `100` — when nothing is tracked. That `null` is the type-level forcing function
 (`DashboardMetrics.docCompliancePct` is `number | null`): the UI must render "—" plus words, never a
 percentage (RULES [rule 23](../../RULES.md)) ("a metric with no source renders '—' + what is missing,
-never 0", and status never by colour alone).
+never 0", and status never by colour alone). A `null` that a consumer narrows to `0` is a bug at the
+consumer, not at the summarizer.
 
 The asymmetry is stated in the module header: a measurement counting an unseen requirement as verified
 reads as a cleared checklist, one counting it as missing asserts absence of a document nobody
@@ -208,9 +297,9 @@ tracked-missing only — untracked lands in `docUntracked`, which no card render
 asserts it), so the KPI silently under-reports blocking by exactly that count. `attentionItems`'
 `documents-missing` item filters on `docRecordFor(...)?.status === 'missing'`, so a required document
 nobody recorded never enters the attention queue. The alert engine guards the same way from a third
-angle — `batchAlerts` only raises `doc-missing` when `tracked > 0` — so three surfaces declining to
-judge a requirement the gate is blocking all follow D2 and all disagree with the gate about the same
-batch.
+angle — `batchAlerts` raises `doc-missing` only once at least one *critical* requirement is tracked —
+so three surfaces declining to judge a requirement the gate is blocking all follow D2 and all disagree
+with the gate about the same batch.
 
 ## The blocking strip
 
@@ -234,9 +323,10 @@ The route (`app/(dashboard)/t/[tenantCode]/(sections)/documents/page.tsx`) appli
 to the batch snapshot, renders `NoTenantAccessState` on `no-tenant-access` — an all-blank matrix would
 read as "your batches are missing everything" instead of "you have no school" — and passes
 `requirementCatalogOf(batches)` as the columns: the union of every shown program's catalog, first
-occurrence per key, **for display only**. The role passed to the island is the trusted
-`profiles.role`, narrowed through `toOfficeRole`, so anything but admin/coordinator lands as a
-read-only role in the UI.
+occurrence per key, **for display only** — completeness is scored per batch against that batch's own
+`documentRequirements`, because the union would otherwise score a batch against another program's
+documents. The role passed to the island is the trusted `profiles.role`, narrowed through `toOfficeRole`,
+so anything but admin/coordinator lands as a read-only role in the UI.
 
 `DocumentsView` re-narrows in `docOf()`: `b.documentRequirements.some(...)` runs *before*
 `docRecordFor`, so a leftover row for a key outside the batch's catalog still renders "Not tracked"
@@ -246,9 +336,14 @@ skipped by the click handler — nothing to preview, nothing to attach against. 
 view renders one "Document requirements unavailable" state instead of a grid of empty rows, because
 headers with zero rows would read as "this batch requires nothing"; per-batch completeness scores
 criticals against that batch's own catalog, with `pct === null` when it tracks none, printing "—" and
-"No required documents tracked" plus a word-only count of untracked requirements. A `syncFailed`
-snapshot still renders the matrix plus a warning callout rather than the catalog-missing state, so a
-failed sync never masquerades as an unseeded catalog.
+"No required documents tracked" plus a word-only count of untracked requirements.
+
+Both `EmptyState`s ("No batches found", "requirements unavailable") and the `syncFailed` callout are
+rendered ahead of the matrix, so the screen's ordering follows RULES [rule 19](../../RULES.md)'s
+guard-clause warning: empty is checked first and `sync-failed` still renders alongside it rather than
+being swallowed. Neither empty state offers a retry, and nothing carries a "Data as of" stamp, so
+against rule 24's six-state list the loading and stale-data states are inherited from the fetch rather
+than designed.
 
 State ladder per cell: `verified` and `submitted` open `FilePreviewModal`; `pending` and `missing`
 raise an "Attach document" toast for admin/coordinator; untracked is inert. Verification is an
@@ -256,14 +351,20 @@ raise an "Attach document" toast for admin/coordinator; untracked is inert. Veri
 keyed `batchId:key` — refused when the profile has no display name, so a record is never attributed to
 nobody. It is the only write the screen performs: "Attach document", "changes requested" and the
 preview's own controls are toasts, not calls. A verification lost to a reload therefore costs no gate
-anything, because `submitted` already opened it. One subtlety: because the override must be a
-`Partial<DocRecord>`, it cannot *add* a record, so an untracked cell can never be verified from this
-screen even by an admin.
+anything, because `submitted` already opened it.
+
+Two boundaries on that override are easy to misread. Because it must be a `Partial<DocRecord>`, it can
+never *add* a record, so an untracked cell can never be verified from this screen even by an admin.
+And `handleVerify` sets `status: 'verified'` unconditionally — it does not check the source status, and
+the handler is reachable from `pending`/`missing` rows through the preview the same as from `submitted`,
+so on this screen an admin can mark a `missing` document verified with no file and no DB row behind it
+(RULES [rule 4](../../RULES.md) is about the *database* policy, which this local state bypasses
+informally). The screen is therefore a scratchpad, not an authority.
 
 The header copy is the module's closest approach to RULES [rule 27](../../RULES.md) ("UI copy must
 never imply official TESDA approval or submission"): "Critical documents must be verified before
 billing" states an internal ordering, and the toasts announce acceptance rather than claiming anything
-outside the tool.
+outside the tool. Presentation rules generally are RULES [§4](../../RULES.md).
 
 ## Evidence storage
 
@@ -276,15 +377,34 @@ signed-URL functions. The only cross-module mention is `modules/batches/ui/ntpPd
 
 **Path convention:** `{tenant_id}/{batch_id}/{document_key}/{filename}`. The key is composed from the
 loaded tenant, batch and requirement; the browser contributes only the file name. This is a security
-boundary, not formatting. The bucket's select, insert and update policies each authorize with
-`app_private.can_access_tenant((storage.foldername(name))[1]::uuid)`, so Postgres splits the object
-name and hands **segment 1** to the membership function — segment 1 *is* the tenant check. A
-`filename` containing a `/` does not produce a weird name; it shifts every segment and relocates the
-object into a folder whose first segment is no longer the caller's tenant. An escape into a tenant the
-caller also belongs to is then not denied at all — which is why RULES [rule 1](../../RULES.md) keeps
-the *validation* defence in depth rather than the control. Because the object key joins the same
-identity triple that `documents_batch_id_document_key_key` keys on, a distinct file name is also what
-keeps each upload an insert rather than an update.
+boundary, not formatting: the bucket's select, insert and update policies each authorize with
+`app_private.can_access_tenant((storage.foldername(name))[1]::uuid)` in the canonical migration, so
+Postgres splits the object name and hands **segment 1** to the membership function — segment 1 *is* the
+tenant check. A `filename` containing a `/` does not produce a weird name; it shifts every segment and
+relocates the object into a folder whose first segment is no longer the caller's tenant. An escape into
+a tenant the caller also belongs to is then not denied at all — which is why RULES [rule 1](../../RULES.md)
+keeps the *validation* as defence in depth rather than the control (RLS is the boundary; validation is
+a shape check on what we hand Postgres). Because re-uploading for the same `document_key` is meant to
+create a *new* object, a distinct filename is also what keeps each upload an insert on the Storage side
+rather than an overwrite of an auditor's file.
+
+The policy can only prove that the first segment is a tenant **the caller belongs to**. It cannot prove
+the segment is the *right* tenant, nor that the caller may write to that batch or requirement,
+because RLS never sees the other three segments. So the key shape is enforced by client validation while
+the database enforces nothing about it — the two halves must be reasoned about together.
+
+> [!WARNING]
+> **Open finding F-05 — storage checks school membership only.** Read, upload and overwrite all ask the
+> same single question ("is the caller a member of the school?"), so a viewer can upload and overwrite,
+> a trainer can upload for any batch in the school, and an office-only document is not protected from
+> them. The bucket also accepts any file type; `ALLOWED_EVIDENCE_MIME_TYPES` is a client-side and
+> server-side application check, not a bucket constraint. Recorded High in
+> [FINDINGS](../../docs/security/FINDINGS.md) and still **Open** in
+> [VERIFICATION_REPORT](../../docs/security/VERIFICATION_REPORT.md) (fix items 1.5 and 2.3, both "not
+> started"). The finding's own positive list — private bucket, tenant segment enforced, delete limited
+> to admin/coordinator, size limit set — is accurate; the gap is role, batch and audience. Because no
+> screen calls the upload path yet, this is latent rather than exploited. See also
+> [Audit and Remediation Status](../security/audit-and-remediation-status.md).
 
 ```mermaid
 sequenceDiagram
@@ -318,8 +438,10 @@ also what keeps a stored key unambiguous when it is re-parsed.
 Every entry point returns a discriminated result instead of throwing, because FR-06 needs *invalid
 type*, *upload rejected* and *upload failed* to stay three distinguishable states;
 `EVIDENCE_REJECTION_COPY` supplies copy per reason and leaks no identifier, table or bucket name
-(RULES [rule 6](../../RULES.md)). `tests/unit/evidence-path.test.ts` is mostly separator-injection
-coverage, including that the tenant check runs first.
+(RULES [rule 6](../../RULES.md)), and `EVIDENCE_REJECTION_COPY` is asserted to mention none of
+`document_key`, `tenant_id`, `batch_id`, `storage.objects` or the bucket name.
+`tests/unit/evidence-path.test.ts` carries a happy-path suite, a much larger **tenant-escape surface**
+suite, the size/type suites, and that copy check — so the injection is also the bulk of the coverage.
 
 `validateEvidenceFile` enforces `EVIDENCE_MAX_BYTES` (52 428 800) inclusively, rejects
 non-finite/≤0 sizes, normalizes MIME parameters and case, and tests size before type so an oversized
@@ -338,6 +460,11 @@ Failure and policy facts that shape the code:
 
 - The bucket is **private** (`public = false`). Every read is a signed URL —
   `getSignedEvidenceUrl` defaults to 300 s — and no public-URL path may be added.
+- Paths are stored as `text` and signed without normalisation: `getSignedEvidenceUrl` re-validates the
+  stored key through `buildEvidencePath` but passes the caller's **original** string to
+  `createSignedUrl`, so a value that differs only in whitespace or a trailing `/+` after the filename
+  can validate and still not resolve. `mapDocumentRow` then publishes `storage_path` verbatim as
+  `url` (`modules/documents/data/documents.ts`), so this matters at the UI seam as well.
 - `uploadEvidence` passes `upsert: false`, so re-submitting evidence creates a new object and leaves
   the prior one intact; a compliance archive must not silently overwrite a file an auditor referenced.
 - `data/evidence.ts`'s header still claims no DELETE policy exists and that this is why no
@@ -350,10 +477,12 @@ Failure and policy facts that shape the code:
   `'The file could not be uploaded. Try again.'` when Storage refuses or throws; a reply with no URL
   and no error is also a failure (`signedUrlOutcome` checks both, because `createSignedUrl` reports a
   missing URL without an error).
-- `storage_path` is unconstrained `text` in the canonical migration, so `getSignedEvidenceUrl`
+- `storage_path` is unconstrained `text` in the canonical migration (line 182), so `getSignedEvidenceUrl`
   re-parses the stored key back through `buildEvidencePath` and rejoins the trailing segments with
-  `/`. Rejoining rather than taking segment 4 makes a key with extra segments fail `isSafeFilename`
-  instead of validating a shorter path than the one that gets signed.
+  `/`. Rejoining rather than taking segment 4 is load-bearing: a key carrying more segments than the
+  canonical shape reassembles into a filename containing a separator, which `isSafeFilename` rejects —
+  reading only segment 4 would validate a *shorter* path than the one actually signed. The stored
+  string itself is still handed to `createSignedUrl` unchanged.
 - `modules/documents/README.md` still lists evidence upload under *Planned* and its Contents section
   names only `compliance.ts` among domain files, so it does not yet describe `evidencePath.ts`.
 
@@ -399,7 +528,22 @@ Three consequences for this page's subject:
 Writes, when they come, are already decided by policy: admins and coordinators via
 `can_manage_tenant`, or an assigned trainer via `can_trainer_write_batch` — the same two-population
 split as `documents`, and the reason a trainer can author evidence without seeing an admin-only
-requirement. Reads are `can_read_batch`, so viewers read LAMR like everything else.
+requirement. Reads are `can_read_batch`, so viewers read LAMR like everything else. Note that platform
+admin does **not** reach the compliance tables — RULES [rule 30](../../RULES.md) makes a grant of
+`app_private.is_platform_admin()` to `documents` or `lamr_*` a boundary change requiring its own ADR.
+
+## Where this meets the rest of the wiki
+
+- [Data Model and RLS](../architecture/data-model-and-rls.md) — the `documents`, `program_document_requirements`
+  and `lamr_*` columns, enums and policies summarized here.
+- [Document Compliance and Evidence](../workflows/document-compliance-and-evidence.md) — the classification
+  workflow the arithmetic implements.
+- [Live Supabase and Migrations](../operations/live-supabase-and-migrations.md) — why the bucket's policies
+  only exist in the canonical migration and the seed's unique index is not a schema guarantee.
+- [Audit and Remediation Status](../security/audit-and-remediation-status.md) — F-05 and the plan items
+  that would close it.
+- [Billing](billing.md) — the consumer that turns `isDocOnFile` into readiness.
+- [Quickstart](../quickstart.md) — how to run the suites that pin all of the above.
 
 ## Failure modes worth knowing
 
@@ -419,10 +563,18 @@ requirement. Reads are `can_read_batch`, so viewers read LAMR like everything el
   must call it.
 - **Trusting `supabase/config.toml` as the bucket contract.** Only the migration's `insert into
   storage.buckets` actually sets this bucket's limit and privacy.
+- **Assuming the storage policies are role-aware.** They are not (F-05). Wiring upload to a screen
+  without fixing them gives every viewer and every trainer write access to the whole bucket. Note the
+  asymmetry to preserve when fixing it: read/insert/update use `can_access_tenant`, delete already uses
+  `can_manage_tenant`.
 - **Widening the compliance rule without checking billing.** `isDocOnFile` is the billing gate as well
   as a cell colour, so a loosened `ON_FILE_STATUSES` silently opens readiness for every batch.
 - **Shipping a write against `documents` from this module.** The screen's "verify" is local state;
-  two admins verifying the same document in two tabs is not reconciled.
+  two admins verifying the same document in two tabs is not reconciled, and the override accepts any
+  status as its input.
+- **Adding a catalog row after a batch has started.** Existing batches immediately read the new key as
+  `missing` on the next fetch — blocking, not untracked — because the backfill treats every catalog key
+  as required. This is deliberate, but it is a data change with compliance consequences.
 - **Writing LAMR code against a module-shaped assumption.** There is no `data/` layer, no mapping and
   no `module_id`; the structured tables are not yet reachable from the catalog, so any LAMR work
   starts at the migration, not the component.

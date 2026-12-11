@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:74af81b41c70384cdac7c2d1d37e899d2b21186944a41d054a90c9c70b3df9f0",
+  "pageVersion": "sha256:9d61c83f1421d504d787cd22c38cbc470a179c181908cbbba71689ddde9dc910",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -192,11 +192,23 @@
     },
     {
       "id": "claim_92ea05f73ed7460a9eb8f08ec98d6de5",
-      "statement": "modules/tenancy has data/, domain/ and ui/: profile/membership reads and tenant-access folding, user administration, and the ADR-006 school registry, with modules/tenancy/ui/CreateUserForm.tsx and modules/tenancy/ui/CreateSchoolForm.tsx as its public UI surfaces.",
+      "statement": "modules/tenancy has data/, domain/ and ui/: profile/membership reads and tenant-access folding, member administration (modules/tenancy/data/users.ts write path with modules/tenancy/domain/userAccess.ts rules and modules/tenancy/ui/CreateUserForm.tsx as the public UI surface), and the ADR-006 school registry with modules/tenancy/ui/CreateSchoolForm.tsx.",
       "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx",
+          "version": "repo-file-v1:sha256:144ffe02b454017d53ad010b52e30811f5746e7edee5985a2665e0aa20539a70"
+        },
         {
           "resource": "repo://modules/tenancy/README.md#L12-L51",
           "version": "repo-lines-v1:sha256:f273c1666835bb64858a390d04374149910bd451dc2a3eb1e60a295a64c32e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTVmMWM5MGViODQyNzRmNTM5MDFiNDU2NzA1MzY5YmI1MDI1YTRkMDRkZTQwZjFmOGQ5YWFlYzkxOTlmNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1M2Y2ZDkwY2VjMWE2YjVkNjZmMGIxMDAyZmY5ZDZiOWUxNzAyNzc2MTJkNjZmYjU5MDNiYTE2MDg3ZWUxM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4OTJmY2IyMWNlZmE4YzkyZTk5OGQ2MzFlZDA0ODIyN2E5OTg0ZWFjYTM0NTJhMjc1ZmFkNzdkYzhlOWM3ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NGVjMDIzNjMwYzgyNTk3M2E3ZTZiODU1MTU5ZjQzOTJiNWM5M2E3ODBlOWY3OGJlNTYxMDZkNWE2NWUxMDgifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts",
+          "version": "repo-file-v1:sha256:89a51cf7864c4d894dc8f337982daf58f1c8169f2ea9b47f1e467bca7da0e677"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/userAccess.ts",
+          "version": "repo-file-v1:sha256:9aa8ef099bfb7c29f1e5949d699b1960a979ef2f27e53e2557753f3d8faddf3e"
         },
         {
           "resource": "repo://modules/tenancy/ui/CreateSchoolForm.tsx",
@@ -204,7 +216,7 @@
         },
         {
           "resource": "repo://modules/tenancy/ui/CreateUserForm.tsx",
-          "version": "repo-file-v1:sha256:3315e6d3e116899884c9234192358896e936ac04f22d43f510bbf314a49cfaf6"
+          "version": "repo-file-v1:sha256:aece6bda6d4e93579a11ff9edf85e31835827a0cf5ec942f5852126befd39945"
         }
       ]
     },
@@ -1539,6 +1551,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T03:35:17.637Z"
+    "at": "2026-12-11T11:52:07.506Z"
   }
 }
