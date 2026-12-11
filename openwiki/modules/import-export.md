@@ -46,10 +46,9 @@ sources:
     resource: repo://lib/supabase/server.ts
   - id: openwiki-source-2b1d2e6c87bc1a8bd7a55d1b
     resource: repo://tests/unit/supabase-server.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T10:57:46.489Z
+    at: 2026-12-11T03:35:17.637Z
 ---
 
 # Import and Export
@@ -59,10 +58,11 @@ ULI reconciliation and the write stages behind `importLearnersCsv`. The workbook
 and assembled sheet are [reports and T2MIS export](reports-and-t2mis-export.md)'s subject; here the
 export appears only where its header strings are the import's contract.
 
-**Status, stated plainly.** Every pure rule is written and tested; **the I/O half has never run.**
-`data/learnerImport.ts` is typechecked only — no Supabase env exists in this environment, and nothing
-in `app/` calls `importLearnersCsv` ([the open gap](#what-is-tested-and-what-is-not)). The module's
-own `README.md` is the authority for what is outstanding: its Planned list names `TES-49` (wire the
+**Status in one line.** Every pure rule is written and tested; **the I/O half has never run.**
+`data/learnerImport.ts` is typechecked only — no Supabase env exists in this environment — and
+nothing in `app/` calls `importLearnersCsv`: the sidebar renders `ImportCsvModal` with a single
+`onClose` prop and the modal still says importing is unavailable (TES-49). The module's own
+`README.md` is the authority for what is outstanding: its Planned list names `TES-49` (wire the
 modal) and the export triggers, though its Scope paragraph still says the pipeline imports the
 `learners` column set only — stale, since the code writes `learner_details` too.
 
@@ -315,7 +315,8 @@ TESDA's algorithm, so a file carrying two real-world spellings of one ULI surviv
 insert is where a `23505` would first appear. `reconcileWithExisting` also builds its `Map` from
 `existing.filter((l) => l.uli)`, so a **null-ULI** learner already in the batch can never be matched
 and a re-import inserts a second copy — remember the column is nullable and the index is partial, so
-such rows are legal.
+such rows are legal. The import's own ULI requirement protects only the files it handles, never the
+batch it lands in.
 
 Updating `learners` one call at a time is a deliberate scale deferral — supabase-js has no bulk
 per-row update — written for a single batch's roster.
@@ -380,6 +381,10 @@ I/O path is not: a green suite means "the rules work", never "import works".
 - **Keep hooks out of `domain/`** ([rule 14](../../RULES.md)) and keep `data/` the only Supabase
   layer ([rule 10](../../RULES.md)). New columns land in `learner_details` and `DETAIL_COLUMNS`,
   never on the fixed `learners` literal, or a names-only re-import starts blanking data.
+- **Two import directions, one surface.** `import-export` is in the eslint `domains` list, so its
+  `domain/` is public and its `data/` is private like any other module's. The aging exception is
+  `tests/unit/learner-import.test.ts`, which reaches straight into `data/` for `summariseWrites`; a
+  real UI action in `app/` is what the rule-7/rule-8 direction is for.
 - **Adding a column means a migration first**, then `lib/supabase/database.types.ts`, then the
   parser map ([rule 20](../../RULES.md)). The schema this depends on (migration `20261111120000`) is
   **APPLIED**; coded values are plain `text` with no `CHECK` on purpose, since a wrong value list

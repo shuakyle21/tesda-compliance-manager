@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:190f1c729f7d324418eb40dfc5acf907925aebaef3b2dbce7a95f8aeda18f512",
+  "pageVersion": "sha256:62f00c18fad626040637a74f0e0607fac5674afdcb90e26c4301e5f2dd0cda51",
   "claims": [
     {
       "id": "claim_b6c7b8e55386407da038a803b63e7dce",
@@ -1505,10 +1505,28 @@
           "version": "repo-lines-v1:sha256:1f9cac38bd8d641d0ca8582180c59616a7323d6b4357ac46073210f6f8da28f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJjMjdmNmJiNjhhODdhNTE5MzM2ZDU2NGRhZDg4M2Q5MTFkNGFhZmI0ZGJjY2JlZDQzOTkwM2FiOGVjMDRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxNDg1OTVjNTRlZTRhMDY1NzRjMjliNmJhNDFjZmVlYjcxMGU0ODBjZjJiZDRlZmU0NDIzMWY4ZjA4ZGEwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVlM2RhNjZjOGY3NjRlZDZjNWQ4MTZmMzU4ZGNlMGFjNTRmOWFiYzdjYTAxNDE4NGVjOGI3YjI0YjVjMzc1MyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_51640229bf3e48ce85e98b07bb075ca5",
+      "statement": "The unit suite pins only the JS half of isolation (scope construction, the no-token throw, `resolveTrustedRole`, the access fold) and no real-Supabase isolation case exists: `tests/` holds only `unit/` and `e2e/` holds a single auth spec, which rule 36's `[deny]` permission makes expensive to close.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L130-L138",
+          "version": "repo-lines-v1:sha256:90e0a4d4150afd20e1e7fafac321afbfb82a81f15cb8b278784bc14a6c566d61:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmNGQxNDM0YzUxNTQ4ZjNkMzA1YTZlZTk2NDUzYzE4OWZhM2UyMzBhNThhOGE2ODJiMGQzNWZhNThhY2U2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2ZjAxY2EyYmRhMzZmYjNlMjRiZGU3Yzk3ODNkNDViMzc5MTY0ZjA3MTU0MTA4MTVkYzAzNmNhNTQzMjNlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFjNzA4NzMzY2Y0MzQwZmJiZmExMjZjNGE2MmNhOGVjMjE2YTA1Yjk1MDMyMTNlNmNjYzk3ZGJlM2I0ZDQ3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM5YTY5MDQ2NDZhYjFlM2YyMDU3NmJmMTIxOWIyMjIwYzFlZWQ4NGJiYmZiMDUwYTY0ODI5MjQxOWU1ZjU1OCJ9"
+        },
+        {
+          "resource": "repo://e2e/auth.spec.ts",
+          "version": "repo-file-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts",
+          "version": "repo-file-v1:sha256:3cf88dda2befa6d49f62bded10d6556f23a2aac317d0241807a39e81cb00d72b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T10:57:46.489Z"
+    "at": "2026-12-11T03:35:17.637Z"
   }
 }

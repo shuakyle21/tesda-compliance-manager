@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:be9af0b07f39aacc9ee21feb4522d76ecfa86115694330cb11132afd49f2d9c9",
+  "pageVersion": "sha256:cc6e34e4fc219000d8afd21b68751a63ba7d2bde64ece1730dfd9a0015b3dd2b",
   "claims": [
     {
       "id": "claim_6f9fd758088a42308e57f2fd9d391bc6",
@@ -373,6 +373,10 @@
       "statement": "A change to the import must keep new columns in `learner_details` and the `DETAIL_COLUMNS` map rather than the fixed `learners` literal, or a names-only re-import starts blanking data; a new column also needs a migration and `database.types.ts` regeneration first, and a new sheet header must be added to both `DETAIL_COLUMNS` and `T2MIS_COLUMNS` identically or the round-trip test fails.",
       "evidence": [
         {
+          "resource": "repo://RULES.md#L56-L59",
+          "version": "repo-lines-v1:sha256:8545489d0021667fa2168ff1b1bcdd0ae7ef5f6f7d786c627a43f67d09eedf67:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmNWFhMDJjNDc0OGVkZDM5N2I0NGYwNzUxZTllMmE3MWIxYjhiNmNlZjU0MDAyOTgwYTNiMWFlZTU0NWU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU5NmU2MWIxMGY3ZmJjNzA4MDg5NjdjN2I0Y2E0MjMxNzI4ODgxMWVjNjVhZTU4ZTIwMGRhNDc5ODFjYWYzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAwNjJkOTcwOTI3Y2Y2NzFmOGVmNThkYzhkMzU1YWM2NTQyZWQ0NjIxMWZlYzAyZmFkNDAyYjFmMWVhNTA1ZCJ9"
+        },
+        {
           "resource": "repo://RULES.md#L68-L70",
           "version": "repo-lines-v1:sha256:e0c9b14cc5e8439ad84c0a2b31ba31e5878b14774a8bbc2836b169250b353626:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3MWFiMmY0NzIwMDIwNmY5ZGQ5M2JiZDM4ODhmY2UzMDM1ZThlOTQxYWU5ZGI5ZmY3NzRhZmJlNDYyYjA0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzY2QyODFmNDhmMmVhYzc2NzJmZDcxMDcxNTJhMjE2NmM4MTJkOTMzMjFmZDQ5NjE2ZjY5ZWZkMTFkNTBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJkZGZhYWIxMTk1NzMwZmVlMjE5MTBlZjQ3NzUzZjdkNmI0ZjBkOTUxZWUxN2FjMDMxN2U0NjE3YWJkMTE3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMxMjNhMjViYzk1YWM3OTZhZjg5ZTlmNDBkYTU1MDllZDhkYzY5ZGJlN2Y3NWJkYTg2YTRhYTJmNWVjMzY3MCJ9"
         },
@@ -470,7 +474,7 @@
     },
     {
       "id": "claim_8c608440f980479cac5ba03d964c2987",
-      "statement": "`learners.uli` is nullable while `validateRows` admits only `/^[A-Za-z0-9-]{8,20}$/` (a soft shape check, not TESDA's algorithm), so `reconcileWithExisting` — which builds its map from `existing.filter((l) => l.uli)` — can never match a null-ULI learner and a re-import of it inserts a second copy; the uniqueness the index provides is only `where uli is not null`, and the import's own ULI requirement protects only the files it handles, not the batch it lands in.",
+      "statement": "`learners.uli` is nullable while `validateRows` admits only `/^[A-Za-z0-9-]{8,20}$/` (a soft shape check, not TESDA's algorithm), so `reconcileWithExisting` — which builds its map from `existing.filter((l) => l.uli)` — can never match a null-ULI learner and a re-import of it inserts a second copy; the uniqueness the index provides is only `where uli is not null`, and the import's own ULI requirement protects only the files it handles, never the batch it lands in.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/domain/learnerImport.ts#L269-L278",
@@ -688,11 +692,15 @@
     },
     {
       "id": "claim_3601d01eb11d445cba11d6cfdc40029a",
-      "statement": "`learners.uli` is nullable and no constraint stops two null-ULI learners existing in one batch; because the import itself refuses a row without a valid ULI, and the export writes a blank cell for a null one, any learner holding a null ULI inserts a second copy on re-import — so this bites learners created outside the import far more than imported ones.",
+      "statement": "`learners.uli` is nullable and no constraint stops two null-ULI learners existing in one batch; because `reconcileWithExisting` can never match one, every null-ULI learner in the batch inserts a second copy on re-import, and the export only hides it further by writing a blank cell for a null value.",
       "evidence": [
         {
           "resource": "repo://modules/import-export/domain/learnerImport.ts#L247-L252",
           "version": "repo-lines-v1:sha256:bfc3e0b49a202e0ac9129131c803960c62f65d976ccc8dd6df93cfd100383a9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE5ZWM2ZmY0YThjYTEwZTI2OGIzMmQxMWIyMmFhYjMzNDJhZTYyMzRjOWI2ZTg3YjEwNzVkMTQ4MDFiMWZiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ0YWE2YWFiZmU2NWY4Y2MzZGMyYTEzNzE1YWQzM2IyN2U1YjkyMjcxZWFjMGI0OTdkNjIzNWJlMTQ1NDdkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRiMGE5OTgwZjJhMjZhYThmMjk1ODkwMGRhMTlmZTY2YzNkZjJiYTFjZmYxNTY0M2JmNDE3NzdhMTRiMTk1NiJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L269-L271",
+          "version": "repo-lines-v1:sha256:7a0d731be98084f9b453215bfaf47e2140cc20180dc4c838c9ba0bc9b14caa85:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ2NDBlNWFlNjY4Y2Y4ZTc5MmZmYTMyNjYxNzQzZWNiOTgxN2RlZDI3YWE5NDk1M2E4MTcyNmY1OGVjYjMyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI4ODgxZWY3YTYyMTAzYTA5NTQzM2E0NTgwZGRlZmEwYzY2Yjg0MjAxODg0YzQwOTk1N2ZiMjkzNjdjMTE4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc2MjgxZmY1MjQ3MTViZjQ1YjBmYWFhZTdjNTgwZTdlZjYwNGYyZTRlMzEzYTUzNzk3YTdjNzE3NTNiOWM5MSJ9"
         },
         {
           "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L160-L170",
@@ -873,10 +881,46 @@
           "version": "repo-lines-v1:sha256:b602317222917e74e80efe76e7ee23c0f39608bfb4941530775579c6c33281f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4OTkyMTU1YTEwODE1ODFhMTJiMTkzOWIyNDgxNDE4NjBhMjA3ODVkNGQ4YmI5MWFiYjFlMDdiYTEwODM1MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_aecf4146388348368575a9453fa60615",
+      "statement": "`import-export` is listed in the eslint `domains` array, so `import/no-restricted-paths` makes `modules/import-export/data/**` private to every other module and leaves `domain/` + `ui/` as the public surface — which is what legalises `modules/reports/ui/exportXlsx.ts` importing the layout from `import-export/domain/t2mis.ts`.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L38-L46",
+          "version": "repo-lines-v1:sha256:e2765bbbccf49767cf0014eb8ec3a3b173b3cd6b0f1d05b4ef45e4f4638890f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY4ZTE1NWFhNjIzNWI0Zjg4ZWQ1MjYwYjVhZjI0MDZlMTZlMTI4Y2E4NTk0NjhjMDQwZDcxYjk3NTRmYzZkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUyNWU1ZTM4MDY3ZDg5MmIyNWFiOWY1ZWQ5M2UzZWJkMjBjMGQxZjg1MWVkZDRmMTNlMzRhODAyMmQyNzFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYwODU1NTU1YjM3ODBiYzMzOTA4NWZmOWQ3NDI2MzAwNDFmNDJhOGVjZjc1MWI4M2IzNDg4M2YwNGFkNWIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRlMzhhZTkxZWM3M2NmNDEyMGRkODZiZDViNjRhYTA1NjkzNTJhMzg4OTgxZThmNWM5NGJlZThjY2Y2N2M4OCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L6-L12",
+          "version": "repo-lines-v1:sha256:fbbba0aa031c7120d2b5cae6b087766bf296853960c682452ac31fae30fbc5bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjRhNDAxOGNjZmY3OGFhZTRkNDc5N2FlMWJmYTBmOGE0M2Y2ZTI1MDU4ZGFlZGZhNDdlMTUxODIzMDQ4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRkMmQyNGZjZGMzMWE3OWYyYTNlNmI2OTM1MTlhMTkyNjQxNmU2NGE2ZDBlMTMzMWJjNThiODZkNDg5YmI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFlYzg3YTQzODQ1MzM4N2YwNTU0ZGI3OTcyNTQ3YjQ2N2Y0Yjc2YWFmYWJkNzMwYThhMTg5NGE5Nzc5MDg5NyJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:e4491189b2c2ce3809f5ecdab8504e325d854f127db4f7c798afd22f8e2b5ea5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYWQ5YjY4OWJlZjgyZWM5ZWE5MWY3Mjk3YWI1ZDY0NWFlZjEyNTQ4YTlhMjA2ZGQ4YWVlNzUyMGI3MDNiMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNmQ4YjI1ZTY4NjRlMjIxMGY4MzM5ZjhiMWM3NDA3ZmQxNGE5NDg0YjgxNDk4YjQ2MThhNjZhYTA3Mzk2MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dac4a70088174169a8589be7ed4b47fa",
+      "statement": "The only test that reaches into `modules/import-export/data/` is `tests/unit/learner-import.test.ts`, which imports `summariseWrites` from `data/learnerImport.ts` directly — the single exception to the rule that a module's `data/` is private and only `app/` and the owning module may use it.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L40-L41",
+          "version": "repo-lines-v1:sha256:48ee058603cc4eee34a3816d8c963739ce7e5a6a9d8f82ba39ea7e597ad62673:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFmNzk0MGUwNjE2ZDJmY2JhYTkxYmMzYWFmNWZjZjg3YjNmNzU5MGMyNGY4YmZlOGUxZGE2ZGE0MWMyYjFlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjNTU2ZWZjODIxYjExNzgwNzY3ZGUyMzgzN2E2ODYxMzhmMWU3NGVhMzEwOWJmNjdlZmRlZGMxZmI5NzBiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTMxMjc5NDA5OTc5MTI1Mzk2YTM1YWExZDUzNTQyNWI1YWI5ZDMzZDVkZjg3OGM1MTE1ODhkNDI4YWMyYjEzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMzYmEwMzM5Yzc5YTNjYzhlYzJjYTUxNzA3N2MzMTFjMzMzN2MwYTAwMzZiZWMwYmU5MWU5NjJlZTEyMzFmMiJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L44-L49",
+          "version": "repo-lines-v1:sha256:94dd8ea4f09e5648983396009cad7e35035b1a59fafdc8f7929dae12f8a67834:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1N2RlYmE4YzlhZmMyY2JiZmM0ZTExNWMzMzk3ZDJlZmIzMzBmYzhiNDIyMmNjODcxZmUxYzlhNTAwNjNhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ0ZmJmYWQ4M2JmM2IwNWEyZWE5ZmNjNzA4ZjAwNWFlNWY5ZDA2N2MxNjlmZmE0YjY0YjY4MmExNDA5OTRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdiNTZmOWY1NmIzOTEwMGM2NjhiYzgwM2Y2NTJiZGZkMzlhZDRiZTVkNDI4NGZiZWU1NTZkNmIxOTZiMTc5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM3MzlhZGE0MGZkY2FlMzVmYTlkOTU1YTI5Zjc2OGRjZDUxNjdkNmRkNzQ2ODk2OTdjNzBmOTZhOWYyZjg4OSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/learner-import.test.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:f5d8c1ac5bab37f4247d1eb77e31d72d4731195cbb5f99202dd484c0d3e55620:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZTQ2OTFiYTY1MzE0ODhiZmUxMzM5NjNlMmNjMjU5OTMwYjQxZjBmNTVhYjVlNWNlYTJhZDYxMWQ4NDE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA4MjAxMDkyOTI0NTg4NmJmZTBkYTlmZWJjMWZlYWFjMjUwODgwNDRhODNmOGUxNzg4YjU3NGMwOWYyNDg3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUxM2EwNjYxNWUxZTlhMzRhMGI3OTJiNDY1M2MxMmNhN2Q5YWVlNDllYTBjNTNjZTgxY2IwMjFhY2E2NzZlNSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T10:57:46.489Z"
+    "at": "2026-12-11T03:35:17.637Z"
   }
 }
