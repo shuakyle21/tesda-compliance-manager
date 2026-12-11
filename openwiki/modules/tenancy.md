@@ -1,7 +1,7 @@
 ---
 type: module
-title: Tenancy — Membership, Scope and the School Registry Lifecycle
-description: The tenancy module's data shape and boundary — the registry a school is created on, how the membership fact and tenant scope resolve, and how a school record moves from registry entry to a seatable tenant without the platform admin reaching past it.
+title: Tenancy — Membership, Tenant Scope and the School Registry
+description: How tenancy's membership fact and tenant scope are read and folded into every other module's snapshot, how member administration writes through RLS, and why the ADR-006 platform admin reaches the school registry and nothing else.
 tags: [tenancy, membership, tenant-scope, platform-admin, school-registry, rls, domain-layer, module-boundary]
 verified:
   - by: openwiki<|place_holder_mm_span_0442|>
