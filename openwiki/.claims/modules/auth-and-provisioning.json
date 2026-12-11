@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b683bb20bd2c81091b310ed33df133b5972f253c45ec51b18df799dfe0ffb28f",
+  "pageVersion": "sha256:03fa04c115229b70ac3501ccd4dd4804cbad6b1010da802a7e5dafa007aa42ea",
   "claims": [
     {
       "id": "claim_22a949120d3740e686590c9a89a48a6c",
@@ -801,10 +801,112 @@
           "version": "repo-lines-v1:sha256:9305293b5662c87209a4be9fdca5180369ac71c6a53d45a5acb1cde0731f3581:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjE2ZTcxZmJkNmQ2MTVlN2U0YWFiN2U1YWU3MTY1ZGJmNmQ2MDNkNDg3NTdhNzlmM2I4ZWMzOTNjYTQxODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ODRjNmY5ZGUwNDA4Yjc4NmNlNDVmYzgxNTM3NTRmY2EwM2ZjZjhjNmIwMDc5Njc0MmZlOThjYzFhOWU3ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNjA4NjMxMjg0YTZiMDU4OTM3NDE1MjNhM2NiZGU4ZDg5Y2FhNDdmMzdkNTM2ZWZkMjZiMTEwZTZjMTg2OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ODcyNjZmMjBmNzU3YmM1ZWFlZjkxNDliM2EyNDBlZjQ0ZGJlOTc5ZWI5ZTUxMmQ5NDMyODBjOWY5OTNmNmIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3337c264113843cc9d14607020bc5602",
+      "statement": "`app/sign-up/[sign-up]` owns no screen: its page forwards to the sign-in route, which seeds the `SignUpModal`'s open state — and the same sign-in route is where `inviteUser`'s `redirectUrl` sends an accepted invitation.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx",
+          "version": "repo-file-v1:sha256:c585401ae3c664dbcddef9af56fc3856823899eb180c597732125188768468ca"
+        },
+        {
+          "resource": "repo://app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx",
+          "version": "repo-file-v1:sha256:af8044d85350c8bf12db08faa8b0be77c8433a1d361beea4330c96a6e3198424"
+        },
+        {
+          "resource": "repo://modules/auth/data/invitations.ts",
+          "version": "repo-file-v1:sha256:91eb62bd4e52e21be8c18866c0d2ced045bbe708569c1b7fd81d24753d0596ef"
+        },
+        {
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L12-L22",
+          "version": "repo-lines-v1:sha256:bc7d03cc6b72f338475f5ecbdb53ea0bfb74279a277e6b386673a3243ed75538:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYzU5NDkzYmY3NmY3YTljMDE1MzcwNGZkOWZhMzgzYTY0MDRmNDQ0MmE2YjY5OGU3MzExZjQ0ZDU3Y2Y3N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxODlhM2VkZjRhNjg2MGJiMDdjNjY1NDAzOTkyZjcyMDRmZTc0ZDI1ZmE2NzI4OTZiZmM4YTgzNjg4Mjc2NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNzA5ZTJlMmUwMzhmM2FhOTQyYjQ4M2ZkZDRiMDQ0NzRlYWM4NzFiYzA2OTRmNjExZGJkY2Y1Y2NiYTk4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMDY4MzY0NWNmMDE4NTI4ZGY1MWNhYzQxNzhmOTBiMDI3ZTU4MzVhMDdmNTMyMmFmMjhjNTRiN2VkZTI4MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a83be879e76441548984d730104d24de",
+      "statement": "Google sign-up on `SignUpModal` bypasses the modal's done step entirely: it goes through `signUp.authenticateWithRedirect` and returns via the `/sign-in/sso-callback` handler, so an OAuth sign-up lands on the dashboard already signed in.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/ui/SignUpModal.tsx#L22-L25",
+          "version": "repo-lines-v1:sha256:5617224284ed04563fa7ec0d4542ec4801f344f827c01a5bf927cb29a910e05a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE4OWEzZWRmNGE2ODYwYmIwN2M2NjU0MDM5OTJmNzIwNGZlNzRkMjVmYTY3Mjg5NmJmYzhhODM2ODgyNzY1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VlZTI0ZDhjYjYxNjI2NTgwNTcyMGUzNzg3NWFlM2RlYjIyNzNkZThlNjU1OTI2MDY0NmY1NTVmMzYwY2FiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ1MGVlMDNkOTVkOTY4NTJjNjhkOTU4MzM0NTcxOTgwYWMwYzcwZTdkNmE2MDlmODYyN2IxZjdhMWI0OGQzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRjZjE3ZGU3MzdkYzVkZDlmMDFlMjcxYTM3ZWFjOTk1MzEyMzk0ZWIwMTAzMjdjNTU2MmRiZjdjMjUwYzI3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8da21486d3924e1ca1aa08b3f1bab794",
+      "statement": "Of the four identity helpers in `modules/auth/data/auth.ts` only two are load-bearing: `requireAuthenticatedUser` has two callers and `getAuthUserId` answers every status/snapshot consumer, while `getCurrentUser` has a single caller (the `/profile` page, which needs names and email addresses) and `getAuthPayload` has none.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/profile/page.tsx#L14-L14",
+          "version": "repo-lines-v1:sha256:65d1759a6a1bcf46789d76ffc5cf62adce2d5f70d31c9e8d410063726056274b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkMTc1OWE2YTFiY2Y0Njc4OWQ3NmZmYzVjZjYyYWRjZTJkNWY3MGQzMWM5ZThkNDEwMDYzNzI2MDU2Mjc0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkMTc1OWE2YTFiY2Y0Njc4OWQ3NmZmYzVjZjYyYWRjZTJkNWY3MGQzMWM5ZThkNDEwMDYzNzI2MDU2Mjc0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAyMGM4YmM5NmMzMmIxYjgxZjYyODUxZTYwOTA0YmQ0NmVlMGViMzdmMjFmNDc0ODU4YmYzYjk5YjJiMDU3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYjQwOGZiY2VlMDMxMmYxMjRhMGQ1NTQwODI5NWQxMzNmNTgzNDlmOWQ4NzA4MDk1OGE0ZDNkMjc1MGZmOSJ9"
+        },
+        {
+          "resource": "repo://modules/auth/data/auth.ts#L1-L22",
+          "version": "repo-lines-v1:sha256:9b1238b7732e3672fd95747261c348df94eaeaab2c52283ac8917dbec9bbd4bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MjFmOGI5YzJhMTZkMzIyYTA4MTZhMjdiZWU4NTM4MWFjMjdkMzEyMjM0Yzk3NTk5OTk5ZjAyMjE3ODdhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1e0388201b446b3a8e9a5e0d2e9de22",
+      "statement": "The sign-in route is a client island (`SignInCard`) driven by Clerk's hooks, and the layout above it is the mirror case — it reads `getAuthUserId()` and redirects `/` when the visitor already holds a session.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx#L12-L13",
+          "version": "repo-lines-v1:sha256:0ee14f5d32d78322198299bf79fed87f7b399c09b3d7981b7ce1b44e72fe2888:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiYTQwY2FlZjc3YjFhYTE2YTI2OTA2NTE0YjQ4YTFlMzQzZjc2NTAwMDE3MDhlZTc4MmRhNTIwYWQxMTNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE5NmU1ZmExMjc3MzU2MTFmNjhiNmFiOTQ3Y2IxZTlmNDI1MzQ2MWE0M2RlNGMxOTVhYzhjMzY2NWE2Mzc5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA5MTc3ZTZkNTM2ZjFiMjczMTZjZDI4ZGQyMjIyYWIxZmM3ZWRkMjk1NmJmZWZmOWZlOGQ5Y2VmY2M1MmM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFlZGNiNjNjYzEzM2MyNDIzNjQ3ZmY4NjkxNjQ5ZDQwY2QyZTk1NDNlMDBjYjA1OTIwNzMyMjI5NzI1ZDhlNiJ9"
+        },
+        {
+          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx",
+          "version": "repo-file-v1:sha256:c585401ae3c664dbcddef9af56fc3856823899eb180c597732125188768468ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b98da6ab46a4484b32c8f72e63d1506",
+      "statement": "`e2e/auth.spec.ts` is the end-to-end pin for the gate's location: it names `requireAuthenticatedUser()` as the guard and asserts a visit to `/dashboard` ends on `/sign-in`.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L12-L13",
+          "version": "repo-lines-v1:sha256:03a2a7eb120ac2eb659e2270c1c55ce88c159ad78399bcc67c3ed3760240e099:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjMxNzRkMzE1Y2E1M2FkM2M2NjE1OWQ0YWRjYWViZGFjMDAxMTBjNjljMzhjMzgxNGI5ODFlZmZlZTk3MzcxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM3NWFiZTk1NWQzMGM5NWZlZGZlNzM2YTc1NzBjZTdlMmJkMTliN2VlNzYxZjA4ODBjMjcxMzIwZGI5N2NiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWEwMGM1ZWM5NmQzNGJhYjhmN2JjMGIzZmYwY2IyZmYwNzRiMmQ4MTA3OTAxZTUxNGVlY2UyZTk2ZWM2N2Y4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA4MTBkNGY3ZTljODY5ZmUxOTVjZjMzNjhjMjBiNjY5ZjMyN2RiYzgzZDIwMzcwZWJjMTYxMzdmZjQ5NTcwMiJ9"
+        },
+        {
+          "resource": "repo://e2e/auth.spec.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83559643ca9946d3a11aa665ba22c879",
+      "statement": "`getAuthPayload()` wraps Clerk's `auth()` call and currently has no production caller; the four helpers exist to keep every Clerk session read in one module `data/` file.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/README.md#L6-L8",
+          "version": "repo-lines-v1:sha256:d439c9736ed8562708ddc4b39036c16fbf64f1b2839ff91e58a21b4f1a064ea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNiMWExNjUzMGRhMTEwNmU5MGUxZjFlOGIxZWM2Mjk4NGQ4YzQwMWM5MGQzZDFkZWIwNGQzNTQ4OTk1YjRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdjOTM3ZjlmMjJlNzIzYWY2NDAzMTZmNzE4YmEyMzRmN2RjNzI4ZDVkYWUxNjMwMjI4ODA0OWJmZTgyYTc0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRlMTU5ZDRiZWRjZTUzNGYxOTRmYjdhMTQ4MzgwOTM3NWQxYzU2YTVlNWExODU4Mzc1MjRkMmFhNTc0NTBiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNkY2VhNjllZWRiOTE4YTRhYmQ2YmQ2YTQ4MGZkNGQ5NjNhYTU2NDQ0MDc4NDIyNTViZmQzNmEwZTcyYmQ1MCJ9"
+        },
+        {
+          "resource": "repo://modules/auth/data/auth.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:9c982812d212926274cda060a84d1b38bd5fa3cf9a9afe09ce44f3292a73a40c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyMjNjN2ZjYTlmMWJiYzFjYjA1NzA5NTRlYWQ4NWFiMDcxMzhjODJhMjVkYWE5NWY2MDBjZTU2MzUzYzIyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg4NDMwZDZmMWI5N2JmMzNlZjhlNzI0NGU3OWQwZDMxYzMwMDRkYjZhMDU5YjJmMGFkM2JlYWM4ODU0ZGQ1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcyNmUyNTgwZTY0ODRlY2FiZTQ5NTc3YzdiNWY4YTY1YzBlZTU0MGFlYzU5YjA3YTAwNjBjZmFiOTM5YWY2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8ebe1b7363c48b583a01def6c47acd4",
+      "statement": "The sign-in card applies one sanitized redirect value to both the post-sign-in `router.push` destination and the `redirectUrl` handed to Clerk's OAuth start, so the sanitizer is the single place the open-redirect defence has to be right.",
+      "evidence": [
+        {
+          "resource": "repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx",
+          "version": "repo-file-v1:sha256:c585401ae3c664dbcddef9af56fc3856823899eb180c597732125188768468ca"
+        },
+        {
+          "resource": "repo://modules/auth/domain/redirectUrl.ts#L12-L24",
+          "version": "repo-lines-v1:sha256:3ab1682226c5059164c64b64731cbbc4e834050e115e345fa56cebd54feb16f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2NhZjVlZTdiYzE0MzFlZmQ5YjBkYzBhMWRlMWQ1NzFlNmUxZjdlM2Y4ZTY0ZTRkMGQyNGNjYzhkMWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzY5ZDcwMjk0ZTgzNjRlNjliYmZhN2VkNTdmMDI5MTc3NTI0NGRmMjQxZGFlYWM3ODVlZDFmZmZhMzc0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T10:57:46.489Z"
+    "at": "2026-12-11T03:35:17.637Z"
   }
 }

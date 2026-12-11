@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:561fba48865d83d7588142d2685b8654b04e98cbb0add504dc5fb5dc2ef8db67",
+  "pageVersion": "sha256:12b653933204709f0e62f6acd92cd3d1ec9b100c8c72d011c516fb4f7de89630",
   "claims": [
     {
       "id": "claim_b261aa00374b4985868752f47201bd09",
@@ -2353,10 +2353,244 @@
           "version": "repo-lines-v1:sha256:745e58f89eb8a87fb65b630f366fe7b31310564456bcc4ae5ca5d7a7ffbf0e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTcyMGE4ZTM5NTU5ODcyOGVkYmE0NTU1ODNlYzk1YTlkODg1ZTc3N2VkODllNjBmYTY1MDFhYzI2OTYxNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOWY2MTA2OWJlOGQ1N2U4N2ExMzNjMjZkYmZkNTI0ODlkMTFiZGFkODY2MzZkNTdlZDEzYzk5OGU4NTBiMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZWRhMmU1OGY1ZjBkNmU3YTM0ZTljZDA1OWUzOTg5Yjg4N2U3NjJmYjEyOGU3Zjk0ODFkNmI2OWUwYmJmZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyM2MxMWRlNDdjYjUwM2MwYjBiZGYwNDU1ZmZiYzg2ZjlkODBkODViZDA0NDQzZmRiMWQyYzMzMmE0MWRiMGUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_79df9ed1c7204a5baddc4dc02bd6dbf0",
+      "statement": "The per-domain lint zones target only `modules/!(<d>)/**`, so a module's own `data/` file importing a sibling `data/` file lints clean and the documented rule is effectively cross-module only; a reviewer is the guard for same-module layering.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L40-L45",
+          "version": "repo-lines-v1:sha256:0f6ae6cd4637ff965125e5ec3bc67bda00481a524a7a44984e56965c064e7ae8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZiNzBkMDJmYzI0ZTk0NTFkNTkwNjNkMWNlMTljNmY1MDA5YWRjMGE2NGVjY2IxZjcyMzhjNmQ4OTNhY2QzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzOWUxNmRjYjVhMDI4OWYxNDQwYmIwY2Y4ZDUyZGJlNTgxZDJhYjY3YjM2YjM0NDBlZGZmNGYxZGY4YWU1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzYzExZGU0N2NiNTAzYzBiMGJkZjA0NTVmZmJjODZmOWQ4MGQ4NWJkMDQ0NDNmZGIxZDJjMzMyYTQxZGIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFhN2NmZDZmZDg2OWRmODkxMzlkNWMzZDk5NDUwNjI3NTVlYjc3NTZlOWIxMzk1MTU5NWIzODljY2E4OTE3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fafbb1665ec44d0ca4cbb8d398366317",
+      "statement": "In eslint.config.mjs only the database.types.ts zone takes ./app/** as a target; the shared/, modules-from-app, shared-from-modules and per-domain zones all set a `from` with no app/** target, so nothing a zone names is ever checked against code under app/ — the per-domain zone is scoped to modules/** and does not restrict shared/.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L24-L46",
+          "version": "repo-lines-v1:sha256:3eab2b31d67e0b0774da0b9aace40432427a5e458e0861707a378fb1921d0bea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMjVlNWUzODA2N2Q4OTJiMjVhYjlmNWVkOTNlM2ViZDIwYzBkMWY4NTFlZGQ0ZjEzZTM0YTgwMjJkMjcxYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3OTI0YzQ1YTc1OWNhZGU1NTIzZTUwOWExNTAzMTM0YWU4NWY2MjgyOTA2YWMxOTg5YmYzZDAzZGExYWI5OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ZTM4YWU5MWVjNzNjZjQxMjBkZDg2YmQ1YjY0YWEwNTY5MzUyYTM4ODk4MWU4ZjVjOTRiZWU4Y2NmNjdjODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64c849822f56481caaaf6c8011dab0ba",
+      "statement": "Because `app/**` is set as a zone `from` without ever being a target, `shared/` and `modules/` can import `app/` today without a lint error, so 'nothing below app/ imports app/' is a review rule (rule 11) rather than a lint guarantee — even though it is one of the four documented forbidden edges.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L32-L33",
+          "version": "repo-lines-v1:sha256:24beeb4e6c000ec83f71faa38f4881ae4bb4e2e4513f2fb41b3b855a797d3196:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM2NmU4NDYwZjE1OWFkYWUwOWY5NjBjYTZmZTEzNGYzNTY2ZTYwMzI0MDViN2NhZmQ3ZWVhNmVkZWJlZWZiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMyNjI3Mzk2MzhkZTlhZTBiZGZkMjk3MDBjMzEzZWZkMWFjZjg4YjZkODM4ZWQ4MWJkNjE5NzZkNTc0ZTIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFkMjMxODlmN2MxYTIwMTk3ODMwOThmNzEwYzgwZmM2MzVmNjllMzlkNzlhZmY2ZjYyNTMzMmY0MGZkY2JhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNWRiYjI5YmRjMDg5ZTg4N2I0ZDdkYmU5MGI5NmI0NjNjY2FlMDBjMjg5MjkzYzE5YjZmNzE1N2ZhM2YzNyJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L27-L30",
+          "version": "repo-lines-v1:sha256:fa552f97952105a31f3a73141fe005e882ea5c5a2f7903f7a2f2686f17b915c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRlMzBlMzMzODJjZmYyYzlhY2FjMGNjNzg2OGM4MWM2MjQ0OTYzMzI2NmJkNGY1OWY2MTdjNzFmZWQ3ZDllNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwZDUyMjg1Y2I3NDMwMTc5NjgzYTBjMGMzNTVhYmM1YmQwMGQ1NjI4NmRkNDg2YzBiYjQ1Njc5YWM4ZGZkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA2ZGY3Y2I5ZDIzNTVhY2M0YjE1ODc5YWJmMmI4ZmM2NzcxZmMxZGQ0OTk2ZmRiMmQ1NTA3M2YyNDdiZmQ4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhkZmI4NTgzYjhkODU1YWQzNTIzZDdkNDc4N2ZiYmFmMTQ3ZTA1YWNmMWQyZjRiZGQyZWQ0OTQyNDc0MzVkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_376c273157fe459c8a6eaf3fbf9ca354",
+      "statement": "The `domains` array in eslint.config.mjs names exactly the fourteen modules/ folders on disk, and its entries are the only thing that generates a module's data/ privacy zone — a new module folder absent from the array has no enforced boundary.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L41-L45",
+          "version": "repo-lines-v1:sha256:e36c1cc56556636963578b400de03d6140073d67750e86fa8128acabbaa6c0e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ3M2QwNWMxYjFmZDAzZWQ0MWY2NThlY2I3Y2YwZjNlYmNhNDc2NzljMTk4ZTk0MTA2NTZiNzM5M2Y1ZGM2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzOWUxNmRjYjVhMDI4OWYxNDQwYmIwY2Y4ZDUyZGJlNTgxZDJhYjY3YjM2YjM0NDBlZGZmNGYxZGY4YWU1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNhNzBiZWYxNTU4MTg4ZjIwMGI3YmUzNmI2NTllN2FmM2RlOWVjMDY2NDVlZjllYzg5NWFiNDlmNTBlY2MxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFhN2NmZDZmZDg2OWRmODkxMzlkNWMzZDk5NDUwNjI3NTVlYjc3NTZlOWIxMzk1MTU5NWIzODljY2E4OTE3NSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L6-L11",
+          "version": "repo-lines-v1:sha256:c2a47e9682766a72e044d13103a23c17a172ce533c99725869d3ea84d7230803:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjRhNDAxOGNjZmY3OGFhZTRkNDc5N2FlMWJmYTBmOGE0M2Y2ZTI1MDU4ZGFlZGZhNDdlMTUxODIzMDQ4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRkMmQyNGZjZGMzMWE3OWYyYTNlNmI2OTM1MTlhMTkyNjQxNmU2NGE2ZDBlMTMzMWJjNThiODZkNDg5YmI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e2027e5511e4ae0a6a991c17463eeed",
+      "statement": "The `as unknown as` row casts survive on every embedded join in data/: activity.ts, batches.ts (mapBatchRow), both learners.ts branches, tenancy.ts (mapProfileRow) and users.ts.",
+      "evidence": [
+        {
+          "resource": "repo://modules/activity/data/activity.ts#L131-L131",
+          "version": "repo-lines-v1:sha256:2a063c1857c284d277f65ad48897e9cb615ff73518051e1f76d231eed50a98a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEwNjNjMTg1N2MyODRkMjc3ZjY1YWQ0ODg5N2U5Y2I2MTVmZjczNTE4MDUxZTFmNzZkMjMxZWVkNTBhOThhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEwNjNjMTg1N2MyODRkMjc3ZjY1YWQ0ODg5N2U5Y2I2MTVmZjczNTE4MDUxZTFmNzZkMjMxZWVkNTBhOThhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY0OWNjYzUwYjA2N2IwYzlmMjZhYjllOWVmZDI0YWM1YTNlNTI3MGYyODM5YjliYzFmMzBlNGZkMjI5MTViMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjllNjgxYjM2OTUxYTcwMDEwNWVlNDcxN2FiOGQ4YzUyMzYxMTM5YzgyYTVkMzQ5NDI1ZDUxZDUwNmQzNjExMCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L349-L349",
+          "version": "repo-lines-v1:sha256:06b5ada0fce2b992796fb21a897b69ab1ed0c0fa84c7ec516fde5bf66f94f169:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZiNWFkYTBmY2UyYjk5Mjc5NmZiMjFhODk3YjY5YWIxZWQwYzBmYTg0YzdlYzUxNmZkZTViZjY2Zjk0ZjE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZiNWFkYTBmY2UyYjk5Mjc5NmZiMjFhODk3YjY5YWIxZWQwYzBmYTg0YzdlYzUxNmZkZTViZjY2Zjk0ZjE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2ZTZhNDA0ZTg5ODhjNmMwYTQwM2U0M2VlMjAzYTRjYmZlMWEwMzEwNzVkMDk1NDg3ZjZiMjg3ZWU1OWJmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVmODQ5MmVjNDUzNmRkMzliZjM0YjZjMDc5YTBkOGY1MTM4ZWYwN2EwOWQwMmE1NDhhYzYyMTQ3NDg0ZWJiMCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L250-L287",
+          "version": "repo-lines-v1:sha256:4f670ad25a6ec90373f2d4ce9fce9dc7475feb082edcbabeeb8c48bf32ee6370:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMjk2ZGFkM2Y5N2I4MmIwMDk0MGQ0ZDRmYzlkYzIwNGE1ZTc0NTkxYTAyNTY0M2UzNzgxY2I2NzBmZTJiZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjUwYjc2NWViMjZlZWNhOGQ4YjU1YTIwZDUwMzIxMzk0ODI0NjNmNmY1OWJhODEyZjY1YzFjYWNiMDZmMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkOWFjZjU0ZWFkYjU0NGZmZDUzNzYwODIzMDNiZjFiZmJlZDI2YzY2OGNjNjY2NDAyNDc1Y2YyZGEyZjM2MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmMjMxMGRhZDdhMDY1NmEzY2M0MTNjYTM5ZDkxZDkxNzRlNDEyNTNhY2IyMGEzMDZjNDI2OGE1ZTM0NjM2MjEifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L147-L147",
+          "version": "repo-lines-v1:sha256:5a339548b6e54e79487841a432f2bdca9cd510f0e5d2a64614f6f7c5385721a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzMzk1NDhiNmU1NGU3OTQ4Nzg0MWE0MzJmMmJkY2E5Y2Q1MTBmMGU1ZDJhNjQ2MTRmNmY3YzUzODU3MjFhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzMzk1NDhiNmU1NGU3OTQ4Nzg0MWE0MzJmMmJkY2E5Y2Q1MTBmMGU1ZDJhNjQ2MTRmNmY3YzUzODU3MjFhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBhY2M0NzNjMWFmZDc2MDkyZjY5NWQ1ODhmYzI5NzZiZjI2NTNlMzc1NDE3ZjU4ODhkNjgzOTg1MDIzMjFhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVkZDcwZjAzNGIyZmZhYmIwNjg1OTRmNjZlNWM3MTY0ZGRkZDIyYzM5Njk4NzBiMTM3ZTQ5ZjBiYWQyNDQxMiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L161-L161",
+          "version": "repo-lines-v1:sha256:51d0021e0b723e787fd17fc538fd1a9ad1ca3740b8e96079a0dc36cb8ed84ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkMDAyMWUwYjcyM2U3ODdmZDE3ZmM1MzhmZDFhOWFkMWNhMzc0MGI4ZTk2MDc5YTBkYzM2Y2I4ZWQ4NGJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkMDAyMWUwYjcyM2U3ODdmZDE3ZmM1MzhmZDFhOWFkMWNhMzc0MGI4ZTk2MDc5YTBkYzM2Y2I4ZWQ4NGJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYzZGRjZWI0ODM4M2ZmYmQyYzQwYThiYWIyY2RkMTBkYzEzNzBlZTM5Njk5NTAzYzY3MjAyMzAzNDE4MTE5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNiODhkNTcyYzYzYzAzZGY5ZTdjMTgwZmIzMmE1NzE1MGQyN2ZjNzg4NTZiOTJhMGU4MzNlYjVhYTdlMDMwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_321779a52b444cdb8074969cf98e119c",
+      "statement": "`modules/tenancy/data/tenancy.ts` reaches `profiles` and `profile_tenant_memberships` through `mapProfileRow`, which is module-private: screens import `getProfileSnapshot`, never the mapper.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L133-L148",
+          "version": "repo-lines-v1:sha256:bca961d963c435ac164f9e74f4e48f872b80fd2c4983a99aa7d42fa4a9aef653:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODcwYzNiNTlhMjRlNjAwMTUyOWM2MTQzODc4MWQzZDVlMzAyM2M1Y2Q3Mjc3ZDlkMDZiYzMxNWQ2ZGViZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYzkzNGY1Y2Y1OGMwZmI3NjgwNDhlNTk1MGRmNWI2ZGUyNWY5OTNlNzkzYTNkMWFhOWM3MzZmMzQ1ZmRjNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMDMwMDA1MmM3YzFjZDNkMGY1MzAzYmVlMGFkMTljYWU1OGViY2E3ZWYzYjM3NzM1YTllZTM5ZGQ4OTZjNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NGYxMTcyMmVmNWI4ZjE0YTQ4ZDgxYTdiYzkyMzUwYTZjMTIxNGZkNzE3MWZkMTA0NjllZDExNGVmMDYyYjIifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L90-L107",
+          "version": "repo-lines-v1:sha256:6b10113a6ac1a9a1815e8d3e00ddcd23b5529f784dc0294413b6fee83044f329:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTg0MDhlOWVjMzkwZjgxYjk1NTI0ZTUwODczYzcxYzE5MGY5OTliN2EwYzkyMzg4ZjYwZTNiOTY4YTVhMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NmU0NTUxMTgyYTE0ZjIyMjU5NzNmYTg1OTEzOTZlZDVlNjdjYzViN2FkMGI4OGM3OTY5OTdjOGJjZDViMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0YTI5YTAxYTU5ZmExNDBkZTViY2Y3ODFkYThkMGI0ZWRiNWZiYmY4ZGMwMzNjMjgyYjg1OTU4ZmU4NWNhNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5MDc4N2MwMmFlNjI5YTlhOTY2NWZiOWQ5ODA4YzMxMDhhZWQ2OWU1MGE1MDQ4YzIzNmVhYjgwMmU0MWRmYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1899dc425c2e457b92400a60c15908d1",
+      "statement": "The `/t/[tenantCode]/actions.ts` RQM action resolves the school from the URL code and returns the error state SAVE_FAILED on an `unknown` scope but DENIED on any other non-ok status, so 'could not check' is never rendered as a refusal.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L104-L108",
+          "version": "repo-lines-v1:sha256:5a7182d00a442b584352d5a9c3a131a23175bb6ab9b91cd3686404d1f292b5a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmNTc1M2NkYjE1MzFiNTY4Y2I3ZTA4OWVkMjc0OWI5MDBlYTYyYjM0ZTJhMDAxMTZmMWE0NmE2OGFmODJjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI0MTcyYWMzYzdkOGJiYTYyNzRlZDZlNzM4YTk1NDgxMzg5YWY5MDlkNzE5ZGNhZGM4MWFkOWRlZmY5MGEyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg2Y2EyOTE2M2M4NzM2YzljZTYxZWZkMGM4ZGE4ZjI0OTJhMjNlNjQ4NmE1YTEzNmYzZmFiZjQwOTg3NDk1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU3MmU4Y2NiZWE0Y2ZiMjliOTk2YjBkZjc3Y2MwMWY0Nzk1ZGZmMWQyOWE0YzM0MGNjNWQ2NWEyZTIxNDgxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cb34070a5674a1c8d729bb80be3bb91",
+      "statement": "`tests/unit/rqm-action.test.ts` mocks each module's data layer and pins the refusal ordering — a not-a-member denies without writing, an `unknown` scope yields an error rather than a denial, and a viewer is denied — plus the saved path and the logFailed degradation, but stubs the write so `conflict-or-denied` is never exercised.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L44-L72",
+          "version": "repo-lines-v1:sha256:bf36d92af38822c02aefc01142b5fdabec40788a52622a80b7fd2aa4a62e88cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjODk0M2U4Y2YyYWZhYjlmMjRiOWJlODhlOTU1Y2NhMWE2MDI1Yjk2NmRlZTAzOWRjOGFmMjQ0MjViMDIyMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOWI3OGY5OGE5ZjFjNmYyNjcwMDAxMTU0NTExOTc2YzA0MDFkODNlZDFmNTAxOGVkNjMyZjVhYWViNGJmNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2017d08b8a0d4cd4bf036d70a83ff5e8",
+      "statement": "`documents/page.tsx` returns `NoTenantAccessState` unconditionally for a `no-tenant-access` snapshot — ahead of every other branch — and passes `syncFailed` down for the view to surface, because an all-blank compliance matrix would read as 'missing every document'.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L34-L43",
+          "version": "repo-lines-v1:sha256:0f5339a35540091d123c2712d9d33dd1b3ea6b097ae9ef5bac1024488843824d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYmE5ZGYzMGM1MDk4MDI3ZWVmMmNhYmRlM2M3M2NlNmU1YmM0NDljOWMyYmJkMmQ0OTJiYWI2NTk4ZGVjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZjhiNGRiYmE5N2NlZTgxNWFkZjQ5NzliYWE2NTc0MjMzYWRlMDIwZTQ1M2EzNTNjMzM5YzdjZDc4MjU5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmMDkzMjFiNDEwMTAzZjVlZjUwMTMxZDQ2MWE3NGZhYWM3MWE3NzMxY2NmZDUwNWJhZDRlODNjMTcyOGZkOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzAyZmI5NDExYzU4NGVlMGUwMDA3MDlhNzYzMDYzNTk0M2RmOGExYzM4MjYzMGFkNjI1Mzk4YTAyNGJjOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9777081072f24a498997a9bc142345a6",
+      "statement": "`report/page.tsx` departs from the callout-inside-the-zero-row-branch rule: it ORs the roster snapshot's status into `syncFailed` and renders SyncFailedCallout in the populated branch as well, because a dead roster is a sync failure the batch snapshot does not report.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L64-L88",
+          "version": "repo-lines-v1:sha256:0edbe5056c6e83c82ce6a2d4746fd9933e4adfb547b371e080b72e75efdede30:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MmZmZGNkMTM3MTY5MzI3YjQwZjQ4NzU5NWZmOGE2NDU1Yjg0OTViNDZkZTg5NmNmM2JiNjk3MDM4MWMzZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NWMyN2ZiY2EyMmRkZDcyYTU1MDFkMzRkZTlkZWQyOThlNGE2YjlhM2ZlMGRhNTcwNjA4NjlkZjU4MTA2OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NDUyODBiNmQ3ZjI0NGJkNDg0MDdlYWI2NzI3YWIwOGIyODQ1ZTY1ZjQ4MzdkMTkyNmVlODBjNjg3NjJiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYzNjNGVlNWNjY2NjMzdhNGE3MGExY2RhZmIzMzA1ZjU1MjUwNDk0NjA3MjI3ZDY0ZWNkZWE5YzMyNTg5MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95ff960d612e4cbeb10120e2bce53128",
+      "statement": "`shared/vocab.ts` holds terms only and is the clearest statement of why `shared/` exists: EMPLOYMENT_STATUSES and EGACE_STAGES have consumers in modules/reports and modules/batches, so a module domain/ home would invert the import direction and `shared/` cannot import `modules/` to reach one.",
+      "evidence": [
+        {
+          "resource": "repo://shared/vocab.ts#L13-L24",
+          "version": "repo-lines-v1:sha256:886fa922f653756c108265eeb8c96af1497cde5501287925452a4864597e2dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZGQ2MmZiYjMzODE2YzAyN2UxYzhiMGFkYmFhZWM1MzgyMjI5NzlhZWU0MjlmNDAzMGVhMTcyMWUzYWU0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NjE3NTU1ZTBmMjZlOGI1OWI3YzJmZmMxYTJkOWI1MDM1NGVhMTRmMDdkYTE3NGNmNmY5MGYwNTkyMjNjMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3N2IyMWUxODBlNTc2NzVmZTg0ZDEzZTgzZjZhOGUwMjhlNWQ2NTE0ZGMwYzFiNTQ0ZjI3YTA5MWNjOWJiMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_942ac55922104152ab6b5dc608abb6bf",
+      "statement": "PG 42501 (`insufficient_privilege`) maps to a distinct `denied` state in the write result unions, and each union carries only the causes needing different screens (`not-registered` to invite instead, `duplicate-code` for the operator to fix), keeping an RLS refusal from reading as a broken connection.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/schools.ts#L104-L120",
+          "version": "repo-lines-v1:sha256:2d81fbec29a70432240ca82469801632f96c2c2d125b979675a85f3bad9fae13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZGE2Y2ZjM2FlYjI0MzRlOTEyYTBlMjhiMDFmNjNlY2E3NzdhYzhmZWFkYzliNjQ2NjQxM2EwNmUwZmZmMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NWFjZTljYzEyZDg0NjgzOWRiNzVmYTM0MmZiNzE4ZTkzM2EyMmY2YWRmOGY1NjM2ZWU1YmNmNTUyYTYwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YTk3NWEwNjk3NTBmYTViMTllNjRlZjU1ZjRjYTg4Y2I5NTQ4MTY2YTUzZWI3NmRlN2QwZGFkZTJhNzUzMDIifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L80-L95",
+          "version": "repo-lines-v1:sha256:491a0c736bbb87114eb38f56c8088a09e334571184c46048b44700255b1b43bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOTFiYjJkOGYxYjM1ZjdiMjliNzZjYWU2Y2YxNjA3ZDk1YTkyZjQ4OWZkOTA1ODZmNmVlNWYzMzY1MGM5Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38750796b1cf4f82be340cd6ac3a2537",
+      "statement": "`isPlatformAdmin()` collapses sync-failed and 'not an operator' to one `false` and its docblock forbids it on routes and actions, so `schools/new`'s page and action call `getPlatformAdminSnapshot` and branch to three separate states instead.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/actions.ts#L77-L82",
+          "version": "repo-lines-v1:sha256:7ee150ae23fa6802c8502da6c3baa0528b73d08d639fb665bcd1992f130f6e99:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdkM2JmMzE1ZDU2Y2JlY2E0ZWFhNzJiNjNkMmNjNjlkMTZhMDcyYzU5ZWUyNzY4MzkzMGUzZTUwNjk1MDg2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQwMTlmMDU3MTkwYTViOTEwN2FjMjRiMmFjYTYzMWRlZTI1MjI5Njg3N2U1MDk3ODg0NGEwN2YzZmZmNzZhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU3ZDVlNTlhZTIwZDE5NGQ4NzA3OWVmMjc1ZjdmZDc4ZjcxNjJlNjAwYjhlNWNmYjUwNzAxMTU2ODM0NGYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU1N2U0MWQzZjA1OTZiY2IxMTU1MDY3ZTc0N2Y1Y2EwNWM4MTkyODA1ODIxYjkyN2U4ZjJiZGNjY2M2NzhkMyJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/platform.ts#L58-L68",
+          "version": "repo-lines-v1:sha256:79e99b62154230521507c7de30a4761a2d9db04b082ad9d4293bfd100ce0dc0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYjBhMmQxZjFlN2QyNmY3NmJhNDc1NWRhZDZhYzNmZmRkMGMzYzNkNDY5NTQzZGQ4MzBiZDMxMDdhYzJiMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZmFmYWMyMWE3YjJhNWQzNjEzMDE1NjIyMzRmODFmYTc5YTU1YWFiMmM5OGY2OThiMWNlN2Q0MTI4ZGM0YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fed27448a6714f67a51bf7a7d0aa4a75",
+      "statement": "Write form states are declared in `domain/` because a `ui/` form needs the type and `ui/` may not reach into `app/`; `AssignableRole` is deliberately narrower than `UserRole` (no UI-only `owner`), which is why the UI_TO_DB_ROLE map is total over the assignable set only.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/domain/rqm.ts#L166-L166",
+          "version": "repo-lines-v1:sha256:4240cf56ac958353c27d72cfc13c7997687b26ed7ad3fcde49b1c294ee5f9eb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI0MGNmNTZhYzk1ODM1M2MyN2Q3MmNmYzEzYzc5OTc2ODdiMjZlZDdhZDNmY2RlNDliMWMyOTRlZTVmOWViNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI0MGNmNTZhYzk1ODM1M2MyN2Q3MmNmYzEzYzc5OTc2ODdiMjZlZDdhZDNmY2RlNDliMWMyOTRlZTVmOWViNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI3YTNlOWI5Mzg5ZmI0OTJkMWM4Nzk1Zjc3YzMyNjk2YjljOGYyYWQxMzE5Yjk2N2ZlOTQ4NjYyY2Q4YzNlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE1MjczYWMwN2NhMjkwNmJjYjY0M2M2MjA2Y2YyZThmZGY2MTlmOGFlOGYzMWU5ZWU3OTRjMjE1OGVlMmExNiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L30-L38",
+          "version": "repo-lines-v1:sha256:0e19134096cbbb8c6595cfbb5e22a5356ecee98cf23c13026b54218682012f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlMzAwZGIyNDRjOTEyMjdlNzkxMTI2NGEzZWZlZTRiZTUyZDc5ODZiZWQwZDU5YTg5YjM0NDM0ODVhZWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFmOGEwZmZiMTAyMTU4YzI5ZGM0OGU2NTZiOWYwNTQwYmE1MjMzMDYyMWM1ZmEyOGIwMDA2OWJiMWQ5ZDczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTliYWQ5Nzg2NzU2MTdlNzUyY2QzZjk1MTc5NTQ5NzcxMjM3NWZjNzM2ZmYwY2U5ODFlMDgzYTVhMDM4NzRjOSJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/userAccess.ts#L17-L32",
+          "version": "repo-lines-v1:sha256:336ebe46f6bb300806dc7b84c98db776facc5d382b27e2932d9197c9d68cf3f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YzYzNmYxNzAzNzhhNWNkYThhOWUwM2I1OTVjM2Q4Njk4OWYxOGMyNDY2YjY1NWY4MWYyOWU3Y2YzMjE4OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NTk5NjY4ZjA1MjQzOGViNGRkM2UxYmU4OWRlOGQ3ZmRkOTE4ZTJkOTAxNWEyNmFmNjIxNDQ0NzBlYjE0NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNzMxYWZkNmEwZmVlYzZiMTE4OTJkNzNjNGZkNDY1MTdiOGU0NGRhYjBmY2Q4NGY4MmNhZGZjNDlmM2JiMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZGNlZjg1NTRiNDk5NmM4YWI4NzBkYmE1MDBlYjdmZWU3OTc1ZTIxOTY4ZmY4MGVhNDcwYjNlNjE5N2VjZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dfd04ddb8f94ab6969a355214904751",
+      "statement": "The trainer dashboard calls `getBatchesSnapshot()` with no tenant argument, proving scope is a selection parameter rather than authorization, and drops the metric row entirely on a non-ok snapshot; `deriveTrainerMetrics` strips the four billing keys from the object itself so they cannot reach a trainer screen.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/trainer/page.tsx#L17-L18",
+          "version": "repo-lines-v1:sha256:f10427b422e4c4945141659f5accffdd80f72d6cdb50694a738fcc8403afdbf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiNDYzY2VkMTQ4MjAxOWEzZmE4OWRjZmE1Y2I4YjEzNTYxMWViNzZkODE2YWEwNDVjZWU3MWZmNmY3MGVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhMjZlYjk1YTE1NmExMTk1ZjU2MTIxOWM1NWVhOWU1ZDk3MDJhNzhlMTNlNWE1ODk0NmQyOThiOGYzYjU5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU5MDgyNTk2Njc4MDQzNjU1NzI5NWMzZTdmZTZmY2IyZWE3OTljZjU0ZmQ5ZDY1OGFjNTg2YjNhMDliOGYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjMxZjliYTIwMGE1ZDU0NjMxM2VjMGYzYzk1YTFjOWRhYjYxZDc2YzMyMjMzYTEzMTQ5ZDUwYmIzNGI5YTZlZSJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L67-L82",
+          "version": "repo-lines-v1:sha256:260c10f1406154ca74569e0fb2fc78f210c6fde88ac83e0033f4b2035f749ee1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYzUxZDkwYjUyNmYzYWQ2YzMwOWYwY2IzMTVmZDdiMTU0NDc0NWI0YzgxYjhlNGFlYTI2ODA1NzRlZWY1ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMDFiZDI0YjJlM2RkMDI1NzRiN2UxNTg0NTRkOTNkNTFhYmFkNmYyMDJiNjkyZjRjMDA1NDRiN2M2MTFiYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b05fa3925675407c9f17a9f6498326fc",
+      "statement": "`isDocOnFile` has two consumers in `modules/billing` — `data/billing.ts` and `domain/packets.ts` — so the compliance rule lives only in `modules/documents/domain/compliance.ts` and is imported across the boundary rather than re-derived (ADR-004 D6).",
+      "evidence": [
+        {
+          "resource": "repo://modules/billing/data/billing.ts#L57-L57",
+          "version": "repo-lines-v1:sha256:0648a32cd9f0b7572f8ed4dab8df5e57b8147ae7853092b46cae2db7acaf0793:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0OGEzMmNkOWYwYjc1NzJmOGVkNGRhYjhkZjVlNTdiODE0N2FlNzg1MzA5MmI0NmNhZTJkYjdhY2FmMDc5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0OGEzMmNkOWYwYjc1NzJmOGVkNGRhYjhkZjVlNTdiODE0N2FlNzg1MzA5MmI0NmNhZTJkYjdhY2FmMDc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZiN2M0MGFkMjljOWFlYzU1YTJkOTNiOTRhNzY5ODQ1ODMyY2E0MTkxY2RhMzJkN2Q1YzYyN2JiNDA4NWI0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQzODJiNDI3MzVjNzY1YWMxMWUzZjhmNDg1ZTI2NTI2YzMwYTFmNzA4NDZlNGQ5ZWYwZGFiNDRkYmY1MGMyNCJ9"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L137-L137",
+          "version": "repo-lines-v1:sha256:c6035a5ef4480f4ff40c695cfcc108426b947579d9d3fc401bd3ac11580ad74a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYwMzVhNWVmNDQ4MGY0ZmY0MGM2OTVjZmNjMTA4NDI2Yjk0NzU3OWQ5ZDNmYzQwMWJkM2FjMTE1ODBhZDc0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYwMzVhNWVmNDQ4MGY0ZmY0MGM2OTVjZmNjMTA4NDI2Yjk0NzU3OWQ5ZDNmYzQwMWJkM2FjMTE1ODBhZDc0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNiYWYyNTVhZTJlMWQ1OWZhYzNhNjNlYjcwMjM0ZmRkZjdkZWVlN2RkYWZlNTFjNGY2YmI4ZDY0M2NlZTU3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJjNTk3NjdiNjA2N2RiODBhNjg5NzFkZGY3ZDlkMjAyMDk0ZGIwMzg1MzMzMWZkNWQ0YWY3Zjc5NjlmZTcwOSJ9"
+        },
+        {
+          "resource": "repo://modules/documents/domain/compliance.ts#L79-L79",
+          "version": "repo-lines-v1:sha256:a1d83b555666acbfdf7c0b3be06d2e7821f7d2ee5e28f6ec28adc85b7f15772b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFkODNiNTU1NjY2YWNiZmRmN2MwYjNiZTA2ZDJlNzgyMWY3ZDJlZTVlMjhmNmVjMjhhZGM4NWI3ZjE1NzcyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFkODNiNTU1NjY2YWNiZmRmN2MwYjNiZTA2ZDJlNzgyMWY3ZDJlZTVlMjhmNmVjMjhhZGM4NWI3ZjE1NzcyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZkNDI4YjkyN2FkODg3MTdlYzRkMmNmY2JhMzg5OTdjYmU0NmM3N2YwMjFjZjExNzgzODFmYjk2NDZkZDQ5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEyNDI2NTg2ZjEyZTRjMzAyYTE2ZjEzNjAzODliZDIwNGZkYjZkYWI3NDIzNmQ4ZDg2NmZhOWI3YmE0YmE2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6a446f24c2d4cb8a0cf03ec683da226",
+      "statement": "The report, billing, batch-cards, table-view, documents, analytics, activity-log and dashboard routes all wrap their batch fetch in `withTenantAccess` with the verdict from `tenantAccessOf(profile)` or `deriveTenantAccess`, so no screen computes membership itself.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/batch-cards/page.tsx#L32-L32",
+          "version": "repo-lines-v1:sha256:49935ac09010e0a81fe0563c762c5c57713242bf8ad164707d3703f24cc18889:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MzVhYzA5MDEwZTBhODFmZTA1NjNjNzYyYzVjNTc3MTMyNDJiZjhhZDE2NDcwN2QzNzAzZjI0Y2MxODg4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MzVhYzA5MDEwZTBhODFmZTA1NjNjNzYyYzVjNTc3MTMyNDJiZjhhZDE2NDcwN2QzNzAzZjI0Y2MxODg4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVkZTE1NGY3ZTU5YjQ5ZmYzYzVhNmM1NjE3YmU1MjVlYWJlZDRlYTUzZGJlNTQ1NWViNmI4NDAxMGJiNjdiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYwNTUxY2IyNDE5MWVhZjVkYTE4YzdhMTZmZjI0ZTZmZDE2NGUxZGQ2NjlkYzdjODExMmIxOTM4ODI5ZjY1MyJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L72-L74",
+          "version": "repo-lines-v1:sha256:3a5ef11f425148804ac452d2d89db5a6cc32fc9a1168a60581dc5a1ef979338e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU5MWQzZGI3ZDA3MmRiZTc1NTI2MTc1NWE0YWFmYzkyNmFiM2ZlZTEyZDRiZjFlN2ZlNjQ2ZDViZWIwNmExYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM2YzkyNmFiNTIxMTU1YzExZjMzMjBiY2RjMmNlZThiY2MwMTBhNjJlMGEzOWEyZjc3OThjM2Y4YTQ3YjE4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJlYmJmNWE2NjczOTZiMDU0MGEzMzQ1YjQ4OGQzYzIyYmJkZjQyOGFmMWVlMTg3YzFlZThhYzM3MGExY2M1OSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L83-L83",
+          "version": "repo-lines-v1:sha256:49935ac09010e0a81fe0563c762c5c57713242bf8ad164707d3703f24cc18889:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MzVhYzA5MDEwZTBhODFmZTA1NjNjNzYyYzVjNTc3MTMyNDJiZjhhZDE2NDcwN2QzNzAzZjI0Y2MxODg4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MzVhYzA5MDEwZTBhODFmZTA1NjNjNzYyYzVjNTc3MTMyNDJiZjhhZDE2NDcwN2QzNzAzZjI0Y2MxODg4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzg4NzBlOWJiYmE3ZDc4ZWE0YzYwNmU3ZWI0YjM0NDNlOGNkOWEwNzU4ODU0ZGJkYzc4ZTYzMzQ5MWI0ZDczOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyNjEzZDIwNWUyZWVhNWMyMjIxM2E2ZGM4MmQzNjkzZGI4YTE0MTRlMmU3MTE3ZDYwNjgzMjNmM2ZhZDJjMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T10:57:46.489Z"
+    "at": "2026-12-11T03:35:17.637Z"
   }
 }
