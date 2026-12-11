@@ -1,0 +1,374 @@
+---
+type: Reference
+title: Documents, Requirements and Evidence
+description: The documents module — the per-program requirement catalog, the two backfilled producers of Batch.documents, why ADR-004 makes untracked a third state that measures as unknown and gates as unsatisfied, and the path/RLS contract of the private compliance-evidence bucket.
+tags: [documents, evidence, storage, compliance, rls, adr-004, module]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-07T03:53:19.438Z
+sources:
+  - id: openwiki-source-b2197972d3af51fefd258a4a
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
+  - id: openwiki-source-9c4f624af786337110d6df8a
+    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
+  - id: openwiki-source-fa1460427741e716baf8631a
+    resource: repo://modules/batches/data/batches.ts
+  - id: openwiki-source-1caf7c8c52bb540019284653
+    resource: repo://modules/batches/domain/attention.ts
+  - id: openwiki-source-6af3f09918cb46eabe775144
+    resource: repo://modules/batches/domain/metrics.ts
+  - id: openwiki-source-d21b62c6d3c4c60e842f579f
+    resource: repo://modules/batches/ui/ntpPdfText.ts
+  - id: openwiki-source-9a24e697708df788c06f44e3
+    resource: repo://modules/billing/data/billing.ts
+  - id: openwiki-source-24135802ec9b42acc8123951
+    resource: repo://modules/billing/domain/packets.ts
+  - id: openwiki-source-fed00d96acb205744511b2bb
+    resource: repo://modules/documents/data/documents.ts
+  - id: openwiki-source-05b5b2c042bb4f3b47496b1f
+    resource: repo://modules/documents/data/evidence.ts
+  - id: openwiki-source-764eda3eb972fdc48c5584a5
+    resource: repo://modules/documents/domain/compliance.ts
+  - id: openwiki-source-be3f0a5796d4e999957e9c91
+    resource: repo://modules/documents/domain/evidencePath.ts
+  - id: openwiki-source-fddaa3a3b7b0306dccc1c813
+    resource: repo://modules/documents/ui/DocumentsView.tsx
+  - id: openwiki-source-d9a6154810528b0710445f92
+    resource: repo://shared/types.ts
+  - id: openwiki-source-a4d15f880d5422e77435eccd
+    resource: repo://shared/ui/FilePreviewModal.tsx
+  - id: openwiki-source-d81538d8891efe37053aeccb
+    resource: repo://supabase/config.toml
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-9db8826ef803807be7854211
+    resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
+  - id: openwiki-source-892600aba8a4baaca4ccc7a9
+    resource: repo://tests/unit/doc-blockers.test.ts
+  - id: openwiki-source-dcc0272e0da8a35716ea3b26
+    resource: repo://tests/unit/doc-compliance.test.ts
+  - id: openwiki-source-a018d6d3e536cc944d75e8a4
+    resource: repo://tests/unit/documents.test.ts
+  - id: openwiki-source-4029f22d57710f525e978978
+    resource: repo://tests/unit/evidence-path.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+---
+
+# Documents, Requirements and Evidence
+
+`modules/documents` owns FR-06: the requirement catalog a program is audited against, the per-batch
+status map those requirements resolve to, the compliance and blocker arithmetic over both, and the
+`compliance-evidence` bucket. It is the module ADR-004 exists to defend, because the interesting part
+is not the happy path but what happens when a caller asks about a requirement the batch never carried
+a record for.
+
+A batch embeds `documents: Record<string, DocRecord>` keyed by `document_key`, plus its own
+`documentRequirements`. `DocStatus` is a four-member union — `verified`, `submitted`, `pending`,
+`missing` — mirroring the DB `document_status` enum and assigned straight off a row
+(`shared/types.ts:36`). Column and policy detail behind both is on
+[Data Model and RLS](../architecture/data-model-and-rls.md).
+
+**Compliance is not a dashboard-only concern.** The same `isDocOnFile` predicate that decides whether
+a matrix cell reads as on file also feeds the billing readiness gate and the packet blocker list, so a
+change to the rule here is a cross-module event — it can open or close billing for a whole cohort.
+That predicate is billing's release condition as well as this page's subject; the readiness topology
+itself lives on [Billing](billing.md).
+
+## Who may clear a blocker
+
+A blocker is not cleared by a UI affordance. `ON_FILE_STATUSES` in
+`modules/documents/domain/compliance.ts` is exactly `verified` and `submitted`, so a blocker stops
+blocking two ways: a row arrives with status `submitted` (evidence attached and recorded), or a row
+reaches `verified` (an admin accepts it). `pending` and `missing` block.
+
+The database decides who may produce either transition, and the two are different populations. On
+`public.documents`, admin and coordinator write through `can_manage_tenant`; a trainer inserts and
+updates only inside a batch they are assigned to, only when the requirement's `audience` is
+`trainer`/`all`, and on update only their own submission (`submitted_by = current_profile_id()`).
+Select is split three ways the same way — management, a viewer path scoped by `can_access_tenant`,
+and the trainer path. A viewer never appears in a write predicate at all (RULES rule 4). The catalog
+table is looser: `program_document_requirements` is world-readable to authenticated users and
+admin/coordinator-managed.
+
+What matters here is that **the module exposes no write path of its own**. `DocumentsView` reads, and
+the "verify" it offers is a local-state override (below). The policy map belongs to the data-model page.
+
+## Two data layers, and the obligation to keep them in sync
+
+Two independent paths produce `Batch.documents`:
+
+- `modules/documents/data/documents.ts` — `getBatchDocumentsSnapshot(batchId, requirements)` plus its
+  private `mapDocumentRows`. Nothing calls it; the route reaches batches through `batches.ts`.
+- `modules/batches/data/batches.ts` — `mapDocumentsMap(rows, scholarship_programs.program_document_requirements)`,
+  fed by the embedded select in `getBatchesSnapshot`. This is the path the `/documents` route takes.
+
+`mapDocumentRow`, `MISSING_DOC`, the icon table and the backfill loop are **duplicated** between the
+two files. The duplication is structural, not sloppiness: `eslint.config.mjs` puts every domain in its
+`domains` array into an `import/no-restricted-paths` zone that makes that module's `data/` private to
+every other module (RULES rule 8), so `batches.ts` cannot import `documents.ts`. The cost is a
+standing obligation — a change to the backfill, the timestamp preference, the `source` label or an
+icon must land in both files or the two producers of `Batch.documents` drift. `domain/` and `ui/` cross
+the boundary freely; only `app/` may fetch across it.
+
+Both backfill every key in the batch's **own** catalog to `MISSING_DOC` (`status: 'missing'`) before
+overlaying real rows, so "no submitted row" is decided at the data layer rather than in each caller
+(ADR-004 **D1**). A key *still* absent after that backfill is one this batch's catalog never listed —
+the only remaining absence, and the one the domain layer interprets.
+
+One divergence between the copies is real: `batches.ts` maps `required_for_stage` with `?? ''`, while
+`documents.ts` bridges through a total `STAGE_TO_UI` map and so yields `''` for the `completed` and
+`blocked` DB stages. Stage values feeding the billing gate's `SUPPORTING_DOC_STAGES` come from the
+batches path.
+
+## The requirement catalog
+
+`program_document_requirements` rows *are* the catalog, scoped per `program_id`, so "which documents
+must this batch carry" is a data question, never a hardcoded list. `getDocumentRequirementsSnapshot`
+returns it in `sort_order`; its snapshot type deliberately has **no** `no-tenant-access` member,
+because the catalog is reference data — a caller attached to no school still reads the same
+requirements, and an empty catalog therefore means "unseeded", never "you have no access". The
+`documents` rows are audience-scoped by the policies above instead: a trainer's query never receives
+admin- or coordinator-only rows, and no data layer re-filters by role in JS (RULES rule 1).
+
+The catalog is *configured data*, not a closed enum. `mapRequirementRow` resolves an icon from a
+`Partial` key map with a generic `file` fallback, and `buildEvidencePath` shape-validates
+`document_key` rather than checking membership. Anything assuming a fixed key set is wrong at the
+seam.
+
+Consequently a requirement added after a batch started legitimately diverges from that batch's tracked
+keys: the new row is backfilled on the next read, a stale snapshot — or a requirement from a program
+the batch is not in — is not. Merging the catalogs was rejected so the mismatch stays visible;
+ADR-004's job is to make it legible instead of fatal.
+
+## Untracked: a third state carried by absence
+
+Read every status through `modules/documents/domain/compliance.ts` — the single home of the rule
+(D6). Indexing `batch.documents[key]` outside a `data/` layer is the pattern the ADR removes, and an
+unguarded `documents[key].status` threw a `TypeError` on live batches before it landed.
+
+- `docRecordFor(batch, key)` returns the record or **`null`**. `null` *is* untracked.
+- There is deliberately **no `'untracked'` member of `DocStatus`** (D5). The union mirrors the DB enum
+  and is assigned straight off a row; a UI-only variant no row can produce would force every consumer
+  to handle a phantom case. Untracked is represented as absence, read only through `docRecordFor`. The
+  one exception is `PacketDoc.status` (`DocStatus | 'untracked'`), a derived projection in billing.
+
+The three public readers are `docRecordFor`, `isDocTracked` ("does the batch carry a record at all")
+and `isDocOnFile` (the gate predicate). Both predicates re-derive from `docRecordFor`
+(`isDocOnFile` additionally checks membership of `ON_FILE_STATUSES`), so the rule cannot be re-decided
+per call site.
+
+Two consumers then answer the same batch in opposite directions, and that divergence is the design:
+
+| Consumer | Function | Untracked answer |
+| --- | --- | --- |
+| Measurement (KPI, donut, table cell, analytics, alert counts) | `summarizeDocCompliance` / `summarizeBatchDocCompliance` / `summarizeOwnCatalogCompliance` | excluded from numerator **and** denominator |
+| Gating (billing readiness, packet blockers, blocking strip) | `isDocOnFile`, `blockerReasonFor` | **not satisfied** — the gate stays closed |
+
+`pct()` returns `null` when the denominator is zero, so `onFilePct` and `verifiedPct` are `null` —
+never `0`, never `100` — when nothing is tracked. That `null` is the type-level forcing function
+(`DashboardMetrics.docCompliancePct` is `number | null`): the UI must render "—" plus words, never a
+percentage — RULES rule 23 ("a metric with no source renders '—' + what is missing, never 0", and
+status never by colour alone).
+
+The asymmetry is stated in the module header: a measurement counting an unseen requirement as verified
+reads as a cleared checklist, one counting it as missing asserts absence of a document nobody
+required, so *both* directions of the split fail safe. A gate that treated untracked as satisfied
+would open on evidence nobody has seen.
+
+```mermaid
+flowchart TD
+    Q["caller asks about a requirement key"] --> R{"docRecordFor returns a record?"}
+    R -- "null (absent key)" --> U["untracked"]
+    R -- "record" --> S{"status"}
+    S -- "verified or submitted" --> F["on file"]
+    S -- "pending or missing" --> B["blocking"]
+    U -- "measurement" --> X["excluded from numerator and denominator"]
+    U -- "gate via isDocOnFile / blockerReasonFor" --> G["not satisfied, gate stays closed"]
+    B --> G
+    F --> OK["satisfied"]
+```
+
+*The same absence measures as "not judged" and gates as "not satisfied" — the ADR-004 asymmetry.*
+
+Where the gate lands: `deriveDocReadiness` in `modules/billing/data/billing.ts` counts `isDocOnFile`
+over the critical supporting-stage requirements and keeps its denominator at the full supporting set,
+so an untracked batch reads 0 of n and readiness stays shut. `buildPacket` does the same per
+pre-billing requirement, labels the status `'untracked'` on the projection and turns each unsatisfied
+one into a named `blocker` line.
+
+Two counting surfaces keep untracked *out* of their headline number rather than counting it, and both
+pay for it. `deriveDashboardMetrics` reads `summarizeOwnCatalogCompliance`, so `docMissing` counts
+tracked-missing only — untracked lands in the never-printed `docUntracked`, and the KPI silently
+under-reports blocking by exactly that count. `attentionItems`' `documents-missing` item filters on
+`docRecordFor(...)?.status === 'missing'`, so a required document nobody recorded never enters the
+attention queue; both match ADR-004 D2 but mean the gate and the queue disagree about the same batch.
+
+## The blocking strip
+
+`blockingDocuments` / `blockerCount` / `blockingDocumentNames` build the named strip on top of D4.
+They return `label`s, never keys, because FR-06 AC-1 forbids rendering a raw `document_key`; the
+blocker vocabulary is its own `DocBlockerReason` (`untracked` / `missing` / `pending`) rather than a
+subset of `DocStatus`. `blockingDocuments` partition-and-concatenates criticals first, and an empty
+catalog yields an empty summary — asking about nothing is not a problem, unlike measuring nothing,
+which is unknown.
+
+`blockerReasonFor` is the private decision point all three share, so `blockerCount` cannot drift from
+`blockingDocuments().count`. The strip is **written but unrendered**: none of the three has an
+importer outside the domain file and `tests/unit/doc-blockers.test.ts`.
+
+## The matrix screen
+
+The route (`app/(dashboard)/t/[tenantCode]/(sections)/documents/page.tsx`) applies `withTenantAccess`
+to the batch snapshot, renders `NoTenantAccessState` on `no-tenant-access` — an all-blank matrix would
+read as "your batches are missing everything" instead of "you have no school" — and passes
+`requirementCatalogOf(batches)` as the columns: the union of every shown program's catalog, first
+occurrence per key, **for display only**. The role passed to the island is the trusted
+`profiles.role`.
+
+`DocumentsView` re-narrows in `docOf()`: `b.documentRequirements.some(...)` runs *before*
+`docRecordFor`, so a leftover row for a key outside the batch's catalog still renders "Not tracked"
+rather than a live status, and a local override can only refine a record that already exists.
+Untracked cells are `disabled`, carry the `.na` treatment with an explanatory `title`, and are
+skipped by the click handler — nothing to preview, nothing to attach against. With no catalog the
+view renders one "Document requirements unavailable" state instead of a grid of empty rows, because
+headers with zero rows would read as "this batch requires nothing"; per-batch completeness scores
+criticals against that batch's own catalog, with `pct === null` when it tracks none, printing "—" and
+"No required documents tracked" plus a word-only count of untracked requirements.
+
+State ladder per cell: `verified` and `submitted` open `FilePreviewModal`; `pending` and `missing`
+raise an "Attach document" toast for admin/coordinator; untracked is inert. Verification is an
+**admin-only override in local state** — `{ status: 'verified', verifiedBy, verifiedDate }` keyed
+`batchId:key` — refused when the profile has no display name, so a record is never attributed to
+nobody. No write reaches the database from this screen, so a verification lost to a reload costs no
+gate anything: `submitted` already opened it.
+
+## Evidence storage
+
+The pure half lives in `modules/documents/domain/evidencePath.ts` (`buildEvidencePath`,
+`validateEvidenceFile`, `EVIDENCE_MAX_BYTES`, `EVIDENCE_REJECTION_COPY`); `modules/documents/data/evidence.ts`
+is the Supabase Storage I/O around it. The same `data/`-privacy rule keeps the data half unreachable
+from consumers, and both halves are **unexercised** — no route or component imports the upload or
+signed-URL functions. The only cross-module mention is `modules/batches/ui/ntpPdfText.ts` importing
+`EVIDENCE_MAX_BYTES`.
+
+**Path convention:** `{tenant_id}/{batch_id}/{document_key}/{filename}`. The key is composed from the
+loaded tenant, batch and requirement; the browser contributes only the file name. This is a security
+boundary, not formatting. The bucket's policies authorize select, insert and update with
+`app_private.can_access_tenant((storage.foldername(name))[1]::uuid)`, so Postgres splits the object
+name and hands **segment 1** to the membership function — segment 1 *is* the tenant check. A
+`filename` containing a `/` does not produce a weird name; it shifts every segment and relocates the
+object into a folder whose first segment is no longer the caller's tenant. An escape into a tenant the
+caller also belongs to is then not denied at all — which is why RULES rule 1 keeps the *validation*
+defence in depth rather than the control.
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant P as buildEvidencePath (domain)
+    participant D as uploadEvidence (data)
+    participant S as Supabase Storage
+    participant PG as RLS on storage.objects
+    U->>P: filename only (ids come from the loaded batch)
+    P-->>D: path or a rejection reason
+    alt rejected
+        D-->>U: rejected, no bytes sent
+    else valid
+        D->>S: upload key, upsert false
+        S->>PG: policy checks foldername(name)[1] against can_access_tenant
+        PG-->>S: allow or deny
+        S-->>D: url or error
+        D-->>U: ok path / sync-failed (opaque)
+    end
+```
+
+`uploadEvidence` validates the **file first, then the path**, so an oversized or mistyped file is
+reported as a file problem rather than as a path problem, and a bad request costs no round trip.
+`buildEvidencePath` itself validates in a fixed order — tenant id, batch id, document key, filename —
+so the outermost problem is the one reported. Ids are anchored UUID v1–v8 regexes (they are
+interpolated *before* Postgres casts them); `document_key` is `^[a-z0-9][a-z0-9_-]{0,63}$`; filenames
+reject separators, C0/C1 control characters, bare `.`/`..`, percent-encoded separators (`%2f`, `%5c`,
+`%2e%2e`) that clients decode in transit, surrounding whitespace, and length over 200. That guard is
+also what keeps a stored key unambiguous when it is re-parsed.
+
+Every entry point returns a discriminated result instead of throwing, because FR-06 needs *invalid
+type*, *upload rejected* and *upload failed* to stay three distinguishable states;
+`EVIDENCE_REJECTION_COPY` supplies copy per reason and leaks no identifier, table or bucket name
+(RULES rule 6). `tests/unit/evidence-path.test.ts` is mostly separator-injection coverage, including
+that the tenant check runs first.
+
+`validateEvidenceFile` enforces `EVIDENCE_MAX_BYTES` (52 428 800) inclusively, rejects
+non-finite/≤0 sizes, normalizes MIME parameters and case, and tests size before type so an oversized
+file is not blamed on its format. The bucket's `file_size_limit` is the same number — set on the
+bucket in the canonical migration and as `file_size_limit = "50MiB"` under `[storage]` in
+`supabase/config.toml` — so a client believing in a larger limit produces uploads Storage silently
+refuses, and a test pins the constant to `52428800`.
+
+Failure and policy facts that shape the code:
+
+- The bucket is **private** (`public = false`). Every read is a signed URL —
+  `getSignedEvidenceUrl` defaults to 300 s — and no public-URL path may be added.
+- `uploadEvidence` passes `upsert: false`, so re-submitting evidence creates a new object and leaves
+  the prior one intact; a compliance archive must not silently overwrite a file an auditor referenced.
+  `data/evidence.ts`'s header still claims no DELETE policy exists and that this is why no
+  `deleteEvidence` ships; `20260910120000` has since added one, so the seam is open and the function is
+  simply not written.
+- The DELETE policy is gated on `can_manage_tenant` — tighter than its `can_access_tenant` siblings,
+  because reading and uploading are ordinary trainer work and destroying evidence is not.
+- Every call returns `unconfigured` when Supabase is unset and an opaque
+  `'The file could not be uploaded. Try again.'` when Storage refuses or throws; a reply with no URL
+  and no error is also a failure.
+- `storage_path` is unconstrained `text` (line 182 of the canonical migration), so
+  `getSignedEvidenceUrl` re-parses the stored key back through `buildEvidencePath` and rejoins the
+  trailing segments with `/`. Rejoining rather than taking segment 4 makes a key with extra segments
+  fail `isSafeFilename` instead of validating a shorter path than the one that gets signed.
+
+The last known divergence is at the UI seam: `mapDocumentRow` sets `url` to `storage_path` (a bare
+object key) or `external_url`, and `FilePreviewModal` treats any non-null `url` on a non-`missing` row
+as present (`hasFile`), appends `.pdf` and renders a simulated page — no signed URL is ever minted and
+the object key is never resolved. Seeded `storage_path`s are deliberately NULL (a dead link is worse
+than a visibly absent one), so the uploaded-file path is untested end to end.
+
+## Failure modes worth knowing
+
+- **Treating untracked as satisfied.** A batch whose catalog never mentioned a document passes a gate
+  nobody verified. Do not "fix" it by mapping untracked onto `submitted`.
+- **Reading `batch.documents[key]` directly.** Works with a fixture, throws on any live batch whose
+  catalog lacks the key. Use `docRecordFor`.
+- **Rounding a null percentage to zero.** "0 of 0 verified" is a lie the DB will not catch; only the
+  `null` distinguishes unknown from measured.
+- **Rendering a `document_key`.** The flag is internal; render `label`.
+- **Overwriting on upload.** `upsert: true` loses the version an auditor may cite.
+- **Adding a public bucket URL.** The bucket is private by design.
+- **Fixing only one copy of the duplicated mapper, icon table or backfill.** The two producers of
+  `Batch.documents` then disagree about what "no row" means.
+- **Trusting a comment over the migration.** `evidence.ts` says deletion is impossible and
+  `validateEvidenceFile` is client-side courtesy; the first is stale, the second is why both sides
+  must call it.
+- **Widening the compliance rule without checking billing.** `isDocOnFile` is the billing gate as well
+  as a cell colour, so a loosened `ON_FILE_STATUSES` silently opens readiness for every batch.
+
+## LAMR
+
+`modules/lamr` is a README stub (FR-08); LAMR appears here only as a seeded catalog key, listed as
+`lamr` in the test fixtures and the icon map.
+
+## Tests
+
+`tests/unit/doc-compliance.test.ts` (D1–D4, `null`-not-zero, `isDocOnFile` on every status and on an
+absent key, `requirementCatalogOf` union order, alert suppression for a catalog-less batch),
+`tests/unit/doc-blockers.test.ts` (untracked blocks, labels never keys, critical-first order, and an
+explicit "gate and measurement disagree" test so a refactor cannot quietly align them),
+`tests/unit/evidence-path.test.ts` (separator injection, the size/type order, the copy's identifier
+leak), `tests/unit/documents.test.ts` (both mappers' timestamps and `source`/`url` derivation). These
+four pins cover the domain helpers, the duplicated mappers and the path builder only: no test calls
+`uploadEvidence` or `getSignedEvidenceUrl`, the Storage I/O half of `evidence.ts` is uncovered, and
+RLS plus the live upload remain unverified pending the Clerk/Supabase auth toggles referenced in
+`evidence.ts`. A green suite is not proof of the bucket round trip.
+
+The end-to-end flow these pieces serve is in
+[Document Compliance and Evidence](../workflows/document-compliance-and-evidence.md); the batch side
+of the same catalog — lifecycle, rename, alerting — is in
+[Batches and Lifecycle](batches-and-lifecycle.md), and module-boundary mechanics in
+[Module Boundaries and Data Pattern](../architecture/module-boundaries-and-data-pattern.md).

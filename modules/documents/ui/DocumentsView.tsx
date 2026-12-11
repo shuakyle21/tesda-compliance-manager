@@ -19,7 +19,8 @@ import { Toast, type ToastData } from '@/shared/ui/Toast';
 import { FilePreviewModal, type PreviewFile } from '@/shared/ui/FilePreviewModal';
 import { criticalRequirements, docRecordFor } from '@/modules/documents/domain/compliance';
 import { displayBatchId } from '@/modules/batches/domain/rqm';
-import type { Batch, DocRecord, DocumentRequirement } from '@/shared/types';
+import { formatDate } from '@/shared/dates';
+import type { Batch, DocRecord, DocumentRequirement, UserRole } from '@/shared/types';
 
 const STATUS_LABEL: Record<string, string> = {
   verified: 'Verified', submitted: 'Submitted', pending: 'Pending', missing: 'Missing', na: 'N/A',
@@ -29,9 +30,6 @@ const STATUS_LABEL: Record<string, string> = {
 // `.doc-status.na` treatment — deliberately not "Missing", which asserts a
 // document is absent when in fact nothing was ever required or recorded here.
 const UNTRACKED_LABEL = 'Not tracked';
-
-// Single demo identity — an admin (proprietor) who can verify documents.
-const CURRENT_USER = 'Pia Buenaventura';
 
 /** Cell icon per doc status; 'missing' and 'na' both read as file-off. */
 const CELL_STATUS_ICON: Record<string, IconName> = {
@@ -46,16 +44,15 @@ function cellIcon(doc: DocRecord | null, status: string): IconName {
   return doc ? CELL_STATUS_ICON[status] : 'info-circle';
 }
 
-function cellTitle(doc: DocRecord | null, status: string, isWriter: boolean): string {
+function cellTitle(doc: DocRecord | null, status: string): string {
   if (!doc) return 'This batch does not track this document. Its programme requirement catalog has no entry for it.';
-  if (doc.updated) return `${STATUS_LABEL[status]} · updated ${doc.updated} · ${doc.source}`;
-  return isWriter ? 'Click to attach' : 'Document not yet provided';
+  if (doc.updated) return `${STATUS_LABEL[status]} · updated ${formatDate(doc.updated) ?? '—'} · ${doc.source ?? '—'}`;
+  return 'Document not yet provided';
 }
 
 type CompletenessTier = 'untracked' | 'on-track' | 'warning' | 'critical';
 
-type CompletenessSummary = {
-  ok: number;
+type CompletenessSummary = { ok: number;
   total: number;
   untracked: number;
   pct: number | null;
@@ -88,6 +85,8 @@ export function DocumentsView({
   batches,
   documentRequirements,
   syncFailed,
+  currentUserName,
+  role,
 }: {
   batches: Batch[];
   // The matrix columns: every requirement any shown batch's program asks for
@@ -96,14 +95,19 @@ export function DocumentsView({
   // unavailable" state (ADR-004 "unknown"), never a fabricated figure.
   documentRequirements: DocumentRequirement[];
   syncFailed: boolean;
+  // The signed-in person's display name from the server; null when their profile has none.
+  currentUserName: string | null;
+  // Server-resolved office role (see the route). Gates write and verify controls;
+  // the database enforces the same rules through RLS.
+  role: UserRole;
 }) {
   // Verification overrides keyed `${batchId}:${docKey}`.
   const [overrides, setOverrides] = useState<Record<string, Partial<DocRecord>>>({});
   const [preview, setPreview] = useState<PreviewFile | null>(null);
   const [toast, setToast] = useState<ToastData | null>(null);
 
-  const isWriter = true; // admin/coordinator
-  const canVerify = true; // admin
+  const isWriter = role === 'admin' || role === 'coordinator';
+  const canVerify = role === 'admin';
 
   /**
    * The record for a cell, or `null` when this batch does not track the
@@ -123,7 +127,7 @@ export function DocumentsView({
     return ov ? { ...base, ...ov } : base;
   }, [overrides]);
 
-  const completeness = useMemo(() => batches.map((b) => {
+  const completeness = useMemo(() => batches.map((b): CompletenessSummary => {
     // Counted over *tracked* critical requirements only; `pct` is null when a
     // batch tracks none of them, so the card reads "—" rather than 0%. Scored
     // against this batch's own program catalog: the matrix columns are a
@@ -184,13 +188,22 @@ export function DocumentsView({
   };
 
   const handleVerify = (file: PreviewFile) => {
-    const today = 'May 31';
+    // Only admins verify. The button is hidden for everyone else; this guard covers the handler too.
+    if (!canVerify) return;
+    // Verification records carry the verifier's name, so refuse rather than attribute to nobody.
+    if (!currentUserName) {
+      setToast({ title: 'Name not set', message: 'Add your name in My Account before verifying documents.' });
+      return;
+    }
+    const verifierName = currentUserName;
+    // Same ISO shape as the DB's `verified_at`, so live and just-verified rows format alike.
+    const verifiedDate = new Date().toISOString();
     setOverrides((prev) => ({
       ...prev,
-      [file.batchId + ':' + file.docKey]: { status: 'verified', verifiedBy: CURRENT_USER, verifiedDate: today, updated: today, source: file.source || 'Uploaded file' },
+      [file.batchId + ':' + file.docKey]: { status: 'verified', verifiedBy: verifierName, verifiedDate, updated: verifiedDate, source: file.source || 'Uploaded file' },
     }));
-    setPreview((fp) => (fp ? { ...fp, status: 'verified', verifiedBy: CURRENT_USER, verifiedDate: today, updated: today } : fp));
-    setToast({ title: 'Document verified', message: `${file.name} accepted by ${CURRENT_USER}.` });
+    setPreview((fp) => (fp ? { ...fp, status: 'verified', verifiedBy: verifierName, verifiedDate, updated: verifiedDate } : fp));
+    setToast({ title: 'Document verified', message: `${file.name} accepted by ${verifierName}.` });
   };
   const handleRequestChanges = (file: PreviewFile) => {
     setToast({ title: 'Changes requested', message: `${file.name} returned to the uploader to re-submit.` });
@@ -204,9 +217,6 @@ export function DocumentsView({
     <div>
       <Header />
       <SyncFailedCallout syncFailed={syncFailed} />
-      <InfoCallout variant="info">
-        Document audit follows TESDA Circular 014-2026. Critical documents are required for billing release; missing items block the BSRS submission.
-      </InfoCallout>
 
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colCount}, 1fr)`, gap: 12, margin: '16px 0' }}>
         {batches.map((b, i) => {
@@ -288,14 +298,14 @@ export function DocumentsView({
                     className={'doc-status ' + s}
                     onClick={() => onCellClick(b, req)}
                     disabled={!doc}
-                    title={cellTitle(doc, s, isWriter)}
+                    title={cellTitle(doc, s)}
                   >
                     <Icon name={cellIcon(doc, s)} size={11} />
                     {doc ? STATUS_LABEL[s] : UNTRACKED_LABEL}
                   </button>
                   {/* No date beside "Missing": it reads as the day something arrived. */}
                   {doc?.updated && s !== 'missing' && (
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>{doc.updated}</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>{formatDate(doc.updated)}</span>
                   )}
                 </div>
               );
@@ -308,7 +318,7 @@ export function DocumentsView({
         <FilePreviewModal
           file={preview}
           canVerify={canVerify}
-          adminName={CURRENT_USER}
+          adminName={currentUserName}
           onVerify={handleVerify}
           onRequestChanges={handleRequestChanges}
           onClose={() => setPreview(null)}
@@ -332,7 +342,7 @@ function Header() {
   return (
     <div className="page-head">
       <h1>Documents</h1>
-      <span className="subline">TESDA Circular 014-2026 · required documents gate billing</span>
+      <span className="subline">Required documents must be verified before billing.</span>
     </div>
   );
 }

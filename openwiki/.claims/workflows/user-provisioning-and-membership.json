@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:05fdd7fdb0e37bec96c59194c3bdd747b7b952cbd052bca21bdf831e9c1a23ac",
+  "claims": [
+    {
+      "id": "claim_3dec0b941769449991349e1035245b1f",
+      "statement": "No profile row can exist before the person has a Clerk account because `profiles.clerk_user_id` is `not null unique`, so an admin inviting a stranger has nothing in Postgres to write a role onto and the grant must be parked on the Clerk invitation until acceptance.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/domain/invitationMetadata.ts#L4-L16",
+          "version": "repo-lines-v1:sha256:e760d88b943f75a382d696624292177bbc3aaafd520e38d4099bfa6ee714743e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODI3Mzk3MmE5MTU4NmM1MWE4NjBmNmYzNGUzMzgzYjg0ZGEyZTAxZTQ4ZmNhN2QxMGU1NzcxZDkxOWY1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNTM4N2JkNGIxMDFmZTQ4NjM5YmE3ZjRkNzYwM2ZiYjM0MTk0YTk1ZGVjNjU3ZWYwMzY5ODM4MTA3NzgwMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMmQ1MDA4OWVjZjE1NjQzZTBhMzEwODExOWE1NWI5Yzk2NDY3MWNiMzcyYjg1NGY0MTdmNGIyNGU3MGM4Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlOTBjNmZmNjIzOGM1ODIwNDA3YTI2NTg4ZGYzYjBiMGU1OTJiYzQ1NjY0ZWEzZTM4NGM3OTU4Y2ZiY2VjOWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L72-L81",
+          "version": "repo-lines-v1:sha256:898f65234affb7001495674d65afcf3c51b5792e447bec0564459f19c8c5cdf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MWM3YmQyYzUyZGFiODNjNmI4OWM3NzBjNWIzZWM3MDI0YTk0Y2Y1OWZhMzQzY2Y4NGUyMGYwODE1Y2U2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNjVkZWIxMjc2YTUzMzRjZDM3M2FkM2RiMWJmNWFmYmQ5ZmE4Zjg1NTllMzkxZjIzMDYwY2JkM2QzNjAyOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMjI2ZGQwMTIxYzA3YzFhMDU4MjIwY2RhZGFlN2RkNTY0NWZkMzlkY2U2YzkwOWM0ZDJmNTU4ZjMyM2Q2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b66a92d8477345b8b0348a477f5aa6cd",
+      "statement": "The create-user action resolves the caller's role with `resolveTrustedRole` rather than `resolveRouteRole` because the latter honours a `?role=` query override and the Clerk invitation branch has no RLS behind it to fall back on.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L71-L75",
+          "version": "repo-lines-v1:sha256:fd7bc8cd5d9cbd40955e7966177b0a29ed3222f8e6a6606c9a6612e5b88db91f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0MzUyNzg5YmQwYWQ3YzEwZjIwM2U5NGY3MmVjYjE1NjAxZWMzMmYyNjg2Yzg0OTI5NWFhZjQ4NTQ0MjZhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAyODU4NzM3MWE3OTQ5Yzk4ZmVhMjNkNGE2NTQ3Njc5YjJiNjIyZGViZjkwZGJhM2VmMWI1ZDI4ODhlMmZjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk2ZjQzYTM4N2RmMDE3M2U0YTQxYTk1YjIyNzlmNDJlZjdkNjI2YjUxYWM4YjAyMTk2MmZiOGY2YmJmYjA2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJhMTRkODVlZDVlMGE2NDhjMzA2YjVkOTI3ODg4MTVkNjMwYWJkMDhiYzFjZjBmNTZlNzM2MzliOWQ3MmZkNCJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L92-L97",
+          "version": "repo-lines-v1:sha256:630645f6b0e0a80c210ba014fb9b7edb40d2bbabb188a27c1085f1e315ce5f3f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdmMWJiMjMxYTcyNGFhYTkwOTlhZjllN2MyYWZiMzQyNTc5NWJjZGZlNjlkNjBjNGUyNzBiZTRjM2I3YjU4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk5MThiNDI3ZTE5NzgwMGI1N2I1YmE3NTE2NTBlYzY0MjI4MjMzNzNlZTBhMjkzZWY5ZTA5ZTA3ZGM1MmQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA0ODU0NDAxNDJiMjljY2VhMDc4OWVjMTViNDUzNjczOWU1ZjAwOWI0Mjk3ZDdlZjYzMmQ5NjEzZmI2NWIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQ0YmQzY2IyMWFlZGY3YTRkMmZhZmZmODVjNjY0Yjc1MjVmMDAwMjVkYTczODk4ZGVjN2E1NGU3MmI3YjlmZCJ9"
+        },
+        {
+          "resource": "repo://modules/auth/data/role.ts#L57-L65",
+          "version": "repo-lines-v1:sha256:abdd303fda0c3e0c0c8aa3d4f827ba0031876aa01f8b089e292097f4241f0cdf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThmOGQxMzViNTEwOGQxYTE4ZDZjZjQ2YmRjNGM2ZTcyYWY4YWZmYzY2YzVhMDYyYTdjYTVlNTFhM2JmZDEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODViYzUzZGUxOTBkNjIwN2RkNzEzNDE3M2VkZDAxMzE5MzQ2YzQ3OGU5ZmNiOGI4NTY5NWZjYmQyZWU4YzYzZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a816a58904ae4d5592884acea5bb9aaa",
+      "statement": "`assignUserAccess` resolves its target by email, so the email lookup is an access-control decision: `%`, `_` and `\\` are escaped for ILIKE and the match is re-confirmed by normalized exact equality, because PostgREST rewrites `*` to `%` before Postgres can escape it.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L147-L177",
+          "version": "repo-lines-v1:sha256:640057b00caa04351af52c47460fb1ee0331c6ee9dac0481e0c080ad50210240:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOWVmOTdlNWMwNjE1OGM0Zjg3Y2EyNzIxZmFhNTA3NTI1YTVmYWM1ZTQ2OTcxMzFhMTIzZjE2NDZkODNkMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjN2I1MDQwMjBiYzhmMzkzNDU5Yzc5NzM3NGM2MWU5OWFlODVhZjFkOWY0ZTE0OGU0Y2ZkOGJmOTg0ZmFhZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0OTBmMDM4NjhiMmI0NjFmM2I4MzIwZDY5MDcxYTdjZTEwYmRkN2ZlNTQ0NTMwZmUwMzM2ZGJlYzBmYTE4MGQifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L40-L57",
+          "version": "repo-lines-v1:sha256:6dbdee60ef5838efc6ca75b8afee12a65eb7fc9cfd44a915005fb5ddc3d15473:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhODI2ZWY5OThmYWJlNjI0MDA2OTI2OGE1Y2JlZmQwMjQzYmQ1Yjc1OThhYzA3NDNlNTM5MjNjZjUxZjQ1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTI0NDAyZWFlMWE4YjkxNzQ0NDZjZWZjMGQ4NDYxMTU1NTk3Yzc4NGViYTBjODJhZTFlOWJiM2QzZDU4MzgifQ"
+        },
+        {
+          "resource": "repo://tests/unit/user-access.test.ts#L192-L200",
+          "version": "repo-lines-v1:sha256:8d5c38fba95388f6083dae662cac5b20625e2b145507997222054c9d17023e43:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVjNDM1NzEwODVhNmYyZGVmNTU2NTRjNjdmNjdhNjYyYmQ4N2ZiOTRlZDBkYzM1NTkyZjk4ZTE4Y2ZhYzc5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA4MjUyMmY0NjU5MjE4ZWY4YmI4YzkwYWZlMzc0OThkZGEyMjFiMmU1NTdlZjNjNWZkZGVlNjA5NzIwM2YxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4dba067f03647b9a4c25cf0d4c3427b",
+      "statement": "An invitation for an address that already has an account or a pending invitation is reported as `duplicate` instead of being created, because two live invitations carrying different grants would let which email the person opens decide their access.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/invitations.ts#L38-L83",
+          "version": "repo-lines-v1:sha256:f7014f3bf41f4020d6e8fe1656a41add5b2ba20b556fda4f614354b62e40d3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYjdlYmU0OGUxYjcxYzI5NTEwYjJmZGFlZjAxNWFiMGY2NTUyZDc0NDA0NDJiODE3YzczZjFkMTE0ZmI4ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/ui/CreateUserForm.tsx#L63-L74",
+          "version": "repo-lines-v1:sha256:30fe2f827d651a867235dd0b7af9140f032e03a392bece90e42bf86129c13115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYTBiM2IzMmExOTg3NWJhNDkwYzlmYjA2ZGE2NGM0ZDNkMGVlNGE4M2E1MmMzNGQwMTg0NjA3NzFkMWZjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNThlZmI2MjBhYzI1ZDAyMGRiNDAxN2E3ZDM3NTFiNTRkMDMyNDNlMmI3MGE4N2MwMTliZTkxNjAyZjgxODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOWVmNGUyZTVmNzBkYjM4MTk3ODhlY2FlZmE2YmYyZjVjYWQxYjk5YWRlNDA2NzFhOTliNDRlN2FlMDIxODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbdf188971d9458dbbd28cb5333e8dda",
+      "statement": "Invitation metadata is trusted because `publicMetadata` is writable only through the Clerk Backend API, so the grant arrives with the inviting admin's authority rather than the new user's; it is the one narrow exception to provisioning never granting tenant access.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L33-L38",
+          "version": "repo-lines-v1:sha256:dda0203171e4fe9a9f0d4084c1a78092e4d446f10daf0029f03b7b294451e7ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEwZTUzMjVhZGU5ZDU0YzAwOTA3NjY1MDhkNTUxMmJjOGY1Njk2MzQ1ZjUxNTFmYTVhZGEwN2VkMWZlOGMzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM5MDAwM2QyMzJhNjdmOWJkMzFiMTg1ZGJkYjRmMzc3YWJkNDVmMmVhMTM3OWNhMzQxNzQxY2NkYzQ4MGZkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODAzMGFiMTMzMDc5YzZhMzFmYmRiYjhkZGNhMTVkYzQzYzQzMGM2NWVjMzMwM2E4Y2UyZWIxM2UzOWQ2MWMwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmMwZmNkMDkwNTVhMjBkNmEzOWQ0ZDdkY2U5NmJiYzY2ZDUxZGQ1OGU1YTY0NzY0M2MwZTEwMGZhMzhkYTI3ZSJ9"
+        },
+        {
+          "resource": "repo://modules/auth/domain/invitationMetadata.ts#L18-L33",
+          "version": "repo-lines-v1:sha256:63f91d218eef16f9a18dab9414b21d4171b57ff93b83d323c54d796811427724:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYmI5N2E0NTBhYzNhOTVhMzlhZTFmZDBlYWE0ZWM1YjU0MDU4ODNmNjJlYzI1MzUxZjA1NzkwOWJkZjZhMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MzhiNTM5NGM5ZDg0MjRmODE1MjE3NThlMzUyMTFmZjY3YjQzN2RhMzYzMmVhYjk3ZDZiMWVmZWIxNDAzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlODc3OTM0ZWNiMzVlODJlYjBmYzkzYzZmMmZkY2Q5NzZjY2FiODEwMDU5NzhlOWE2NDBmMDZjMGFlMTFhODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06777c8d4da04c94a7a2e65d14b92fb2",
+      "statement": "`parseInvitationGrant` is strict and all-or-nothing under namespaced keys — a role outside `public.profile_role`, a blank tenant id, or a half-formed pair yields `null`, whose fallback is `viewer` with no membership.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/domain/invitationMetadata.ts#L58-L78",
+          "version": "repo-lines-v1:sha256:cbd0f237742fef41f0c08d99437a359c5dd75f632673363072e7c3e3aab6b954:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/user-access.test.ts#L142-L190",
+          "version": "repo-lines-v1:sha256:31758c217be1cd477ec144770e2a32e99cc87d29463150f3bd21bff8bc403800:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YzA1MjU4ZTg0Yjc1NWY1OGU2MTM1ODNlMGM0YTIyYjkyNWVlZjEwM2RjMmI0MTc3ZjAxNjQ5NDhlNjJhZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NDNjN2VhNjE2NjI1NmY4N2I4MTJkMGFmMTRiYTQzYmVmNjAyOTk3ODUwOWM0NzI3MTBjYTc1NzE5NzE4MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfacd1921063414f9ae4004707bbb43c",
+      "statement": "Provisioning applies a grant only on insert or as repair of a profile with no memberships: the existing-profile path updates `full_name`/`email` only, leaving `role` and `is_active` admin-managed, so a later Clerk edit or webhook re-delivery can never silently re-grant.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L58-L106",
+          "version": "repo-lines-v1:sha256:5819344d5a62d8f7f4d124f63a55d72841e2801657f2070eb7a2e029dc70feba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2FiZDQ1NTgyM2ZkNjk4YjljNjk5ZTc0NDM0ZGEwYjM0ZWI0NWExYTM1YWJiOTFjMmYyYWQ5ODQxNzBlYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNmI5ZTYwMTcxN2YxZjdlNGFiOTIxZDc3MmVmYTdlMzIzZjQ2MTg0NWQzY2JmYjgyNjk3MTUzNDNjNmE3ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZjU3MmY1YThkNDUyOWMzZjlhODhkMWMwZTA3YTNjOWE3MjUwYjE1YTg0MTJlOTQ1MmE1YjQ4YzU3OWUyMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6f8d6a8c6964eeb93216b6c037e3d6c",
+      "statement": "A membership is written only when the profile holds none, so a grant can never add a second school or move a person an admin already seated, while an admin-authored grant on a tenantless user via the Backend API still lands.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L81-L86",
+          "version": "repo-lines-v1:sha256:04dda7695ece6336018ead210b20db8777338e7bb8bfcfb0ab1f08a7dead34b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM3NmViOTA1ODA0ODgyMTMyMWU0YmNjMWRhYmQzYWEyOTc0ZGI1YjAyZjQ3YTI2NmIzNDI0NGQ4NmU2MTMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTllNzQ0MjYwMmU4N2ZhOGZlOTQwZWIxN2FmODc0NTFjNDMyNmQwNGM0YTY0MjM1ZDIzMGM4ODlmZmI4MzkxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVkZjY0ZmVjMWI3Y2Q1MzE3NjJiYmE1MTk3N2M4N2YwY2E5MDhlYTA2NDBjNGYwZGU3MjMxYmVjMzFmYWQwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZlNTFlMGQwMDhmMTZjN2EyYjcwMDJlOGJjNDY1NDg3YWUyZjVhMzNiMDhmNzNmNTM1ZDAwYmYyOGI4N2ZlMiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L19-L25",
+          "version": "repo-lines-v1:sha256:81038ea6dcc4e7c86314a84c8c50103ba1f0115c15f1bfc0ec5b366bc27ce3b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ3ZDU1NDVjYTk4ZGM3ZGZiMWMxODExMTA4MGVmZDI2Nzc0OTNjNTFmZjU4MTRkNjhmMTU2MDA3ZjY2NWU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FiNTdmMmNlODFhYzhlMWNlODA5ZDEzYjYwZmRiNTFjZWMwZGIxODdkNmU5NThiYzAwYWFmOGY1YTYwNmFmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBmNDc2M2IyYmI4NWFjY2YyZGZmODA2NmZiNWVjNGI4ZjY0NmUwM2VhOGI4NzM2ZDlmMWEwZGNlNTg0ZWVlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRkN2QwZGM3OWI0NGJmZmRjMmUzOTQxZjlkYzI3MGEyYjY5ZGM3ZTg4OGE1YTE5MWY0NWQ2MzU3NTY5Nzg0ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba86573e3d354149a522a56cbf2c78a2",
+      "statement": "`ensure_profile_tenant_membership` locks the profile row, checks and inserts in one transaction, which prevents concurrent deliveries from both observing an empty membership set and assigning different default schools; the lock is also what makes `is_default: true` correct by construction.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L108-L130",
+          "version": "repo-lines-v1:sha256:17811d832d524923ee1f6a5d60eec4b1347d3c6ffde297c5bca4129208e21040:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZGE1ZGUyODA3M2U0ODMzYjQyZTRkNDg0OGU4ZGQzMDkxNWUwOWY4ODAxM2VlOTI3NjY4MjczOTI1OWUyMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYmRhZjBjYjE1NDczOGNjZjY4MzE0MjhiNGI5MTM2MzMxZDg5ZjNhOTQ5MWM1NWE5OWY4NTZhMGU5OTY3NmQifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L4-L29",
+          "version": "repo-lines-v1:sha256:9011891e88d23aec441fab964ce99b6222bf91bad1ecbd688aa8082952877c4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NTU4ZTU0NzJhMTU2NjcwNGU2MTljZDRmMGJkMmY4MjdlYTBlMTVjNjRjY2VmMTJhZDM0NDEyNTg2MzlhZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWE1ZWNlZWEwMWNmZWI4OThjMDUyNzkwZmE3ODVjOTYwMjkwNThhZjNkZjVmMTQwYzNmNGE0ZjRjYzI2ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1MGMyMGZlZTUzYzgwZjgxMDc4ZjJlMWQyMmVhYjAwYmU5M2IzODE1MTA0NmQyNDExN2E3ZWFhMTk3NDI5NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNGZkMmQ2NjkxZDEwNTlhZDc0NTBjMTAzMDIzMmE3OWUxMTdlZDM1YjliYmU5Y2YwNWQ0NGMyOTkyMmFhYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c48376e4b0594d0996588b5bb2d7810d",
+      "statement": "On a membership failure the helper logs and rethrows so the route answers 500 and Clerk retries; a duplicate-key error (23505) is accepted instead because a writer outside the helper may have inserted the same membership without the lock.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L131-L146",
+          "version": "repo-lines-v1:sha256:6afcc5aec90f5fa3f3555d2a9d6d93ef9219405e874bd4377c683d6af31badc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNjExNzVmZmZlOGIxNzc5ZWIzMDlkOTVhZDQzY2UzZmNmMGI4ZGM4ZDYyNjhhN2E1NzYzYTA1YjRiYmJhYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZDAxOGE2NmM3Y2U5YzM1MDZjY2RlZmZmMjNjNWNjMjU5MjRkZDI4NmVkMzkwODRjNDcwZWY3OTZkZmY1OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MjcwNjhjMDNmNmZhM2M2OTA0OTZiY2E1OTk4ZDcxYTMxNmNmZTM2ZjJlNGYyNDY5MDBmNmQ3ZWIxODJlNTkifQ"
+        },
+        {
+          "resource": "repo://tests/unit/auth-provisioning.test.ts#L57-L85",
+          "version": "repo-lines-v1:sha256:40a7e0d99535fa8351d549d7dba29a7d24b13d1410dfd9ea4f94edbfdbca2cdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZDgxYTMzYWIzY2VhYWNhNTUwMWZhNWQyYTYzMDAxODVkZDE4ZTliNjllMWNjYjViMTM3ODI1MzI2NTEzMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_add298a6029f4849897ee04f93d3beb0",
+      "statement": "The membership RPC is `security invoker` but granted to `service_role` only, so RLS inside it never evaluates for the session-less webhook; this is the deliberate mirror of `create_school`, which is also `security invoker` but granted to `authenticated` so RLS does fire.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L144-L154",
+          "version": "repo-lines-v1:sha256:93ded452586cc3a17df5711f5f7b8892e3e60011813755165fec9855233114c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMGZjZGY2MmI1MGQ0YjBlODgzN2YwYmNjMTAzNTI1YTE4NGE5MjE3ODY1YjcyMTYyYzgwZWUxZWQ1NTMwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNDAyODMzYzhmMTA0NDZiYWRkOTI3Y2EwOTNkOTE5ZTgzNWZmODY5NzRlNzRjMmNjYmRhZjMyZWMwMDg2YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZmM4YWVmMTY5MGU2OGI1YjFlNDE0NDQwNmZjZTliNDhkZjc2N2MwYTk1NTQ4MGEyNmQzMTY3ZGViNjJjMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L32-L35",
+          "version": "repo-lines-v1:sha256:42c27e9882183e6d4a649a3a1aef44d5bc3b7ec12c39efb9e0d61c7289358613:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA5OTJkZDA2MTU1YjQwOGJlNDAzMzU1YTUzYTVhMGFmNTk4MzliZWRkNmY1NjRjYjg0Mjc4Nzc1M2I0NjViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg0YTcxNGVmZTIwNjQ4YTBiMTI1MDBiN2NkOTZlMmRjNjFhZmY4ZWRhNTY2Y2VjOTBjOTMyZjY5MzhlMDkwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E5OWJlYjVlMWU5Y2E4YzAzNjAxZmUzMDMzMjQ5ZTYyNTNlNWU5MTAzMTg5Nzg5Yjk5NmM3MTRlMTQ3YzVhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fb65dbf538b4dca9029701a5ee9d962",
+      "statement": "The admin seating path issues a role UPDATE and then a membership INSERT with no shared transaction, restores the prior role when the INSERT fails, and treats an UPDATE matching zero rows as `denied` because PostgREST reports a blocked UPDATE as an empty result rather than an error.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L240-L323",
+          "version": "repo-lines-v1:sha256:8f656eeb9184a425d325cac5f77da4a8baf062671b344d13132971752ea81bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMWQzMWI5MTkwNzdmZWYwZWU1Nzg2NzRiOGFkOWNmOTVjZjQyYjk5NjhiNjczN2RkNjJlM2RkN2JiYTIxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOTdlMmY3ZTQzMDExYzU3OGE2ZDc3ZjEwM2YzN2EzNjk1N2I3ZTNhNGEzMmYyOWZjNGNmODk5MmNlOWE3NjIifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L325-L352",
+          "version": "repo-lines-v1:sha256:246f50ed59d281f11b33b584409017e4f84c2f4556be3ef3cc82d1f152045270:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5OGJjMDg2NDQ4NGE5YWE0NWM3YzU3NzI5NjA5NDE2YmIyMTEzOGQ1ZWMwYzk1OWQ3NmRkZjBiMDNjMDcyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNjMxNDQyOTFmODkyNzU5NmQ1NzNkYjdhMDRiZTE2OTQxOWNhODQ5M2MzZDZkYTA3ODFiY2YzMDUxNjcyZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7f30a1f4d354a458d87c64f06278494",
+      "statement": "The admin path always writes `is_default: false` because its client is RLS-scoped, so an empty membership list means 'none this admin can see' and trusting it would write a second default row, which the schema permits; `mapProfileRow` falls back to `memberships[0]` when nothing is flagged, so the only writer of `true` is the service-role webhook path, where an empty set is the whole truth.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L80-L97",
+          "version": "repo-lines-v1:sha256:9d9b751d8443c8283226d39e778a729faccdf60570aa79ea23741d05bd835940:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYzY0NTk5ZGU1OWE2Mzg4MGQxMWY0N2JlZmEyYjdmMjYwZDYwMGZjNTVlMzAxZDI5NDNjYjA0NDYxODQ0MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZjU2YjM3ZjEwMzkzOTQzOTc4OWZmNzRmZTAyNzVkNzhjOTA1Mjc1ZDJiZWRkNWI4YTJkMGRjYjE3ZjE1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZDVlYTM0ZjQxNzIyMWI0MDM5NmViNTE0YmQzYjMwNDQ2OWUwZmYyMmUzNTNkNjNlYjI3MmJhMDAzYzQyYzcifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L279-L303",
+          "version": "repo-lines-v1:sha256:04cf154f30a861d5f1e486802916d05f9749821440ade017645ed8d58a7d1c24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODQ3YzA1ZThiNWU3YTkxYTFiOGU1ZWQyMjU3NWNiODk0YzQyOTg2YTE3YWJmOTY2N2QxMzhhNGNlN2RhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4OGExNzc3YjZhN2EyN2IxZTI4N2IwOThmMjJkZmIzNWJkYzYwMTIwYjU1NTRjMDZjODY1MmZkMzEwNzMyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNTM4ODVhNmZhNWJiODExZWQ0MGEyOTgwYjVkODI2ZDc5ZWRiY2I2NmJkMjM4NDFkM2ZmZjIxOGZhNDk3NWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L83-L90",
+          "version": "repo-lines-v1:sha256:f2476b4f5834f3c90440515156da9c3894cd60ece69760c190d1ffb00f783775:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ2YmIzYjllNDJkZGUxNTFmMTg1NjA3YTNjZTQxNDAyODBhNzViOTgyY2ZiMGU1YTc4ZWQ5MDM5MmYzMDA5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE2NWRlYjEyNzZhNTMzNGNkMzczYWQzZGIxYmY1YWZiZDlmYThmODU1OWUzOTFmMjMwNjBjYmQzZDM2MDI5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWJkMmU1NWUwOGViODM5ZWYzYjU1MWQxN2VjMTI5OWQxYTFjYTRmN2IxMTIyNmI2YmNlNTBmNjFiMjM2OTBiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_59d33fc6fc21418eb1a65294e7bc66a3",
+      "statement": "The platform admin can seat a tenant's first member but never itself: the seating policy requires `profile_id <> current_profile_id()` and a tenant with no memberships, and both predicates are load-bearing — the first closes the self-escalation, and it holds even when the second is racy under concurrent inserts.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L103-L125",
+          "version": "repo-lines-v1:sha256:7ef17516925f79b36e256c3bb80396bcd25356ec66a5822e2b6d3f53b0582fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZWQ1ZWZjODk0Y2E0NWNjYjhiNThhMzJjYmRkZmM3Yzg2OWZmNjRkMjFiOTYxZDhiM2ZhNDBmMzIzMjdmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0N2Q4NWU0MzE4MmU1MzNiZTgyMmY1YTc0OTVmMTVjMGE1NzhkMWMxOWJiNThjNGQ1ZmYyYmYyOTBiM2U2MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YWZhMDkxZmVmY2NhY2Y2YWQ3MGQ3YzhiMzgwNGJiMTczMGE3MWRhY2M5MjM5NjNlY2RjYzg5OTZkOGNiZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YmQ0N2I4M2Y5ODIxMTIwODAyNjU5OWVjNjk2NDAxOWI2MTJmZmYyYTk0Yjk2Y2MxZWY0ODQ1YmY2Y2UyZmYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L297-L349",
+          "version": "repo-lines-v1:sha256:94b4ee150eca8898797a7169257106e084d9e6c63f8f6bdfe1917c1074ac1705:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNzM4ZTlhYjU1ZDBiYmU4OTFhYjk4Y2U2N2Q1ZDE3OTIzNzgzMjMwY2E0M2JkNTliMjVlNTFiNWIzMzg4YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MzEzNDA5MTE0MDRjMjhlZmRlMWI3YTE3MzgyNDQ4MjFmZjkzN2Q1NTkzZWM4ZmRhZjY5MzliMjIzYmJjOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0Mjk5NmQzM2Q0ZmM4NmM1YjE4NTlhNzJiOTgyODk3ZmRkZmVjZDUxMTQyNzM4MDYzNTFiMWE1MjQzNWI4MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26487fd9af3341e09de3ae84e4a50b73",
+      "statement": "`user.deleted` deactivates rather than hard-deleting because deactivation stops authorization through `current_profile_id()`'s `is_active = true` filter while preserving memberships and the profile references that batch, document and activity history rely on.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L148-L167",
+          "version": "repo-lines-v1:sha256:488a83c432f5e9c5bd31ef8a45d75d472094010f6058e0a9cfea7ef7bc723888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L353-L365",
+          "version": "repo-lines-v1:sha256:79a109dbe335ee807a2cef51558aa8b11e7e16fa30740f2d5fdc157e11b1db44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMTE0MzExODcyZjQwNDg0YzgzODc1M2M1ZWRjYTE3YzU0NDU4MDg4NmIyZTY4OTMzNmI5NmMyNGQ5YTNiMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzU2Mjc0ZGRkZjc3ZGNlNzlmMjA0NWZhYTQ5ODUxZjBlMDNiMjNhNDRjYzNhOTU3Mjk0YzMxZGI1YTYyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNjc2NGQzOTUxMDhiNDE4YmI3OTMzODQyNjYzYTc1MmUxZWU0MjlhYTRhNTNiODc1NDkwZjIzYzJiZGZmN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa4b91e0e62746d9a621ba4e8b28959c",
+      "statement": "A self sign-up with no admin reach is left as a profile with role `viewer` and no membership; because every RLS-scoped read then answers with a successful empty set, the verdict must come from the profile, via `deriveTenantAccess`/`tenantAccessOf` and `withTenantAccess` (which rewrites only an `ok` snapshot) folded in at the route — never derived from the returned rows.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L46-L52",
+          "version": "repo-lines-v1:sha256:3bd54eb3ce3abd91968177633f92cd611ea4d7a60b06b84658d5fbd7b3b4fa3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIxYTM4NTdiMDI4OTgxODE1MzJmNmFiYTNhNDQ1ZGEzZDVlZTRhNTA3Yzk0NGE0N2Q4N2IzMDBmZTEwZjA0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZiYjc5N2Q5NjU5NWE2ZjkwNTk0ZDNjNDFlOGRiNzk4OWRlNDU0NmI1NWQ5N2NlMzQ1MmY2NTNhMWRkMTQxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM0N2I5NjIxZTRjZjE1OTI0OTE2YWFkMzBhNzNkMTgyN2M2OWI0ZjliNWFkZjAwNTRjZGE3NDE4MzMxYTNiYiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L158-L178",
+          "version": "repo-lines-v1:sha256:77b32c203405015811fb61213eb97b9505a46b1773a7effd55d39b7bf3c687eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YjllYTg1MTUxOGMzZTA1ZTRiZjBhY2Q4YTJiZThkYzgwOWU2NzU5MTljOTIzYzM1NWRlNzBlNGIwMDUzNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/domain/access.ts#L53-L58",
+          "version": "repo-lines-v1:sha256:313c3475fa093d96a3eb97d6bba5c2321c1b950be7400caaa43fdc7eb8a4af50:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFlODgxMzFjMTk4N2I0YTIzNTc5MmY5NzI4MmUxZmViYzVjNWU3YTkyZTVmODJjMTQxNTA0OTFkYThmYzliYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFkYWU1YmZlNjQ3MmNmNzRhODJkZTRkNGI0ZmJiZTZkMGRjMGFiZmI5YjAxYWNhZDM2NDY1NTA5ZjUzN2IxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c331983dd9c4e40bfd1452ccde204f5",
+      "statement": "`/users/new` renders a distinct empty state for every guard it cannot satisfy, including an admin who belongs to no school, so a denied operator never receives a form whose only possible outcome is a denial.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L58-L131",
+          "version": "repo-lines-v1:sha256:078b081d7d62f6c72aec06208e369bcefd03e03a7a9e95363eeed4a65fdfc2f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNzA3YzM4NzgyZjgzZTZkZTM0OGVhYWQwZTAyMTRiOWYyYmU0NjU5NGQ3NzE3MWNjYjU3MmU2Mzk1YzZmOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZTNiOGJlOTczMDM2OGNkZTFhMTMyZjc3ZmMyYTFkYzdiZTQ0NzgyYTBiZTQ1MGM1OTFjZjQ3MzEzM2M1MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNDFmYmIzMGMyZjc0MmUwMDJkZDc3YjI3NmQyMzM3ZGExOWZkZWY1MGExYjE3YjAzYWQ0ZGRmYmVlZjdiNGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3203df48acc744f68b2e56b13f2a7941",
+      "statement": "The platform-admin first-member seat is guarded by a sibling SELECT policy: because guard 2's `not exists` subquery is itself RLS-filtered on `profile_tenant_memberships`, an operator who could not read an existing membership would read the tenant as empty and seat into it anyway, so narrowing that SELECT policy silently weakens the INSERT policy.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L329-L357",
+          "version": "repo-lines-v1:sha256:fe2c390a3936091ab428709f738aaf231bd656705d3701f83a6920189b78998f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYThhYzRiYWFjOTU0ODM4MjExYzllZDUyMTA2OWY2OWRkN2MzNTE1ZTdhZTY4YWZlNjEwNzg2NGI3NTE5YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkODg4YTMyNzdmOTkzOTU1ZWZlODI5MGE1MjAwOTAxMzljOTZlZjAxZGU0NzBlNWEwYTFmYjgxNmEzNDkzNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MzkxZDU2YmQ4OTQ4ZjA1NGY1NWFjZjEwYTFlYjFmZTc5NWJkNmRjOTNkOWY2NGY5ZDJiOTVkNDZmNGY0Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMjAzNWZlOWI1ZDllYTE1ZWQyMGNlNDI0NGI4ZTQ4ZjUwNmM1ZTRjYzdlZWJjZGJmMTEyOWIwZGEzMmQ4ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba55ea1bfdb54ee69b832747818f010f",
+      "statement": "The Clerk webhook route (/api/webhooks/clerk) is the only application path that uses the service-role Supabase client for profile writes: the body is verified against CLERK_WEBHOOK_SIGNING_SECRET and a verification failure answers 400, because no Clerk session exists at user.created and RLS therefore has nothing to scope by.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L4-L30",
+          "version": "repo-lines-v1:sha256:64f2cf99e0093b69a1e882c1a64666c36cb6126aeed872fea22250adcf9b4daa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZTg5MzBkZjRjYWE0YmNlMWY3NTI4MzliYjBlYWJiYWFjYjc5Y2U0YzQ4NjUxYTA0Yjk0MGQyNjI5MWJiOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiOGUyY2Y0OGM4MDZjOWYxMDIxNDhiMTlkMTg2ZTE4NjU3Yjk5YzFmYzVjNzRmNWI4MTdiZjIyYzQwZDBlYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NGVlMjFlMDA5NTRiY2JkYjY0NjNkMmY3M2I4NGIwZTcxMWE1M2EzYjcwYTkwZjhiNzE1OTkyOWRlMmFlN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNjc2ZWM5YjI1N2I0NzYyMmY2OGRkNGVhNzRhZGI3ZDY2MTkxMTBiNjBhMGVmNmIxN2U0Mzg4YTI0NDA5Y2MifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:8f5e93d06c21daa6f7e34807ee90f3137d55bd384ec28a6e590128d723ea805d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTRmNmUwYWY2OTk3OTg3ZDI2MjRjNTFhYWY0MmE2NWQ4N2QyYTgwNWY4ZTQ4NDkyZGUyZWEzYTJhOWU4MDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NjJkY2QzODAwYzU5NjNhYjQxM2Q3ZjQwZDcxYTYxZWQxOTM5YzBkZTlmZTAwODU0ZGVlODg0MmYwMzE4ODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f9fd2875a084f8da6701ba3c2ecd963",
+      "statement": "Any write failure inside the webhook handler is converted to a 500, which is what makes Clerk redeliver; answering 200 on a failed write ends that delivery permanently.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/webhooks/clerk/route.ts#L33-L43",
+          "version": "repo-lines-v1:sha256:5a55571e5b6a089dbbb23456a685072c375f588b329bea977c46b20127c79749:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMGU1MzI1YWRlOWQ1NGMwMDkwNzY2NTA4ZDU1MTJiYzhmNTY5NjM0NWY1MTUxZmE1YWRhMDdlZDFmZThjMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MWMzZjU3MjVjOGNhZTQ3MGQ4MDU4OTdhYjJmYTRhYzRhNjViZjFjNGFlODJlMThiOWRmMDc5NmRjYzY0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwMzBhYjEzMzA3OWM2YTMxZmJkYmI4ZGRjYTE1ZGM0M2M0MzBjNjVlYzMzMDNhOGNlMmViMTNlMzlkNjFjMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODdmNTdjMjM1ZTBlMjgwZjcwNTlhN2I2OTdiZWE2Y2I1NDY0NGI4YWFlMzU0M2UzNTYyNjFkY2VmMDJmZTUifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L13-L20",
+          "version": "repo-lines-v1:sha256:019518ef6ae237f654fc89bcf54fcf8c37c8f8afc07296b822b180e501e97976:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZjMDkwZjMxMjE2NDJiNTAzNGIzOTUwN2YxMjExYTMxODVmNGE2ZDZkMmVkY2U3OTVhZGUxNTQ0OTJmNGNiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODEyNGFiNjVjMzVmZTk5ODA2MzI1MmU1YWIwMjllOTVmODAzNzNmM2MwODAwYjJiZDE4MzQ4MWVhNzk2Yjg5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMwMDljZDE2ODdmMGRhYjI2ZjY2ZWRhYmY5YzVhZTM0MDEzODA2YjU0MmE1ODYwY2EwNDlmMGZlMjY0ZGFhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c81ff660ab343faa3f138245a749579",
+      "statement": "Deactivation is a soft flag, never a delete: user.deleted sets is_active = false, keeping the profile and its membership rows so the person still looks seated while every authorization helper stops resolving, and nothing either revokes the memberships or reactivates the profile.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L148-L167",
+          "version": "repo-lines-v1:sha256:488a83c432f5e9c5bd31ef8a45d75d472094010f6058e0a9cfea7ef7bc723888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L355-L366",
+          "version": "repo-lines-v1:sha256:e3a398fd03bcf1156af49bb890131ab00bb6614fccfad95d63a644e21242e586:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiYmIyZDA2ZmVkMDc3YWU1OTBjODM4NGEyMDg1ZjgzYzYzNThhYmQ4YzJlYjVlZGQzZjQ4MjE0MzA3MGVmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YTRmZTYwMDE2Y2U2NTAyOTA1ZDllYzZlNjI3NWZjN2RjMWJkNGY1MDVjMWM1YmY5YzM0ZWY0NjljZWQ0ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwOWUyY2JlYmFmNjVjOWVhYzQ5YzllOTBmNTdkMTFkZjY1Mzc1ZmE4M2RjYTM1YzRlM2M5ZWE1ZTE0YTQ3MDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98089600f25b452f9f45c65662dbb55c",
+      "statement": "The membership repair hangs off the webhook's existing-profile branch, not the insert branch: a retried user.created finds the profile, so a parsed grant there re-runs the helper and closes a partially completed creation.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L108-L146",
+          "version": "repo-lines-v1:sha256:98644a64ab2d6ff93ae3842b2122534ac483508e0b4098941fb2fd09ac7c4119:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZGE1ZGUyODA3M2U0ODMzYjQyZTRkNDg0OGU4ZGQzMDkxNWUwOWY4ODAxM2VlOTI3NjY4MjczOTI1OWUyMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MjcwNjhjMDNmNmZhM2M2OTA0OTZiY2E1OTk4ZDcxYTMxNmNmZTM2ZjJlNGYyNDY5MDBmNmQ3ZWIxODJlNTkifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L75-L86",
+          "version": "repo-lines-v1:sha256:d18cea5d460939734a80a2f92fdaee4798eae7f2ac8af5e8210604af5076a76d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzMzZWRhYWM2YmU3YjIxYmMxMGYzZGU1MDUxN2UzZDIzYjA2MzNkOTNiNDYwNTMwYmZhODkzMWI0NGZiNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZTc0NDI2MDJlODdmYThmZTk0MGViMTdhZjg3NDUxYzQzMjZkMDRjNGE2NDIzNWQyMzBjODg5ZmZiODM5MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyY2YxYTkzYzJhMmY3NzRmMTM0ZDFmNzQ4NDIzM2YyNDgxOTc2NmZlNjM1NWIwOWE0MGQzOWZlNmIwMDc0ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZTUxZTBkMDA4ZjE2YzdhMmI3MDAyZThiYzQ2NTQ4N2FlMmY1YTMzYjA4ZjczZjUzNWQwMGJmMjhiODdmZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bf5fcdd1c144248b116f32034667db5",
+      "statement": "The platform-admin first-member INSERT policy is ungranted by any application code: create_school writes tenants and tenant_qualifications only, and /users/new resolves the caller's tenant role through getProfileSnapshot, so a platform admin with no membership reads not-found and is turned away before the form — the seat is issued by running the INSERT directly, with the role set separately because write policy 2 is not in play for an operator.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L57-L68",
+          "version": "repo-lines-v1:sha256:a44abc8312aa66df5508289e85ed4f92ccee99b251712553a1b729abf5205dc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Y2M0ODZiNGY1MTBmOGRkYTBmMzk1NTJjNDU1ZjA3NzU3ZjU1ODZiYTM5NTQ4NmNkMTBkNjkzZDQ2ZDdiZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYjIzN2QwODVmOTA3Y2QwMzI0NTU4ZTBkYWNkZjcyMzgwNjNjZWExMjNkZmMxOTM3ZTI0OGFjMGY5Y2E1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMWIxNmI2YTZkN2Y2MTQzYjhiNTQzOWMxYTNiYzIyNDg5MWM5Mzk5MjYxZWM2OTQ3MGEwY2NlNjVkMWM0N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZDQ0ZGUzMTk1MDdmZDRhYjBjMWIxZjU4OTUwYzgzZDY3OTU0YmFmNDM1M2M1MDFhMzEwNzc0NjdmNDNmZTUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L55-L61",
+          "version": "repo-lines-v1:sha256:e18f00fd3c0ff12923241f410d4cea0efeb6943731b48d03c4a6783c685a845c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE5OTU5N2Q0NzdiOTFiMTM4NDhhZTZjN2ZkNDlmMjQxOGUwY2JmMjc0NDA4OGYxZGUwMGQ3OWNlODdkZmVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE5ZjAzZTNhNzZiMjFiNDBkYmRmYjYxN2NkNzI2MDE1ZjY2NGIzYTNlMGM5NTE0ZTQ2N2I1YjY2ZDFlYTBhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VkODFiYjBiNWI0N2E5MjE4ZDE0MWEzZWM0MWIwN2FkMzQ4OGFkN2NjOWE0YjQxOGFmOTY2Y2Q4YzJhZGMyZiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql#L64-L95",
+          "version": "repo-lines-v1:sha256:62ab353bec8acd1544460ba77a3dbbfe7e1bdf678fb94ad0fadcfa348762735d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTAxNWI3NzRjNmQxZWE3MGExYjJiN2U1MTJlMzY1Y2Q2MmQ2NWM1MjJmYTk2NDdkNWEyNGExM2NlMjNhYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwN2IzZjEzOWQ1YmZlN2M5YjRiNWY2MWI4MjU2NzE4ZTVmNDIxMzZlNWQzYTA4MWUwMDEzYzhjN2MxYWU3YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3YWQzZTk1ZjUwNzgyYzlmNmUzNjE3MTJhZDFmY2RhMDA1NDA4MzhjMDAwNmRhYjhkMjA0Mjc3MDdlMzlkZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyODZlMWZhYjA1OWMxZWIxMzQ5MzkwZTIzYThkZmUyNjlhMjRkOGZhNzhmNTFmYzlmZWM0NjY3OTE0ODY3ZDQifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L297-L349",
+          "version": "repo-lines-v1:sha256:94b4ee150eca8898797a7169257106e084d9e6c63f8f6bdfe1917c1074ac1705:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNzM4ZTlhYjU1ZDBiYmU4OTFhYjk4Y2U2N2Q1ZDE3OTIzNzgzMjMwY2E0M2JkNTliMjVlNTFiNWIzMzg4YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MzEzNDA5MTE0MDRjMjhlZmRlMWI3YTE3MzgyNDQ4MjFmZjkzN2Q1NTkzZWM4ZmRhZjY5MzliMjIzYmJjOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0Mjk5NmQzM2Q0ZmM4NmM1YjE4NTlhNzJiOTgyODk3ZmRkZmVjZDUxMTQyNzM4MDYzNTFiMWE1MjQzNWI4MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bd05bc6ad1142be86224ddd364e47b7",
+      "statement": "Platform admin is not a shortcut past the person gate: /schools/new gates on getPlatformAdminSnapshot and explicitly on neither role resolver, and the sidebar keeps the two operations in separate lists because the two roles are independent axes.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L96-L115",
+          "version": "repo-lines-v1:sha256:dbd6f3566d622d17fae5c48ba1e16d5d603ac24a82e9d1b84e654bfadfd69350:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTA5YWZkYjg5MDcwNWQ4NTAyMjJiYTQzMzA3OWU1OGRiYjhiMTM4NWI3YjVhOWIyOGE5NTlhODgzYjhiNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzkxZGM3MTJmOWNhNGQ3Y2VjYmRhNzgwYTAxOWZjYWE2Y2I1NDkzNmNmYmJkMTMwZTE5MGU4ZjI5ZGE3NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNDY3ODA3N2M3ZDdiNGM2ZTM5NTVjM2MwZmRhYjE4NjljOGZjNjU3N2ExOGRkYTc0ZGUyOWFiOGU2NDQ3OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYTEyNWZmNmIzNTFiMDFjOWJkODRmZGM3YThlNWViZjI5MDE3ZTZkNDM5MTk4Yzg0Y2U3NGVkYWJlN2FhMGIifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L105-L124",
+          "version": "repo-lines-v1:sha256:7ed033ce4edb6c1e230ac0fb33fa875f4396f408ec2466ef22b92878d0339a43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNDExZjM1MWVlMzcwMGM2MWQ0OWQwYTU0NGFhNmUyZWRjYTQ3NWE2MWE1OGNmYzQzZTk0NDcwYjY1NTg4MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmM2ViZWRhYzkwODRmZGIxZDMxY2Q3NGIwY2RhOThiZGMxNzk3YTJlZGM0NmI3YmM5MzRiYTZmMGJhOWUxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNzZjYmUzMDE2ODc1MDMxYTkzNDdlOGQxMjQ2ZWNjNzcxYTQ1NzQ2YzBjMGM3ZDZkMDRmNDNjMjk1YjgxYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af78521ed7a0418f841f005dab7f739f",
+      "statement": "Platform admin membership is deny-all by RLS-with-no-policies despite Supabase's default grants, so the role can never be self-granted through the application and is conferred only by a statement run against the project (rule 36).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L133-L147",
+          "version": "repo-lines-v1:sha256:0df6297cdaa91bf8212124c2a2941f5b25d2b36bda23fe03c4b84a104f762f7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTlmODNlZDYyOGM1YTJkYmZlYTgxZWQ1Yzc2YzYwZDc2MGNlNTk4OGRkN2JiYjEzMTY3MTg5NDRjMDAxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YjQ0MWE1N2E5NGZjYmZjNjFiNTlhZGJjZTNjMzU4OTAwNmJlZjM4ZjY3Y2RiODIyYmRkMWU0MzM3NWYyMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNWNmMjFhN2Q2YTA0MzZmNTQ5M2VmYWY4MTYxYWMxZWY3YTA0ZWFhOTAxMjc0YzE3YTZiMzk5ODJiNDQwZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZDZkYzJjMmNiYTlhZWRmNGJiMzNkNTlhNGM2ZWFlZmZmZWYyZmQzMTM2NmQzM2UyMDZkZjg4ODFjMjEzNmEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L71-L86",
+          "version": "repo-lines-v1:sha256:61ec48597d8aa644662c7b8aeb577ef3105dd9f5de8cecddb05dcb6db5ef7a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MDdiMjY2Y2Y0ZDc0Mjk4MzRjMTA4M2U2ODIwMDczMzIzZDlhOTQyMTY1ZGEyNjkyZDliMzc0NTMyYjVhNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZGMzODQzNGM3MzcxOGRlNjQyN2I4ZTFjOWI5ODRlMzFjMWFjMDVlMjU1OWIzNjc1ZTU3N2RiYWI2OTM1NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMzZjYmMzNmQxN2IzNWY1NjlmZDhmNWQxMWJlNmNkNTU5NDRkMDVhM2E2ZjVmYjk4YzdmOGJhZDhkOWE0N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMDUzYTQ0OWU4MDI1MmJkZmQ2MzNmYzNiNjNmZGMwNDdiMzBjMTk3Y2NkYWExNzQzMjEyYjYwM2UzMDljZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77b904401b154c869aed7e15c7d4535d",
+      "statement": "auth-provisioning.test.ts pins the RPC arguments, the accepted 23505 and the rethrow against a mocked service client, and user-access.test.ts pins the grant parser and the ILIKE escaping, but nothing exercises the webhook route, the two-statement seat or the first-member grant against a database, leaving the compensation and the seating predicates verifiable only by reading the SQL (rule 35 stands).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L160-L163",
+          "version": "repo-lines-v1:sha256:fda37577be924e586d67bfd6813265e81d89f610f5a5369c80071f32c353462c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYzMTFiYmJhYjU4N2E2N2NjZWVkNzU4MzhkOWUyNDkxYTNkYWQ2ZTAzNTFjODIwOTBhZTM1MzY1MTVjNjEwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZjN2Y5Y2YxOWRmNTdiZGI2MjI5MzgzM2RiMWRiODI1NmZhZTNjZjY0NzJlMzAyNzI0YThhYTY2OTFmNTVmNSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/auth-provisioning.test.ts#L1-L86",
+          "version": "repo-lines-v1:sha256:91bf686ad46864af888b0ba3de865a1f6d49aa5adf19af251d7155d20d7de23c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMjdiOTcyM2JjNWNhM2ViNDJmNTM5OWEzOGVjZjM1YTAyZWFlMzU1OTgxZjVmOTI4YTc4ZmNmZjI1YzY4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/user-access.test.ts#L1-L35",
+          "version": "repo-lines-v1:sha256:018c045086e7c4d70f557024285ebb1b2ece037d2b44b3ff97b02416d42cd18e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOTQxODU2OGRjMzM1NzY4YTllN2JiODk2NTkzNzdiOGM1NzhlNWUwOTVlNzUwYTFjYTZmNGY0NTUwZDQ1YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_022606d981174718beaeeecdd0913112",
+      "statement": "New profiles are written active by the webhook (role `viewer` on a self sign-up, `is_active: true` either way), so the default posture rests on the absence of a membership plus a least-privileged role rather than on the flag; a tenantless active profile can read the unassigned pool and nothing else, which is why the admin seat sets the role first and restores it when the membership INSERT fails.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L88-L101",
+          "version": "repo-lines-v1:sha256:fe7e7b236f4a67cb7fe95b8a502d7c71a9250e2242b67606c1cf81b2d22971c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ODUzZDljODRlNTA1YzU2NWVjYzAzY2NjNzAwYjVhMDhlYWE4YjUwODAxYWZkZDViNjg0M2M0ZmYzMWQ3ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYmZkM2U5MTU0MjU0NGFmMTUwNTI2MjA1YTUxNjcwNzUyN2I5NzIyYzk5ZTU3NjIwMTVmOTkyMDI4NzUxMjYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L353-L366",
+          "version": "repo-lines-v1:sha256:0fecd60259e6a573d44336823a22bea3ae8313a4d87cddddf6597e307394ddee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMTE0MzExODcyZjQwNDg0YzgzODc1M2M1ZWRjYTE3YzU0NDU4MDg4NmIyZTY4OTMzNmI5NmMyNGQ5YTNiMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzU2Mjc0ZGRkZjc3ZGNlNzlmMjA0NWZhYTQ5ODUxZjBlMDNiMjNhNDRjYzNhOTU3Mjk0YzMxZGI1YTYyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwOWUyY2JlYmFmNjVjOWVhYzQ5YzllOTBmNTdkMTFkZjY1Mzc1ZmE4M2RjYTM1YzRlM2M5ZWE1ZTE0YTQ3MDQifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql#L49-L60",
+          "version": "repo-lines-v1:sha256:302c40ce31ff5010b416aed2ede81901b23644461f70dbb95029d921b334fe63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzODg3MWQ3OWUyODY2MGM0Y2VlY2E3OTk4NzYwM2U5ZTEzODhhZmVmNDk5NWY1ZTM4N2VlYTU3ZmM4MGZjZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmFhYWVhZGE3MWVhZDRiMGZjZjlkZDhkYTAxMzk1ZjAxYjcyYzkxMDdkNzc3ZTk3ZGY4NDc3NTNlNTAyNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjU1NzY2MGE0ODk0NTRmN2Q4NzhjMDllMzk0YThlODk3N2M4ZjRjMGJkNzY2NmQ2ODhhN2FlNWQwODQ2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3YWQzZTk1ZjUwNzgyYzlmNmUzNjE3MTJhZDFmY2RhMDA1NDA4MzhjMDAwNmRhYjhkMjA0Mjc3MDdlMzlkZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b283567674df43d595c79bc8b199cafa",
+      "statement": "Migration 20260904120000 exists because the base same-tenant SELECT policy made a profile with zero memberships invisible as well as unwritable; its four additive policies are what make assignment impossible to do correctly with a hand-written query — policy 3 requires the caller to reach the target tenant, and policy 4 gives revoking an admin-side route so policy 3 is not a one-way door.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql#L1-L117",
+          "version": "repo-lines-v1:sha256:a130fa5c4b28616ead94c690f31f8d5fa9daaf15ad9a715daa9c6e066039a0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMjlhZmMzZTY2NzJjZWE0MzIzOTNmMzEyN2U4Yzc5YjQzM2FiOTFmYTJjZGZmMDg3YmI1ZGI4NThiZGE1N2M2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0OTk2N2VjMWVkMzgzNmY4ZWIxN2FmZjE3MmI1YmZlZjdkZTYwNDg1YTQzOWM2Y2ExMWM1OTFlMTc1NTczOWFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a36c8f127da481484138fb1204f8bc3",
+      "statement": "The unassigned-profile pool that policy 1 opens is deliberately not scoped to the admin's own tenants, and /users/new gives an admin who belongs to no school an explicit empty state because every path from the form would end in policy 3's denial.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/users/new/page.tsx#L114-L128",
+          "version": "repo-lines-v1:sha256:111977b9d1789c5b0e222f3be4f59635bc6510131b57835190d909a3e5407fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzliMTI0NTUyYzc5ZThjODkyODgwYTY1MDAxOTYyODM2YmFjYWYwMzkzZWQ0NWFmYzAxZmZiNjVkZmJlZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTU5M2ViODNjNzlmZTljNmQyNjhkMWMxYjg3ODdhMDkyODEwODYyYjIxZmU4YTFkMTYyZjRmMWQxZjMxMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2OTdmZGYxMzRiNTYzYWZmMzkxOWEyYjkzNDg0MDViY2UwNTQ0MDk5ZDg5ZWQzNTI5NzM0NjM3NjU1Zjk5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxOWYwM2UzYTc2YjIxYjQwZGJkZmI2MTdjZDcyNjAxNWY2NjRiM2EzZTBjOTUxNGU0NjdiNWI2NmQxZWEwYWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql#L33-L46",
+          "version": "repo-lines-v1:sha256:625215bead7cb0b25b6b289795def8a1e566cfff2b60eb63106bd2300cfe7b05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NzZkODUwM2IyNDNmNGQ2ZDA0ZTgzM2I5OGIzNzk2Y2IwOWExMzYwMTlhZTFkMmZhNjdmYTc0ZjQwZDRkYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMzFmOGYxODVjMTI3OWJhZjZjZjViZGNiMzk2YTVhZGNmMTRjY2VjYzliNmE0NGE5OGYzZWM3ZmEzMzljZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMmQ5NzMzZjJjNDZiZGMyYzU2MDA2MzE5OWIyZGUyYmQyZmJmOGQ3NWRkNTA1ZjkwM2RmYjQ3MGVkMTgyY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkM2IyNWY0NWE4Y2Q0YWMyZGM0YmE1ZjRmZGFhYTIwYjIxOGQ1ODM0NWNmYjFhZThkOWYyYWU1MDI5ZmEwODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_053f1fb712a4429485b5a7912e9826b9",
+      "statement": "ensure_profile_tenant_membership exists because a profile without a membership is an unusable account and a partially completed insertion is reported to nobody; the service-role client is required for the zero-membership gate to be the whole truth, while the admin path's RLS-scoped client must write is_default false because an empty list there means only 'none this admin can see'.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L108-L130",
+          "version": "repo-lines-v1:sha256:17811d832d524923ee1f6a5d60eec4b1347d3c6ffde297c5bca4129208e21040:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZGE1ZGUyODA3M2U0ODMzYjQyZTRkNDg0OGU4ZGQzMDkxNWUwOWY4ODAxM2VlOTI3NjY4MjczOTI1OWUyMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYmRhZjBjYjE1NDczOGNjZjY4MzE0MjhiNGI5MTM2MzMxZDg5ZjNhOTQ5MWM1NWE5OWY4NTZhMGU5OTY3NmQifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L271-L303",
+          "version": "repo-lines-v1:sha256:1e35a957de796cc124d761a9fb0baaee81c155fe8635d49db1a0da5b940aee9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZDg4NjljYmEyMjJlMDAwM2IwZjI1YmExODMxM2I1Nzc3YTU1MDkxZDdmZjE4NjA5OTZkODg3NzY1OTI0ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOGZhZWI2NDdiYjlhYTkyMjNjYjkzY2Q2MWExMTk5OWJjZjRlMzhkZjMxZmQ5NDFiYzIxOTY2YTVlYjU5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNTM4ODVhNmZhNWJiODExZWQ0MGEyOTgwYjVkODI2ZDc5ZWRiY2I2NmJkMjM4NDFkM2ZmZjIxOGZhNDk3NWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L1-L29",
+          "version": "repo-lines-v1:sha256:3fb76e087a10f6cb0feeeab7bf664e003bfea038831bce651515c9e6ed10fd4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjZhOGU0ZDFjY2M5NGZkMWNjMTQyZDcxNTUzNTNlMzJmZTAzNmYwYTQ4MGEyNzQyNTc2NzRjYmJmMGZhMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWE1ZWNlZWEwMWNmZWI4OThjMDUyNzkwZmE3ODVjOTYwMjkwNThhZjNkZjVmMTQwYzNmNGE0ZjRjYzI2ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNGZkMmQ2NjkxZDEwNTlhZDc0NTBjMTAzMDIzMmE3OWUxMTdlZDM1YjliYmU5Y2YwNWQ0NGMyOTkyMmFhYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a998a9213064afab31798d54e5fb280",
+      "statement": "The invite branch is reached only when the lookup reports `not-registered`, and createUserAction is the user-administration write path for both branches — registering a school is a separate operation with its own entry point, so an invitation grant can neither confer platform admin nor seat the operator.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L96-L104",
+          "version": "repo-lines-v1:sha256:dd01e3287221a45ac0d48ca0e88bc6def4a0746217f9287f272593bc5f834659:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM5MDlhZmRiODkwNzA1ZDg1MDIyMmJhNDMzMDc5ZTU4ZGJiOGIxMzg1YjdiNWE5YjI4YTk1OWE4ODNiOGI0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA5MWE5MjQxMThjNzVjYmRjZjY1OGMwOGQxYjM4MzNmNThmNmFjOTJiZmQ5ZGMxNDhmMTU3Njg3MWIyYjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ0Njc4MDc3YzdkN2I0YzZlMzk1NWMzYzBmZGFiMTg2OWM4ZmM2NTc3YTE4ZGRhNzRkZTI5YWI4ZTY0NDc5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUxMWIyMWY4MTI4MDZkNjQxZTYyNTUxZDlkMWJiNDcxMGU2OTUyY2I4MjEzYmRmYTIxYzg1NDBlZjQ4YjJlOSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/users/new/actions.ts#L140-L162",
+          "version": "repo-lines-v1:sha256:199959ac8654f979e9cf4e658d2684e35868c6ce517ddd96df05ce592e752859:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTA4NjZmNWU5NjQ5OWI0YmZhZjczM2U0ODdlYTQ5YjBkZTM5ZTYzMWYxODdhYmNmMjlmMDdiZjYyZWFjNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ZjBiYzI0MjEzYmU2ODJhNWQyYWUzMTA2YmEzOTAzY2M1ODAwZTlhMTNjOGRiYzZkYzY4YzkyNmM4MzFhNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiM2Q4NzY5Y2ZiZTI4MDFhYzZlZDBiODdhODE1ZWRjNjc1OTgxNDI0NjM4NTMxODI4MDM5N2M1YjRiM2ExOWUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L65-L69",
+          "version": "repo-lines-v1:sha256:f1df085ee96e3fdb8657a7efaccb8c19fbc9b02cf63ce4b00709aab7879757b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZjM2Q4ZDhkYzI2OWJkZjdhOGU5NTg0ZmNlMWU3N2E2NzdjMjQzZjljNWVlNTc3MzFmYmVhMjNmZjU5ZTMyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE5NTBlMDc4MjZjOWFlNTM2M2EzMDgxOGE5YTc5MzI0OWNjMmIzNzA1YTlmYjVkZTU4Njk4Y2Y2NDZmYmVmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVkMjUzZjlmZDQxY2Y3MGY1MDIzNmZiZjY1MTY3MGRhY2IzNDM1NmZlYTRkOTIzOGYxOGNmNzk0ZjQyYWI3NCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T03:53:19.438Z"
+  }
+}

@@ -32,9 +32,8 @@ jobs:
 
       - name: Install OpenWiki
         # mermaid + jsdom are optional; they add high-fidelity validation of Mermaid diagrams. Remove if your wiki has none.
-        # Pinned to the last version with a successful scheduled run (Sep 16).
-        # `@latest` lets a release change CI behaviour with no commit here.
-        run: npm install --global openwiki@0.5.0 mermaid@11.16.0 jsdom@29.1.1
+        # Pinned: `@latest` lets a release change CI behaviour with no commit here.
+        run: npm install --global openwiki@0.9.0 mermaid@11.16.0 jsdom@29.1.1
 
       - name: Run OpenWiki
         id: openwiki

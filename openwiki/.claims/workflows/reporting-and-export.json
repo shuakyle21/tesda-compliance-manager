@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7c731e8a1b65e00303243bc2da2e6ce8ee5b0d65d01ee5639138ed960df343e5",
+  "claims": [
+    {
+      "id": "claim_ec1d458339104b2bb45845651a92581b",
+      "statement": "The report route resolves the school and membership contract first, then gates on `resolveTrustedRole` over `profiles.role` (never `resolveRouteRole`, whose `?role=` override would bypass it) and redirects a trainer to `/trainer` before either the batch or the roster fetch. When the profile snapshot is not `ok` — or there is no Clerk user id — the derived role is null, so the gate is skipped and the page runs on rather than denying.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L49-L58",
+          "version": "repo-lines-v1:sha256:22385b4f098cb83c975f38e27262fa5b7d87c28288d40d00103db6c907a0dc09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzM2ODY3ZDFlODc0N2FhYzUzMWY3MDExZGM3MDYzMTA5NzE5Y2FkYzgzYzM4MmFmNjQ3ODNjNzI4ZjU0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYTIxN2NmNzgyM2NkOWE1MTFlNDFlYWQ2NmRiN2YyNDZkY2Y3MjlhYjY0NzQxNmQ5NzM5N2UwZTcwNDJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGUzOTI3ZTY3NGE3OGJmMTI1MmYxMTk2MzQ0NWFlYzc0NzFjNTY2YWY4MGM3NTUwM2M3YjI0MzU5N2U5MzgifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L257-L264",
+          "version": "repo-lines-v1:sha256:f6eb76e4ea11eff9cb02e11efcab93d7c07faad9ed2550d4ad0ca470570fb753:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThiOGU0NTUyNTEyMWYzMDI2NzQ5MjdjMGMzMmM0MTY2N2FkNWJlNjVhNzQ4M2VkZjM3MTRhNTQ4ZjQ2MjJkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNjYjVmZDA5Yzk3ZjU5MDhkNDk3ZDFlNWU1MzA5Y2Q1YWE4OGIxZTVlODk1YWUzMzRjOGZlMDg5NzQ4Yjg3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_923391d4e4a44d5e91713cb5f2fa15d9",
+      "statement": "The route reuses the profile snapshot it already holds for the membership verdict and folds it in with `withTenantAccess`, and combines `snapshot.status === 'sync-failed' || rosterSnapshot.status === 'sync-failed'` into one flag rendered as a `SyncFailedCallout` above both the empty branch and the populated report, so a failed roster still renders a partial, roster-blank report instead of a hidden one.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L60-L100",
+          "version": "repo-lines-v1:sha256:26789019da07dfcae4e02d645fa64e7a82fde7f4055f53be509425d1e2916e2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYTAwNGQzOTJkMDc0MWI0OWI5OWQ1MzM4YWE3NTU0YzgxZmZlNjE0YWJlOTUwMDM4YjMxMDYzY2M3ODQ0NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhYTYwMzRhNjIyY2ZmNjA1NzU1MTNiNWUxNThkZTgwMmY4ZTBkYjE5ODgyZGE3NWYyZDAzYzRkMWJlNzQ0NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODdlOGU3OTEzYzg2ZjI2OWI3NTNjZmYzMmU3ZDIyMThhZjMxMjRiMTViYjEyZTEyODVlZGQyNTU1ZDk0YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ee99255bd3643eea2f6e0fa67521337",
+      "statement": "`mapTenantRoster` keys the roster by `batch_code` and `attachRoster` hangs scholars and T2MIS qualification facts on the batch only when that key exists, leaving a batch with no entry unchanged; combined with `selectBatchesForDisplay` returning `[]` for any non-`ok` snapshot, a failed roster read still renders and exports a full sheet whose learner columns are blank.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L65-L70",
+          "version": "repo-lines-v1:sha256:0d1533891cebeec500298ed8062ee62e71b1b22f873aafe297464d82340d3819:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiYTUxMTEwYWRjZDcxYjlkN2QxNjAzMWI2ZDJkMzc0ZjExNjJlMTk4YTE5MWY4NDVjM2VlYzcyZjkxNTVmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YmExOWM0MzE2MDNlZGI4NDAxMjQzYzM0M2E1MTQ4YjRhN2ZlZmZkMmNkMzdjYmIwZmEwZWU3NmI2ZTFlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI4ZjBjYjc1M2FhOTQxMjc4YTY3MmQ5NzFhZGUyNTVhMGNiNzk2MWYwNjBjYTRkMzgxZTFmMTRiZjY5NTc1ZiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L194-L227",
+          "version": "repo-lines-v1:sha256:c841b0758363790beab306cb5f9daf711cdeae9b4f9021787177f144dd71e10f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NWI0YzYzNDhiZjA0YjJmMzg1NTY2OTIxMTZlNGNiMmUxNjJhY2Q0ODJlOTlmNWI2ZDUwZjdmMTlkMWRkYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZjY2M2I4MWY0YTQyZjBhMzQ3ZWU1M2FkMjE2NjJlZmFiZTFiZWMzMTJkOGY2YjljMGQ1OTNlNzlmODY4MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiM2M3YjQ5N2NkMjQ2MWIzOTkwZjdjMTA1YzZmZGMzZjAxNmE0MmU3MTcxNThhZDVhMzMzOTI1MTJmMjJiYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYzRkMmM1NDg4NmZlNTRkODQwMzZmYjU1NWJmNGVkMzc2ZmJkNjY4YWU0YzRjZWFmMjY4MWE5N2YyODhkNTYifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L145-L155",
+          "version": "repo-lines-v1:sha256:bb4cea1bec2fcd68bfde4903b35e89ddabfcaadf81d0d7d46546e2651bd0ac56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOWI0MzExYjc4MDYyYmE2ZGFkY2QzM2QxMzY4ZDZiMWI5YzE5M2RmNDdiYzY0MDMzNjdjM2QwMDRjNzVhM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8989acae472c423498d43d8c90107f35",
+      "statement": "`fetchRosterRows` pages the `learners` table 1000 rows at a time until a short page arrives, ordered by `last_name`, `first_name`, `id`, because the API caps a response at 1000 rows and silently drops the rest — a school past that boundary would otherwise export its first thousand scholars with no error anywhere.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L186-L186",
+          "version": "repo-lines-v1:sha256:fc5b24b7c3c94893ce73f5e6619a926c6f4cc4be8c873ec30fcaffcf1f2ddb41:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM1YjI0YjdjM2M5NDg5M2NlNzNmNWU2NjE5YTkyNmM2ZjRjYzRiZThjODczZWMzMGZjYWZmY2YxZjJkZGI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM1YjI0YjdjM2M5NDg5M2NlNzNmNWU2NjE5YTkyNmM2ZjRjYzRiZThjODczZWMzMGZjYWZmY2YxZjJkZGI0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE5ZWNjMDYxMDY2ZmZkOThlNWZjMGY0ZTBhMzMwZTJkMWY2YmI0MjhjM2U4OGZiMTdmMGE0MTQzOTc0OWIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2E2ZDY4ZmVhMzc0OWIwZGRkMmEwMzlmNDhmODRjOWUwMzQxYjlhYzA4NjMwMzg4YzUxY2UyZGJhYWE1NWMzMiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L232-L255",
+          "version": "repo-lines-v1:sha256:3e6703a6de4ec03e4e800fe5a0b24120dde42b77a3a2c323f2c8e5938a78126b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MmZlOWZkNjYyNTAzYTc0MTYyYzNkZTY0YzRlNDU4MjU0NDY2ZWE3ZjUyMDU1OTEwN2U5MDMwNzhlYjU5N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMTZkM2E4ZTkwODJmYjU0NWFjMzUzMDBkMGJhM2VmMjNhYTRmYjA5NmNlNWMzMmNjNDgzNDM1MzcwMThmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZTkwYzBlZTNmNjMwNmY3OWVhZWZlZGRkNmRkODA1YmQ2YmVjZDc5MzhkMzA3Y2E5NDYyYWY3ZDE5ZjVmZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c4d13e10a8041f38ba38c4bc2dc3403",
+      "statement": "The roster's as-of date is computed with `todayInManila()` (`Intl.DateTimeFormat` in `Asia/Manila`) rather than a UTC date, because a UTC date is a day behind in the schools' timezone until 08:00 and would feed `ageOn` an off-by-one birth date.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L188-L194",
+          "version": "repo-lines-v1:sha256:7510a4b0e4bed2a33e3a3188a455616863f14bc25942d7867ac5f71d44f1e2e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFkMzc5N2IwYmJhZGE2Y2Y3MTNlNmQyMzhlMTQ0ZjI5ZjQzNzgwMDZkZWEzYjljMTAxMTY3OWExMzRhNjNlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU1YjRjNjM0OGJmMDRiMmYzODU1NjY5MjExNmU0Y2IyZTE2MmFjZDQ4MmU5OWY1YjZkNTBmN2YxOWQxZGRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyNzJmMmUwYzVkMjdhZmZjYjAzZmU1NTUwZGMyOTg3OTNmZDE3MzhjZGQ3NmRiNjM2MGU1NGM3NzBjMGRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBhNzVjZjE5ODIxNDNmNWY5MDIwYzE3ZDU0YmNhOTgzYzgyOWVlYTkxM2Y0NzE3NDBhYjg3NDgzYTI2YTQ0ZiJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L65-L73",
+          "version": "repo-lines-v1:sha256:e52f01c0d238cacbc179cea9134d5267c2bf287c0481811a4ff24c626ea142b6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVkNTVmYjM5ZjA0NWE4ZTcxZTc5MDM1OGJhNTg0ZmQwMDRhNDkzMzVhZDhkYzhlY2Q4NjAwZDI3MzgzMjljYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE5ODNmYmQ4YmFhMTdmNGU5YTk5MGNlMzNkODE4NmQwN2UzZTQ5OWIzNDcxMjkyMzBiODRiYTg2ZjE4NzYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBhN2YxOWQ3ZmEwMGQyNTM3ZWQwMDhmZTM4Nzc1MTQ4MzI4YzVhNTUyYzAwNTM5NjE2ODMwMGM4NDgxNmU4YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4acde4d4c5849f18f89d943dfa2cfac",
+      "statement": "The qualification-facts query is kept separate from the learner select and any error on it fails the whole roster snapshot instead of blanking its six columns, because a statement-level qualification cell would otherwise arrive as `''` and be indistinguishable from 'no registered qualification'.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L274-L288",
+          "version": "repo-lines-v1:sha256:5f0f4bbf036af1a7fc5d9f7b66ff4b5754b53d94fcd35459bf30850bc8488bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNWNhNjUzYzA5ZWU0MTMyY2VmYTUwOTNkNzdiOTM4OTU0OTk4NGZlMjE1ZWY5YTk1MTM3ODQ0YTBmMjM4ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NGZmZTBkYWE5NDZkMzhmYmIxZWQ1YjU5YjVhOWQxNjdjZmQ1ZmU2YTVmMzAyZGZiMTExMWE5NjdhNjNmNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5c9a19919ac4ef1937988ec41bfe880",
+      "statement": "The no-longer-present `42703` / `PGRST200` / `PGRST204` tolerance survives only structurally: `select('*')`, `orEmpty`, and `details` defaulting to `{}` make a null column, an absent `learner_details` row and a column the database lacks all read as `''`, which is sufficient because migration `20261111120000` is APPLIED and additive with `sex` as its only `CHECK`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L46-L49",
+          "version": "repo-lines-v1:sha256:8941963ae5dce06d796c11642d1d8991bea42871351c9484e703b22d7a217227:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNjMzE0NjFhNjkzNTQyYzM2M2RjMDQ1Zjk0ZGJlNGNiMTE4MjUwNmNmODU1ZTRhOGZlYjBjZDZlZGE3ZmNlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYyOGUyY2VjYjNjMjEzMWFhYzc4OTNlYmI1YjIyNzBhZTZjMTIwNTEyZDg0ZmNiOTQwOGRlNTk3N2U1MjVmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEzYzZhYzc0NzhjNGEwZjg5OTVjYzRhOGM5ZWE2NGE2ZjUyYTQ1MzViZjc0MGRiMGY1OGIwMDcwYjAzNDdjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE1ZGYwZmRkNWZkYjM0NjllM2NjNTU3MTJmYjQ3NTc2OGQyN2U2NGJhNmE0NzY2ZmFlZjY4OWRjYzg4NWYxMCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L66-L70",
+          "version": "repo-lines-v1:sha256:a05ff1cbb5fe3a62551e94e23dc53fe424fa079d120a9b21f4f2261e3ffdfc5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUxNDk2ZTRlOGJhMDQ2ZTM3OTJiNDQzZmE0YTNhZGVkMWZmODViMTM1Y2E5YzVhNDMzNmYxNGVmOWMzZjQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZmEwZjExMTdiNWVhNDA0MzQxNDBkZGUxYTM0MGM3MjBkZGJmMzI2MjEyZTE5MTgzOGQ0YjE1NmQzMTZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjljNGU2ZTQzYzFmMjlmODRmNDdkMjM1NDIyMWZlOTQ4NWNjMzQxOTMzNjQzNWMwNmJiYTk2MzE2MjMyMGQ4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzUzNGEwNDcxODNmYTM3YjhkMTAxZDE3MDJkZWJhNDhkNmVhOWY5NGI4NTg1NDM3MzAxYTRmZGZkMWQ2NGY5OSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L8-L18",
+          "version": "repo-lines-v1:sha256:62c1ee9354f60d84c3fdba73d8450edc66c8eaebcaa849eb65ed83a9b44c3ec4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMWU5ZTk5MThmZGJmMGNjZjhlYWE3MDg4M2Y3ZjhjZGMyOWVjYzljYWVmZjI3YTA4ZTU4NGZmY2U3NWU2ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDMyNzA5NzdjMmI0ZTQ4MTIwMTRiZTY4ZTZhZjk5Yjk5YjY4Y2NlODJmMmRkNTc5YzI1NjZhNWM4ZjliZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYmM5ODJmZDMyNjk1M2VkMWNhNTY1OWY1YmUwOTE1ZmU2MDYzZWI5MWI5OGUzMzUxZWI2NTk5NWVmYWNkMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzZjNkODE1ZDFlM2M0MjllYjk0ZWNiZTZlNjI0ZDUwOWQ0NjQ5ZWNjYzdiNTQwMjUzZGY3NTMyNWVjMGZiNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6bccba10c104ca7b49abe5b644db25d",
+      "statement": "The T2MIS export's `Congressional District` cell is blank for every school because no tenant surface renders or sets the field: `getProfileSnapshot`'s `select('*')` does fetch `tenants.congressional_district` and `lib/supabase/database.types.ts` carries it, so the gap is a missing write path rather than `mapTenantRow`'s `?? ''` default or the select, and `tests/unit/t2mis.test.ts` passes only because it fills the field from a hand-built fixture.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L84-L84",
+          "version": "repo-lines-v1:sha256:191a813a629d34a6ebf1351eb4303c5fd5e6b978ab15ef5915f97485ddd5395e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkxYTgxM2E2MjlkMzRhNmViZjEzNTFlYjQzMDNjNWZkNWU2Yjk3OGFiMTVlZjU5MTVmOTc0ODVkZGQ1Mzk1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkxYTgxM2E2MjlkMzRhNmViZjEzNTFlYjQzMDNjNWZkNWU2Yjk3OGFiMTVlZjU5MTVmOTc0ODVkZGQ1Mzk1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjE1MWRiYWUxZGU2MDk4OTE5ZjY2MDBjMGYxZTE3N2I4NDMzMzhhZmNkZTkyMmZhNDljY2I4Y2ExNzY5MGNiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJlZjBmYmViYjRhZmM0ZjhjZGFlNGMwZTQxYmZjOWU2YTc1NjhlNWI4OWNjOWIxYzk4YzI5MmM4NjQ1MmRkYSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L89-L89",
+          "version": "repo-lines-v1:sha256:07aaa0b3f4783ba9841b94b36aa35c35882f6de08002d00baf0437531a75bbec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdhYWEwYjNmNDc4M2JhOTg0MWI5NGIzNmFhMzVjMzU4ODJmNmRlMDgwMDJkMDBiYWYwNDM3NTMxYTc1YmJlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdhYWEwYjNmNDc4M2JhOTg0MWI5NGIzNmFhMzVjMzU4ODJmNmRlMDgwMDJkMDBiYWYwNDM3NTMxYTc1YmJlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYyMjdjYzRkYWQ1MmNhMzRiMjdiNzM3YTMyZDU4YmZlMDgxYmRlZDY4YTFiMDNjOTZlMjU1NzVlZGFlMzQwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJmNzgxOGIyMjhmYzZiMDFlY2I0YWNjY2I4NGRmZGJjMjVmN2RhYWYxNDc5MDQ4ZDBmMmM3NWQ5NGU5NzNmNSJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L120-L130",
+          "version": "repo-lines-v1:sha256:8b6daf9727045c8b3eca1568a81d117ebe4948f7595bab5dcd1e44db042996c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMGIwYzhhMTQyZDA3YmE2MmE2MWJmY2FmNjdjOTY5ZWZkNmZkOTJjMDdkZjcyMDQzNDExNTI0MzUxMzk2Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MjQ3NzM3N2M2YWZkN2I0MmU1NTc2ZWFkOWJiNTA4MGUwMDUxZWY4MTRmNGQ2MDk2M2MwY2JmMTUyMjRkNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MmE3ZTc2YzU5Y2YyMDYwYWUxY2UyZDk5ZDYwYTk3NjJhNjQ1OTRhMGY1MGM1YjcxMjY2MjlkY2Y5OWJkZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZWQzMThjNjIzYWY5YWEyZjgyNjExNjk2NGFkZTdlYTkzY2RjMTlmZDUzOGQwYWQ2MTFiYWJiNWIxNjA4OTUifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L54-L72",
+          "version": "repo-lines-v1:sha256:93ba82b90f97da3bd6be3baaceda443730f987ac75a59db8c7cb9f26ef7bd78e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZGI5Mzk2YTBkZDMwNTBiYWE3ZGE5ZjE4NGE0OTYzYjk3YjA0OWNiMzEyYWRmYjlhZjUxNzNjODg3NzI5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMmRmYzRlN2JhNWVmMmJhOWYwNjU3OThiZGY3MDJkZDc0MmU0ZDEyNjlhOTQ3Mzc0NzcxZDhiMWJhNjU3YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZjZlYTg0YTU5NzhjYTgwYTdkYzhmOWU1ZGNkZmU0YjA2NDhjZjE3MzU3ZWY4MDU1MDc0YjJlZDQwMWNmOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZTAzNDczNzExNmY2NDNjZTM3ZTFjYjQxZWIzMmZmZjFhY2Q5OGM2ZjhlMGVmNjVlNTFhYjdkMjE1ZDcxNTYifQ"
+        },
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L30-L35",
+          "version": "repo-lines-v1:sha256:cbd63c410de4db70b4dcf3f29994e87cd9c2da533084b22834c78a3303307f8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxZTFhZDYwNzFlNzc0NWJjYzk2OGQ2YWMxZmY0NzgxNjUyMGZjYmJhN2ViNjk0MzY0MWNiZGVkZjJiZDRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE2YWZiMGFkODFhY2RhMTY3NzRiNThjMjNlMzE3MzE2ODUyYjBlNDFmMmNkODMxOTY2NmJlNTFjNDg4YzYwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1Mjk1ZDhiMjkxZmU1OWU1OGYyNTMyZTlkZGNmYTg2NDdkMzQ4NjA1ZjNkNGQ5YjJmMmViMDU5OWMyMzgwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6638130e9d4d4ca494f8d3bed08b594a",
+      "statement": "The T2MIS layout (ordered columns, row builder) is owned by `modules/import-export/domain/t2mis.ts` and the writer by `modules/reports/domain/xlsx.ts`, and they meet only in `modules/reports/ui/exportXlsx.ts` — a `ui/` file precisely because rule 8 makes another module's `data/` private while `domain/` stays importable.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L7-L44",
+          "version": "repo-lines-v1:sha256:15006b9b25e49b88b0ac91d247399ea2f3b6e71408a8e73775d8eb50bf41fb62:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDU3MWQzMzQ0ZGYzN2E5MTI3Mzk4NjRiNmI3NjZjNzJmMGIxZTMyNWUwYWZmNDE1MmVjNTY0YmRkYzAxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTdkZWJhOGM5YWZjMmNiYmZjNGUxMTVjMzM5N2QyZWZiMzMwZmM4YjQyMjJjYzg3MWZlMWM5YTUwMDYzYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzOTg5NzIyZGRhZDI3YmNhZjY3YzJjYjBkNzNhMTFjMWIzYzgyNmIyOTA4Mzk0NjQ1ZGU4ZjNhNTIyN2Q3YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNjg1OGIwYjczMTE4MWNiMzU5NTdlZWFiMDk3N2VhNWMwNmIyMzAyYzViYzUyNGJjMzdkYjFkYTgxOGEwZDgifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:1674873053d7aa4432c3ac25892a084f25b22f68633335fb4c0db2ac1914e9c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMGExMjY4OTFhYmIxZjZiMjJmZmE5MDZiOWM0NWVkNWUwYmQwZmRiZmMyNmYzNTcwZTRjZTI2MTVmMDkxYWIifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:e4491189b2c2ce3809f5ecdab8504e325d854f127db4f7c798afd22f8e2b5ea5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYWQ5YjY4OWJlZjgyZWM5ZWE5MWY3Mjk3YWI1ZDY0NWFlZjEyNTQ4YTlhMjA2ZGQ4YWVlNzUyMGI3MDNiMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNmQ4YjI1ZTY4NjRlMjIxMGY4MzM5ZjhiMWM3NDA3ZmQxNGE5NDg0YjgxNDk4YjQ2MThhNjZhYTA3Mzk2MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44b7fbc5623f4ae7b9edfb35bf978d01",
+      "statement": "`buildT2misRows` reads only the batches and `tenantOf` it is handed, so the sheet cannot disagree with the screen about which batches or school label are in play; it falls back per cell instead of throwing: an unresolved tenant is a `{ code: '—', name: '—', region: '' }` placeholder that blanks the provider cells, and a batch with no `tenant_qualifications` link blanks the six registration columns from `batch.t2mis` via `?? ''`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L145-L155",
+          "version": "repo-lines-v1:sha256:bb4cea1bec2fcd68bfde4903b35e89ddabfcaadf81d0d7d46546e2651bd0ac56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOWI0MzExYjc4MDYyYmE2ZGFkY2QzM2QxMzY4ZDZiMWI5YzE5M2RmNDdiYzY0MDMzNjdjM2QwMDRjNzVhM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L93-L108",
+          "version": "repo-lines-v1:sha256:a88cec42725dd1b305c584cfac9e703e8138261422857e39394dd7edc1cc2dbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMmFjM2RjNmNjNDlkNjU0NjMyMGM4M2JiYWU1YjU3NzAzM2NjNWY2ZDVmYWE3M2FlYzA2OWI1YzY1OGQzNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYzUwMzUyMjNiOTE1NDc3YmQyOTc4YWY0YTc0NTZkZjdiZTczZDQwNDFjNDVmODNjMjI2ZGIxZmY0ZWUyYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyZjc4MThiMjI4ZmM2YjAxZWNiNGFjY2NiODRkZmRiYzI1ZjdkYWFmMTQ3OTA0OGQwZjJjNzVkOTRlOTczZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNGRmY2JlYmFhNzkxMzEwMGMxZTk1YzVjOTMxNjMwODlmYjM4ZjU5YmZhYjE4OTgxZDAxNjQ2NGIxNzdkNWUifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L68-L69",
+          "version": "repo-lines-v1:sha256:755fe4aab746b42e6ffdd32e2e49fe623450a35978ac1b87746a87d802ff9cb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5ZjU1ZjI1Y2ZjZGZhOTQ5ZWI1OWUyYjg4NjEwNzc5ZWY2YWJjOGY3ZGYwYjg1YTk3Y2JhMmU5YTdiODgxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE3ODRkOTU5MWVkZDJjYjRmY2UyYzQwOTY2MDUwMjllNGViYTgyYjNkNzM5ZGY2YjllNjlmYjUyNzYwNzk5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZmZTdjYWNiOWY5YzE2ZmYyNDcwNmU4MDM5NWZmYTQyMzNhNjljZDQxN2ZmYTc3NGEwZGUyMDBkNGI2MWJiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGEyMDRmZjRmYzdjZWIwOWRlY2NkYTM3OTY5MTEzNjdkYzIzOTlmMDVkYjNhMDEzNjBlNWRjZjY4OTk1MTlhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_377bf5a273c54876a8c7f3fea27805f3",
+      "statement": "`tests/unit/t2mis.test.ts` pins the layout on both sides: 48 headers equal to the TESDA sheet row verbatim (including `'Province '` and the duplicated `Municipality City`), filled provider/qualification/learner/employment cells drawn from a hand-built `tenant_qualifications` fixture, blank cells for missing details or missing qualification links, date parsing, and a round trip of an exported row through `parseLearnerCsv` + `validateRows`.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L167-L190",
+          "version": "repo-lines-v1:sha256:3a81c831f05770214426953830a16bb35e268121880d22707789646c52cb1930:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOWQyNzQwMWI3Y2NjOWYyOTk0YjM1MTA0ZjRmMTIyYmU5NjI1YWVmNDk0MzM3ZGUzMzY3MzM3N2NmZjNhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/t2mis.test.ts#L55-L70",
+          "version": "repo-lines-v1:sha256:b22fd4e21d466c6b03b2662ed46b2a047fa2289e15a716206710015fc1c353c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YWM2MGY4OTA5YzEzZjkzMDkwYmM4ZTM2MTI3YjlhODljOTVmY2Y3ZmM0MTQ1NDJlZDU2MThhZjY3Njc3ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZGNhNTAyNDA4NjUwYTk3ZTQ5NGY1ZTgxNWYwMGJlMjVhNzI3MTVhM2ZjYTYzNDA0MjhlYjQ2YzU4OWI1MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MjRhMjQ3MGZkOWY1MmRkZjVhNDllYWJjNjQ0YjVlYjhkMzZkZTYyZDU1MzU4MzhkOTkzYmUxNzEwNGFjNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ff7d21fb6074447ad94c6eba0819b36",
+      "statement": "`buildXlsx` emits a zip-store (uncompressed) archive over five minimal OOXML parts with header row 1 and data from row 2, escaped inline strings and a 28-character sheet-name truncation; `tests/unit/report-xlsx.test.ts` pins the CRC-32 check vector, the local-header and EOCD magics, all five part names, the row and cell references, entity escaping, `AA1` past column 26, and the truncated sheet name.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/xlsx.ts#L31-L133",
+          "version": "repo-lines-v1:sha256:154e9ad09ceed0ca23d9d700b9df3659f95437bd35b9aded1c181492ba375f45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyMTVkOTQ3OWJlMzQ2NzY0ZDFjMjEwMzk0ZmJmODM0NGRjZGFlMzNlOWE5NjczMzIzOTkyNDA4NmJhNDRiZTFmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNGZkYjU1YTAxOWZmYWQzOGZlMjA5MjRmYjlhY2IwNGUxMDFmMWIxNDUwYTFhOGFkNTY1ODZjMTFlZWU0MzFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNzg4OTdmYzBkOWJhODgxYTM5NjU3NjNiYWU3NmFhYmQzNmE2M2I1NjE0NzlhYmE5YTBkYjY2ZDFlNGJhZmFmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIn0"
+        },
+        {
+          "resource": "repo://tests/unit/report-xlsx.test.ts#L12-L69",
+          "version": "repo-lines-v1:sha256:9c67cd9104b6218cdeff543389ba414909be1f4edce886c04c8f31b4eb2ce95e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZjE4NDEyODAxN2RhMDNmNDNhMmUzN2QwMjQ3Nzc1NmNmOGNkZTc3YzQzM2NkOTVhYzg1NmY5NjM5ZTMwMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNjY1YTRkM2JjODFmOGU0NjkwNGE5NmMyYzYyYmY5YjNkYmNmMzMyYjE5NDYxN2M5MzYyNjhjZjg2NDQ0NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89df101d8e3e484eb52406e26983c379",
+      "statement": "`exportXlsx` grades a zero-row workbook by `rosterFailed` — `Export unavailable` with a retry when the roster `sync-failed`, `Nothing to export` otherwise — and reports `Export failed` from a catch around the build, then downloads via an `<a download>` named `TESDA-T2MIS-EGACE-Employment-Report.xlsx` with a 40-second delayed object-URL revoke because revoking immediately can cancel the download.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L42",
+          "version": "repo-lines-v1:sha256:2a45928c98bf6d308465c4c7579e538e81cd84bb6c2efd2748cc44f950caf397:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWVmZDYzYWM2ZTI2NmQxOWNlZGU2OGExMDBmNGFhNjM2NDA0NzJlYzFhZmNmNDg2NmM3M2I2ZjkwM2JmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTExNDAwN2RjY2Y5ZjQwNDY2MzAyYjFlZjA5NmY0NDIyNDI2ZWRlNTNkMGRlY2U2YWNhMWIxNjc2NjBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d96e9e4dc7fd406e80941167cd789451",
+      "statement": "Both report tabs are computed client-side by pure domain functions: `computeEgaceTotals` sums stages with `enrolled` falling back to the scholar count and does not mutate its input, rates are fed `outcomeEnrolledBase` so untracked batches cannot dilute them, and employment buckets deliberately do not sum to `certified` because an unrecorded status counts as certified but lands in no bucket; `tests/unit/reports-domain.test.ts` pins all of it including the zero-denominator guards.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/egace.ts#L15-L49",
+          "version": "repo-lines-v1:sha256:6aaab5e391721e17690916f40ee8a9c67ccb7c70cba9016cef13fb850b0be686:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NGIzOWM3MzA3ZDhhYzYwMWM4YWQyODk0ZDc3YWRhYzEyNmI4YjAxYWVlOTYzMzI5MjAxZmQxMDFlNDg0ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZjBmY2ExNGE4Yjc5ZjVjYWU1MzE1NjY3ZWQ2NmExODBkNzQ5ZWQxMzU4MDI0YTk1MGZlOWM3ODEwOTBjYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/reports/domain/employment.ts#L27-L58",
+          "version": "repo-lines-v1:sha256:c97a3af0b91e3b81fcfc1f8723e7752fac3d609a93aa664c5ce6a5bffbbca3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODdlOTU0NjczN2ZmMWI5NmVkYjIzNWIwMDc5ZjI1YTM0YjI4MjhkMjEzODdjYTBiZmMxMDI4ZmE2NDE5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMjNkMTI3ZjljMzJiYjNiNWQyNjM2NjU3NGRlOTEwZDFlYTA3MjcwZjIwZjM2OTI3YWNiOWQxMzY1YWNkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OGNlZGJlMmJlZTQwNjU3MjNlMGMwMDA2M2RjOGMyOWMyZjA0MGQ1ZjI0MWY3OThhZDAzZDAyMDQyNWQyYWIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/reports-domain.test.ts#L112-L131",
+          "version": "repo-lines-v1:sha256:57833a5b41fdffde9dae8ee34c959883856187f77c61320dbe8cd71e82624f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NzUzNjU5ZjgwNDMyMTIxODgxNTMzNDE2Mjc0YzllYjA4ZmE5OTY5N2M1YzJlNjM2MGI5MWZjNDZmODdjNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1OTIyMzBiODVjZGM0YWM0MGRkZDQ1ZWRiNDg2M2ViMTE0NmJhMTlhYmE1NzU2NmUxODk0OGIwMGEzM2RkMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTkzZTE4Y2QwNWRjOWRkZDQ3ZGVlYTBmOGM5ZjEwNDFlNjNmYTMyZWU2ZWZiMmE1MWY0ZjJiMDA3OTEzNDMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/reports-domain.test.ts#L225-L233",
+          "version": "repo-lines-v1:sha256:5a3344d263c280ddd4bfdd521a3b4758928e2df9a4e96cc260d8e7d80b9369da:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVkZjFmZTY3ZDA1Nzk0YzQ2N2NhOGE4OTQwM2VmYTUxMmUyN2FjYmIwYWNjOWY5MjA3MTVhMDI2YTA0MTRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjE2NDhiYzJhYTI4OWQ2YzZjNzBmZDZmMjEyZjU4ZDAwNTliZjMyNTMxZTRhNDUzZGU3NzY2MzI5NmZkMTUzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlkNDUzY2E1MmIzYWRiYzRjOTljODc5ZTMxOTA3M2NkMDE3NzY3ZTJhNDBhYWJlZTk1NjM0Y2RhYmIwZDhhMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_beeec7e2beb14cbea861a2f10510bd55",
+      "statement": "`ReportView` sorts the batches by school then batch id before deriving anything, keeping both the figures and the exported line order stable between reloads; a batch from a school outside the caller's own tenant list resolves through the `??` placeholder in its `tenantOf`, and the toolbar's export handler passes the route's `rosterFailed` straight into `exportXlsx`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L16-L38",
+          "version": "repo-lines-v1:sha256:aa3a34dd7f0c8751a9e022f9cc02c1cf9ab99ec7870522a29f32805bf7231cb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDUxNmY5YWFjMjc4NWEyNzcxYzI1MTIwYzJmZjMzYTFjODhmY2JiNTViMjQwYzdkY2MyNDBmYjVlODNlM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NjQ3ZmY1NWFmMzU0NTdkNjRkYmUxNmU1NzhkN2U3MTRjN2JmZGYzYzI0MmJjNGUxNThmZWI1NDgwMDhjYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNzAwMzRhMTg0MmM4NTY1MjI0ODhiNGM2NGJiN2FmOWQ4ODMxMzA2NjZkNTY4YzViNWQ1N2JhNzIyODY3YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZTI5MGNlMTQxNmUyNjkyY2U4OTkwMThiMWMxNTQxZTMxY2UyMmUwYzVmM2Q2NzRmMzlhNTNlMWJhODVmOWEifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L114-L125",
+          "version": "repo-lines-v1:sha256:a6cbc05f854a9b60e937a270cf0f0beef6aa851ba5e4c60248e133f97948ab7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzI2ZTEyOGFjNWEyM2RmY2Y2NTFjZDg3NDNhZjZjNjIwOWNhNWU4YzdlNGI5Y2U5ODYwZmNlMmU0OWNmY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNDI4NDQ2OTUzZDAyZDdkNzI1YjZkNDQyN2ExNGNlMTRmYmZiOGY1NzViYTcxYTY3YzY1ODRiZWFkNzJkMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMzAyZmI5NDExYzU4NGVlMGUwMDA3MDlhNzYzMDYzNTk0M2RmOGExYzM4MjYzMGFkNjI1Mzk4YTAyNGJjOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNDVjOWE0NzYxMmFlNzg1MjM1Y2Q3NjlkY2U3ODViZWU1MTU5YjM1ZDkwNjkxMGJlNjU1OGZiMTIyM2NiMjgifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L64-L79",
+          "version": "repo-lines-v1:sha256:5b368b3b55309f96094cf9ac58d4f2adc16c81c20d9c9662a33adaeab2bdd12d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNzQ2ZTYyMmQyYjlmZmJhOWZiY2U5Y2IyNDU2MmRiNmM5NTFkNDliZmIyMmI0MTg4NTk4ZDk0YzFmMzk4NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YjhhYmVmYzVjZGUyOWIzMDg0ODQ0Nzg2NmMwNWZiZTEwYmQwOWMzYjg4YTM3ZGQyZGU1ZWViZmY0MGU1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyODgzYmQ2MzY3YjE2MzI5MTgzYzk3MTFlOTQ1MGJiMzQwOTgxNGI4YmM2OGRkY2ZhZmMzMDUxYTg1MGFjYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c2868a49c834abd8c4804815fe2f90c",
+      "statement": "The export is one `—`-versus-`0` step behind the screen: `EgaceSummaryStrip` and the `EgaceOutcomesTable` body/total cells print an em dash for an untracked outcome stage (per row by the absent `b.egace`, elsewhere by `hasEgaceOutcomes`), but the XLSX export carries no such guard — an untracked stage reaches the file as `0` from `egaceVal` — so a new export unit over EGACE figures must add the rule-23 distinction itself (the T2MIS sheet is unaffected because all its cells are strings, and because it carries no fills at all).",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/egace.ts#L15-L23",
+          "version": "repo-lines-v1:sha256:2707c8d887a5bc512fb6963c11d543678768800a124b8be2af4842b9224c05bc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0YjM5YzczMDdkOGFjNjAxYzhhZDI4OTRkNzdhZGFjMTI2YjhiMDFhZWU5NjMzMjkyMDFmZDEwMWU0ODRlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmMGZjYTE0YThiNzlmNWNhZTUzMTU2NjdlZDY2YTE4MGQ3NDllZDEzNTgwMjRhOTUwZmU5Yzc4MTA5MGNiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU1NmI4N2NjNzQ1MTVlNzI4ZjQ3ZDk5NmNmODBkNjUwNDQ3YjQ1Yjg3YTBkNmZmNTU1NmRkN2U2NDc2NDA5NyJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EgaceOutcomesTable.tsx#L117-L117",
+          "version": "repo-lines-v1:sha256:7b6a1188e91fee1d507327886b655d66bb4a333b2d7c835a57607969351ca673:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I2YTExODhlOTFmZWUxZDUwNzMyNzg4NmI2NTVkNjZiYjRhMzMzYjJkN2M4MzVhNTc2MDc5NjkzNTFjYTY3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I2YTExODhlOTFmZWUxZDUwNzMyNzg4NmI2NTVkNjZiYjRhMzMzYjJkN2M4MzVhNTc2MDc5NjkzNTFjYTY3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY0NjFmMWNhODRkOGNjOTc4OTI5MmU4MjkwNDhhOTI0NDRjYmYyMmE5YmEwNzI1MGUyNDNhMDFjMjlhMTJlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMxY2RjNGFlMGFhNjkyNzc4NzAxNzEwMzNmYjNlMTMwMTZmMDY2NjU5NWMxZjliYTJlYmRiNDYxZmI3ZmFjZSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EgaceOutcomesTable.tsx#L93-L108",
+          "version": "repo-lines-v1:sha256:962e82b68199dba6e206510c57067d6a07128e24e173dbf831e06171f2274180:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNjljMzdlYzg3ZjYwZTg0MmJlYjA4NTA3NmY3OGRjYzJkOWNjNWU3NGIxM2UwMjE4NTUyYWViMzg2MjAyMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNjQzMWY0M2M4YTJmNTQ4YmM1YzRhZGI5Mjg1NTFmY2JhZjAzNGI1YmZhNDcwNGY0M2E1ODRlYTA1NmVhYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNDk5YWRkMDE0M2EzM2IxYTgyOWNiNmQzNWQ3ZjU3NWQzNDk2ZmZmNTg0MTVhNGU0Y2JiNWY2Y2Y2MTViMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxODQzM2U2ZDRiMDgwYjQzYTY0ZjU0MDExMTA0YjJjZWY0YzQ4YTQ0ODBiOTg5Yzk1YTNlNWI5Yjc4NjI5ZWEifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EgaceSummaryStrip.tsx#L23-L36",
+          "version": "repo-lines-v1:sha256:111f3ef02fca0d373e4184f1ae247bcfbc46dcce81cf3f3d7e13c40cc84de18b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzJkYjVhM2YxOGE3NWJjMDU2MWZhZjU4NjU1OGM4Yzg4ZmIxYWVmNjVmODBjYTYyNjMwMGNkNTQwYzkxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNTY2OGM2NTQ5YTkzOTE3YzRhODRjNGMwMWYyMjQ2NmYwNzdmOTlkNDk4ZjdmN2Q2YjI0ZTQ3NDRhYTEyMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMzkxZjdiMjkyOWUxYThiMjU1MzRlMjU1NTAxMzMyM2VlYjJiNzUwNWJhMDBjNzc3NTY3Y2VlYzUyNDdjOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4M2NiYWYzNWQwNGYzZTljMGY4MmEzYjcwMGNiMDY2ZDA5NTdlMmNkMDU1ZDAwNDk0ZmQ0YmU0Zjg1ZTAwMmEifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L25",
+          "version": "repo-lines-v1:sha256:2ef27efc75ce31ada9fc3da541908e99ee318c92fbca0322f0a8923ecb9d19bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWVmZDYzYWM2ZTI2NmQxOWNlZGU2OGExMDBmNGFhNjM2NDA0NzJlYzFhZmNmNDg2NmM3M2I2ZjkwM2JmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MzY3YTdmMDM1NzZlZWZmOTM5M2VhYWZjYjk3ODM5OGVkMjdmOWIwZmM5NDYxOGYzMjYxMGZlODdlMjQ5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTExNDAwN2RjY2Y5ZjQwNDY2MzAyYjFlZjA5NmY0NDIyNDI2ZWRlNTNkMGRlY2U2YWNhMWIxNjc2NjBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMThiMzUyN2ZiZDg5ZDdkZjJmMjYzZjA3YmI2Njg4MTRhZmRiMzQxMGJmYWMxNWQ1NjY1NjdhOTNmZWRhOTkifQ"
+        },
+        {
+          "resource": "repo://tests/unit/reports-domain.test.ts#L79-L86",
+          "version": "repo-lines-v1:sha256:f984b190598b730a2d09cf8096593f4b829d8fa7b62921685fb175ed4e1f8af5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdiMmM4NGQ3OWY5YTQ5ZmVkZTg3NzZmNjEzNmNmYzQwZDVlN2Q2NjU4NjQ2OTIyNjE1MDcwYzA0ZmUxNmU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQyYmIyMWQwZDAxM2MxODNkMjMxMWNhNWY4N2JiMGFlZjBlZTIxNWU3ZTFkNmMyOTNjNmI1NWY0NjA2N2QxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY5ODBjNTdiNGFkNmZkNDNmNmMwZmJlYmEwMTZkZDAxNmY5MjdkYzA5NGQ3NWI0YzY1MDAwY2UwMzRjY2EwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bb80d60f583446999d7d7e1be390129",
+      "statement": "The T2MIS sheet is reachable only through the trainer-safe fields rule 5 requires — the layout projects `learners` plus `learner_details` (with batch facts) and carries no billing deadline, billing preparation, NTP lag or BSRS column — and ULI is the locked permanent learner key, which is why a row without one cannot be reconciled and the import parser rejects it.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L33-L34",
+          "version": "repo-lines-v1:sha256:b410f2f7331c127bb63863465587a226debb36a2311de7cc24afe6fb99ad40f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMyNjI3Mzk2MzhkZTlhZTBiZGZkMjk3MDBjMzEzZWZkMWFjZjg4YjZkODM4ZWQ4MWJkNjE5NzZkNTc0ZTIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwMzU3Yzc1ODNiYTU5Y2IwMDQ3YWUzODE3MjdjOThlNDE0NmUwZGZhYmI1NzMxZDUyOGY3MGVmYjBlZWIyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYyMjkyZmQ3MzIzMDYzNGEyY2Q1N2RjZTgwMmE2ZWI4ZjY0ZGE4YzM1Y2YxYzg3OTJiODBjYzJjZDE0ZGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDliZjg2YmJhYzlkNTIyMmQyYjllNjk2ODNhZDY3Zjc3NzY0YzY2YWQxYzhmMzUzYzcyMTZmNDQzY2ZmNGE0NCJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/learnerImport.ts#L75-L78",
+          "version": "repo-lines-v1:sha256:07edb2f8c404f63efe7148f2247a8a6f6e758dbfdfdd18e64d8dcaa8f3147a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIyMzJmZjk4M2VlNWQxNTUxMThiMzFkYzgxYmE4M2FiZWZlMTNmODg1YjAwZTUzMzcwNWUzZTJmYmE0MDJlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM3MDMwMTIxNWU2N2UzNThlZWQwZDA1MDFlMmE0YmM4NzA3MjAzOGMzYmYyMzVmNThlZmZjYWM5OTliMmRkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBjYzE5OTg0MWI2NjM4MmQ5MzJkMDRlYzY4OWQxNjRhZWEwNzczZWE4YjlkNTZlOTg5NDJlZjY3MDVhMDc5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmYwNjFhMzdhY2M3YWFiNzg3ZDkwMWQ0YWY2NjhkNmYyMmM1NDkxMTRhNTZhYzQwYjgyODZjNTM1NjY2NjU3NiJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L101-L141",
+          "version": "repo-lines-v1:sha256:37a0c05e549844b083fe1538804fdbfb64ea00928e59151197fece085b2ae7be:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzZmYjk4MmQ3NzUyZDE4YzJjNjRmYzI1MzAzOTVmNzNiZjM2NjRiNGFmYmFjNTg3Y2Q3Y2U1ZjY5YjZhNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMWM3YjM2N2Q1OTBjNjZmZDRlYzVmOGZmNzQ4ZTYxY2MyZDAwZDA3ZDkyYjNkZGI1MmU4MmM2M2E0MDdmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MDA2NDcxNTUwN2QxODJhMzM4MDg1ODNmOTYxY2FlNTAzYzc2OTE5ZGNlNDRjMzNmNmY3MTdlNGViYjJmZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a7a4c04f33f4e2f8651a798772b4bdd",
+      "statement": "The route seeds `ReportView` only with the caller's own `resolved.profile.tenants`, and `ReportView` records that no live tenant-listing source exists (blocked on TES-34); a batch from a school the caller is not a member of therefore resolves through the `??` placeholder, so its School label and every provider cell render and export blank.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L98-L98",
+          "version": "repo-lines-v1:sha256:ba4ca0148481283e7f09dfa8be36722f51a456e577365f26e677abde15789a17:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE0Y2EwMTQ4NDgxMjgzZTdmMDlkZmE4YmUzNjcyMmY1MWE0NTZlNTc3MzY1ZjI2ZTY3N2FiZGUxNTc4OWExNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE0Y2EwMTQ4NDgxMjgzZTdmMDlkZmE4YmUzNjcyMmY1MWE0NTZlNTc3MzY1ZjI2ZTY3N2FiZGUxNTc4OWExNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEyNzEyMGM2YWVmMDIxNTI2NjU2NThhODNjOTg5NDQxOWFjMjMxNDAwZTAwMDQ2ZTM4Yzg2YTJkZDNhZThkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMzMjk2Nzg2MGFiODIyN2RlZDM2OThiOTY4MzFkMmI1MjNmODA4MzMyYTE5MjFhMTFjN2I2NzJkMGY4ODI2YiJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L41-L49",
+          "version": "repo-lines-v1:sha256:ab775d59a5967a14b5efd19b556b433e88d05567dbc72699d4fd0489801b0d77:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmEzMDE1YTY1M2E3M2Y4NmYyYjFlOWJjMWFhZGQxYmVkMjg0YTY2NjllZmM5M2Y2NjQ1NzEwM2M2NzgyMGU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBlMDEyMTI4OGQwZTI3ZTQ2NjMwMmJhNGY5YmNmMjVjNmEyNDhkMmZhZThlYmRmZGE4MTE2Y2ZkMjYyZTQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg0ZGUzNzFkYmM2Y2RmZmNlOWE3MGU0NGFkYzVmNWQ1OTI1NjRkOGI3YzUxNjgyMWI2NTgzY2FiZGVmOGIyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI3YWYwZTE4Yjk3N2NlM2E2NmE0ZDE2MTExZTJmODY0NGU0ZWQ1ZjZiMzlhMGYzYWEzNGUwMTU1YmQ4NzIyZCJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L68-L69",
+          "version": "repo-lines-v1:sha256:755fe4aab746b42e6ffdd32e2e49fe623450a35978ac1b87746a87d802ff9cb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5ZjU1ZjI1Y2ZjZGZhOTQ5ZWI1OWUyYjg4NjEwNzc5ZWY2YWJjOGY3ZGYwYjg1YTk3Y2JhMmU5YTdiODgxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE3ODRkOTU5MWVkZDJjYjRmY2UyYzQwOTY2MDUwMjllNGViYTgyYjNkNzM5ZGY2YjllNjlmYjUyNzYwNzk5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZmZTdjYWNiOWY5YzE2ZmYyNDcwNmU4MDM5NWZmYTQyMzNhNjljZDQxN2ZmYTc3NGEwZGUyMDBkNGI2MWJiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGEyMDRmZjRmYzdjZWIwOWRlY2NkYTM3OTY5MTEzNjdkYzIzOTlmMDVkYjNhMDEzNjBlNWRjZjY4OTk1MTlhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc189435553046efa3825af297deac60",
+      "statement": "`requireScope` performs its own trainer redirect on `profiles.role === 'trainer'`, and because it only returns an `ok` scope the page repeats the check through `getProfileSnapshot` + `resolveTrustedRole` before either fetch; when that profile read is not `ok` the gate is skipped and a trainer runs on into a screen whose `learner_details` cells would all be blank.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L52-L65",
+          "version": "repo-lines-v1:sha256:64c3669f597feb6c7d1b5facec5ac4cbd6609dfd0eaa909ef940e7799149bfa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Y2M0ODZiNGY1MTBmOGRkYTBmMzk1NTJjNDU1ZjA3NzU3ZjU1ODZiYTM5NTQ4NmNkMTBkNjkzZDQ2ZDdiZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNmRiNDhiZDI4YWY3ZTRkZWQ0MTcwYTI4MTkzZjljNzUwZjk3YjY3MzllYjFhYmZkZDM4OWM4ZTYyZjMzYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNjI1MWU4MDlhYjI0MzNhOTdlNDZmY2Q5ZThhOWFiOWQ2MjViNGY3OGM2ODk4Zjc1NzVlNWEyZDhiM2RlZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOGM1ZmVhZDk3NTE5MjAyNGU0ZDI5MTExZGM0ZTZjNWM3N2UzZmJkYzU3Mjk2YTI1YTVjNjYzMTRlZDE4ODkifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L46-L76",
+          "version": "repo-lines-v1:sha256:e23eceb185ee757a9353152223983f3cbb02bdd5cdc1c617c212a6e8402c5fad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMWEzODU3YjAyODk4MTgxNTMyZjZhYmEzYTQ0NWRhM2Q1ZWU0YTUwN2M5NDRhNDdkODdiMzAwZmUxMGYwNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmYmI3OTdkOTY1OTVhNmY5MDU5NGQzYzQxZThkYjc5ODlkZTQ1NDZiNTVkOTdjZTM0NTJmNjUzYTFkZDE0MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NDgzOThiZTU1Njk0NTI5ZjE3ZGQ5MmFjMzU1MzNkYWQ2YjgyODc5ZWY1M2UzZjExMDA2NGFhODkyNzhlMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7748657e21154822a21bcb72abac419c",
+      "statement": "The export path is strictly one-directional and never re-reads: state is read once by the server route, flattened to strings, serialized, and downloaded, so only an explicit Retry or reload can move the screen and file back into agreement.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L65-L100",
+          "version": "repo-lines-v1:sha256:ad577ab2ac597e22bc6d7a0cae68644898ade51d6f3d4e5514aa273cabec1c39:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNmRiNDhiZDI4YWY3ZTRkZWQ0MTcwYTI4MTkzZjljNzUwZjk3YjY3MzllYjFhYmZkZDM4OWM4ZTYyZjMzYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNmJhMTljNDMxNjAzZWRiODQwMTI0M2MzNDNhNTE0OGI0YTdmZWZmZDJjZDM3Y2JiMGZhMGVlNzZiNmUxZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODdlOGU3OTEzYzg2ZjI2OWI3NTNjZmYzMmU3ZDIyMThhZjMxMjRiMTViYjEyZTEyODVlZGQyNTU1ZDk0YjgifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L114-L125",
+          "version": "repo-lines-v1:sha256:a6cbc05f854a9b60e937a270cf0f0beef6aa851ba5e4c60248e133f97948ab7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzI2ZTEyOGFjNWEyM2RmY2Y2NTFjZDg3NDNhZjZjNjIwOWNhNWU4YzdlNGI5Y2U5ODYwZmNlMmU0OWNmY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNDI4NDQ2OTUzZDAyZDdkNzI1YjZkNDQyN2ExNGNlMTRmYmZiOGY1NzViYTcxYTY3YzY1ODRiZWFkNzJkMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMzAyZmI5NDExYzU4NGVlMGUwMDA3MDlhNzYzMDYzNTk0M2RmOGExYzM4MjYzMGFkNjI1Mzk4YTAyNGJjOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNDVjOWE0NzYxMmFlNzg1MjM1Y2Q3NjlkY2U3ODViZWU1MTU5YjM1ZDkwNjkxMGJlNjU1OGZiMTIyM2NiMjgifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L42",
+          "version": "repo-lines-v1:sha256:2a45928c98bf6d308465c4c7579e538e81cd84bb6c2efd2748cc44f950caf397:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWVmZDYzYWM2ZTI2NmQxOWNlZGU2OGExMDBmNGFhNjM2NDA0NzJlYzFhZmNmNDg2NmM3M2I2ZjkwM2JmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTExNDAwN2RjY2Y5ZjQwNDY2MzAyYjFlZjA5NmY0NDIyNDI2ZWRlNTNkMGRlY2U2YWNhMWIxNjc2NjBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_345713643bba4beba53c65cfaf8e3578",
+      "statement": "`rosterFailed` is graded only when the build produces zero rows: a failed roster alongside an `ok` batch snapshot yields a populated sheet of blank learner columns and a success toast carrying a row count, which is the case the snapshot-fails-rather-than-blanks rule does not cover.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L265-L288",
+          "version": "repo-lines-v1:sha256:0f271be0a75677d10f56c4414e4dd5e66e8801c8402115f4292d0ec4a0bad7ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZGVlYzQwMWIzMjc3YmY4MWEwOTcwODAzZWFiYmM1MmFhYzVjOWQyNTQwZjIyMzdkMGQ3Zjk2MDAxNDA5YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjZDIzNGFjZjkzNWNiNTk1YTkxODEzYTEzNmRiZjVjYmY4NTNiZDEwYzI1OTMwNDQ4OWJiMDhjNTVkMDViZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NGZmZTBkYWE5NDZkMzhmYmIxZWQ1YjU5YjVhOWQxNjdjZmQ1ZmU2YTVmMzAyZGZiMTExMWE5NjdhNjNmNjEifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L14-L23",
+          "version": "repo-lines-v1:sha256:cfbbd6df04c1921056d7de928ce243332fb8a6a08d1879ae961d9bca02627f37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWVmZDYzYWM2ZTI2NmQxOWNlZGU2OGExMDBmNGFhNjM2NDA0NzJlYzFhZmNmNDg2NmM3M2I2ZjkwM2JmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZTExNDAwN2RjY2Y5ZjQwNDY2MzAyYjFlZjA5NmY0NDIyNDI2ZWRlNTNkMGRlY2U2YWNhMWIxNjc2NjBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OTYxYjY2YzRkYjBkOGVmMzBiMTUwZWZhNzg3ZjFkOThhNDZkY2JiZDk5NjIwYzViOGE4Y2JhNmYyMDYzYTAifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L35-L38",
+          "version": "repo-lines-v1:sha256:f598dce31841181845aae69de740941ccd780dae8868f4b59bf3017973fc7f8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRhZGFmNmRiNmE0NWFhODU0MWZhNDBjYjNkYzI2NmE4NWE4NTA0MjE1NmQ1MmE2YTNhZTkxY2EwNWU1ZDc3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjRiYWUyNThkYjdiM2E5MzAwYTZkODg1OTczYzQxNGFjOGIzMzJjNzRmMTExMjJjYjc1YmY5ZWZiYjMzNTBmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzODZlYjZmNTQyZmU1ZGEzYTIxOTg5NmViNzdkZDdkZGZmNGFmNzE4MGI2MWRlNWRiZWZkMjYzYzFmOWQwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5535ac21e4684be792de3da30560b3bd",
+      "statement": "Nothing in the generated artifact marks it as a working copy: the button says 'Export to Excel (T2MIS)', the file and sheet names and the success toast are all TESDA-prefixed, and the internal-working-copy statement exists only in the `t2mis.ts` module header; the sibling `BillingStatementModal` does carry an explicit 'Internal working copy · TESDA SIS and BSRS remain authoritative' line, so the pair is inconsistent under rule 27, which ADR-002 locks as a copy-discipline defect.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md#L5-L9",
+          "version": "repo-lines-v1:sha256:d8634111117feb1adccd07a30687f13583d77c6c13ad5700e3a69bdb9c1aece7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QzZGJjNGU3ZTdjYmU1ZGRjODkxYjA4MDcxMmY2MzUxYzk0YjcyOGVjOGJkODU1NmY0NjEyYjA3MGQyN2I0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNmNGNhZDA2YTFmN2Q4ZDhmOWY5MTFkMDA3ZjljMGZjMTA2NTgyYmJmNzZlNjkyYzE3MWE4NTQwNzM3NmNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZmNmRhNDIwMmEyZTdkOGFkM2ZjNzhmYTQ5NTg5OTBlNWE5MGZmNmY4NzFhY2M0NmVmZjE2OTNhMDQ3MjA5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZiOGZhYjZiZDg5NDM0NjdjNGQ4ZjQxMjhkNzg4YTczMzMzMjdjYjFmYjE4YjhlZGM4MTNjNmUwNWUwNzY3NiJ9"
+        },
+        {
+          "resource": "repo://modules/billing/ui/BillingStatementModal.tsx#L170-L170",
+          "version": "repo-lines-v1:sha256:0ae95baaf396f5681af34041ecc081f5752c89666d1297187e40332ecac6822d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlOTViYWFmMzk2ZjU2ODFhZjM0MDQxZWNjMDgxZjU3NTJjODk2NjZkMTI5NzE4N2U0MDMzMmVjYWM2ODIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlOTViYWFmMzk2ZjU2ODFhZjM0MDQxZWNjMDgxZjU3NTJjODk2NjZkMTI5NzE4N2U0MDMzMmVjYWM2ODIyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcwZWMwODFlN2ZmZTRiOGRiZjkwOTJkNmYyNzM1MzEyMTg3YjZlMGFiY2M4MTJiMjNhZWRkZGU2ZTNjNTliNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZjMDBlOWUxMTk3MzI3MzNmYWNhNWEzYzhiZDFjZDRmZDhlMWUxYjQzMmQ3MDg0MTRjZjlmMDY0ZWE3OTIxMSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:1674873053d7aa4432c3ac25892a084f25b22f68633335fb4c0db2ac1914e9c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMGExMjY4OTFhYmIxZjZiMjJmZmE5MDZiOWM0NWVkNWUwYmQwZmRiZmMyNmYzNTcwZTRjZTI2MTVmMDkxYWIifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L35-L38",
+          "version": "repo-lines-v1:sha256:39a330131e54d7d5eaa569fe0bf4b0efc8e8f8b0f936d3fdf15274aa0eaa2457:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxNDdjZDM5OGQ2M2E2OTA5MmY5NmZlNWQwNWM4MGViYjI1NmY5MGRmOTcwNmM0OWY4MDBhODJhODA3MDVmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2NDdmZjU1YWYzNTQ1N2Q2NGRiZTE2ZTU3OGQ3ZTcxNGM3YmZkZjNjMjQyYmM0ZTE1OGZlYjU0ODAwOGNjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YzNlM2UzMjQyYTY0ZWVmNGFmNjMzYWUzZWNiZjE4YTExZTY1N2RkNTU4OTk5ZWEzYjZmYTBkYmZkYzkwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMjkwY2UxNDE2ZTI2OTJjZTg5OTAxOGIxYzE1NDFlMzFjZTIyZTBjNWYzZDY3NGYzOWE1M2UxYmE4NWY5YSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L29-L38",
+          "version": "repo-lines-v1:sha256:d125756e5690b50d117898bf58a951362527c4673e02e2018f460784045f7647:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNWNmNzkyOTFkZjM3NzcxYWMwNTc0OWJlMDNhMmQ3ZWQ2ODBlNDFhYmM0YjA1ODgwMmEzOGE5YWE1NGFlOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMThiMzUyN2ZiZDg5ZDdkZjJmMjYzZjA3YmI2Njg4MTRhZmRiMzQxMGJmYWMxNWQ1NjY1NjdhOTNmZWRhOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0Mzg2ZWI2ZjU0MmZlNWRhM2EyMTk4OTZlYjc3ZGQ3ZGRmZjRhZjcxODBiNjFkZTVkYmVmZDI2M2MxZjlkMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b577f80e35e435a94d78986f7c5c361",
+      "statement": "The workbook is a school-side artifact: once `buildXlsx` returns, the only remaining failure (a browser refusing the download) still produces the success toast, so the download half of the flow has no error channel back into the file or the reader.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L28-L40",
+          "version": "repo-lines-v1:sha256:a3ce24b6fc684582c977bd3cf2eb3e6e68bcb84eb11492375bb950bc0c82d1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMjM5ZThkNDI2YjBlOTNlMjA3OGNjZDc0NGExZDE3MzljYmI1Njg3YjM2Yzc0MGM0ZWEyYTQwOTJjNjljYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMjM2YTIwNDM4ZWVjZTg5NTUxZjE5OGI5YzAxMGJiMjIwNDM4ZjFjMDAxODg2N2ZlOTAzNWM3NGJhZmRmMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2YjQ1YmRjZTkyZDczYTU4MTk5YmU0Mzk1ZmE5MTRiNjhhYjVkMDg5MzdjMTM2NjBhZGQ1M2Q5MjlkMDNkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69cc077283c749af96bf065ae4d39e8d",
+      "statement": "Every download precondition is on the caller while the download itself lacks a failure channel: `exportXlsx` grades a zero-row build as \"Export unavailable\" (with retry) only when `rosterFailed`, else \"Nothing to export\", and `buildXlsx` runs inside try/catch whose only output is an \"Export failed\" toast — so once the writer returns, the 40-second object-URL revoke and the success toast follow regardless of whether the browser accepted the file.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L104-L112",
+          "version": "repo-lines-v1:sha256:a968c627a08834cf9c24b67e81fc9a43a806fd287eecf6736ec7ad0596239eb6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM3NmJjZmU3YzhkN2VlYzg1NWUwMTk3MmM5NTBjMjJlYmYwODhiNzQzMThkNDUxNDBjMTBlZGM4ZjQzMGNmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdlOGEwY2ZmMWJiZDBlOTI2YTk4MjYyYzBkMWViODk4YTFlYzg4ZDVmOGZmZmEzYTVlNWEzMGMwMmZiZTZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE4OWVlYTdiZTA1NWQ3NjBjYmI0MmM1M2RmODRiYTE2MGQ1ZGIyYTFiYmU2Nzg1YjI5YzUzNjJmZThiNGEwMyJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L13-L40",
+          "version": "repo-lines-v1:sha256:63581324d96cc4b42537ff216fe1d9b9f92a36a397f922a36b3bf8d99e5f7ad6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUwNDdkMTFjMDcxMjY2MjllYmQ4NDJkODVmZGRhNzIzZWMzZDI5MDFhOTNlYjk3NjllYzNmZGMzYjhmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMjM2YTIwNDM4ZWVjZTg5NTUxZjE5OGI5YzAxMGJiMjIwNDM4ZjFjMDAxODg2N2ZlOTAzNWM3NGJhZmRmMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZGQyZDFjNTZkNDYwZGJjNGRhMDAzN2ViYjI2YmMxOTY0ZTE1NmY4MDQ3YzdlOTc3MWNmNTliN2E4MzdjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e10e38020654189aa5de760ce035a10",
+      "statement": "`buildT2misRows` is a pure flattener with no preconditions of its own: `ReportView` passes the already-sorted rows and the same `tenantOf` the table rendered with (falling back to a `{ code: '—', name: '—', region: '' }` placeholder for a tenant the catalog lacks), and the flattener blanks unresolved tenant cells and unregistered qualification cells via `?? ''` rather than failing — so keeping the sheet and the screen in agreement is the caller's responsibility, not the layout's.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L148-L155",
+          "version": "repo-lines-v1:sha256:3c40093f59cfaface404b4c16597a6519215a3fb0987a19ad83a3666d41380fb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIwNTg1ZDU3YmQzYzQ5MmJmNGM2NzkyMmM2Mzg2OTM3Y2E5OWIzMTgyMGE0NjRlNjM1MTVmZDdlZWI0NzE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZiNTFjN2I0MGM0ZDQzZGIzZjdkNDdmM2YwMWUzMTg4MzY0YjM1ZTg5ZGI4OWI3OTRjMmM0MmM0OWIzNjZhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L64-L68",
+          "version": "repo-lines-v1:sha256:e42368df5a134df94724b5683cd6507b8ac1dfa440831725048f1efcf79aea16:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM3NDZlNjIyZDJiOWZmYmE5ZmJjZTljYjI0NTYyZGI2Yzk1MWQ0OWJmYjIyYjQxODg1OThkOTRjMWYzOTg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5ZjU1ZjI1Y2ZjZGZhOTQ5ZWI1OWUyYjg4NjEwNzc5ZWY2YWJjOGY3ZGYwYjg1YTk3Y2JhMmU5YTdiODgxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdiOGFiZWZjNWNkZTI5YjMwODQ4NDQ3ODY2YzA1ZmJlMTBiZDA5YzNiODhhMzdkZDJkZTVlZWJmZjQwZTViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjZiYjQ3MzFjOTFkMTJhYjRlMjRjNTdiN2EwZThiNTdiNTE3YWYxNzE2OWRiNGM0MGNjMjZhZGYwMTdhNmU3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f092d3f9eef7450bb9bcb01a8e43083f",
+      "statement": "Employment rollups are two-staged and never fire on raw batches: `selectEmploymentCohorts` keeps only batches with a follow-up record before `selectCertifiedScholars` filters to `assessmentResult === 'Competent'`, so `computeEmploymentTotals` only ever sees certified scholars of followed-up cohorts — a guard that matters because `employmentFollowUp` and the per-scholar employment status currently have no database column and are assigned nowhere in `modules/` or `app/`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/domain/employment.ts#L17-L30",
+          "version": "repo-lines-v1:sha256:200dd78eb06df2d55de5e57cf9aa5831edaecfe642c0ce9ec4a65d55443178f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYmIzZGYwNDQyODgxZTBlMjZlOTk5NGJiOTAzNDIyMGQyZDBjMjA2OTZkYTM0OTk1N2EzNDcxOTFmMmMxOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYjhlMDQyNGRkZjBiOTJkMjk3OGRiZGU4MDhkYTU3YTQzZDllMTIwOGEzYmUyZTc5ZWRiNWRjMGQzODhmYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNzk4YTAwZjlkNTYwNTg2NjljYWZjYzg2OTU2ODM3NmFmYTI1OWQ5YzI3MGU5ZWViYzJhNjVkMTg4MDQ0OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjYTc4YTdhMTYyNGRlNDRhNTRkMmQ1N2IwZjJjNTJjY2IwNTg3MzlhMjhlODc4NjMwMmU0YjcwNmJkODI0ZTAifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportView.tsx#L85-L88",
+          "version": "repo-lines-v1:sha256:301c7ffd2eb42efe2f81217e59477a1bb8b7e0efee7228eec8d7d1fdcbf898ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FmZGRlMDMwYzNmNGFlN2Y4ZWZhZjEyZjU5OTIyMmRlNTEwYmU2YWM2ZWU2ODA0NmQxZGY0NjE4OTAyOGJkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU1ZDk2YjZkZjUzMzY2MzQ0NDcxOGYwOTA4YmQ3ODJjMzI2NTZhNjMwNmI1YmRhZGZiMTRiYjgyYmJlNDNkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZjMzgzOTJmYzgyYWI4MzU5NmZkMTA1YjYzZmEwM2QwZTMxNjk4NDFkYWRkNjlkZmY5YWExODNmYjZlZmNkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM5MjAyYWNmNGY1NDM2NGZkZDBmOGVlZDU3YzM5MTJiOTQwMmJlMjQ2MTkwODE4YWUyYTVkZGJhMDJkMWEwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5de7978cf1e8483786926f214e37c6be",
+      "statement": "The screen grades unrecorded EGACE stages more finely than the export can: the summary strip prints a dash for every non-enrolled stage when no batch has outcomes, a per-row cell prints a dash when its own batch has none, the TOTAL row dashes only when no batch has outcomes, but a batch whose `egace` block lacks one stage reads as a bare `0` — and the workbook carries no EGACE columns at all, so no dash reaches the file.",
+      "evidence": [
+        {
+          "resource": "repo://modules/reports/ui/EgaceOutcomesTable.tsx#L104-L128",
+          "version": "repo-lines-v1:sha256:20075b484207b16827a8fa002627249d88336a4b31bec7e659d2a1de08fe6607:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNmI1NGQwOWJlOTI5ZmY2NDZkMGZjYzllYjdiMWViY2UzZjcwZTJlNjMyNjI0MjBiYzFjM2IwMDA1Mzc4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YTlmNzllOTk0NmNkNzViOGJhMWExYTA1NWIyYTQ2NGMwYmZmNjQ5YjdiOWQ5YzJjY2IyY2NjZjBiMDQ1NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NWViMWNmZDg0ZjYzYjZmZmY4Y2ZjMGVkNjBmYzIyZTEzMTczY2UxZWFlMGU5NTdjZGQ5YjU1NGExOTc5MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNWYyOWJjNDk4ZThkMDU2Y2QyNDZiZmU2YTBmMTFhNzI4YjkzYWRiMDEyYTM4NWYxZTQ5MDA5NzJiNzY5YzcifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/EgaceSummaryStrip.tsx#L23-L35",
+          "version": "repo-lines-v1:sha256:8709728096002b3374661f24d373e6a08070eff6045bfa70e96cc9a6ee195298:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzJkYjVhM2YxOGE3NWJjMDU2MWZhZjU4NjU1OGM4Yzg4ZmIxYWVmNjVmODBjYTYyNjMwMGNkNTQwYzkxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNjBlNDg5ZTUxZGM2NGU5NTRmMTdkYTdjZjhkMjY2OTMyYjRiZmYxYTAxY2VjODE5NWMxNmVhYTA0ZDcwNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMzkxZjdiMjkyOWUxYThiMjU1MzRlMjU1NTAxMzMyM2VlYjJiNzUwNWJhMDBjNzc3NTY3Y2VlYzUyNDdjOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZDhhZTM3MWM2OGFkZTI3M2FmN2NlMTNjMzM3YTEwZjgzMDQ4YzI0Zjk1NTk1ZWRjMTFmMTE5ZDUwNWY1NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_625ba6047dc94dca9e9b162ae9e5db57",
+      "statement": "The page re-runs the trainer gate itself rather than trusting `requireScope`: only an `ok` scope reaches the page body, so its own `getProfileSnapshot` + `resolveTrustedRole` pair is what still holds after the profile is re-read — and a non-`ok` re-read yields `dbRole = null`, which `resolveTrustedRole` does not match as `trainer`, so the redirect is skipped and the page runs on instead of denying.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L48-L54",
+          "version": "repo-lines-v1:sha256:5c64808c4ddba65ce6bc6d29fb24bdba171126987465a0aba28d5be65ac4dd0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI1MjY1ZDc0OWRjMGRkNzVkNmEyNGFiZjRjZGUwZTE3OWIzMTNjYmQ2OTY1MGIyZmYzNzQ2MjQzZTY1MGEwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY0YmE5ZDU4NDVkMjEyNjA3OTgwYWFlOWU5MjU4YjcyNDE2YzNkNDEyMTRmZWU3ZmZkOTZkOTUxNmExNzllZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUwNzUzMmViMDdjYjhjZDFjYTM5ZjcyZjg1ZmE4YmY0NDk4Njc1Y2YyZTc5OWYyNDJiMWY1ODRjNGQ0YzA2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGVjOGFiODM1NTY1ZTU2MzJkNWQ5OGI4MjIxMjQyMjUyZTlhMjllYjJmNjMxYTYwMDZjZmI2MGFiOTJmY2I2YSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L59-L65",
+          "version": "repo-lines-v1:sha256:c8c2976923b1523b4fc37c6d3a4a57d49e8de0f851c4bd3aad167564fa9f70f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI2Mzc2ZTNkMzc5ZTMyZmJhOTI3ZTFlMmE3MzVmNmE5N2VlMzU4OTExNDFlNmZjMmU2MWY2MjNjMzFjZmY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA4YzVmZWFkOTc1MTkyMDI0ZTRkMjkxMTFkYzRlNmM1Yzc3ZTNmYmRjNTcyOTZhMjVhNWM2NjMxNGVkMTg4OSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L74-L74",
+          "version": "repo-lines-v1:sha256:819985dedfb1c5f21454d58c5e72b04189daeddc8168d9b9d363e5e503b45797:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE5OTg1ZGVkZmIxYzVmMjE0NTRkNThjNWU3MmIwNDE4OWRhZWRkYzgxNjhkOWI5ZDM2M2U1ZTUwM2I0NTc5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE5OTg1ZGVkZmIxYzVmMjE0NTRkNThjNWU3MmIwNDE4OWRhZWRkYzgxNjhkOWI5ZDM2M2U1ZTUwM2I0NTc5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE3MGYyMzg0ZjBiY2JmZGMxNmUzYzIzZTFhNGMwZWJmZjE0ZWRiOGIxZDY1NTQzM2E2MTc1ZjExYTNiZjQyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU5NGU0M2JiNjk3ZmViNTk0ZWEyNmQ5ZTI2NTJhMGZkMWNiZjU2NTU5NTQwMDQ5NTA0ODFiNmRlNTRjZjE1YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43a7efd44ff44809b1728b7e7982682c",
+      "statement": "The route's profile snapshot is reused for `deriveTenantAccess` rather than fetched twice, and its verdict is folded in with `withTenantAccess`, which rewrites only an `ok` snapshot — so \"you belong to no school\" can never disguise a real batch-read failure.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L59-L65",
+          "version": "repo-lines-v1:sha256:c8c2976923b1523b4fc37c6d3a4a57d49e8de0f851c4bd3aad167564fa9f70f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI2Mzc2ZTNkMzc5ZTMyZmJhOTI3ZTFlMmE3MzVmNmE5N2VlMzU4OTExNDFlNmZjMmU2MWY2MjNjMzFjZmY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA4YzVmZWFkOTc1MTkyMDI0ZTRkMjkxMTFkYzRlNmM1Yzc3ZTNmYmRjNTcyOTZhMjVhNWM2NjMxNGVkMTg4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c62792b439740ff9bd728b92a55919e",
+      "statement": "The working-copy cue exists only in the `t2mis.ts` header comment, so every string a reader actually meets — the `Export to Excel (T2MIS)` button, the TESDA-prefixed filename, the `EGACE-Employment` sheet name and the ready toast — is TESDA-shaped with no marker that nothing was filed.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:f057e1ca31dffefb397425f1f98c9e71cc663623ed6f68163cdd068c56224b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMjgwMzZhM2I5ZGI1ZDFmMjdjY2Q4NWJhMWJkZTkxNGJkYWIzYWRhNDY1ZDAzODk1OGEyMDc5MWM5NWFmODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwOTkyMjdjNDBiM2Y2OTMzODhhZWY0OGU4MTM4ZTUzZWY5MDdiODMzMmM4Y2U3NDA4NzA4NTdmODhkZjExOGMifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L35-L38",
+          "version": "repo-lines-v1:sha256:39a330131e54d7d5eaa569fe0bf4b0efc8e8f8b0f936d3fdf15274aa0eaa2457:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxNDdjZDM5OGQ2M2E2OTA5MmY5NmZlNWQwNWM4MGViYjI1NmY5MGRmOTcwNmM0OWY4MDBhODJhODA3MDVmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2NDdmZjU1YWYzNTQ1N2Q2NGRiZTE2ZTU3OGQ3ZTcxNGM3YmZkZjNjMjQyYmM0ZTE1OGZlYjU0ODAwOGNjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YzNlM2UzMjQyYTY0ZWVmNGFmNjMzYWUzZWNiZjE4YTExZTY1N2RkNTU4OTk5ZWEzYjZmYTBkYmZkYzkwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMjkwY2UxNDE2ZTI2OTJjZTg5OTAxOGIxYzE1NDFlMzFjZTIyZTBjNWYzZDY3NGYzOWE1M2UxYmE4NWY5YSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/ui/exportXlsx.ts#L23-L33",
+          "version": "repo-lines-v1:sha256:ad53526b42dd4f86ccffde12c455047323e8cec182284ce4ffa72d464619effb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNjJmY2Q2MzAyNzc0NjZkMjdjMWZkOTc3Y2Y4OWI1ODBkMzI1MWM4NzhlOTNkYzcxMTk3YTRmODUyNzBjZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YTFlYzFkZjVhNWJmNGIwMWIzZmE1MjAyYTE0N2EzZTMwMTYwN2VmYTQ2MDZlMGJmMGNiMjA2OTQ1YmE5MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYTAzZTQ5ZDZlZGVmZDVjZmRjMDcxYTQ0YWNjMWEwNzk1YWIxM2FjOTRkMzJiZGIyMWU4MGM1Zjc3NjgxNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c22a0c22037f40de8a778aa837f61f4f",
+      "statement": "The route's fetched-as-of stamp is passed to the screen only, through `ReportToolbar` and the EGACE table sub-heading; the workbook's sole date-derived value is each scholar's age, frozen against `todayInManila()` at map time, so a later-day download prints slipped ages and no cell or filename records when the sheet was taken.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L92-L92",
+          "version": "repo-lines-v1:sha256:84e4208cd6ffb8c4a3547b2f54ada19978c3f365e78f9502ef5145cdd2aa8543:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRjM2M0ZWU1Y2NjY2MzN2E0YTcwYTFjZGFmYjMzMDVmNTUyNTA0OTQ2MDcyMjdkNjRlY2RlYTljMzI1ODkyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMzMDJmYjk0MTFjNTg0ZWUwZTAwMDcwOWE3NjMwNjM1OTQzZGY4YTFjMzgyNjMwYWQ2MjUzOThhMDI0YmM5NCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L157-L188",
+          "version": "repo-lines-v1:sha256:e4687eb7ab5f75d2c8569ba52450c66d81dd9e6c2dd2c1d02461e90b0e872224:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZDM3OTdiMGJiYWRhNmNmNzEzZTZkMjM4ZTE0NGYyOWY0Mzc4MDA2ZGVhM2I5YzEwMTE2NzlhMTM0YTYzZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViN2ZmNDg0MjI2ZTQ3Y2FiMmJhN2IzNjljZjkwMzY2ZWU3ZjNlMmFiOTliZmRkZmYyZWIzMzVkNmI4NjU4MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YjNmODA2MWIxZDExOWRhNDFhZThjYzQzZmVmZDYwODE1MDg4ZTYyOTQxYzdkYmVjYzI3MmI5YWZmYTMzMjkifQ"
+        },
+        {
+          "resource": "repo://modules/reports/ui/ReportToolbar.tsx#L28-L31",
+          "version": "repo-lines-v1:sha256:d5e507ebb52dd51f1c2f92de3f8eb54d6e95bb36bd0d6bbce4a8f6d3f578cf7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmM2NmZDExZGE2MTUwMTk3YWNlZWQwODQwNmFjNjRiMDUwMzQwZGU3YmMwNDEyNGE0Y2I3ZWZhNjcxMzQwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMwOGFjNWMzYmQwZjQ3ZmEzNzRlMTI0ZjNiNThmYjkzNmE3ZTE3YzViYzIyNzVmYTNjZTllOTgzMDhkNjE2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDEyMGZjZWJmNzY3N2EyMGI1MTRlZGVlMjBhMTk1YzlkNTlkNDRmOGViOTU5Njc5M2Y5MTMyZGQzNDZkMWQyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU2YzNlM2UzMjQyYTY0ZWVmNGFmNjMzYWUzZWNiZjE4YTExZTY1N2RkNTU4OTk5ZWEzYjZmYTBkYmZkYzkwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbe82bf093a34eea9a7c3eafdc038462",
+      "statement": "Purity in the report `domain/` helpers is what makes fixed-as-of testing possible rather than a formality: `ageOn` accepts an ISO as-of date, `mapLearnerRow` accepts a whole batch context carrying `asOf`, and the rollups take their vocabulary as an argument — so a helper that read the clock or `Intl` internally would silently falsify the fixed-date test posture.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L59-L92",
+          "version": "repo-lines-v1:sha256:dafcb9846b617edf3a905057ddccd4aaeda580f81dfd23fc79fcce73483df72a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZTk0Y2Y2MjZjMjFmOGMxNDc1MWY0M2YwZDZiYzY0YzBjOWI1OTRmYWM3YzM5YzJmMjZkOGRjNmQyZGVmNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYjhlYTdhZjczOGE0Y2UxMmRmZmQwMzVhOTE0NDQ4OTBlOTA3ZTc2NGJlNTlkMDZhYjVjNGM1NjliNTBmYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYjE2MzFmYWM4YjNjODczNDE2MmY1MzMzZWI2ZDQ3MzMyM2QyNDE3MzEyNDVkNzlmN2ZhZmM2MzlmODFmZGUifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/domain/t2mis.ts#L68-L74",
+          "version": "repo-lines-v1:sha256:c8b3f59c2df6e6f92ccca549ba69a2867aab209a87342fa6d2eb33f959bcb0ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgyMTE0ZmY3ODEyYTkyYTNkMTAyNmZmZDE1NGQyNTk5NDI5MWRmYjUyOWRlOTI3MTg1MjQyNTE0NzY5ZTM2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhmZTc3MTBkMWZkZTBiZDc5ZTRiYWVjMTE5MTcyM2U3OTE3YzMxYTMwODcyOGUwMTliY2Q2MjJjMjYyZjY4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU0MjA2YjgxNmVjM2NhZDhiZTE5NTkwZjJlMTA5MTQ2MjA4NjFkY2I1YmM0MjUzNThiYTg5NTQ1ZTJhYzAxZSJ9"
+        },
+        {
+          "resource": "repo://modules/reports/domain/egace.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:0d3c12f8c41f5e02e4290bd307f8d3d01d34b6e257eb6369eacb86cc2d14fe3b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFiMzYzNjQ5MjdhYTlhODdkZWQxNDgzY2RiYzc3ODg4ODIxYThmZGQ2YzIyMmM1MGM3NTA5NGMyOGY3OGQ1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwNjEwNzU3NzBhYTkwZTkxZDVlN2ViMDlhNGE3YjE3YTZmODFlOGE2NWRlNzI2ZThjNjBhMGQxNTkwMjg2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_242f677698c142238c70f8a14ae15aa8",
+      "statement": "The legacy unscoped `/report` route survives as a four-line forwarder to `/t/<school>/report` for the caller's default school, so the assembly path below it is always tenant-scoped.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/report/page.tsx#L1-L4",
+          "version": "repo-lines-v1:sha256:81db9e6191c8c10d319d201c1efe13c83bfe8ec311ce6f141cf69b209915879e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IxNmE4NTZjZDBlZDM3ZDUwZGEzOTc4MmJiOTJiZWRkZjk1NGFmZDM2ZDZmNTlhNWFjZDllYjc5MmRhOGIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZhYjdhMmI2YWM4MWE5Njg1YmVjYTllMzljNDU3OTk2MzVmYmNlYzRmZmViYjQxMWNhZWMwM2Q4M2Q4NjQyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T03:53:19.438Z"
+  }
+}

@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1be2fc9f30a30a0554833bf95a820a2d5af7c79e10d47f310c2d8a34cbb8ca6e",
+  "claims": [
+    {
+      "id": "claim_064644ff33bb49e58ae20d72de85efc0",
+      "statement": "`modules/attendance/` contains only a README that declares \"No code yet\" and lists `data/attendance.ts`, `domain/eligibility.ts` and `ui/` as planned; the trainer pages that would own the attendance workflow are self-contained placeholders that import no module.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L1-L28",
+          "version": "repo-lines-v1:sha256:6a7cdedb4d7b4d7b07ea94a876b9e6b521fca8bfad368be55fc036d1b16f8a58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NWU0YjE4ZDVkODlhYjcyOTQyYTg3NGNkMmVkN2M5YjJmOTQ4ZTBiMmE2NDk3MTlkYWJkYjNjMDYwZmQzOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/attendance/README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:2249b63a2fd7b919edd4defb8abc80ad7f275b5099015899bf24412bc0bd5e56:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3NzUxM2E2NTM4ZDUyYzI0M2Q1ZTYyMzlkNzdjNDZmYzc2OTViNjU3YWVmMWQ1NTM2MzU5NGI4ZTg0NDYwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhOGZhYzA0ZjkxMDAwODQ3NDU0NWQxMmIzMGZkY2RhYzZlMzdjMTZlYTIwNTBhNjM3NjYzNDBkMGViYzBkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0511518e6b8e4b2a9d826bc4df1e6f0c",
+      "statement": "The only live attendance read is an embedded `attendance_records(attendance_date, present)` select in the batch query, and `completedSessions()` counts distinct attended dates (a Set over `present` rows) while returning null when the batch has no snapshotted `total_sessions` or no attendance rows — because PostgREST answers an empty embed with `[]`, which would otherwise read as a real 0 sessions held.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L110-L123",
+          "version": "repo-lines-v1:sha256:e8478dccba67d9ff6721e628e25a4d1b41c9b3c68216d9cbc2b0a8290d075f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODQ3OTdkMTQ3MGE4YmZmN2JkNWE2YTAyMTRlOTViOWYzMzMwNzg4MWU2NmMzNWZmNzAwNTgxYzcyMDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYThlMTNjYjJmY2E0MGFlZjNiNTA0NzUxZmRhZDMyZGMyNWQ3Mzg5ZGZkZGYxZGM3NjI2OWMxNWY1Nzk3OTIifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L335-L340",
+          "version": "repo-lines-v1:sha256:64ffcc65bd55d6082dd84755941bd279b4c70577895872df9af5acfcaa3c3e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2MTQwYWNkNmQ2NGRmNDk1NzI2OTQ5NjRlMTIwZjJmMzI1M2RjZDBhNjY5YWMzMWJlNjllZDBmZmM2YTgzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllYzBlY2RmM2I0Zjk4MjAzY2Y2YTU3Mzk1M2Q1M2JkNTgzZTFhY2MyMjQ5YjRiMjUxNGYwMGY0MzliMjM2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIxNzM4YTJkNDY3MTJjNmM2NDFkNDcxZDY3ZDA5YzE4ZmU2OTc5OTAzNjZlY2RlM2M4MTQzZDVmM2UyZTI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVlMjNlNTkzNDFiY2JmZmQ4Y2VmNGFmODY5ZmQ0MTAyNjJlZjk3ZDZlNTVkNTQ1ZDJkODc0ZTRkNGFiMjA4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b9807be73ea4ce5a820b3841d2e7b1a",
+      "statement": "`excused` and `notes` are absent from that embed, so nothing in the app can currently distinguish an excused absence from an unexcused one.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L337-L337",
+          "version": "repo-lines-v1:sha256:757ea941ce81e8beff23e534444c7b73d3dbd012fcda011a39754addf0c85ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ZWE5NDFjZTgxZThiZWZmMjNlNTM0NDQ0YzdiNzNkM2RiZDAxMmZjZGEwMTFhMzk3NTRhZGRmMGM4NWJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ZWE5NDFjZTgxZThiZWZmMjNlNTM0NDQ0YzdiNzNkM2RiZDAxMmZjZGEwMTFhMzk3NTRhZGRmMGM4NWJhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiZTMyODU2ZDQzMDBmMzNlOTk3MWFkOTg5YjcxZjU0NjUyN2U4YWFhNmYwN2YzOWUwZTEyNzYyNTVlYTMwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBkYzkyODI5ZmQ3YWVjNTRjNDI5MmVkYWNiZTVkMjFiNjg1Yzc4ZGI3MzBhZmNjZDNkMWY1NmM0MGNjNjI0NSJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L40-L46",
+          "version": "repo-lines-v1:sha256:0928d63c16a32b537273e5debe8ad87be469f16812eaa3693d66893198976593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjEwNjU3ZjM5NzM3NzFmZDk0Y2U2Zjg1YzIzMmExYzIwNTlmZTE0YWNkMjBhMGYzNzExY2U4NTIyNTNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MWJmNzIyYzRlZjQ1MDUyMWQ2Nzc3YWNiNThkNWY4MzQ3YTZiMDRmMjA3YTg4M2ZiOGUxM2JmMzZkOGE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI4NmFhNDFkNWFjNmU0ODMzNWY4Y2YxMzUyNTg1OWNiYWI4ZjM2NmIwY2ZjYWU2ZDhhODg2NzZhNzg1ZDYyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_24b60404974d44a8bdb4b39b6b842ea9",
+      "statement": "`mapBatchRow` sets `progressPct` from the stored, hand-typed `batches.progress_percent` column with an `orZero` default, while deriving `completedSessions` from attendance in the same object — so a single Batch holds a hand-typed percentage free to disagree with its attendance figure, contrary to ADR-001 B2's attendance-derived rule.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L33-L40",
+          "version": "repo-lines-v1:sha256:9d2d6f8a715f1f273509b14379cc473be02b1eb4970604ce030b1dcaec863d01:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUzY2Y5N2E3MmEzNWNhNmQ4Y2E4ODQ0MWFhNDNjNDcwYzhhNWE4MTk2NWRiMzI0MDIyMzQ5NDg4OTk1NTRjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTQ5NTMwNWQ3ZDMxM2JiODc0NmEwODY0MzYyNWYwMzBlMmI1YmMwM2Q3MjRkZWQwNmQxODQ1ZDIyOGQ1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA4NmRhMzVmOGY2MmIyNDVjZjlhYjA4ZDQ1NmQ1MjYyYmE2NWZiMmRhOTVhYjdlMWI2OGMzMzRlMDZjNGM4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ1NzRjNTg0ZTg5NmM4NWU1YjIzNTRmZjA3MDlkYzdiYzgxYmFhZjllMTI0ZmYyZWM0MTYxNTY3NjU1MGMxZCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L214-L221",
+          "version": "repo-lines-v1:sha256:431e61247e8c37fd85b15de23f345b084fb49995b3824c74395644061dab7376:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNlNmJmNjY1OGZkZjVjNjc5ZDc4ZDQ2OGU5MzAyMzBmYWUwN2YxYjJmYzZhMDk3NmZlZDhiNmMwOTJiMmVlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxNWE2NTU2NTA2Y2FlNWZmZWM5N2M4NGE3ZjRlOWFmYjllNmQ1MjcxNWZkYjcwMzY3Y2YyNTk2ZTA1MDVkMCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L245-L245",
+          "version": "repo-lines-v1:sha256:e945e7c19965fc502bc724cc3aa1faa39774d53666cbebd69bb44351f03fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRhNDJmYzdkODhmMGFlYWY0Mzc1YmM2YjRkN2VlMDFlYzFkYWIzZjdmNmY5ZWJiMTVlZjUxYTJiMDg2MTMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NGFjMmMwZjBlYTAwNDkwNmU2YWM3MDc4ODljMGQ0NjVmMGZlN2U5ZTc3YjIxNTQyYzM4YzM0OWRkNDhlNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_119c785910754711b61b6213c013acdd",
+      "statement": "`sessionProgress()` returns null when either `completedSessions` or `totalSessions` is missing and caps its percentage at 100, and `describeSessionProgress()` renders that null as \"Sessions not recorded\"; `BatchCard` is the surface that honours it with an \"Attendance not recorded yet\" state.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/domain/progress.ts#L12-L30",
+          "version": "repo-lines-v1:sha256:886c772279585cdecd06394fa0d34b03671b8622b3db946e1631ea66d9bc53ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MGE3NDQ2YWRkZTFmZDg0MjNhMWM1YWIyY2NiNWQ2ZGQ3MDYxNmMwM2ZlZjE3ODE1ODI0MDA1OGY3OWUxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTA0ZDUwN2Q2MmQ0OTE5ZDRhZDlmZjQ4NDY3MmU2MzE3MDQ1MGJmOTUzMDA0OWRkOWI5ZTBlYzhhMDlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/batches/ui/BatchCard.tsx#L178-L184",
+          "version": "repo-lines-v1:sha256:e417e05a1d7a613b197788d6dd69071c5fb96f3ffe0b6370ce21b71e748eb001:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiOTdjYTU0NDZkMzM1ZTYwYjk1OGVmMTAyMjU0MTgzMzg1YmFhOTFmMWQ3OTExOWUwZTM4NDJiNTYxYjY0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxNDJhYzU1NjIyZGM2OTlhODgxNGNhMGYzMjBiMzcwNTIzYTVjODE3M2JkNTNjMmE5MDdiMmNiMjdmOWUwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa81bf86d43246bdbbc5489e920e9662",
+      "statement": "`AnalyticsView` charts \"Training progress by batch\" from `b.progressPct` even though `batch.progressPct` is the hand-typed stored percentage, and the zero-defaulted `currentDay`/`totalDays` aliases remain compatibility shims that must not be rendered as a real \"Day X of Y\" claim.",
+      "evidence": [
+        {
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L32-L40",
+          "version": "repo-lines-v1:sha256:71880d5fb229bbc63e7dcb67a43b19d0f5c833298fde9a9acbd851ae7489db9d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVjZmYyMzUzYzIzMTg1YWQ4NDY4MzY0YjFhNjdiMDM1NjhlODVlZmU2MTBkNGQ4ZjM2MWRhNGVlYWUwZDA1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ5ODM1NDk5ZTViYTkxZjg3MjY3Yzk1MmI3OGVhZWRkNmM0NjZmOTViNjg4MWIwN2I0NmNjYWVjMGNkZjE0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkzNDJhYTk3YTMwNWMzNjg2YWVlOTA0ZDFkNGE0NGRhNDBiMjI4ZDJlNTNmMDVkNmIwZTFmNmI4ZWYwNzg2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlkYjFjNGU2ZTAxNjZhOTNhMzE0Zjk4YTkyNmI1NTg0MWE4ZTE0OWVhOGEzN2YzNjZiMDBiNjE1ZjVhMWQwYyJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L277-L283",
+          "version": "repo-lines-v1:sha256:099d340808e88552ae918d87cf31638da35a3b0c09e5721e1ca438e1d2abcf9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTViZTljOGM3YzEwNTc4NTAzMzY0NjkzZDg3YTlkYWZjZTBmMGE1MTg5NzMxYzNhNmU0NmI3NTIyZGZiMTljZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ3NTQwN2UyNDY3YjNjMjNlN2YyMzdmYjNmOWEyZTE5OTU1MmU4ZDNlNDdjMTNmZDJlMjJhNjJkNTg3MWQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNiODNjODI4OGEyNWU3Y2I2YTI4MDY5ZjcwNzRhZDRjN2NiZDE2MTRiMTQ0OTZiOTFjYzQxOGZmZTgyODRlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4MDI4ZDcwYTJjOGUxMGRiZmJiMDhmMjA5M2Y3YTY0NmZlNGFjOTc5YzA1OWNmMmIxOGI3NDFiNGQ0Mjg4NCJ9"
+        },
+        {
+          "resource": "repo://shared/types.ts#L219-L219",
+          "version": "repo-lines-v1:sha256:aa854b3cd9e9cdc93c39fa8c02adf41a603677f27ab502c787d7c0b8ccec9592:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE4NTRiM2NkOWU5Y2RjOTNjMzlmYThjMDJhZGY0MWE2MDM2NzdmMjdhYjUwMmM3ODdkN2MwYjhjY2VjOTU5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE4NTRiM2NkOWU5Y2RjOTNjMzlmYThjMDJhZGY0MWE2MDM2NzdmMjdhYjUwMmM3ODdkN2MwYjhjY2VjOTU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E0MjZhNWUzNmY5Mjc1M2JmYmNjYTJkN2JjODg5M2Q5YmUzYWUyNzJkYzhiYWEzN2Q0YzAwMDFjN2JhODcxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGEyZDU0ZWI4YTI4OTZiZmI3NGM3ZTNiZjkxYTg2NDRmZjhhNWNkNzlkNjgzNzI1YTZkMzUwYzZiNmMzYzM2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_96fa02c5b1414c1fa928b4dbb4916b31",
+      "statement": "`modules/batches/domain/metrics.ts` is the one aggregate that reads the attendance-derived pair: its `sessionProgress` filters to active batches with a non-null `completedSessions` and a `totalSessions`, and the dashboard test pins `sessionProgressPct: null` plus `sessionTrackedBatches: 0` for a batch whose only signal is `progressPct: 90`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L25-L31",
+          "version": "repo-lines-v1:sha256:b0780fcec77fe5f0921fa131351546502004f037cc5e6ed2100ed4ed3420fa60:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAxNzIxYmEwNzNiMjAzNThjOWRjNWEwMmY4MWI2MGIxMWQ2M2IzODEyYjZkMTk5NmEzMmVhZTY5MGEyYWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwNjA3ZmZmMjY1Y2IyMjhiZThjOGIzNGU3MDBjNTk4NmViZGMyNmNlN2MxMmQyNDNjOThiZTcyNzU5ZmI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIyNmE4NGE0NDM0ZmNmMGVkMTI4NjUwYjQxZWU2MGFhODIyZGI5ZGQwNzkzZTM4MGVlNTE4NzIyNmRmZmU2NSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L130-L135",
+          "version": "repo-lines-v1:sha256:70829a70e485206a0857f5e87b9f46e3f7f93c0cabcfacfba5bb1a9c243fb9f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYxOGVjY2QyODNjOTViMDFhMDlmMGVlZmRjYWQxYTNhNmE4MTg2ZDA4YmI1YjdjYzJmY2VjYjRjYTU4OTQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY5OGZkNjExM2E2ZTgzZWU1MDNhMjM5OThkNTIxOTk4ZGIyZWExMWFmOWQ2ZDg0ZmFiNDg1ZDkwNTE0YWJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJjNzM2OTBjNTU4ZWY5ZjBiMTYwNjA2OTMwNWU0OTZmN2Q4ZWRkYzc3ZjdjNmJlMWQyZWQ0Y2UzNjE2YWQwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44072aac950e4e78a3320cf3458fbd7e",
+      "statement": "ADR-007 Elig-2 supersedes ADR-001's `Elig` row: a scholar is dropped if total absences exceed 20% of the batch's `total_sessions` (allowed = floor of sessions × percent ÷ 100, so the next absence disqualifies) or on 3 consecutive unexcused absences, whichever trips first; the rule sits in `RULES.md`'s locked domain facts beside the progress formula. The retired rule was a fixed ≥5 absences, stored as `max_absences = 4`, and was a payment exclusion rather than an enrollment dropout.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L162-L167",
+          "version": "repo-lines-v1:sha256:faefc2c3d00d1e93f9459cf42c33086c7f700983e7b4f870ec4604d07f68b88e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ1ZGU3YzIxY2U5NzQzZjZjZWRjYjI0ZTg2ZTZjYWFkMDkxOWZlODRlNTAzZWNlMGU5ZjQzNTc4YTM5NmVmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MDZiNWM4OGI0YmVjMDI1N2Y3YzU5NjQxZTM0YTM3YzI0ZGE3ZTYxMTg5NTZkYzJlMzVjOWQ0NDlmM2I3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkyOWI1YjgxNjNlMTJkNjUyMmQxYjAyNGFjZDEzOWQzMGE0NzU2ODZkMmE4NWI5YjkyNmM4ZTI5NzliYjA2MCJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L42-L56",
+          "version": "repo-lines-v1:sha256:78bfd67bc31588d3e60864ae739aec934f794067d594603423c2301ca7511bda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NmQ2Y2YxYzY1OGI2ODhhM2NmMDFiOTAwYWJhMmJmNDM1MDQzMTVhM2FjOWNiZDdhMzBmMjA1MTZhYTk3NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OGJjNjkzODUxMWFiN2RjNjBlMjVkMWFjOGJmYjBkYWE3NTQ0ODA4NTExMzlhMjdhYjAxOWVjMDk3MDZmNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ZDRlNjdjNjIwNjAxZGQyZjM2MjU2MzUxOGMwYzQyMmU1NjdiMjlkY2NhNzBhZmZmYjc0YjBiMGIyMzczOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiYmYyMjIxNzQwNDIxMjkwZjI3ODA0N2Y1YzA5MGMzNTBhZDliNTVkOGZhMTQ2YWRmMGE4ZTNhMWUyM2VmYzEifQ"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L63",
+          "version": "repo-lines-v1:sha256:f1acb9ded96925ccbb4318a2208c6abc95f208f95bdeb4599ed23d9fff237ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNjY0NzUyMzljMDExOGQyZDZhYjQyOTc2OWZjNzE2Y2VmMDg5MWM1MWMyNTI3YzFlY2U5YzM1MWIyNzQ3ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzYxYTk5NWExYWQ1NjBlMDdjNDAwMzAzODNkMDM0ZDMzZDM3NzVhZWZmNzdjYzRkMDkxNmY3MmM4NDRlMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMWU3YTFjMGQwMThlMDc5YjRkZTA5Y2Y3ZjE3MTc0MzE1ZmQ5ZDlkNzRlNTE2ZWQzMTNjYTIzNjFmYWVhOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMGIzMzU0ZTZiZjA0OGNhOTI0MzEyODFkYTkwZDA0MTU3NGVmZDc1MmE2NDg2YTc2OWNiYjJlNjU5NGJiYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_67fa7aa5cd9c45fb8f573689a2f13164",
+      "statement": "The rule is unevaluable for two independent reasons a builder inherits: no per-learner attendance read exists (the embed is batch-level), and a batch with a null `total_sessions` has no denominator — the same condition that already makes `completedSessions()` return null.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L52",
+          "version": "repo-lines-v1:sha256:f1e4e3ac3d1385ffb03f4b7e796a3a76360b8115611703303187f4167f86dcab:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L117-L123",
+          "version": "repo-lines-v1:sha256:e52e6e1f785a05112e4141c974a36186b0b14feca55596f1fc04a101dc199772:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwYzE1MTg1MzEzYjU3OWE0MDQyM2E3MWQxMjE0MWY2OTU2MTdhNGFjZmU4N2YzNWI1ZTlhMDEyN2M5MGU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE5NDE5YTUyY2FhYmRjNDgzMzU0N2IzY2VkZGRlMDJmM2Y1Y2QxMjdlZDAxZDM5YjI1ZjM0MWQ0MThiZjAwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFhOGUxM2NiMmZjYTQwYWVmM2I1MDQ3NTFmZGFkMzJkYzI1ZDczODlkZmRkZjFkYzc2MjY5YzE1ZjU3OTc5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ecc8b6de4f3405cb71b2021c1a22f70",
+      "statement": "`total_sessions` is a snapshot of nominal hours ÷ 8 taken at batch creation (E2/D3), so the denominator never moves with the calendar and is unavailable on a batch that never snapshotted one.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L38-L39",
+          "version": "repo-lines-v1:sha256:79566deb7afc8fbd7f6618c35320710db610208dfa9e1a9e6c9c0da7b6d1adde:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNDAxYmMxNzBjMTVjOTk3MzA3OWExYzg5MzgzZTc2NDRlMjcyNDY0NzVmOTRlOGJkZTA4YTc2ZmNlYTM5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJhOGIzODliYWQxNGVkMjhiZWUxYjJiMDIwNDc1NWUzMjYxOGIwNzc4ZWE2NjQ4YjA3ZDk2NzdmZjdlYjM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgzMzIyYzczNjI5NGJlNzA5N2YyNjkxZjM3YWI5NTdmYzAyOWI0NzNjYTUxYjFjMDJhOGZmM2E2MTcxYTk1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZiMjUxMjM3ZWE1NWJkZGUxMDg2NTAxYmJjZjE5YmY5M2QyMDlhZTM5YjNkYTMxNThmOTlmMzY5Njk0NjE0MSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L296-L302",
+          "version": "repo-lines-v1:sha256:485afd6dac56c71167cb5da0081e74e7f71d9f37c69088abf513ae80bb039865:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmZWJkZjZiNGRkZGQ1Yjg3ZDk1NjRlNzA2MWFjNjAwNzEyMmFkYWQ0Y2U5NWU5OTBmZjRhN2E3Mzg4ZDZmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzZmZlMDExODczN2ExMTM0MTUzMzhlY2MzZmYzNDQ4ODU2MTA3ZDc3NjlhZGExY2UxYmVkYTU1ODViZDRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjcyNjUwMjhhYjM4YWYxYWJjYWFiNDZkODFhNjZlZjVjYjExNzg3ZGRlYmEwYTUwNjJiZmE1MTNhYTJkZjk4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRhMGQyZjAxMjEyOWY0MjY0ZDIxZTM5ZjdhY2ExMjljOWI3MTIyZmYyZGQxMTg2MzYxMzhiNjI0ZGRhODFiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4903a61c2924e0a8134bb33d8624b63",
+      "statement": "The \"consecutive\" half counts over consecutive *recorded* attendance rows ordered by `attendance_date` (Elig-4): no session-calendar table exists, so a date without a row is unmarked and must not be read as an absence — the ADR-004 \"absent key ≠ evidence\" caution applied to attendance.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-004-untracked-document-semantics.md#L70-L70",
+          "version": "repo-lines-v1:sha256:61e5a83985269d69a2a0f3d449a7039b84fa91d2daa8fd4e0680b69e5587071c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFlNWE4Mzk4NTI2OWQ2OWEyYTBmM2Q0NDlhNzAzOWI4NGZhOTFkMmRhYThmZDRlMDY4MGI2OWU1NTg3MDcxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFlNWE4Mzk4NTI2OWQ2OWEyYTBmM2Q0NDlhNzAzOWI4NGZhOTFkMmRhYThmZDRlMDY4MGI2OWU1NTg3MDcxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYwZmY4ZmNjM2M5NWVkNGU5Yjk1YjVlMTJjNDFjYjIxZjAzMzBkNTczN2VhOGVkNTIyYWY5NGIwYWU5NDdiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ1Y2I4MzFkZDhjOTA4MzQ4ZmJhYTMyNTBlOGM1NmQ2ZDFhYjVmOGI5YWNlNzg5MjdjNDFlOTU1Y2RlMTNkYSJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L52-L52",
+          "version": "repo-lines-v1:sha256:052c488fabc243e8847f618b9d48579a50c2c3090aa6deb88571dc123c198116:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkZDE4MThkN2VjZTczMWVjYjE1Y2ZjNjJkMTlmMjYxZmQ4MTAxYjBlOTM2MDM2MzBkMWNhMDVjMGMzZjBkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8b9bbb0d92544ef9760590c3a5d53e9",
+      "statement": "Dropout is a computed signal, not an automated write (Elig-5): crossing a threshold surfaces an at-risk state while flipping `learners.is_active = false` stays a manual registrar action; `is_active` has existed on `learners` since the canonical migration and nothing reads it yet.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L53-L53",
+          "version": "repo-lines-v1:sha256:517a2f16f50dcd7f86d682f0b0865200b260745fad52c68f385cfabe16853b01:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE3YTJmMTZmNTBkY2Q3Zjg2ZDY4MmYwYjA4NjUyMDBiMjYwNzQ1ZmFkNTJjNjhmMzg1Y2ZhYmUxNjg1M2IwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE3YTJmMTZmNTBkY2Q3Zjg2ZDY4MmYwYjA4NjUyMDBiMjYwNzQ1ZmFkNTJjNjhmMzg1Y2ZhYmUxNjg1M2IwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFlNGUzYWMzZDEzODVmZmIwM2Y0YjdlNzk2YTNhNzYzNjBiODExNTYxMTcwMzMwMzE4N2Y0MTY3Zjg2ZGNhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZlMDJmNGI1YWI3NTU4ODgwMjY4Yzk4NGYzM2E2YWI1N2JkZDA0OWVkYjNmMWY1YjJjNDM5MzdlMGFmZjk1ZiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L156-L171",
+          "version": "repo-lines-v1:sha256:97e4b06d30aa81d48168c13cc3135794e88bbcc7676b11a24fe9103537fd83c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkOGQxMTMwOWFjMmJlMDQ0NzI4NjY2YWNkNWRkODEzNzhhYjc0NWVmM2QwNDRiODVlZDdkMzczYzk4NDM2NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ODcxYzBiZTU1NDZiZmU0YTljYWE5ZTg3ZjQ2ZGU5M2FlNGU4MTg2YmYyYzBhNWMyOTdmZjJiZjM0Y2FkZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NzAxYzE2NzMyOGI4MjhiN2Y0ZWM3MGVjNTFiMDQ3YzNjM2U0ZmVkNzk2MTg4OTU0MDg3ZTllMGM5YTE3MjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdb97513703d49b980fa44653034da54",
+      "statement": "FF2's final-tranche absence deduction (`tranche% × total_TSF − absences × ₱160`) is unchanged by ADR-007 and runs off the raw per-scholar absence count independently of the dropout threshold, so a scholar can accrue deductions for sessions attended before a dropout took effect (Elig-6).",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L114-L114",
+          "version": "repo-lines-v1:sha256:6783ae9e9919a40ad8ba45c72f4b3518f84ca590d45a62c522af80dda272a8a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4M2FlOWU5OTE5YTQwYWQ4YmE0NWM3MmY0YjM1MThmODRjYTU5MGQ0NWE2MmM1MjJhZjgwZGRhMjcyYThhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4M2FlOWU5OTE5YTQwYWQ4YmE0NWM3MmY0YjM1MThmODRjYTU5MGQ0NWE2MmM1MjJhZjgwZGRhMjcyYThhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IzYmE0ZDk4ZDc2MDdkZWU4NTY2NDUxYzU0ODgxYWU4NzI3ODU5ZWUyODE5ZTk0MWY2MjI2NjExNDg5NmFkZiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L54-L54",
+          "version": "repo-lines-v1:sha256:28ffd850a6ffb5c1ba996e769ac3634def466ef8981bbb1c7f44767c70a4bb33:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmZmQ4NTBhNmZmYjVjMWJhOTk2ZTc2OWFjMzYzNGRlZjQ2NmVmODk4MWJiYjFjN2Y0NDc2N2M3MGE0YmIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmZmQ4NTBhNmZmYjVjMWJhOTk2ZTc2OWFjMzYzNGRlZjQ2NmVmODk4MWJiYjFjN2Y0NDc2N2M3MGE0YmIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjYwYzQ1YjQwYzFmZWRiZDFlNjliYTQ2ZDM5MGQ5NmQ0YjczOWExYjRkNmYyMDg1YjQwMDkxNTczNmQyNGFkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWI1MDQxODU1NDc2MWIxZmY5NjBiODBkNzgzNGRlZTZlZDEzMWJkZjI4YTJhOWVmOWMyNGVhZDc5MmJkOGU3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3a6e918ff9d4a9fa738e530f0a68ad8",
+      "statement": "The ADR-007 migration is additive and fully guarded (so a re-run is a no-op), and it lands the rule in three columns: `attendance_records.excused boolean not null default false` meaningful only where `present = false`, `program_billing_rules.max_absence_percent numeric(5,2) not null default 20.00` checked in (0,100], and a nullable, no-default `tenant_settings.max_absence_percent` whose null means inherit the program rule.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L29-L94",
+          "version": "repo-lines-v1:sha256:1b3e59126e84059419775a9c6a7b0ff9670790c35d2478ec0261744fc946e75e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NTg4YTUxMjg0NmUxMWI3NjliYjJlOTQxZDRjOGZmYWY3YTMwZWU1NmU3MjEzZjA3MmQ1NjJmMTIxOThmYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OTI5YmJlYTc3MTZkMzA0NjM2NGE0N2ZkMzczNDFmMzM1ZWMyOTUyYjYxNDNhYWU1ODEyMmMyZWFkNDFhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNDVjMTAwMzk4MWQzMmVmYzkyZDUyNWVkZDVjYTkyMDc3NTMwZTNlOWQzZjE5MjliMTA1NThiN2MzYzcwOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52e67e41d48241eeaf39c9007d417a82",
+      "statement": "`excused` defaults to false as the compliance-safe direction — an absence nobody marked counts as unexcused, so forgetting to mark cannot excuse a scholar and understate dropout risk.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L51-L51",
+          "version": "repo-lines-v1:sha256:f717e135d12c0044f1424d1e3fd78a445ee1629aee45da767bca8c7412f3a1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI5ODg3NmI1NGI0MzlkOTkxYTA5MjQ2Y2U1MzYzNGVmYmUzYmRjNjkwMDFmZmNiZDkxOGU3YThiYmZjZjhkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjNTQ1YjJjNGEyODg3NDQzZTVkNzQzMjM1NzRkN2NiZGFlNzYyOGI4ZTJlYWNhMzY4MWJiN2MyMjhlNWZmNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L31-L44",
+          "version": "repo-lines-v1:sha256:104e077ad884c878fcc1cfd0c010ccc291479406740ff29423bee19ca1e7bd92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzM2ZDIwN2I2YmE0NWJjYjljMzMyYjc2YTg4YTM3ODU4MjM5YzM0ZGYxZmM4MzIyNWI4NDkwMDdmNmU4ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDNhMzUzODc2ZDA3MWNmYTRkMjY4ZWViMjJjNzk5NjllYmY1YjI5M2ZkMWIxYzlmZThhY2JlYjI3OWMxYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxM2Q0MzMyYzE3NzVjMjIwM2JkYTk0NmM5YWFmOWJjMWMzMDIxODYzNzQ2NTM3ZmI1OWMzNDNjNzY1NTEzOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzdkODc0MTAwMGM0NTE1NmI0MWRjY2VjOTBkMDM2MzI5YjVkOWU5ZWE5ZTJhMDExZWQxZDRmMzJjNzY2OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e67330bb16d94176b4c3b54b090b6565",
+      "statement": "The threshold column is not a rename: `max_absences = 4` counted sessions while `max_absence_percent = 20.00` is a share of the batch's snapshotted `total_sessions`, so casting 4 to 4.00 would read as \"4 percent\" and allow one absence on a 45-session batch instead of nine; the old column is dropped from both tables rather than kept beside the new one.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L46-L78",
+          "version": "repo-lines-v1:sha256:f789700d7c77c8afb281a8c797ce6ab849c8a64bba7d8b3ef37e776397129066:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzM2ZDIwN2I2YmE0NWJjYjljMzMyYjc2YTg4YTM3ODU4MjM5YzM0ZGYxZmM4MzIyNWI4NDkwMDdmNmU4ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OTI5YmJlYTc3MTZkMzA0NjM2NGE0N2ZkMzczNDFmMzM1ZWMyOTUyYjYxNDNhYWU1ODEyMmMyZWFkNDFhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwODNiMTFhMjEwNGM5YjU2ODAzZGJjM2QyZjNmMjE2NGYzNjBmYjcwMTQwNzhjNjU3N2Y3NDA3MDAzNThiYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZjM1NzIxMDNiNzFmOTQ2M2M2ZTU2ZDhiY2M4OTEzMzI4YTdhNjY2ZDg1Y2JhNjc3MzFlZTc4NjkyMDMxMDcifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L93-L94",
+          "version": "repo-lines-v1:sha256:59f5c65959880b335845dc7e361a3fa3458a1049af3ffbd39271f6b800bc8271:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyOWI2YzY2ODc1ZTljMjIzZmQ1NmFmNTA0Y2U1OGZkYjFkZjBmM2YwZTI1ZjAxY2M4ZWJlNDBlNDlmODI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY5MjliYmVhNzcxNmQzMDQ2MzY0YTQ3ZmQzNzM0MWYzMzVlYzI5NTJiNjE0M2FhZTU4MTIyYzJlYWQ0MWE3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTEwODQ1OTJkOWEyZmE5MDQxYWU1ODNlODM0NGFhZWM0ODEyZWUxN2JhODYxNWRhZTc5NDMzMDk3NjQ4MDcwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_126cd91d2e274adf983d47f852affa65",
+      "statement": "The ADR-007 change had to ship as a new additive migration rather than an in-place edit of `20260910120000`: Supabase keys applied migrations on the version string, so editing a recorded file changes only the repository and the live column would have stayed `max_absences`; filename ordering makes the additive file correct whichever way the applied-state question lands, which RULES.md rule 20 makes the standing pattern for new migrations.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L68-L70",
+          "version": "repo-lines-v1:sha256:e0c9b14cc5e8439ad84c0a2b31ba31e5878b14774a8bbc2836b169250b353626:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3MWFiMmY0NzIwMDIwNmY5ZGQ5M2JiZDM4ODhmY2UzMDM1ZThlOTQxYWU5ZGI5ZmY3NzRhZmJlNDYyYjA0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzY2QyODFmNDhmMmVhYzc2NzJmZDcxMDcxNTJhMjE2NmM4MTJkOTMzMjFmZDQ5NjE2ZjY5ZWZkMTFkNTBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJkZGZhYWIxMTk1NzMwZmVlMjE5MTBlZjQ3NzUzZjdkNmI0ZjBkOTUxZWUxN2FjMDMxN2U0NjE3YWJkMTE3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMxMjNhMjViYzk1YWM3OTZhZjg5ZTlmNDBkYTU1MDllZDhkYzY5ZGJlN2Y3NWJkYTg2YTRhYTJmNWVjMzY3MCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L9-L29",
+          "version": "repo-lines-v1:sha256:0835290a6149791c84d2712ad6ad08a5fbc64c9109c6931fa3912be69e72b291:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MDQ0NjIwZWJiNDA4MWEzYzc2YWRlZTAxYzVkNzRiYjY4NTZhOGE2NjkxYmZhYzJmN2EyZGM4YWM1OTkzOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NTg4YTUxMjg0NmUxMWI3NjliYjJlOTQxZDRjOGZmYWY3YTMwZWU1NmU3MjEzZjA3MmQ1NjJmMTIxOThmYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMTBiNzM1MmYwYTRkMWQyMzA0NmUwYjhkNDM0NTMwMTRlM2IyYmQwNmExZmU2YmIxMDU5Y2E5YWY5NjdmZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMDMzYmUzODljNDYwZGI4NmYwNzY2YjU2NDA2MWUxMWVmYzU4NzUxZjU5NDExMzRjZjI0YmI3MmFlZDZkODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27371ab7e03d4da3a42f1ef34a592867",
+      "statement": "`attendance_records` rows stay editable in place with no lock flag even after billing (ADR-001 X2): INSERT and UPDATE policies admit `can_trainer_write_batch` or `can_manage_tenant`, while DELETE is `can_manage_tenant` only, so a trainer corrects by updating `present`/`excused` rather than deleting evidence — and the existing policy row already covers the new `excused` column, ADR-007 adding no policies.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L40-L40",
+          "version": "repo-lines-v1:sha256:c89a495305d7d313bb8746a08643625f030e2b5bc03d724ded06d1845d228d56:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTQ5NTMwNWQ3ZDMxM2JiODc0NmEwODY0MzYyNWYwMzBlMmI1YmMwM2Q3MjRkZWQwNmQxODQ1ZDIyOGQ1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTQ5NTMwNWQ3ZDMxM2JiODc0NmEwODY0MzYyNWYwMzBlMmI1YmMwM2Q3MjRkZWQwNmQxODQ1ZDIyOGQ1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmIwODU4NmM0ZjkwNTVjZThlM2QyY2UwZDQzNzFmMDk3OWVmMTQ4ODYzZmEzMjUxZDlmZDdjN2ZiMjkzODI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ1NzRjNTg0ZTg5NmM4NWU1YjIzNTRmZjA3MDlkYzdiYzgxYmFhZjllMTI0ZmYyZWM0MTYxNTY3NjU1MGMxZCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L182-L200",
+          "version": "repo-lines-v1:sha256:35c96d426e9ceba9dad6aa57ef657396f14a076992d0652b6a70ea233f732e27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ODllNTc3NTg2ODA4Y2UwYWY3MGFjYTg1MmYwMTFlMWRjYzIxMzY0NzMyNWZhMjg1OTFjM2JhOTIwMTkzMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYTBlYTQzOTU1YTM3Y2E5NzA2NmU4NTY3ODNjZDNhN2E3NWExYTU5Mzg2NGE5N2M2YzM4NzFlZjQzMWU3NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkODdjNTJjOTgyMGU4OGUyOTk1Y2U5NTE4OGI4NjA5NjM3YTk1ZjgyOTc4NTI4MjIzYTBlYTI1MTAxOTA2OWYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L474-L503",
+          "version": "repo-lines-v1:sha256:5339a628e1779094893ee2fcec8ecfc582fe4fbd4ab742bf4d612ac5fa32f882:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNDE3MmM1N2MxNmY3OTUyNmNiZGZjM2ExZmJlY2U3N2Y1YTAzYTkzNTFkYzAyNzUyNWI2ZjJjNDY0OTRmNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjNlYjcxYzA1MzM1MjhmNWM4NGE5OWRiZGI3MjE2YzA3OGM2NDhlNDdhNTM0Mjc4ZGM1YzE5ODFjMDQ2YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMjJhM2VlYTJiNDUyYTZmNmE1ZWU4NzA4YjYzZTUwNDcwOWUwOGQ2MWU2ZDA2ZDA3ZTZiMDcyMzU1MmMxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWQyNTc5MzE5OWE2NDVmYzM3ZWZmZDFiN2JiZDQwM2U2OTE2ZWVmMDQ2YjAwMmM3ZDg3ZmY1OWZmNGJjODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4204f48cdcb4da6aa7bebb85e5f56be",
+      "statement": "The per-edit `activity_log` event X2 requires is convention, not a database trigger — no trigger writes it — so a new attendance write path must author its own event or the audit trail silently stops.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L40-L40",
+          "version": "repo-lines-v1:sha256:c89a495305d7d313bb8746a08643625f030e2b5bc03d724ded06d1845d228d56:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTQ5NTMwNWQ3ZDMxM2JiODc0NmEwODY0MzYyNWYwMzBlMmI1YmMwM2Q3MjRkZWQwNmQxODQ1ZDIyOGQ1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTQ5NTMwNWQ3ZDMxM2JiODc0NmEwODY0MzYyNWYwMzBlMmI1YmMwM2Q3MjRkZWQwNmQxODQ1ZDIyOGQ1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmIwODU4NmM0ZjkwNTVjZThlM2QyY2UwZDQzNzFmMDk3OWVmMTQ4ODYzZmEzMjUxZDlmZDdjN2ZiMjkzODI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ1NzRjNTg0ZTg5NmM4NWU1YjIzNTRmZjA3MDlkYzdiYzgxYmFhZjllMTI0ZmYyZWM0MTYxNTY3NjU1MGMxZCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L182-L184",
+          "version": "repo-lines-v1:sha256:c07d18634cacb5ac23495058b6e37e099cb4c6c252799463ee16be3c556f591b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg4OWU1Nzc1ODY4MDhjZTBhZjcwYWNhODUyZjAxMWUxZGNjMjEzNjQ3MzI1ZmEyODU5MWMzYmE5MjAxOTMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVjMTIyMDQyNTdhYWYxYjU5ODNlOWEyZGZhYjcwOTkxYmJiMGNmMmQ2OWEzMWZmNDgzYTM4OGJhY2MwMDc4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJhMGVhNDM5NTVhMzdjYTk3MDY2ZTg1Njc4M2NkM2E3YTc1YTFhNTkzODY0YTk3YzZjMzg3MWVmNDMxZTc3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE4N2YxNjZmNzc5ZDNhMGRiMTJkMDNhMDg4ZWIwZTU1OGY4MTYxN2U4MjUxMmMyYTBiNmU5NzEwNWMzYzQ5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f198c03d5324c1d9f210306c83f97d5",
+      "statement": "No code reads the ADR-007 columns: no match for `excused` or `max_absence_percent` under `app/`, `modules/`, `shared/` or `lib/`, `database.types.ts` carries neither, and `attendance_records` appears in code only as an inline embed shape — and ADR-007 records that no shipped code encoded the retired rule either, so this was a schema and docs correction rather than a refactor.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L27-L31",
+          "version": "repo-lines-v1:sha256:de94f06c90b8aa94d8eaaa24df3235bb08b9349375f9bafd70a1c52dbc77d64c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhNzcyNWZhZWU4MTM2OGIwMTRlNGM3OGUzNmZlZjM2NWU2ODJjNTUyMzVhZGQ4NWY0YjYxYTdhYTNiYTAxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkYzUxODM1ZDRjNzE0ZWVjNDFmZmZhYzVmZDc4NzIwYWM0MzM2MWYyNDY5ZDFjZTdhZmMxNmQzNDAyMGZmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM4ZGQ2ZWRmYjFmNzI1MDRhZDgxODYzMzU5MDE4NTlmYTQ0ZDc4OTM4NTBkZWEzNmViMjJmZTRhYmQ2ZDllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFiYzYzYzcwM2IzODM5NmY4ODBhMGM1ZGE3Mzc2MWQwYWI4YjUxNjYyMjA1OWY5Y2NiOTA4YjJhMTMxYTE4NCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L40-L46",
+          "version": "repo-lines-v1:sha256:0928d63c16a32b537273e5debe8ad87be469f16812eaa3693d66893198976593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjEwNjU3ZjM5NzM3NzFmZDk0Y2U2Zjg1YzIzMmExYzIwNTlmZTE0YWNkMjBhMGYzNzExY2U4NTIyNTNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MWJmNzIyYzRlZjQ1MDUyMWQ2Nzc3YWNiNThkNWY4MzQ3YTZiMDRmMjA3YTg4M2ZiOGUxM2JmMzZkOGE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI4NmFhNDFkNWFjNmU0ODMzNWY4Y2YxMzUyNTg1OWNiYWI4ZjM2NmIwY2ZjYWU2ZDhhODg2NzZhNzg1ZDYyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73e6c164847f47938783f4f76f176967",
+      "statement": "`modules/attendance/` contains only a README and no other file, so the planned `modules/attendance/domain/eligibility.ts` (and its `data/attendance.ts` sibling) must be written from scratch rather than extended from a partial eligibility layer.",
+      "evidence": [
+        {
+          "resource": "repo://modules/attendance/README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:2249b63a2fd7b919edd4defb8abc80ad7f275b5099015899bf24412bc0bd5e56:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3NzUxM2E2NTM4ZDUyYzI0M2Q1ZTYyMzlkNzdjNDZmYzc2OTViNjU3YWVmMWQ1NTM2MzU5NGI4ZTg0NDYwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhOGZhYzA0ZjkxMDAwODQ3NDU0NWQxMmIzMGZkY2RhYzZlMzdjMTZlYTIwNTBhNjM3NjYzNDBkMGViYzBkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L337-L337",
+          "version": "repo-lines-v1:sha256:757ea941ce81e8beff23e534444c7b73d3dbd012fcda011a39754addf0c85ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ZWE5NDFjZTgxZThiZWZmMjNlNTM0NDQ0YzdiNzNkM2RiZDAxMmZjZGEwMTFhMzk3NTRhZGRmMGM4NWJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3ZWE5NDFjZTgxZThiZWZmMjNlNTM0NDQ0YzdiNzNkM2RiZDAxMmZjZGEwMTFhMzk3NTRhZGRmMGM4NWJhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiZTMyODU2ZDQzMDBmMzNlOTk3MWFkOTg5YjcxZjU0NjUyN2U4YWFhNmYwN2YzOWUwZTEyNzYyNTVlYTMwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBkYzkyODI5ZmQ3YWVjNTRjNDI5MmVkYWNiZTVkMjFiNjg1Yzc4ZGI3MzBhZmNjZDNkMWY1NmM0MGNjNjI0NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba448af6f89f4959b69ba39c0bd33910",
+      "statement": "`database.types.ts` may not be regenerated yet because it hand-carries `billing_deadline` ahead of its migration: until a database holds every object the file describes, ADR-007's application wiring must treat the two columns as possibly absent, and rule 20 requires regeneration before the mappers are updated.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L68-L70",
+          "version": "repo-lines-v1:sha256:e0c9b14cc5e8439ad84c0a2b31ba31e5878b14774a8bbc2836b169250b353626:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3MWFiMmY0NzIwMDIwNmY5ZGQ5M2JiZDM4ODhmY2UzMDM1ZThlOTQxYWU5ZGI5ZmY3NzRhZmJlNDYyYjA0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzY2QyODFmNDhmMmVhYzc2NzJmZDcxMDcxNTJhMjE2NmM4MTJkOTMzMjFmZDQ5NjE2ZjY5ZWZkMTFkNTBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJkZGZhYWIxMTk1NzMwZmVlMjE5MTBlZjQ3NzUzZjdkNmI0ZjBkOTUxZWUxN2FjMDMxN2U0NjE3YWJkMTE3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMxMjNhMjViYzk1YWM3OTZhZjg5ZTlmNDBkYTU1MDllZDhkYzY5ZGJlN2Y3NWJkYTg2YTRhYTJmNWVjMzY3MCJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L258-L262",
+          "version": "repo-lines-v1:sha256:62c1f1f4823f9b693ca7401e58bbc7bc4bac18e1f6b9ef4ecdb957d08ce9455f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY0YjM4NmEyMGUwY2VhZWUwZGNjNmQ2Yzc2NTAzMTZkM2I1ODQ0NDFiYjRjMzIxN2YxOTgyNmEzMjliZjI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIyNmIyMTJjNTRmNjBhNTMwYTkwMGIxODA3ZDhhZDM3MjEwNWRlZjczNzUwNjlhZDc0ODFlYzdkOGY2NjRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyNzRhZDIxMTA0MzdkODYzNjU0MjYxNzIyZWZmMjlmNWQwYjQxM2I3ZjdkODAyOTg0MWUzM2NmZjg3ZjJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY2N2I1ZjI5ZGNiYmI1YmM3ODQ4MmQ3MmZiMmJmZjg2MDVmYWNlMjU3MmQ4N2I0ZTVmYzRhODQwNzI1YjQxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b549f0731e54ec7882d7b8f98fb10db",
+      "statement": "`attendance_records` is unique on `(tenant_id, batch_id, learner_id, attendance_date)`, so a marking surface must resolve a second write for the same learner and date as an upsert or merge rather than a plain insert.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L185-L200",
+          "version": "repo-lines-v1:sha256:8efeda4cc5509bacff3dd80c56bb87a8ea180f3b045f1b4417bd6e82cbeb3502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmRhNDgwMmY1ZGZlNGMzMTU3MDkzMzhjOTJhNzUzOThjMmZhZjczNmY4MjQ4ZTJiODMwMWFiZmRkZDk3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2QxODYzNGNhY2I1YWMyMzQ5NTA1OGI2ZTM3ZTA5OWNiNGM2YzI1Mjc5OTQ2M2VlMTZiZTNjNTU2ZjU5MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkODdjNTJjOTgyMGU4OGUyOTk1Y2U5NTE4OGI4NjA5NjM3YTk1ZjgyOTc4NTI4MjIzYTBlYTI1MTAxOTA2OWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e667cbb80e14cc0898b5f034d364e1e",
+      "statement": "The existing test pins cover only the progress side — distinct-date counting and null `completedSessions` for an empty embed or null `total_sessions`, plus the null/cap behaviour of `sessionProgress()` and the KPI-average exclusion — with nothing touching `excused`, `max_absence_percent` or a dropout boundary.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L177-L188",
+          "version": "repo-lines-v1:sha256:1059de746a227709d0b131c8aa4f9edb5c6a045f68b7fa021f11bb7d571ad279:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NzgxYTVmZGNkMzUwNTdhNDU0Y2VmOTdhZjEyYjMxY2EzZGM4Nzc4MDgxMjQxZWIxMWY0NWM2Y2I4ODkxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0OGZhZmM3OTE0ZjYxM2FjMTZlZTk4ZWJkNmM4YTg2YzY1YjhhZTU3NmE4NTk3YzM4NzY0ODgwN2YyMjI4NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZWJiMjhjMDg0MzM5MjBjMTQwN2RmNWYxYzI1ZWNkNjhjNjJhMWM3NGU2ZDRkMDFiMzExYmVmNzlhMDhkYTIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L233-L245",
+          "version": "repo-lines-v1:sha256:aa0b60e5ec4e8c61457794f3b93ed4c8b2583a6c941699d5764d5a81d30be546:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNzUwOTJmMDAxNDAzZmMwYzhkZGU5OWExN2QzNzU3NGRmOGU1MWUzOWUwNjY2YzVjZGYyM2E0NDFhNDU4ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYzVmNmI4ZTE2MzhiMzdjYWY1MjU5MjE1ZDA5MjViZDljYzhmMTdjODQ3NmRjY2M3ZDNkN2Y2NTI5ZWJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMTllNzk3OGQxZWU4MzdiMTQyZjJlZTVkY2Q1MWEwOTQ5YjA0Y2Y0YWUyMjMyYTI5MzJiMmQ4MmEyZDNmZjQifQ"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L158",
+          "version": "repo-lines-v1:sha256:5041bda0e206d58c2d8b6e75edeae1a686744e30600115037b0d3760ab1ada1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWE2NGZkZTQxNzUyNWNiMWE2NmY2MTBjODg1MTlkYjU4ZTY3OGI1ZmU4ZDYzOGI1MTZiNmM2NDhhMjAwMzkifQ"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L193-L201",
+          "version": "repo-lines-v1:sha256:b1870cfc2debd3105fc272e2f2e2d124deeb825ffff52d461cd2407558ed18a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwMjMzNzJmMjU2MjQ1Njg2ZDZiODFmNDM5NDUzNWM0ZDE3YzllZGYxYjA4MGM0MjE2ZThlYjBiNGMyOGIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmMDAwMGVkZjExOWM4MTEzY2NkNjhkZWNkNzA5MzQ0ODY5ZjZkMjA1MzJiN2E1ZjYyMTc2M2ZhNWJkNzcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYWU3OTRkMDE1NjQyMTgwMGY2MjdiYjkwMWM1ZGI4YTgxMmZmOTFjYWI4NGJiZjg5MTFiNDU0ZWI2ZmMwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23b18c4b66ac4155b5377a5d80fb70a9",
+      "statement": "The two ADR-007 triggers are independent: the 3-consecutive-unexcused streak fires even while total absences remain under the percentage, so an evaluator must not short-circuit on \"under threshold\" and must report whichever trigger trips.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L52",
+          "version": "repo-lines-v1:sha256:f1e4e3ac3d1385ffb03f4b7e796a3a76360b8115611703303187f4167f86dcab:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L64-L69",
+          "version": "repo-lines-v1:sha256:7cad72a0604cdee08f44faac9a18b99c43600a83a0fc952e365d02bbba9cf4d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI5YWU5YWEzZTViZmExMGFiNWQ4OWUyYTQ4OTFkY2YxOWVkZjFkZGE5NmQ5MDRjNTliYjJhYjZmN2M3MDM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFjMzAwNTI5MzE4NmIxNTM2ZGI2NzRlMjA2ZDFmOWYzOTFiNjMxYzViMjBmN2MxOTdhODg4MWVhZmU4ZDRlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU5ZDlkNjA5MzY2NDRiY2YyYmYzOTVjZDczOTUzM2ZiMGE5OTU2YTAyYTJhMmI3Nzk4OTk3NWYwMDAxZDg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ5OWE0MTAzODFlNTY4ZTNkOTA3ZGFhZTQ0M2Y5ODNkMmYwNmM2YTgyZjc2ZmY4Yjg4ODhjZjI3ZDAyMTcxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e2e741aa34b44f6baa389612d205bb5",
+      "statement": "The percentage comparison is strict (`absences > floor(total_sessions × percent ÷ 100)`), derived in the ADR's rounding note from ADR-001's `actual > allowed` shape with `allowed` moved to a per-batch floor: exactly 20% of a batch's sessions is still eligible and the next absence disqualifies, so the threshold is not an inclusive cap.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L56-L63",
+          "version": "repo-lines-v1:sha256:7822d90c5f96970dec8c13ec4d63e64645342b1015eec425e1f5606e20fe20cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVkNWY2ZjQyN2Q3MDEzYmU2MjEyMWMwNjFhZmUwYTUxYTgwYjM1MmQ3ZTkyOTIwMjdjNzNhZTRjOGE3ZWZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE3NjFhOTk1YTFhZDU2MGUwN2M0MDAzMDM4M2QwMzRkMzNkMzc3NWFlZmY3N2NjNGQwOTE2ZjcyYzg0NGUyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAwYjMzNTRlNmJmMDQ4Y2E5MjQzMTI4MWRhOTBkMDQxNTc0ZWZkNzUyYTY0ODZhNzY5Y2JiMmU2NTk0YmJjNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L50-L59",
+          "version": "repo-lines-v1:sha256:cb4d06033733edfb997bc8f1c812c152a070e018e4634065c694302cb2e8bc70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNhNGFjY2ZhNWM1NDE5ODM3MzdmMDlhNmJhZmJhMDMzMzIyYTRmNmMwYTAwMzExMDcxMmQ3NTMyYWMxMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NTI2YTVhYTIxNWNhMmI5YTgyNTIyM2FmNzc2MWVlOWM0YjAxMmRiYjE0Mzc2YjQ0ZDZhN2VmODRlZmE5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5M2M5NTFhYTI5NjRkMjZhYTc4ODg5MjNmNzE1MjQzZTJiOTQ2NGI2OTRjZDg2ZDg4M2IyYjgxNmE3MzMyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZDkxM2NiYTk3MGUwZWQwNTc2NWY2MTNhMGMwMzNkYTQ2NWI1Njk5NGFiNmM2N2U4YWVmMGJiZmJhYzc2OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40692969ae8c4523b21be9253298d996",
+      "statement": "`attendance_records.excused` affects only the consecutive-unexcused trigger: the percentage trigger counts absences whether excused or not, and `excused` is meaningful only on rows where `present = false`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L51-L51",
+          "version": "repo-lines-v1:sha256:f717e135d12c0044f1424d1e3fd78a445ee1629aee45da767bca8c7412f3a1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI5ODg3NmI1NGI0MzlkOTkxYTA5MjQ2Y2U1MzYzNGVmYmUzYmRjNjkwMDFmZmNiZDkxOGU3YThiYmZjZjhkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjNTQ1YjJjNGEyODg3NDQzZTVkNzQzMjM1NzRkN2NiZGFlNzYyOGI4ZTJlYWNhMzY4MWJiN2MyMjhlNWZmNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L34-L44",
+          "version": "repo-lines-v1:sha256:1ef920f86a7cfe89a7e3a6ea42618cb49f41814f596542db930f7aaf4549453b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNWY5MGM4NGQ1YzY5NTVhN2FhNTU3YmZhMGM1MjE5M2UxNDBhYWM0ZDhmYjRiY2NlMzNhODQ2ZjA4ZDMxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDNhMzUzODc2ZDA3MWNmYTRkMjY4ZWViMjJjNzk5NjllYmY1YjI5M2ZkMWIxYzlmZThhY2JlYjI3OWMxYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZTU2NDgwZmY1ZWRhYjBhNzhlMDZmNTc1MWI3NWU4OWE0MWQ5MjY5YTRhZjBhNWI0ZjU3NTZkOTBlZjkyMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzdkODc0MTAwMGM0NTE1NmI0MWRjY2VjOTBkMDM2MzI5YjVkOWU5ZWE5ZTJhMDExZWQxZDRmMzJjNzY2OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7274718dd4474e9384241cae0fa60c7e",
+      "statement": "Threshold precedence is the program default with a per-tenant override (`tenant ?? program`, null in both falling back to the program default), but no shipped code resolves either column, so the precedence is documented rather than implemented and needs confirmation.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L50",
+          "version": "repo-lines-v1:sha256:9066475239c0118d2d6ab429769fc716cef0891c51c2527c1ece9c351b2747f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYwYzQ1YjQwYzFmZWRiZDFlNjliYTQ2ZDM5MGQ5NmQ0YjczOWExYjRkNmYyMDg1YjQwMDkxNTczNmQyNGFkNiJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L271-L281",
+          "version": "repo-lines-v1:sha256:d655f8879dff80bf2137bb7a11df4000cc9fbdcac08ebd6e40c0aac04d8c36d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTQyZTg4NDY4ZTVkNTMxY2NiMzcyODBhZWEzYjIzMzNkZmVhZjZhNDI4YzkwM2YxMzZjMjMzMzc5YTZiOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2MmRjNDUyNjJjNmE1NTdmMmE3OTYzZDQwYmMzOTViMjE0MzM5YjZkNWZhYjc0ODdkM2I0NWRiMzdhZTI2ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYjE4YTg0NGI3YmQxMjM0NTUwNjMwOTk0MTQxMWVhN2FlZDc3MWMxMGE0ODlkNDg3ODc5NGE3YzJmNjI0NTcifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L83-L91",
+          "version": "repo-lines-v1:sha256:b9d846c961eed570b8c80501e946f5e16174ae94b199402c1fe4541c7f3c9e91:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE0ZmVlZWQ3ZTQzNjI2ZGE4MmE3ZTA5OGNiMjEyMDliYjAzOThjODM5NGQyNjQyZWNkN2I2ODI3Y2Q0Y2ZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk5NzI2ZGI4ODUxODkxYWNkYWMxMTFhYTYyN2U1OWI5OGFmYTliODljYjgxZTE2YTY0OTQ2ZTI1YTcyZTNmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQyMGMyYzQ3NjRjNjYxZmRmZDk1YjgyMDA4NTAwY2IyYjBmODViOTFlM2ZiOWVlMWM5NzhhYTZiMjNjY2I5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNjMDlhYmEyNjM3YzBlMmMyZDJjMzMwYzJlYmQ1Mzk0NTNjYTk2YjIyYTNkMTVhMWI1ZTU0M2VhZGRjYTM0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc4f01153d7e492496ef660d5d16b76c",
+      "statement": "Billing readiness consumes the hand-typed `batch.progressPct` rather than attendance: `mapBatchRow` fills it from the stored `progress_percent` column with an `orZero` default, and `isBillingReady`/`billingGate` compare it against the 80% threshold, so the billing gate and the per-learner dropout signal read different sources.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L245-L245",
+          "version": "repo-lines-v1:sha256:e945e7c19965fc502bc724cc3aa1faa39774d53666cbebd69bb44351f03fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRhNDJmYzdkODhmMGFlYWY0Mzc1YmM2YjRkN2VlMDFlYzFkYWIzZjdmNmY5ZWJiMTVlZjUxYTJiMDg2MTMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NGFjMmMwZjBlYTAwNDkwNmU2YWM3MDc4ODljMGQ0NjVmMGZlN2U5ZTc3YjIxNTQyYzM4YzM0OWRkNDhlNyJ9"
+        },
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L12-L25",
+          "version": "repo-lines-v1:sha256:da65fd4db465705cd7a3a83b5a7f2e6db51451d92e9ad11fe9639b12da0948e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NzcxYWEwMmUzNDQ2ZDEwZGI0OGVlN2EyMmNmNzg5NGNlMzg2YThmZGUxZWQ1OWE5NjY3ZTIyZmMyYWYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTA0ZDUwN2Q2MmQ0OTE5ZDRhZDlmZjQ4NDY3MmU2MzE3MDQ1MGJmOTUzMDA0OWRkOWI5ZTBlYzhhMDlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZmU4NTk5MzJhZDRkYWQzOTkwM2FhYjk3NjZjZTIxNzAwODViNjYzMjBiNmJiNjdmZDQ0OWYyMTI2ZjZjNjUifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L60-L70",
+          "version": "repo-lines-v1:sha256:e7ad97d6a9f390018751dd285e27971fedf0f88a34d8132472367682954301bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YzUwMGY5Y2FmNmY3YzBmZGJkZTQ4OGYyZWE1ZDhiYTFjZWEwNjczZDdjNGRhMmI1ODJmNmQ4ZWRlMTM5ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYzFhYzA5ZGE2YjgzODhlYzI4YzczMTQyYTEyMTYwMDcxODlkMDI5NzQ0MzQ5ZGZlYzI2YzRmNTYwNzlmYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a93ed2bf2d1b486eb0c026fc10351b1a",
+      "statement": "`getBatchLearnersSnapshot` returns every learner regardless of `is_active` and leaves the exclusion policy to the caller, which is the hook an eligibility signal would use to hide dropped scholars from a roster rather than a fetch-time filter.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L124-L148",
+          "version": "repo-lines-v1:sha256:e562570abaa17285ce5c62d6df699af1e74a1b3b77f8c81fa29a3e836cf80746:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ODkwNDlkOWFkYWFmMzNmYmIwMjMwM2VlMmFmMjExMWI2MmJhNzM4NmEzMjg3NDE5NDlmMTE4ZWM5YzAwYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NGZmZTBkYWE5NDZkMzhmYmIxZWQ1YjU5YjVhOWQxNjdjZmQ1ZmU2YTVmMzAyZGZiMTExMWE5NjdhNjNmNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e1b1354b30a4c7c9a9f48cecfc0608a",
+      "statement": "The attendance marking surface is a placeholder that only echoes `batchId` and states the later contract (verify the trainer is assigned before returning roster data or accepting writes), while the trainer dashboard is padding around a `MetricsRow` built from the batch snapshot with no attendance module import.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L7-L28",
+          "version": "repo-lines-v1:sha256:e018823e416faecbb3fe01623fb59916bec5268a73272c2ff031025cdfb00f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjZiYTE0ODAyNmQyODExYzVhNzBjNTY4NTU5Nzk5MDZhNjhmODY4ZmMzMmEyN2QyMDVmNzg1YjY4N2ZkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2FhNzllYjA3MjA1YTBmMTZmNzJkZGIxZGYwY2UwZjRjMjcwY2E4OWY2YjllZjZmYWY3MGE5NTc3MjE5YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/trainer/page.tsx#L16-L28",
+          "version": "repo-lines-v1:sha256:17f5d33444a444a39785a2613a36ea6b3e65903ba6ad5046eeab318b9dd159b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMGU5Nzg1ZmJkMWE1YzgxODkxNjU3MGViNGQxMDNiOTU1ZjQ0OTk1Yjg0ZTRjMWI2MzUzZDkxYjc4ZGM3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDliY2U4N2IwZmI0N2Q5ZDhjMzc0YTIzYzU4YmQ3MjRkMWUxODBhZWQ3MjdkMWM1NmZiMGU5OGM2ZGU1MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9335d5203e2140fe8145cc53942e326d",
+      "statement": "The attendance and batch-progress logic that exists sits in `modules/batches/*` rather than the owning attendance module, so a builder moving it must respect import direction (rule 7), `data/` privacy (rule 8) and the no-business-logic-in-`app/` rule (rule 11).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L39-L52",
+          "version": "repo-lines-v1:sha256:553a11b87adf6b522d323d1e5e8669cb760f119443b4afd14c03cf29ba425e72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZWIyNDNmMDg3NTVmNzA1Y2ZlYTM3MjBhMjJiNzc3MDQyMzAyNmQzNWZhMzFiMmJmY2I0YWM2OGNhNWRjMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjFiYjBhZWQ0MDVhNDlkOTFkOTEwMTU2ZjA1MTIyOTFjOTUzZWYzODlmMzVhODlhMDU5MDVhNjdkNDY5YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmFkOTlkMjg3ZDk1MDMwNjBjNTczMWNkYzVjMWNiYTM5MTI4NTQzZGM3MmFkZGFmZTMwZjhjYjRmZWZmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTZlNjFiMTBmN2ZiYzcwODA4OTY3YzdiNGNhNDIzMTcyODg4MTFlYzY1YWU1OGUyMDBkYTQ3OTgxY2FmMzIifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L110-L123",
+          "version": "repo-lines-v1:sha256:e8478dccba67d9ff6721e628e25a4d1b41c9b3c68216d9cbc2b0a8290d075f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODQ3OTdkMTQ3MGE4YmZmN2JkNWE2YTAyMTRlOTViOWYzMzMwNzg4MWU2NmMzNWZmNzAwNTgxYzcyMDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYThlMTNjYjJmY2E0MGFlZjNiNTA0NzUxZmRhZDMyZGMyNWQ3Mzg5ZGZkZGYxZGM3NjI2OWMxNWY1Nzk3OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_227c8ce53d734ec69eb65927cc7ba392",
+      "statement": "The ADR-007 dropout rule has two independent triggers — absences above floor(total_sessions × percent / 100), or three consecutive unexcused absences — so an evaluator must check the streak even when the scholar is far inside the percentage and return whichever fires first.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L50",
+          "version": "repo-lines-v1:sha256:9066475239c0118d2d6ab429769fc716cef0891c51c2527c1ece9c351b2747f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYwYzQ1YjQwYzFmZWRiZDFlNjliYTQ2ZDM5MGQ5NmQ0YjczOWExYjRkNmYyMDg1YjQwMDkxNTczNmQyNGFkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_18b0be49e9ec4ad49aa4e6d8b927b835",
+      "statement": "The unexcused streak is computed over recorded attendance rows ordered by attendance_date, breaking only on a recorded present (or excused-absent) row, so an unmarked date between two absences does not reset the run.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L52-L52",
+          "version": "repo-lines-v1:sha256:052c488fabc243e8847f618b9d48579a50c2c3090aa6deb88571dc123c198116:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkZDE4MThkN2VjZTczMWVjYjE1Y2ZjNjJkMTlmMjYxZmQ4MTAxYjBlOTM2MDM2MzBkMWNhMDVjMGMzZjBkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L110-L123",
+          "version": "repo-lines-v1:sha256:e8478dccba67d9ff6721e628e25a4d1b41c9b3c68216d9cbc2b0a8290d075f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODQ3OTdkMTQ3MGE4YmZmN2JkNWE2YTAyMTRlOTViOWYzMzMwNzg4MWU2NmMzNWZmNzAwNTgxYzcyMDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYThlMTNjYjJmY2E0MGFlZjNiNTA0NzUxZmRhZDMyZGMyNWQ3Mzg5ZGZkZGYxZGM3NjI2OWMxNWY1Nzk3OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91f3e48477f74eb8a168a046b1a8ab84",
+      "statement": "Because no session-calendar table exists, a date with no attendance row is unmarked rather than absent, which makes result-order at the fetch boundary — not fixture data — the site where streak logic silently breaks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L52-L52",
+          "version": "repo-lines-v1:sha256:052c488fabc243e8847f618b9d48579a50c2c3090aa6deb88571dc123c198116:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzQ4OGZhYmMyNDNlODg0N2Y2MThiOWQ0ODU3OWE1MGMyYzMwOTBhYTZkZWI4ODU3MWRjMTIzYzE5ODExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkZDE4MThkN2VjZTczMWVjYjE1Y2ZjNjJkMTlmMjYxZmQ4MTAxYjBlOTM2MDM2MzBkMWNhMDVjMGMzZjBkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64aba7f4bd8c4be58476574b321b99f4",
+      "statement": "The as-of date caps the streak walk and must follow the repository's established Manila-calendar clock: todayInManila() formats an ISO date through Intl.DateTimeFormat in Asia/Manila precisely because a UTC date runs a day behind in the schools' timezone, and it must be injected into the pure domain rather than read inside it.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L188-L194",
+          "version": "repo-lines-v1:sha256:7510a4b0e4bed2a33e3a3188a455616863f14bc25942d7867ac5f71d44f1e2e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFkMzc5N2IwYmJhZGE2Y2Y3MTNlNmQyMzhlMTQ0ZjI5ZjQzNzgwMDZkZWEzYjljMTAxMTY3OWExMzRhNjNlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU1YjRjNjM0OGJmMDRiMmYzODU1NjY5MjExNmU0Y2IyZTE2MmFjZDQ4MmU5OWY1YjZkNTBmN2YxOWQxZGRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyNzJmMmUwYzVkMjdhZmZjYjAzZmU1NTUwZGMyOTg3OTNmZDE3MzhjZGQ3NmRiNjM2MGU1NGM3NzBjMGRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBhNzVjZjE5ODIxNDNmNWY5MDIwYzE3ZDU0YmNhOTgzYzgyOWVlYTkxM2Y0NzE3NDBhYjg3NDgzYTI2YTQ0ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0a17060584346bba7f1fe547b0551e6",
+      "statement": "attendance_records.excused defaults to false and only suppresses trigger (b); the percentage trigger counts absences whether excused or not, so the excused default never softens the threshold.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L51-L51",
+          "version": "repo-lines-v1:sha256:f717e135d12c0044f1424d1e3fd78a445ee1629aee45da767bca8c7412f3a1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxN2UxMzVkMTJjMDA0NGYxNDI0ZDFlM2ZkNzhhNDQ1ZWUxNjI5YWVlNDVkYTc2N2JjYThjNzQxMmYzYTFmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI5ODg3NmI1NGI0MzlkOTkxYTA5MjQ2Y2U1MzYzNGVmYmUzYmRjNjkwMDFmZmNiZDkxOGU3YThiYmZjZjhkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjNTQ1YjJjNGEyODg3NDQzZTVkNzQzMjM1NzRkN2NiZGFlNzYyOGI4ZTJlYWNhMzY4MWJiN2MyMjhlNWZmNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L31-L44",
+          "version": "repo-lines-v1:sha256:104e077ad884c878fcc1cfd0c010ccc291479406740ff29423bee19ca1e7bd92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzM2ZDIwN2I2YmE0NWJjYjljMzMyYjc2YTg4YTM3ODU4MjM5YzM0ZGYxZmM4MzIyNWI4NDkwMDdmNmU4ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDNhMzUzODc2ZDA3MWNmYTRkMjY4ZWViMjJjNzk5NjllYmY1YjI5M2ZkMWIxYzlmZThhY2JlYjI3OWMxYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxM2Q0MzMyYzE3NzVjMjIwM2JkYTk0NmM5YWFmOWJjMWMzMDIxODYzNzQ2NTM3ZmI1OWMzNDNjNzY1NTEzOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzdkODc0MTAwMGM0NTE1NmI0MWRjY2VjOTBkMDM2MzI5YjVkOWU5ZWE5ZTJhMDExZWQxZDRmMzJjNzY2OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc318918a1d4427598db4b4782dfe048",
+      "statement": "The threshold is resolved tenant ?? program, with tenant_settings.max_absence_percent nullable and defaultless so null inherits program_billing_rules.max_absence_percent (default 20.00, CHECK > 0 and <= 100); no shipped code resolves either column, so the precedence is design rather than shipped behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L50-L50",
+          "version": "repo-lines-v1:sha256:9066475239c0118d2d6ab429769fc716cef0891c51c2527c1ece9c351b2747f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NjQ3NTIzOWMwMTE4ZDJkNmFiNDI5NzY5ZmM3MTZjZWYwODkxYzUxYzI1MjdjMWVjZTljMzUxYjI3NDdmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExZTdhMWMwZDAxOGUwNzliNGRlMDljZjdmMTcxNzQzMTVmZDlkOWQ3NGU1MTZlZDMxM2NhMjM2MWZhZWE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYwYzQ1YjQwYzFmZWRiZDFlNjliYTQ2ZDM5MGQ5NmQ0YjczOWExYjRkNmYyMDg1YjQwMDkxNTczNmQyNGFkNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261024071359_adr007_attendance_dropout_rule.sql#L60-L91",
+          "version": "repo-lines-v1:sha256:14065ea01b21a7f7ccd1a3c7584a89021c96442beced26db962546e8774e9a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWIwYThiOWYzYjAzYjhmN2YyMzQwMmY4NmViODkwZmE5NDYwYzU4OGViODU0OWQ4YzdiMDczOTIxMTQyY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OTcyNmRiODg1MTg5MWFjZGFjMTExYWE2MjdlNTliOThhZmE5Yjg5Y2I4MWUxNmE2NDk0NmUyNWE3MmUzZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MjRkYTFkNzQ0ZjQzNGE5YjNiZGM3NGJiNWE5ZDc0ZjFkMzEyMDJjZWNmYmQ0NmIyMzFjZTA5NDg0YjNkMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYzA5YWJhMjYzN2MwZTJjMmQyYzMzMGMyZWJkNTM5NDUzY2E5NmIyMmEzZDE1YTFiNWU1NDNlYWRkY2EzNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19dd8afa243948efa865ed6eeb021318",
+      "statement": "The floor makes the percentage trigger vanish-friendly at small batch sizes: on a 1–4 session batch floor(total_sessions × percent / 100) is 0, so the first absence drops the scholar while the 3-consecutive trigger is still unreachable.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L56-L59",
+          "version": "repo-lines-v1:sha256:560cdd3b18203efb9623de09f69fda12b4be263c5a09a7ffa7fc23832555bc54:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVkNWY2ZjQyN2Q3MDEzYmU2MjEyMWMwNjFhZmUwYTUxYTgwYjM1MmQ3ZTkyOTIwMjdjNzNhZTRjOGE3ZWZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlhYzliYWQ0N2E2ZjFiZDBiMWFhMWI1OGFhZjRiZDZkNGNjMmZhNzBiMjM5MTc1ZDkzZjkyMzVhZjljYjZlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ0MmM5ZGI0YzBkMmQ2NmNmYWQ2N2JjNWQ1ODhjZTMwNWVlZDA1Y2ViMmY0NjM4NGE3YzM1NzM1NTQwZGI3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U3MDVmMzg5ZDRhYTgxMDU3YzYzYzQ3MzI2ZjM1ZTdkZWU4YWNmYzI1ZTA5MzYwNGU0NDFmYjgwYmU3YTNiMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cff0cb4b98a348b0822d7592e3f1b3c5",
+      "statement": "The migration shipped additively under a version string its filename did not originally carry, and the migrations README instructs renaming the file to the recorded version so db push cannot re-run it against a database that already has its objects.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/README.md#L69-L83",
+          "version": "repo-lines-v1:sha256:813e776632e91b5337bf20586502fb6c5873a3984b6bd8de536c442dc10efa37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTQzNmQyYmFiZDYzOGFkZTg2NzkxZTE2MmU3ZGU1YTZiMWIzMTI4YzZhZTllZDkzNTA0ZmJmM2M1M2RjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NDI3NjlhNThjZTU0NWNjMzA2ODBlMTQ4MmFjMGZiMzdmYzUyZTlhOWQ1NmViMmM1NjhlN2QyOGVlOWNjYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMjhmNTk0MDYwMWZlYmQ1NWExMGUzZWFhMDgwZTY5NGY5ZWZkOWViNzVmY2YyMjdjM2VhODI2ZGVlYjJlYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YzcyZWY2MzI2ZDk3NWJkNmE2MTU5YjBiMDQzNGI1MmU0MDA3YjU0YTVjMDA1OTNlMTlhNjQ1M2E0YjM1N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcb471910815423aa3a8b93fbee3aec5",
+      "statement": "The ADR-007 migration's objects are recorded as verified present live by name — both max_absence_percent columns, attendance_records.excused, the absence of max_absences, and all three column comments.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/README.md#L85-L93",
+          "version": "repo-lines-v1:sha256:bdd0dc7e6990c87ec7672090b927faf8cf9570cda11f69df93bf45b7308d4273:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNiNmJkNmYxNDE0YjI1MWE5ODIzNTY3YmJhZGU0NmQ1MzIxZmU3NTMzZTk4NTA2MzNkMjhjOWM2YzQ5OWYwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQwZjRiOTI5NzM1ODJjNDY3ZGE4OTM5ZmQ5YWM4ODdmZDAyYThhODFmMjMwNGJkODMxMGQ3NDgzYTg5ZjhmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIyZTczMmFkMDlhOTY2YzBjZWQ4ZWUwNTRlNTg3MWRkNDcwZTExNDM1ZmQzY2MyNmI3Y2ExMDExYzJhOTQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM2MzNhYjU2Y2Y3MTA4ZGUzMjdiZmY1ZDI3NThmZDY2ODBjNjMzZDk2ZjkzZjc3OTU3Nzg0MWE2Y2U5ZjI3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_017a52b2f3df42bfa1d1f6bcf09e2be2",
+      "statement": "The existing attendance_records INSERT and UPDATE policies admit can_trainer_write_batch(batch_id) or can_manage_tenant(tenant_id) while DELETE is can_manage_tenant only, so a trainer corrects evidence by updating present/excused and recovery of a write path requires authoring its own activity_log event because no trigger writes one.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L54-L54",
+          "version": "repo-lines-v1:sha256:28ffd850a6ffb5c1ba996e769ac3634def466ef8981bbb1c7f44767c70a4bb33:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmZmQ4NTBhNmZmYjVjMWJhOTk2ZTc2OWFjMzYzNGRlZjQ2NmVmODk4MWJiYjFjN2Y0NDc2N2M3MGE0YmIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmZmQ4NTBhNmZmYjVjMWJhOTk2ZTc2OWFjMzYzNGRlZjQ2NmVmODk4MWJiYjFjN2Y0NDc2N2M3MGE0YmIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjYwYzQ1YjQwYzFmZWRiZDFlNjliYTQ2ZDM5MGQ5NmQ0YjczOWExYjRkNmYyMDg1YjQwMDkxNTczNmQyNGFkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWI1MDQxODU1NDc2MWIxZmY5NjBiODBkNzgzNGRlZTZlZDEzMWJkZjI4YTJhOWVmOWMyNGVhZDc5MmJkOGU3ZCJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L474-L503",
+          "version": "repo-lines-v1:sha256:5339a628e1779094893ee2fcec8ecfc582fe4fbd4ab742bf4d612ac5fa32f882:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNDE3MmM1N2MxNmY3OTUyNmNiZGZjM2ExZmJlY2U3N2Y1YTAzYTkzNTFkYzAyNzUyNWI2ZjJjNDY0OTRmNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjNlYjcxYzA1MzM1MjhmNWM4NGE5OWRiZGI3MjE2YzA3OGM2NDhlNDdhNTM0Mjc4ZGM1YzE5ODFjMDQ2YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMjJhM2VlYTJiNDUyYTZmNmE1ZWU4NzA4YjYzZTUwNDcwOWUwOGQ2MWU2ZDA2ZDA3ZTZiMDcyMzU1MmMxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWQyNTc5MzE5OWE2NDVmYzM3ZWZmZDFiN2JiZDQwM2U2OTE2ZWVmMDQ2YjAwMmM3ZDg3ZmY1OWZmNGJjODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9896edbc7444d749b8ff21c0eee2a03",
+      "statement": "The table's uniqueness on (tenant_id, batch_id, learner_id, attendance_date) forces a re-mark of one learner-date to be an UPSERT or merge rather than an INSERT.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L185-L200",
+          "version": "repo-lines-v1:sha256:8efeda4cc5509bacff3dd80c56bb87a8ea180f3b045f1b4417bd6e82cbeb3502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmRhNDgwMmY1ZGZlNGMzMTU3MDkzMzhjOTJhNzUzOThjMmZhZjczNmY4MjQ4ZTJiODMwMWFiZmRkZDk3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2QxODYzNGNhY2I1YWMyMzQ5NTA1OGI2ZTM3ZTA5OWNiNGM2YzI1Mjc5OTQ2M2VlMTZiZTNjNTU2ZjU5MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkODdjNTJjOTgyMGU4OGUyOTk1Y2U5NTE4OGI4NjA5NjM3YTk1ZjgyOTc4NTI4MjIzYTBlYTI1MTAxOTA2OWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad9f478f08054f74817fbddea1f3f8ac",
+      "statement": "No test pins the eligibility side: `tests/unit/batches.test.ts` covers only distinct-date counting and its null cases and `tests/unit/dashboard-domain.test.ts` only the double-null, cap and KPI-average behaviour, so the ADR's 45-session worked example, a 2-consecutive-then-marked case, an unmarked-gap case, a shuffle-proof out-of-order row set and a post-as-of marking all need new fixtures.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L179-L244",
+          "version": "repo-lines-v1:sha256:b82d06f4bb08a56f5977fa05f93f79f5427e9e501479c284f972740a9d45c1b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMzRlNzRjNWJmZmY4YWE0YTVjZTRhODU2ZWE0MTI3YjNkZDYwMTg4ODc1Y2QxZjQ3ZTFmYjkyMDZiMTk3NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZWFhY2NlNjc5ZTA2MWU0NTRlNDE0MDQ1YmM3YTJiMThkZjIwY2E4Njg2MjZmOWUwY2ZiZmM5YTMzNjM1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNWQzNGZiYWMzNDEyMDNlNmU0ZjNjYTNiMDlhY2Y2MTIzMjQ0NDIzMWE0MWZkYjc1N2M3Njg3ZTAxZGEzMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZmNmZGUwODgzOTNmMmU3MDA3YTRjNGU2MGQxODgxNzljNmVjZDQ1ODNjNmVlZTQ1YmRhODdjNDI4ZjI2YzAifQ"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L201",
+          "version": "repo-lines-v1:sha256:2a92fa1dc0e45804376234df51496bc7d41e116a0ac12dd7938209d3dabd9452:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDIzMzcyZjI1NjI0NTY4NmQ2YjgxZjQzOTQ1MzVjNGQxN2M5ZWRmMWIwODBjNDIxNmU4ZWIwYjRjMjhiMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MWFlNzk0ZDAxNTY0MjE4MDBmNjI3YmI5MDFjNWRiOGE4MTJmZjkxY2FiODRiYmY4OTExYjQ1NGViNmZjMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85c034475a974271b1122eb7e7970395",
+      "statement": "The locked dropout fact sits in RULES.md's locked-domain-facts list, which is framed as constants code must not contradict rather than advice, so the ADR-007 wording supersedes the retired flat ≥5-absence rule in the same place.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L162-L167",
+          "version": "repo-lines-v1:sha256:faefc2c3d00d1e93f9459cf42c33086c7f700983e7b4f870ec4604d07f68b88e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ1ZGU3YzIxY2U5NzQzZjZjZWRjYjI0ZTg2ZTZjYWFkMDkxOWZlODRlNTAzZWNlMGU5ZjQzNTc4YTM5NmVmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MDZiNWM4OGI0YmVjMDI1N2Y3YzU5NjQxZTM0YTM3YzI0ZGE3ZTYxMTg5NTZkYzJlMzVjOWQ0NDlmM2I3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkyOWI1YjgxNjNlMTJkNjUyMmQxYjAyNGFjZDEzOWQzMGE0NzU2ODZkMmE4NWI5YjkyNmM4ZTI5NzliYjA2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd4deebdf8c440fab559c675f644ae71",
+      "statement": "learners.is_active is already typed in database.types.ts even though nothing reads it, so the type file carries the dropout output field while omitting both ADR-007 columns and the whole attendance_records table.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L355-L370",
+          "version": "repo-lines-v1:sha256:c3b0ec536f44612595b8976076f54f9be7f4becb3576ee01c21dfefcb6e898c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYWNiODE3MjUxZTdiMzUwZTMxMzFkNTY0MzlmOGM4MDJjNWEzYmM4NmFjZDA3MzZjOGQ0MWZjNmY0MGYwMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOTFlMzY2ZWQ3ZGU5YjhlYzZkN2I3NzliNTE5NGY4NjM5MTY5MGNkNTY0ZDI0NTgwMDhkMmYzZjIxYTAxOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMmUzNDVjNzU0NGE0ZTE1NzA4ZjU5NjY4NTc5YWM0NzgwNjk4MjY3NTIwZDg5OGM3MTQzNjdkZDJmMjE3ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_978093f6d4e74f82be3fc6a065b9702a",
+      "statement": "Eligibility is derived on read from the snapshotted batch state, never stored: `total_sessions` off the batch row is one of the evaluator's inputs and there is no eligibility column or cache. Tests therefore fix a static as-of date by construction rather than reading a clock — `dashboard-domain.test.ts` states its cases are clock-free by construction — so an eligibility suite supplies the as-of date as a fixture parameter.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L278-L278",
+          "version": "repo-lines-v1:sha256:ee88bf40222897d7c8177a8566411ed713d3c5468ce90f9711ffbec5c9510e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjYjk3NWI1ZGU5M2VjZjM3ZjA4MWI1MGJhMjVhMzI5MGI1ZmZjMDZjZWE4OGM3ZmQ5OGE0OGFlOWM3M2I3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhkN2I5NjgwZGY1NDNkMjEyNzQxYTM2Njc0MGQ0M2I5YWUwN2Y5MGMyYzUyOGU5NjZkZjQ5MzU2Y2FjNmQ4NiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:8708df063c7f62d12f081727e389ad87071dad93045316a5a7eabaaff22b0452:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM3ZDAyOTM2NzUzZWVlZjMwZDVhNzE1YjY3NjRhNTM3ZWYzNGFiYjJiNWJmZjY5NjZlYjQ5MmYzMTgyZWE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4ZmFlZmQzZmUyZjEzOTBhMDlkODE3NTRhOWU0MTE3N2M4MDRiNWZiNGNlZmYyZDJhNWY0MWVjOThlZTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZiNjc2ZDI2NGM0YTgwNWViYmQ1ZmU0MzhiMGE0MzAxMmJjYTdkMmJjMGJmY2JmMGI5MTY1ZWYxMWI4N2M4MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ded554a28d94d50a545c0e073a268ef",
+      "statement": "Progress and the dropout threshold divide by the same snapshotted `total_sessions`, so a corrected or re-snapshotted total moves both the progress percentage and the allowed-absence count at once, silently re-marking every scholar in the batch; only `completedSessions()` guards the missing-denominator case with a null.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L117-L123",
+          "version": "repo-lines-v1:sha256:e52e6e1f785a05112e4141c974a36186b0b14feca55596f1fc04a101dc199772:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwYzE1MTg1MzEzYjU3OWE0MDQyM2E3MWQxMjE0MWY2OTU2MTdhNGFjZmU4N2YzNWI1ZTlhMDEyN2M5MGU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE5NDE5YTUyY2FhYmRjNDgzMzU0N2IzY2VkZGRlMDJmM2Y1Y2QxMjdlZDAxZDM5YjI1ZjM0MWQ0MThiZjAwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFhOGUxM2NiMmZjYTQwYWVmM2I1MDQ3NTFmZGFkMzJkYzI1ZDczODlkZmRkZjFkYzc2MjY5YzE1ZjU3OTc5MiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/progress.ts#L15-L20",
+          "version": "repo-lines-v1:sha256:a11479eb6efb93cf24deaf9dc0be86c4a3c42a7055beb8773798a586233be125:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjMjhhNWMyMTkwM2Y4NDgyOTJhMWY4NzczMzU4NWM5ODE2ZjRmODc3MDkzNDdlMWFkMTI1NmY4ZmI1OWYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWViMzA3ZjdjY2RlOWQyZjc3YzM5MWZiYzc3MDZmNzJkNzRhMzViNzhiMWY5OTU2Y2YxN2IyNDFiODYxNjg1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q0N2IyM2JiNTgzNjMwYTY0ZDFkMjIwYmQzMmFhNGQ1M2IzMGVjN2MwNjFlZmI1NmFjZTNmODM4MDRjY2M4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg1N2U1YWE5ZTUyNTE3MGRhOGY2ZWI2Mzg4Y2U1ZjRhN2UzYjkxMjQ2NGYzZTI3ZmIxYWExYzAyYzFlNmRiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f27941008f3847c3a6065c4c1ff462a6",
+      "statement": "New attendance code belongs in `modules/attendance/` (rule 12) while `app/` may fetch from a module's `data/` and sibling modules may not, so reusing the batch mapper's attendance read from an eligibility surface runs against the import direction of rules 7–11.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L39-L52",
+          "version": "repo-lines-v1:sha256:553a11b87adf6b522d323d1e5e8669cb760f119443b4afd14c03cf29ba425e72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZWIyNDNmMDg3NTVmNzA1Y2ZlYTM3MjBhMjJiNzc3MDQyMzAyNmQzNWZhMzFiMmJmY2I0YWM2OGNhNWRjMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjFiYjBhZWQ0MDVhNDlkOTFkOTEwMTU2ZjA1MTIyOTFjOTUzZWYzODlmMzVhODlhMDU5MDVhNjdkNDY5YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmFkOTlkMjg3ZDk1MDMwNjBjNTczMWNkYzVjMWNiYTM5MTI4NTQzZGM3MmFkZGFmZTMwZjhjYjRmZWZmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTZlNjFiMTBmN2ZiYzcwODA4OTY3YzdiNGNhNDIzMTcyODg4MTFlYzY1YWU1OGUyMDBkYTQ3OTgxY2FmMzIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L7-L28",
+          "version": "repo-lines-v1:sha256:e018823e416faecbb3fe01623fb59916bec5268a73272c2ff031025cdfb00f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjZiYTE0ODAyNmQyODExYzVhNzBjNTY4NTU5Nzk5MDZhNjhmODY4ZmMzMmEyN2QyMDVmNzg1YjY4N2ZkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2FhNzllYjA3MjA1YTBmMTZmNzJkZGIxZGYwY2UwZjRjMjcwY2E4OWY2YjllZjZmYWY3MGE5NTc3MjE5YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/attendance/README.md#L3-L3",
+          "version": "repo-lines-v1:sha256:e78eb0895d731a69a684ffd1bfea5fb8ec6748452625407cd56e3b046c3f9f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNWI3NzNiOWJmY2Q3NDkxNTEwYzQ4NjAzN2ZjMzZmYTg0NzMwYTk2NGY4MTc0NDI0ZGIwOTdiNGYwYWVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViNDQ3MzAxMmQ0OWI0MWQwMDU1OWIzMDNjMmEzNzhlYmZjMDBmMGZiYjkyYzc0OGMxN2YwZWNlMTRhOGU3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2407f04335694454993bf36588875481",
+      "statement": "The app's only `is_active` write is `profiles` deactivation (`deactivateProfileFromClerkUser` on Clerk user deletion), a different table and module from `learners`, so a registrar's manual `learners.is_active = false` dropout cannot be conflated with access management.",
+      "evidence": [
+        {
+          "resource": "repo://modules/auth/data/provisioning.ts#L149-L167",
+          "version": "repo-lines-v1:sha256:8069a9f86310084f6ea4a43bfcc08eb9ca7cf19f4ec50e915813f6d9898c53d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOTVmYzk5N2FiMWI5ODkzNzhhN2M0ZWNmNmU1MThmMjI3ZmU3ZmQwMjRiNmIwMjYxNGE0M2JhN2QyNjMxNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/learners.ts#L124-L137",
+          "version": "repo-lines-v1:sha256:89fee26f5220e54fbda6f3427a7e0ef70340ccaeeb89e52e044e591d772139c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWVjYzA2MTA2NmZmZDk4ZTVmYzBmNGUwYTMzMGUyZDFmNmJiNDI4YzNlODhmYjE3ZjBhNDE0Mzk3NDliMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYWEzYmFkNDhjN2Y0ODc1MDNkZDk0MTY1MWU5N2MwZWNiODRlNjIyYjc5YzE1NzZjMDgxYWNjYjQ3NzZmMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a4464d100714be3b49285e9978d29a5",
+      "statement": "Both product documents still teach the retired rule: `docs/MASTER_PRD_SRS.md` states \"a scholar with ≥ 5 absences is excluded from TSF billing\", `docs/TRD.md` hands eligibility to `modules/billing/domain/*` and calls its tranche constants \"TESDA-fixed constants\" (which is where the flat count came from), and `docs/IMPLEMENTATION_PLAN.md` still plans `absences ≥ 5` — while `modules/billing/domain/` contains amount, packet, rate, readiness and statement math but no eligibility file. Rule 31 ranks both documents below the ADRs.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L143-L145",
+          "version": "repo-lines-v1:sha256:fd5ff498368dbfde0ef1684a22dc1da34be189971de6c9259e9c17fd8d9f4ba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NWY4ZjY5NWVhNDQ2MmUyYTMwODZiYWMwZWFjNzU0YWMyNzU3ZDJjNDJhMmYzMGEzMzljYTM2MGI1Y2QzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5OWE4OGQyZjg2NGUxYzI0MDE5ZmY5N2VhZjdkZGI0NWFmOGZhYjU1MWE3MTYwN2RlMDVmYTIyMGZlMjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU1MDM4MjQ1ODE0ODMyNTYwNzQzMDk2ODM0NDBkMDFjYmQxOTYwYTdhOGRhZTQxMTdiMmI1OTkyYWI5Nzg5OCJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L398-L409",
+          "version": "repo-lines-v1:sha256:b65a6d63b6583ca1d20d5601f8a9602c1898c7b984c6035debe5a442c8ddbadb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZDllMjM3YzJmNDFhNDk2Y2U1MDcxMmJlZTEwZTRhNTFmMDkyMWZkYjYyMjFhZDVhMzE2NTM2ODEzMzhmNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YmNlNWUwY2IyMGU0ZGIwZmIxMmQzOWM4YjI1YjczZDFhMWY1ZjZmNWU3YzY5MWNmZTYzZmRlMWY3OTdjMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZmFkYzE5OGNjN2EzNzZkMmU4ZjM2MDgxMmYyYTYyNzdmYmRiNDdlZDU1MGVhNmUyOWZhMjRjOTU3NWFjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDdkZTAyMzQ1NDczYzA1YjY5MGE5MDczZjEyMWI4ODUzMDA4ODMzOTE1NjUwMGUzZjBjMTliMmU5MDkwNDYifQ"
+        },
+        {
+          "resource": "repo://docs/MASTER_PRD_SRS.md#L570-L570",
+          "version": "repo-lines-v1:sha256:a6b9d711e68e080f414a5f3e35e1ffaba5d021131dd30bd89507a2d11b08db1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZiOWQ3MTFlNjhlMDgwZjQxNGE1ZjNlMzVlMWZmYWJhNWQwMjExMzFkZDMwYmQ4OTUwN2EyZDExYjA4ZGIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZiOWQ3MTFlNjhlMDgwZjQxNGE1ZjNlMzVlMWZmYWJhNWQwMjExMzFkZDMwYmQ4OTUwN2EyZDExYjA4ZGIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZiOTRiYWY0YjFkMTI0NWVkNGIxYjE3Mjg2NTU4ZTczYjJhZDlhYzc2YmZhODBhZGI4YTY5NWFhNmRlYjRhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU5NDM3MTdhMjFjN2U3MzE2Nzk4YWI1Yjc1MDUwNDdlZmZjNmQyOGY1MjU0NWM4N2Y4ZGM2MjlkNjdlYWRmNSJ9"
+        },
+        {
+          "resource": "repo://docs/TRD.md#L634-L641",
+          "version": "repo-lines-v1:sha256:f3f20f536f2af2bb2463eaeaee934313eb00f1b06433362aafdeb6037b284a81:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE4OTkyNTg3NmVmNThjMDE4Y2MxN2I4ZWY5MzdiMDM1YTE0ZTIzYTNlNTI1NGY2ZDBlOGYyYmQxMzJjZDRlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmY2Q0YWRhMzQ3YzQ1Njg0Y2MxMTM1ODRlMzE5M2E5ZTYxZDhjYTBiMjEyN2Q3MmQzODRhNzI0ZDUzNWE5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZiMTU5YWNlODdkMjkzMTg1MmY0MDY0MGM4ZTkzYjMzZWQ0MDk4NzA0MWY4MmQ3ZTk0ZTIwZWE5MDhiM2ViMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIxMjdiYWRlZmYxN2MwNjgyNzIxNmU4NDE4YzExOTBkNjVjODZlNjZjNTM0OWZlYjBhMGViMTk4MjE1ZjUxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d8ef2ae029b45dda35e5eb969df1007",
+      "statement": "As shipped, billing readiness reads the hand-typed progress rather than attendance: `mapBatchRow` fills `progressPct` from the `progress_percent` column with an `orZero` default, and both `isBillingReady`/`billingGate` and the packet final-tranche unlock (`PACKET_READY_THRESHOLD`) compare that number against 80 — a drift the KPI average avoids because `metrics.ts` takes the attendance-derived pair instead.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L245-L245",
+          "version": "repo-lines-v1:sha256:e945e7c19965fc502bc724cc3aa1faa39774d53666cbebd69bb44351f03fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRhNDJmYzdkODhmMGFlYWY0Mzc1YmM2YjRkN2VlMDFlYzFkYWIzZjdmNmY5ZWJiMTVlZjUxYTJiMDg2MTMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NGFjMmMwZjBlYTAwNDkwNmU2YWM3MDc4ODljMGQ0NjVmMGZlN2U5ZTc3YjIxNTQyYzM4YzM0OWRkNDhlNyJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:c2c7805bf4e6b85b1cc476a1f44cdff4ad071f8669ce618bdc078018dc601d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzY2E2YzUzMGViNTlkYzcxNDRkYjllZmU2NDM2YmM4ZGUwNGQ5NGY5ZWZmOGQ5MWNmNDhkNDg4NmYzN2MyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0MWExZjQ0ZjZjYmVhYWRkMWJhMzQyYTlmMjBjZmQ2ZjZkYzAyYTM5OGJiMmYyM2NlYmNiYzcyZGE5N2ViMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxYWM3ZDg5MWJlODExNTZlNzUyYWU2YzkxNTE2YTc2MjJiNTQ1NmY4MzU3OWMwZDM4MzI2YjAwZjNkZjAxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRlMjFlNWU4OTA2MmNkYzQzMWNjNDgzNmI1Yjg3YzJhZTAyYmU3YjRkNzA5NmFlYzMyMTdlM2I5MDYxOTgwMiJ9"
+        },
+        {
+          "resource": "repo://modules/billing/domain/packets.ts#L140-L152",
+          "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
+        },
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L24-L25",
+          "version": "repo-lines-v1:sha256:6320f9740bda43defa0cfa82bcbd0bd99bb45a301c660252d927ca7b9bc8a50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5MDgyMmE0Nzc4OGU4MzI5OTk3Zjk1YmUyNDUwMTkyMWRmYjRiYmUyODlhODc2OGZhNWRhNWUyZjcxN2M2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmZTg1OTkzMmFkNGRhZDM5OTAzYWFiOTc2NmNlMjE3MDA4NWI2NjMyMGI2YmI2N2ZkNDQ5ZjIxMjZmNmM2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_37cd1297872946b8919d33ed907a88c5",
+      "statement": "`totalSessions` is mapped with `?? null` rather than zero-defaulted (so a missing denominator stays distinguishable), while the `currentDay`/`totalDays` compatibility shims derived from the same `completedSessions()` call do fall back to 0.",
+      "evidence": [
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L276-L284",
+          "version": "repo-lines-v1:sha256:ae4019c3deaf239dc4ec76d3d283bbf1e647761b9fa5d423ab7ad5db7f4909a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwODgyZmQzZjYxYTM1NGMwZmMyZDFiYmMyMDcyMTM0NTk0NmRkOTg5NTQ3ZDhlZDc5MDIyNzJhNjliMDFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAwYzM4NDkxMGJlMTlhNjNjYzU5OTU3YjAxMmQ5YTc4OTIwZTU1NmQ0OGZhNjZiMDYzNjEzMWVmODgzMTc4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM0YjQ1NDUwMjhjMDg3NTIyOGYxZjViODcyZTdjN2U5Y2M4ZjU3MjEzZjQ2MjM4YTU5MTY0YTgyY2VkMGM5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBhYjNiZWUxMjAyZTY0NzA4N2E5OTIwMmJhZmU3YWIyOWFjOTdiMmQ1MGFkZmFlYmE1MTQzY2Y2YmQ5NjYwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4defe8ddca9e433dadba628e12609b3b",
+      "statement": "The `attendance` module is already registered in `eslint.config.mjs`'s `domains` array, so the import-boundary zones that make its `data/` private to other modules exist before any of its code does.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L35-L43",
+          "version": "repo-lines-v1:sha256:b3109562c8d5a61acf6ac729e773a9be8132f62e7bb1b6159e4eb48fbaef397b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxZDZmOGI0ZWRkMjdkZmQzYzQ3OWIxOTE5ZmE0MTU5YjczMWNlYWY3YTMzOGRmNjFkN2IzZDI1M2M4ZGQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFlYjI5ZjhkMjIwYmJjZTBmOTdkMjc3MDA1MmEwY2M1ZjQwNjZiNjE2MTcxZGM0ZWE4Yzg4NDg4ODI5YmRhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFhZjU2OTEyZGE1MDU5Y2Q1MTEyZjA0Y2Q3ZDI5NTlhYWRiOGJlMTdiM2MyYjBmNTY4ZmRlMGU1MmQzYWJiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYxZDNiMTlmZGM2N2NlMmEzNzc1MGUzZDY5MTA5YTgzMzg5OTQwMDQ2NTA3ZjViYmJlZjhmMDEyYTNkNTg1YSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L6-L11",
+          "version": "repo-lines-v1:sha256:c2a47e9682766a72e044d13103a23c17a172ce533c99725869d3ea84d7230803:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjRhNDAxOGNjZmY3OGFhZTRkNDc5N2FlMWJmYTBmOGE0M2Y2ZTI1MDU4ZGFlZGZhNDdlMTUxODIzMDQ4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRkMmQyNGZjZGMzMWE3OWYyYTNlNmI2OTM1MTlhMTkyNjQxNmU2NGE2ZDBlMTMzMWJjNThiODZkNDg5YmI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJjNWFkYzdmMWM5ZjA2MGE4YjQ3M2ExNjJjYTRmMTlkYzBkZTVmY2IxZTBiODBkNzVmYTRlMjE4NjMyNWJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_70ce50355dd347a287a28a6f8f1619c6",
+      "statement": "`database.types.ts` has no `attendance_records` table at all — the table exists in code only as an inline embed shape on the batch query's row type — while it does carry `learners.is_active`, and it hand-carries `batches.billing_deadline` ahead of its recorded migration, so a new attendance wrapper must carry `excused` and `max_absence_percent` as possibly absent rather than trust the generated `Row`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L308-L312",
+          "version": "repo-lines-v1:sha256:7621c37974c2dc5e537ff833fd56ecfc6cbaca5161ad28876b4b15db149a3403:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgzZDRjYTI0YzYzMTRlNWMyMmJhNTI0YjM1MjgxM2EyMWI0YjMwN2UzODNmNjQ4YTJkNWM2ZjE0YjUxZmJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIwNmZmZGFmZjIzNjBlNzI0NjdiNjBkMTVhY2YzMDIwNTgwNmY5NTIzYTdhYWY1Y2Y3ZDlkMjEwNGJkYmUyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk4ZDQwNWE1OTVjZjkwYjRhZWU4MGM5NGVkMDllOGZiNzVkYzJmMTEzN2M3OGY5NjA5YTU4NDY0ODA5ZmJmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhjMDMxNjljMDUwOWI2ZmJiODI0Nzk3YTRhNzdiODk2Zjk0ODU3OGM4MDllYmRhODA2ZDk5MTM3ZGU3YTI0ZiJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/database.types.ts#L367-L367",
+          "version": "repo-lines-v1:sha256:e6a589bc0ca9e8f8918efddcfe517e7092140ca560766113f08aa6771a9d3714:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNTg5YmMwY2E5ZThmODkxOGVmZGRjZmU1MTdlNzA5MjE0MGNhNTYwNzY2MTEzZjA4YWE2NzcxYTlkMzcxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNTg5YmMwY2E5ZThmODkxOGVmZGRjZmU1MTdlNzA5MjE0MGNhNTYwNzY2MTEzZjA4YWE2NzcxYTlkMzcxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUwOWI3Y2JkMWQyOWFiNjEwOGExYmQ2NTE3NWJmMDE3OTEzOWQxODVkNzgzYWE2ZmNiMmVmNzExNzI2MzNkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjMxNzRhMmEwNDI2MzI0MTVhMmI1YTZmZTA5ZWJiMWI0Njg1MmRhNGUyN2IzOWIwZDU0MDVmZTQ0MWNhYjg5NiJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L40-L46",
+          "version": "repo-lines-v1:sha256:0928d63c16a32b537273e5debe8ad87be469f16812eaa3693d66893198976593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjEwNjU3ZjM5NzM3NzFmZDk0Y2U2Zjg1YzIzMmExYzIwNTlmZTE0YWNkMjBhMGYzNzExY2U4NTIyNTNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5MWJmNzIyYzRlZjQ1MDUyMWQ2Nzc3YWNiNThkNWY4MzQ3YTZiMDRmMjA3YTg4M2ZiOGUxM2JmMzZkOGE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI4NmFhNDFkNWFjNmU0ODMzNWY4Y2YxMzUyNTg1OWNiYWI4ZjM2NmIwY2ZjYWU2ZDhhODg2NzZhNzg1ZDYyYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T03:53:19.438Z"
+  }
+}
