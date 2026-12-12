@@ -1,0 +1,906 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:07cb8a8aa606b4a05b528969f5bbcb65b75c9da99d9620f01e53d9dd93ecca67",
+  "claims": [
+    {
+      "id": "claim_3161f57f9e3044309c9b4373865a42e2",
+      "statement": "The verification loop is ordered `pnpm exec tsc --noEmit` → `pnpm lint` → `pnpm test`, cheapest signal first, and has no npm script for typecheck on purpose so typecheck reads as a step in a sequence rather than a product command; CI mirrors that order so a boundary breach or an enum the mapper forgot cannot merge.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L36-L43",
+          "version": "repo-lines-v1:sha256:e9c314c114c95fae60eb71865c076eabd7727d389344691f26a2e35bf7c62442:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkNTk1MTZkMTM0MWIxNDY0YWNiMmMyOWI1OGMxYWQ5ZjM2ZDVhYjlmMjc2ZmM5MzQ3NWQ5ZDQ3YzRhNzRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiM2FkMTJiMjI5Y2ZhY2JlYjkzZDBiNmMyNzE3OGFiMDZlZGRiYTAzYTI3YjEwYTQ5YjIzNzNiZDk4MTRlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgzMWZhODQ5ZDA4NTk4OGU0ZDRmYWQ0MGQxNDZlZjk1NWQyMjkyZTdjN2ZkOWQ5OGRjOTIyZTQ4NzljNWFmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L17-L24",
+          "version": "repo-lines-v1:sha256:96d9c85f6dd3f2469ba4091c6eb788f6243045da36a8c9c1bbc48e7133135083:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNkY2Q3ZWQyNWM4YWQ5YjQ3MDg4MTczMTk3Y2Y2OGU3M2I4ZTY1Y2Q3YTdjNmZjMDYxODYyNjAxZmJiM2JkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM0MWVmYmM3NmFjMzhjZTY5ZWE0NDg0Y2VjNzQzODdjY2JhYThjZWFjMmU0MmYxMDIxYTdhMmI0ZDRiYjYyZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L10-L22",
+          "version": "repo-lines-v1:sha256:7b903be428cf10805d1407186f5d665516e70f4bfa4af68d9e762acc520f379f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYTllYmJjZWZiN2MwMjEyZjJjYTdiMjk0NTU2YjFlMzMwZTdmY2E3NjhkZWZhNmZiZmJmZWU3OTZmODRhY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwOWVlMmFiYmZkZTY3NWVjNmJhNmQ0MThjMTNkMzNjNGQ4YjhiNjVjYmE2OTVmNTdjZDY1YjgzMmFkMDliN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZDIwMTdlYjA4MmIxMzA3NzE4YTM4YzJiNDU3OTY0M2Q4ZDdiMWIwZDI2ZjJlYjU2ZWUyNWMxNmYyMDg1M2EifQ"
+        },
+        {
+          "resource": "repo://tsconfig.json#L1-L33",
+          "version": "repo-lines-v1:sha256:7b79fb6dde52a2cda573bf27ffe36efddd5290b85fa4f705419d661f302579c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NGUwMDEzNTNlZDM4NzgwYTBiZTUwZWZkMjhjNTQwOWU1YzBkMTI0ZWJiZTkyODhhMjM0ZDFhMmU0NGZmOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c27250fcd2fc4c36b797977855588401",
+      "statement": "`pnpm exec tsc --noEmit` is the only automated defence of RULES rule 18, because `DB_TO_UI_STAGE` in the batches mapper is a total map and a new DB enum variant must fail compilation until its UI treatment is chosen.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L63-L63",
+          "version": "repo-lines-v1:sha256:8a60b4a353de5929b5eab227c74043219d123b589470f7b711278bd7d5e29422:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE2MGI0YTM1M2RlNTkyOWI1ZWFiMjI3Yzc0MDQzMjE5ZDEyM2I1ODk0NzBmN2I3MTEyNzhiZDdkNWUyOTQyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE2MGI0YTM1M2RlNTkyOWI1ZWFiMjI3Yzc0MDQzMjE5ZDEyM2I1ODk0NzBmN2I3MTEyNzhiZDdkNWUyOTQyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFkZDc1ZDgxOTQ4YTNiYTY0MjFlNzlkZGJjOTZkZTdmODBjNDAyZDkxNmI3YThjMWVkNGUwOGJiZDAwYTcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk2ZGQxNzE3YTYyMGYxNGJiYjYzM2JkOWUyN2IxZjQ5YTM1YjUxNWM3Yzk2MDA0NDNmZTNiMzk0N2ExZDhmZSJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L61-L62",
+          "version": "repo-lines-v1:sha256:0cec12228519fb2d127126573986c6c84d3a4981379cde196f173c753abf2000:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVlOWQ0MmNhMDJiZmRkOTIxOTMxN2VjM2JkMTc3MTA1N2U1YzgzZDBlMzkwZGI3ZjliZmVlMTJkM2M4YWM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZhNDY1ZTcxMDEwNTNlZTQ5NjM0NDIxYTZiYjhlNDQ0NWI4MWM0ZWZjZTY0NjlkYTFhZTkwYWEzNjU2NjUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M5YzZlNWIyZTRkM2Q2NTliMzU2ODFmNTVhODBmOWU2MWZlYTQ5NDZmN2Q5NDhkN2VhYTQ3OTQ3Nzg4NzUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkYTEzZGYyNTIwYzFjMmQxOGU4NGYyN2ViNjUyYzliYmU0NzRhMDZiNzMzOTg2YjYzZDNlNTU1Yjg0Y2Y0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_422581612d4248a8aa6d77aa282e5432",
+      "statement": "`pnpm lint` enforces RULES rules 7–10: `import/no-restricted-paths` zones in `eslint.config.mjs` put `app → modules → shared → lib/supabase` in the linter, make each module's `data/` private to other modules, forbid `shared/` importing `modules/` or `app/`, and confine `database.types.ts` to data layers.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L39-L45",
+          "version": "repo-lines-v1:sha256:aeb4071b91ea1ce88cdc52cc5964ec607165226410bb68bf553059541839b510:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNlYjI0M2YwODc1NWY3MDVjZmVhMzcyMGEyMmI3NzcwNDIzMDI2ZDM1ZmEzMWIyYmZjYjRhYzY4Y2E1ZGMxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ3ZjdkMTU0ZGM2YTEwZjY5MDA2NjA4Y2NmZDRmYWM5OTcyYjY0YTY4OTdhZmNiYzBjZjY0YjAxZWI1YzM3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRmYWQ5OWQyODdkOTUwMzA2MGM1NzMxY2RjNWMxY2JhMzkxMjg1NDNkYzcyYWRkYWZlMzBmOGNiNGZlZmY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcwNWFlMDRmY2M5NzJjMWY1Y2FiYzNmMGMyMWIzM2FiZjcyNGViYmVkNzQzZmRjYzMzODZmOWY2YTc2MmU5NSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L26-L47",
+          "version": "repo-lines-v1:sha256:f7686e0ff1ebad8bddac311f0943883c19ad781a13ebc61dd657da41f1da97c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGMyNTEzZDE3NjJjMmUxZjExNTVmZGNmYmY4NGM1ZTUxYzRhOGI0NzU5ZTU3ZDdmNTE2ODcxZWVlNDcxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMTVkYzA3NTEyMTZmMDYxOWVlNWJjYWI2ZDM0YTdlZWY4MmYzZjQxOTBjZjcwNWY2MjBkMjQyNzU2NTU2ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMTBlYmUwZGE0Mjg2MDRhN2FhNTJmNzU5OWJiNjdlMTMwNDQ2YTJlZDNhNmJmMTQwNWNmMjk1OTBkOThmYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f052e9906dbc41b385236e4322961531",
+      "statement": "The same ESLint block adds a warn-only `complexity: [\"warn\", 15]` audit, which flags maintainability cost without ever turning the lint step red.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L49-L63",
+          "version": "repo-lines-v1:sha256:9cd3eb5e6438f657102382233808ebeff37e2d0a697bf472f98e80eca459ba11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NGZiZmFkODNiZjNiMDVhMmVhOWZjYzcwOGYwMDVhZTVmOWQwNjdjMTY5ZmZhNGI2NGI2ODJhMTQwOTk0ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYTdjZmQ2ZmQ4NjlkZjg5MTM5ZDVjM2Q5OTQ1MDYyNzU1ZWI3NzU2ZTliMTM5NTE1OTViMzg5Y2NhODkxNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MjdlMDJiZTlkNWFkMmEzOWZmNWE1NWMwNTlmMWJhMWIwMmZkZWUyMDIzNWYwM2Q1NTJiYzdlMTk2NGYxYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bec114885654240ab87ffb7bccce0d9",
+      "statement": "`pnpm test` runs `vitest run` over `tests/unit/**/*.test.ts` in a `node` environment with an `@/` alias, so rule 19's guard ordering is pinned by `tests/unit/tenant-access.test.ts` asserting that `withTenantAccess` never overwrites a `sync-failed` or `unconfigured` snapshot with `no-tenant-access`.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L63-L67",
+          "version": "repo-lines-v1:sha256:f86d9c6163383682e63bbf31a1ca3b9b684ce38d45ec1007d2138454bd8cb182:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5MDM1ZDQ5OGM1MmQzZjAwMWQ2N2U2ZDAyZjExNTkzNWI1YTYwYTEyOTQ3Y2QwNzMyZTgwOTgwYTdmMDI1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA5MGIyZThlYTg5ZDliNWU5MjM3ZDU3OGIwZGY3NjBhYTllNGIxMTJjYTQxOWI0NDNiMjFhODQ4NjIyMDhjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjAwNjJkOTcwOTI3Y2Y2NzFmOGVmNThkYzhkMzU1YWM2NTQyZWQ0NjIxMWZlYzAyZmFkNDAyYjFmMWVhNTA1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBjOWIxNGNjNWU4NDM5YWQ4NGMwYTJiMzFiYTMxZTU4NzhiMTQ3NzRhOGJiYzI4MzZiMTY5MjUwYjM1MzYyNiJ9"
+        },
+        {
+          "resource": "repo://package.json#L16-L16",
+          "version": "repo-lines-v1:sha256:241fc249efa71b0e7a97f7f4eb8b89494a59cb3f87d71be6aad63aa3ba5e3d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUxNjg3NWVmZTIzYmMzZDQzZjE5MjcwNDg2OGVkYjU1Njc0MGEwNWJkMTYwMmFlODQ3MDBlNWJmNWVlNzVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJiNDdjYTJjZmUxMzYyYmFiNDM0ZjY3NzY5NDA3ZjU2OWU1MDZhOGI2NDcwYTMyMzc0MDEyNzNjZWM5NmE4OCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-access.test.ts#L92-L98",
+          "version": "repo-lines-v1:sha256:1169ad8be849100ddd2e73a9c437534e2d778c7ac35d07196753b71ceb9d06fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFkOTlkYTgxNWU5YTNjMzg1ODc4MzAyMmZlNDRkNzc3NjJlMmMzMzQ2NzA5MTk2NDkxM2RiMjViNDczMjAzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIyY2NmYTkzYmY5MGEyNDU0Y2E5MjNlNzQ4OTQ2MjZiN2ZiYTk0NzcwN2NjMzEzYmQ2ZjgxZDY5MjI0NTJiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        },
+        {
+          "resource": "repo://vitest.config.mts#L1-L15",
+          "version": "repo-lines-v1:sha256:fc785a98add7e25ff3253b216e2c52c097a6e3ba695732e8360a068cb4f88de7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YTE5MjExYzNhMDNiOTg3OTQ3ZjI0YjY5YmRjYzQ2OWY0Nzk0ODI5YTVmNWE0YTE4OGVhMmUxODE2NTRiOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28d373cd8b3f4b87b26941df01b1afd9",
+      "statement": "Node 22 is hard-required and pinned in `.nvmrc` because Vitest 4's rolldown calls `util.styleText` with an array argument during startup; on Node 21 or older that throws `ERR_INVALID_ARG_VALUE` before any test file loads, so the failure surfaces as a bundler trace with no test summary.",
+      "evidence": [
+        {
+          "resource": "repo://.nvmrc",
+          "version": "repo-file-v1:sha256:f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L28-L31",
+          "version": "repo-lines-v1:sha256:8c40de92fb5ca632687897f4d7f9e91d8f37bdea13099eaf25d29e430331dd11:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhkZWU2MDdhZTgxMjc5MTViMGJiNjQ1OTJkZTEzZGZlMTFlOWQ4NDM1YWFmNDBmNDUyMzcwNjczZGIyMzRhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFhZWY3ZDdkYzE2NDQ5MGFlODZlZTRmNzdmNGFhYzEyMDI5NjVlMjdkOTg4NDQ5NGU0NzFmZWRlZjZjZThkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM0MWVmYmM3NmFjMzhjZTY5ZWE0NDg0Y2VjNzQzODdjY2JhYThjZWFjMmU0MmYxMDIxYTdhMmI0ZDRiYjYyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg2OWYwYWMwZDA0MTg5NzIwNDc5N2NiZjdmMTQyMmEzNTAzYjEwNDQyYTIzMWFlMGIxOTAwNzc3ZDY2MmMzZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L7-L9",
+          "version": "repo-lines-v1:sha256:e09ee2abbfde675ec6ba6d418c13d33c4d8b8b65cba695f57cd65b832ad09b7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY2MDE1NTQxMjJlZmU4NTVkNTZlMTBjYzliYWYyMDMxY2EzZjRhYjExY2RiYTIyZjFlYmM1ZDM5YTc1NTgyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg4YTAyMWZhYjRlMGVhMzZhNDdlODA0ZmJkZTE3YWE4YjFjYjdmNGMwMmRkNGI5YzdhNDk2M2ZmNGE0ZDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYyYjVhMTM2NjRhZDk5MzgxYTZkYmU1MmUwYTBlNGQyMTAzNTVlYTQ4ZDkxOTQxMTc5NjA1ZmJhMmIzM2FmNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea04e775c72d49fc81221df6b4195a5b",
+      "statement": "`tests/unit/dashboard-domain.test.ts` is the shape to copy for rule 35's fixed as-of dates: it builds every case from a `dated(days)` helper with `daysToBilling` precomputed, so no clock is read anywhere in that file.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L127-L128",
+          "version": "repo-lines-v1:sha256:159c138480fc933de5615d406096fe91ae670a4596a34a49456c96e376a7f3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Y1NjkyZDFlNDA2Nzc5MDEzM2Q5NjM3MjA3YmI4OTVmNjlhOWNhYTMyMTk2Y2I3OGM3ZjdkYjljMmI2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RmNjhlZDk2NjJlOTI0Y2RhOGZjNzIwNzY4N2FkOGQwZmFjZmNiODljZTk4N2JlOTg3MzljMTRiYzZjNzMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L43",
+          "version": "repo-lines-v1:sha256:827003718fe1c4d1dd4491ea747922864f4f5b8301dfc899561d5f1316b47fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2QwMjkzNjc1M2VlZWYzMGQ1YTcxNWI2NzY0YTUzN2VmMzRhYmIyYjViZmY2OTY2ZWI0OTJmMzE4MmVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OGZhZWZkM2ZlMmYxMzkwYTA5ZDgxNzU0YTllNDExNzdjODA0YjVmYjRjZWZmMmQyYTVmNDFlYzk4ZWU1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_53725d3b776e45bdae57a905b9d66cb8",
+      "statement": "The one test that does read the clock, through the mapper's `daysUntil`, freezes it with `vi.setSystemTime` in `beforeEach` and restores with `vi.useRealTimers` in `afterEach`, asserting a day count derived from two fixed calendar dates.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L145-L159",
+          "version": "repo-lines-v1:sha256:c03c8d9ef7921b9b1e7739d2e8e6b953e2b7dec36282486ac8b09952a85e6f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTc4MGFlOWVmMDQxNGQ3MzQ0YzI1YTQwMjlhYzlhMDQxMzkzNWUwYjViYzJmYjUwMDJjMTUxYWIwMDVmNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NmEzZDY4Y2E4MGEzMzJiODRlNWFhOWI4ZGFkMjk1MTI5NTgxN2M0MjBlZWZhYWQyYWVlOWYwODI1YjNmM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c77d36665c844de9bb5431b39d319bff",
+      "statement": "`tests/unit/supabase-server.test.ts` mocks both `createClient` and Clerk's `auth`, so it proves how `lib/supabase/server.ts` decides to call them — no template argument, throwing `NO_CLERK_TOKEN_MESSAGE` on a missing token — and is explicitly not an integration test against real Supabase or Clerk.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/supabase-server.test.ts#L1-L23",
+          "version": "repo-lines-v1:sha256:52afe18f0e0e4ea351f7898b7604fd7364515d74167f9f6315a820fc8afca2b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NWE1YWQ2NDE3YTAyMTI3ZTE5NDk5ZDg1MmQyZmYwODY3ZDM4MmRmNzMyMTBjYmZjZTQ2MjI4YzM5YWIzN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NDcwZmMwZjNkNDk3MWZkODhjOTU3YTYyYTAxYjEwM2ZmMTgxNGRiNDkyZjU5OGE3NDMzYzFlNzczMmJkMjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef0e531aa69048259a515d47717344c2",
+      "statement": "`pnpm test:e2e` boots a real Next dev server through Playwright's `webServer: { command: 'pnpm dev' }` and runs one spec, which calls `page.goto('/dashboard')` and awaits a `/sign-in` URL.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/auth.spec.ts#L8-L15",
+          "version": "repo-lines-v1:sha256:c129f3020c850d632d5829eda8c450e3a94a9cd080e9e09a7dda38478e0873f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkYjQ5NWY4YWM3NzhjZGYxZjIxZGZiYTFhOTI4MTZhNjAxYzljNWY0MjY2ODVlYjhhMDBjYzczNzkxNTBhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E4MWFkZTBkNzMzNzI0YTdhMjQ1ZWQ4OGQ5YTQyNDZjZTJiOTkwM2UzNTBjYTA5N2YyOGY4MjE0Mzk0YjEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        },
+        {
+          "resource": "repo://playwright.config.ts#L9-L16",
+          "version": "repo-lines-v1:sha256:cd7b3036f0e5c6b240a5891abe7d0063e5de9b46197bfff8c1b1987dee73e3c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI5MGIxNGRlZDI0MjQ3ZWE3Y2VmZjRkOTYxY2ExNWViMDZjNTlmOGI3NjYyZTA2ZDc3MzVlZTg2ZTA0MmVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI4YjdhNWE1YWI2NTFmM2EyMGE2OWI2MzJlZjY4YTEwMDFjYzhjZjViMDM4MDJlNTEzNzcxNWFkMGI5ZjcyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a3c1ded6bb947acafebd6dac832723e",
+      "statement": "The e2e assertion proves the gate's location: the redirect comes from `requireAuthenticatedUser()` as the first statement of the dashboard layout, not from `proxy.ts`, so a route group placed outside `(dashboard)` is what the spec catches.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L41-L41",
+          "version": "repo-lines-v1:sha256:f95483ad1f6b0272d2a6aee343bb8ed0cdd50102d97f5934a9fa7e03d4c55e8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1NDgzYWQxZjZiMDI3MmQyYTZhZWUzNDNiYjhlZDBjZGQ1MDEwMmQ5N2Y1OTM0YTlmYTdlMDNkNGM1NWU4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1NDgzYWQxZjZiMDI3MmQyYTZhZWUzNDNiYjhlZDBjZGQ1MDEwMmQ5N2Y1OTM0YTlmYTdlMDNkNGM1NWU4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM0MjQwNDE2ODU0NmUwMjJkYzcwODY1Y2FjOWM2YjA3NDlhZjBjOWNmYTNkNTkwZWQ4ZGViODkwNTQ3MjA4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRhZTMzOTc3MGUyNjJlMjFlMmRjNjY4OWZhODliNWZjMzMyOTM0YTFmOGExZWQ3ZTlmNjZjZjJlMDY2ZjNjOCJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L12-L13",
+          "version": "repo-lines-v1:sha256:03a2a7eb120ac2eb659e2270c1c55ce88c159ad78399bcc67c3ed3760240e099:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjMxNzRkMzE1Y2E1M2FkM2M2NjE1OWQ0YWRjYWViZGFjMDAxMTBjNjljMzhjMzgxNGI5ODFlZmZlZTk3MzcxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM3NWFiZTk1NWQzMGM5NWZlZGZlNzM2YTc1NzBjZTdlMmJkMTliN2VlNzYxZjA4ODBjMjcxMzIwZGI5N2NiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWEwMGM1ZWM5NmQzNGJhYjhmN2JjMGIzZmYwY2IyZmYwNzRiMmQ4MTA3OTAxZTUxNGVlY2UyZTk2ZWM2N2Y4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA4MTBkNGY3ZTljODY5ZmUxOTVjZjMzNjhjMjBiNjY5ZjMyN2RiYzgzZDIwMzcwZWJjMTYxMzdmZjQ5NTcwMiJ9"
+        },
+        {
+          "resource": "repo://e2e/auth.spec.ts#L4-L7",
+          "version": "repo-lines-v1:sha256:4bd4bd3f407de9d5a7fecee11c110cb7f2d5c8e9250a7db467c4b63f17686958:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkyOGQxNDM3Mzc0MjFiMWEyYTEzZTc5YjQwZTQ1ZTVjZDA1M2FmYWQ2NTc1YTZhYTllMGVhN2EzODFiZGRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU2NzJkNDA2Yjk0MmJiMzY5MjU2ZTYxNmI4ZDY3MTk0YzA2MDJhYzIyY2Q0ZTBhM2I4NmY2YmEzYTg0NWZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQyNDY1YzhhMjUyOGVlYWVkNjkwMDgzZTEwYWRkYzFmNjVkY2Y0OGE4NzNjMDE4ZDg3Y2ExMGM1MWQ2ZTQyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM0MDc1YTEzMzUwNDlhYzU0YmJkZTE1MjVlYjM4ZjM1MzI3ZGMwNmJiMDFkYWYwZDQ2NmE2YTc3YWE4ZDgzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba313aefe33b475fb80fd510478ef6e3",
+      "statement": "A global Playwright setup project calls Clerk's `clerkSetup()` before any spec, and each spec calls `setupClerkTestingToken()` to get past bot detection.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/global.setup.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:bdc537f62df3160c4b17063a475b2d6d5af1c30e74e511b12d2a8786a3619aef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNjFhOWRmZWIwMjlkNzY3NjRiNjk1NDZjZmVmYTQ4MzBiNGFiZjJiMjAzYjNmY2JiZmU3YjQwZjBlNDM5NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://playwright.config.ts#L22-L35",
+          "version": "repo-lines-v1:sha256:5a2922784b04a7aaf203f99d4c6ce0b9a0a65445b57fede89666e1201eaa22e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhODE1MmM0YTRiMzFkZjE2YTJlYzc1YWM2YTIxOThiNDZlZjMzMWU1Y2M1ZjUwYWZiMjViYjQxODJiODMyYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjQyNzFjNWNlMmQwY2U1YWYwZmE0MDM0OTIwMTY5OGVkYmEwNTc0OWU0Y2YzYmY2NzFmMWNkOWI3NTM0MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00fc73d9e9c44f9fb4288519145f95d1",
+      "statement": "The e2e run depends on Supabase env plus a Clerk test instance documented in `.env.example` (the `pk_test_*`/`sk_test_*` pair and `E2E_CLERK_USER_EMAIL`), so it is permission-gated, and production Clerk keys must never be used because Clerk dev and production instances issue different user IDs.",
+      "evidence": [
+        {
+          "resource": "repo://.env.example#L1-L8",
+          "version": "repo-lines-v1:sha256:759c86e4515c8e92397877a39f7e48a17e776a35a7ca188442ca5bfa394e590a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFiN2ZlOWRkYWNkNGFiNzY4YTBlM2JhZDRjZjY3NTg4YTg0YmJjZjRlMGRmOTk1YmEwMWM5MjZjNjA1MmVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2ZGU1ODViZmE0OTFlOTRjZjRkYmM5MDk2ZWM2YWJiOGU1MWE2ZmYwNDM5MTllY2I1ZmFkZTBmYzc4MzI2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FjYjBhMjg1MmQ0NmMyYzZhMmI2ODcyNzZkZWFhZTYxMmFiODhlOGU5Y2E4YTQzZWQ4MjliNDc0ZWYyNmE4MyJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-005-demo-account-tenant-scoping.md",
+          "version": "repo-file-v1:sha256:e35d38d9905dc29e0c6889bf26b0be55190623b0d8a955c25584d6ec1e93bbbd"
+        },
+        {
+          "resource": "repo://supabase/seeds/dev_profile_memberships.sql#L1-L10",
+          "version": "repo-lines-v1:sha256:426039e7a418d925a7989abfe3103cc45bf97553e7c24d0c56df3a4f7c77267e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzliMzc2NmNlYjY4MTRhM2QxNTM4Mzg5MDgxYzcxYmQ3MTlkNjc2NzMxN2YwMjI4MDdiZWE4NTA2NGI2NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYTc2MGU0NmNmYmIwOTFhYWNiYzY3ZDk3ZDlmYmJlYjFmNzI0MzNmMWUyYzRkMzgwZWU5OTc0MzcyOTk1ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNjk2YmVkODIyZTU1ZDE5NWMwMzhlOGRjMmE0MTczNDdkYzA0YzgwOTYzODAzYjY1MDM4NmFmOTZiN2NmYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b1b0e715d684b44b2dd41ff2a30a380",
+      "statement": "`.github/workflows/ci.yml` is a real gate — it fires on every pull request and push to `main` and runs `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm exec tsc --noEmit` and `pnpm test` on Node 22 with no secrets, so an import-zone breach or a non-compiling enum cannot merge; what it still does not run is `pnpm build` and `pnpm test:e2e`, because only App Router compilation catches some Server Component errors and the e2e run needs Clerk and Supabase env.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L43",
+          "version": "repo-lines-v1:sha256:344ac071ac6f32b5812eff267f1d05f8a1cf4c339d67299f771938eb0764ddfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjNhZDEyYjIyOWNmYWNiZWI5M2QwYjZjMjcxNzhhYjA2ZWRkYmEwM2EyN2IxMGE0OWIyMzczYmQ5ODE0ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L12-L18",
+          "version": "repo-lines-v1:sha256:d5fdc3e4e723d081d671ecc05f89b4f364eb789ddeb8d2a7ba742b4aa608874c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5MmY0ZDYxZWI0NjJjYTcwYjZlYTJmYzg4ZDk3OWFhYWJhNjlmMDdlNzg5OWUyMjRmMDMzN2I3ZTY1MGNhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZGY4NzJmNWRjYWM3MWI0NDIzNmY0MDBhNzRmOGJiMTgyMDczY2FiNzA3YzY1Y2ZiMTk4ODI2ODY0NGQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE4NDA4MzllMzVkYWMwZTk5YmU0MmUyNTkxYjRjODY4YzkwNjFmM2QwM2QwMmI0NWUwNTZhMjMzMmQ3NDM4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhhOTJiZmZlNGVkY2MxYTMyNzMyZDczYzU4ZDNiNGYzMGZmNDFlYWQ0NWNiMzZhNjc1ZjQyOTIyYThjZWExNCJ9"
+        },
+        {
+          "resource": "repo://playwright.config.ts#L9-L16",
+          "version": "repo-lines-v1:sha256:cd7b3036f0e5c6b240a5891abe7d0063e5de9b46197bfff8c1b1987dee73e3c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI5MGIxNGRlZDI0MjQ3ZWE3Y2VmZjRkOTYxY2ExNWViMDZjNTlmOGI3NjYyZTA2ZDc3MzVlZTg2ZTA0MmVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI4YjdhNWE1YWI2NTFmM2EyMGE2OWI2MzJlZjY4YTEwMDFjYzhjZjViMDM4MDJlNTEzNzcxNWFkMGI5ZjcyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_27bf3a069a2948f4828feb0d87ef4d6e",
+      "statement": "Real-Supabase RLS and tenant-isolation tests are outstanding: `docs/IMPLEMENTATION_PLAN.md` reserves `tests/integration/` and `tests/security/` but neither directory exists, so every authorization claim rests on reading migrations.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L33-L35",
+          "version": "repo-lines-v1:sha256:7a2f753ab7f04247ec045c3fe9aa725235b89ae95578678786647ea6bcbb3563:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ViN2VkNGMxNmI2YmEzOTE0NmNkNzBiMzIwMGIyNjU5NTc5YmU1YzgzOTc1NGIzNDg1MTNiY2YzN2JmNjc0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU0OWJjNDg4OTZiZjBjOTEwYjJjZWFiYzhkZmMzZWYyMmQyNDg4ZjIyZjk4ZWFkYWE0NzA0NWE5YThkNmQ3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgzN2MxNDk4YzM5ZWZkNzk1MWE2NjkyZWE2ZjM0ZjNiYjg2YzMxZjA1YjMxYjUxODcyNzJmODQ4ZjJkMWI3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdhNzU3OTk3M2ZiMDZkZGEzZjcwYzIyMzhjNDIxYTFlMDBkZjE2MjEwZGUzMjY3ZGJhYTgyZDRhZTZmNjJkYSJ9"
+        },
+        {
+          "resource": "repo://RULES.md#L127-L128",
+          "version": "repo-lines-v1:sha256:159c138480fc933de5615d406096fe91ae670a4596a34a49456c96e376a7f3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Y1NjkyZDFlNDA2Nzc5MDEzM2Q5NjM3MjA3YmI4OTVmNjlhOWNhYTMyMTk2Y2I3OGM3ZjdkYjljMmI2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RmNjhlZDk2NjJlOTI0Y2RhOGZjNzIwNzY4N2FkOGQwZmFjZmNiODljZTk4N2JlOTg3MzljMTRiYzZjNzMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L112-L119",
+          "version": "repo-lines-v1:sha256:c6d5df427de81bb324607bdfb3c4b7e164e0379d2aec1b053bc55aa989c7f391:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NmMTFhZDQ0YmQzYzFkNDg1MjJiZTU1MDdhNDhiNWQ5ZWQzODc0ZDhkNGM0MWMzMWQ3MTRiZWJlZDY1MWNlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIyZTM3YzYyZjMzYWU2MzE0ZDQ2ZDJkOWQwZDNiNWM3M2E0ODkwOWYwMmUyZjIwZTI3MTQxNGMwYTE1YmZiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRlNzUyMzRhNmYzMWI4NjMwMDI5ZTFiZTI2ZmZlYWVhOGQwZTc0ZGYxZWQ2ZjNhMWM1YzcyNTI3NTk2MTNiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhjNWJiNTQ1YzA3ZWU1M2VlYTk1MTllNjRhODcwYmFjMzhjNmNlNTk3ZTllYTIxZWJjMTU1ZDczOWM0MWExNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_930d495aeeb54da698bb3ae04babf74c",
+      "statement": "Because RLS tests must hit the hosted project with no mocks, they are gated by RULES rule 36's permission requirement, and a missing Supabase env makes them fail in a way that reads like a policy bug.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L132-L138",
+          "version": "repo-lines-v1:sha256:70d486b149fd086164a089f162e70f35ad1a3334546cd056d452f8bb5f78dd1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwNTlmZDk3YTQwYzg4Yzg2YzZmZGVkNWE3YTEyZTYwNDMzNTdmM2I5ZWRmODc2YzA0MTllMDBjNzhiNmE5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2ZjAxY2EyYmRhMzZmYjNlMjRiZGU3Yzk3ODNkNDViMzc5MTY0ZjA3MTU0MTA4MTVkYzAzNmNhNTQzMjNlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM5YTY5MDQ2NDZhYjFlM2YyMDU3NmJmMTIxOWIyMjIwYzFlZWQ4NGJiYmZiMDUwYTY0ODI5MjQxOWU1ZjU1OCJ9"
+        },
+        {
+          "resource": "repo://supabase/config.toml#L324-L336",
+          "version": "repo-lines-v1:sha256:f6435e051f22e2dd9ceb3a02b9079a49bd5d5b175befb49146d74bcd7cf6c807:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTYwMDBkYTY3ZTljN2JiOGJmMzAxNjY2NmU4MThlZjk1YjhjYzFkYWQ1MjgzYWUzOWQ1Y2NiMjZlODgwOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhY2I2ZjcwMGQyMzUyNzMyOWIwYzUzMWRhYTY3ZjdhNGNjNzY0YzIyNjliN2QwZjllYzBlYTk5OTY1YzA2NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNzFlMjliMzYzYjZmY2JlZWU4MThhMjgwYTU4ZDcxODA3NWI3NTNmNGQ4Yzk1MjAwODZkYWJhNjU0OTI5MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYmZlODVlMTA2NTQ2MDIzMjI1YzFmNzZkMmNhMWVjYTdjZmZhOTU3ZjQ0NzQzZjdiMTRjMTZiZTlhNGM5NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4609b39944f4f79846aa0436718dbbb",
+      "statement": "The suite leaves the I/O half of `data/` functions uncovered in places — the write flow of `importLearnersCsv` has no test while its `domain/` half and pure `summariseWrites` do — so thin-looking files must be read for whether the missing coverage is I/O before being taken as regression.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/README.md",
+          "version": "repo-file-v1:sha256:8391392b086c88cb77cf710881ed792b8fc7c8f6730635ac0852e6b8fedceb8b"
+        },
+        {
+          "resource": "repo://tests/unit/learner-import.test.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:379f3027b40f87068b6f03950f7eba2eee563934f764b785c4c5378a063bb26a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA4ZTQ2OTFiYTY1MzE0ODhiZmUxMzM5NjNlMmNjMjU5OTMwYjQxZjBmNTVhYjVlNWNlYTJhZDYxMWQ4NDE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlNGU2OGNiZDI4ZWY1YmYyOTIyOTQ5YTM5ZDVhMWQ5Y2NkZTg5YmNiNTAzZTA5MWQ4MDA4YTY4YjM2ZjU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMxODdjY2IzYWUxYTNkY2VkNGM1ZDhkOGJkMjFhZjM5Y2UyMTliMWU1NjhjZmEyMDZmMzY5YzE1YThiZDNkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f5610d8bf7942d299f4f5a52ffd83de",
+      "statement": "RULES.md §9 is stale in the repo: rule 34 still says there is no test runner and that `pnpm test` is a placeholder, while `package.json` defines it as `vitest run` and rules 7–10 are already lint-enforced.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L123-L128",
+          "version": "repo-lines-v1:sha256:53993c0c457e16701d630200c7a7fa76be2feafc73608bbd5bf44449fc159d77:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQyYWE4ODYxZDUwMzdiOTIwZGU5MjMzZTE1NzE0MDNlN2FiMjZlNmUyODFlOTNiYjIyMGZjOTkwYmVkYmExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q1MDk4ODI2YjUwMjhkNjNhZTVlMTA5ZTVhMzNhZjg0NmZkZDNkNTg5ZTA1ZWIxZTE3YjYwZTJhZTE3ZGZjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L26-L47",
+          "version": "repo-lines-v1:sha256:f7686e0ff1ebad8bddac311f0943883c19ad781a13ebc61dd657da41f1da97c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGMyNTEzZDE3NjJjMmUxZjExNTVmZGNmYmY4NGM1ZTUxYzRhOGI0NzU5ZTU3ZDdmNTE2ODcxZWVlNDcxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMTVkYzA3NTEyMTZmMDYxOWVlNWJjYWI2ZDM0YTdlZWY4MmYzZjQxOTBjZjcwNWY2MjBkMjQyNzU2NTU2ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMTBlYmUwZGE0Mjg2MDRhN2FhNTJmNzU5OWJiNjdlMTMwNDQ2YTJlZDNhNmJmMTQwNWNmMjk1OTBkOThmYmYifQ"
+        },
+        {
+          "resource": "repo://package.json#L16-L16",
+          "version": "repo-lines-v1:sha256:241fc249efa71b0e7a97f7f4eb8b89494a59cb3f87d71be6aad63aa3ba5e3d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUxNjg3NWVmZTIzYmMzZDQzZjE5MjcwNDg2OGVkYjU1Njc0MGEwNWJkMTYwMmFlODQ3MDBlNWJmNWVlNzVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJiNDdjYTJjZmUxMzYyYmFiNDM0ZjY3NzY5NDA3ZjU2OWU1MDZhOGI2NDcwYTMyMzc0MDEyNzNjZWM5NmE4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50dd3903e04b43e884d393208bf30c50",
+      "statement": "`pnpm lint` is the bare `eslint` script over the flat config, so the strict zone set of `import/no-restricted-paths` is what the linter applies; it must be run locally before every push because it is the only automated enforcement of those import rules and the local run is where an agent or author sees the violation.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L12-L12",
+          "version": "repo-lines-v1:sha256:b9f1e41d88f4aebf8fb670a61c9e6a678f4ba639fbb23122812211d86c84154d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmMWU0MWQ4OGY0YWViZjhmYjY3MGE2MWM5ZTZhNjc4ZjRiYTYzOWZiYjIzMTIyODEyMjExZDg2Yzg0MTU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmMWU0MWQ4OGY0YWViZjhmYjY3MGE2MWM5ZTZhNjc4ZjRiYTYzOWZiYjIzMTIyODEyMjExZDg2Yzg0MTU0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE5MjFmYjg5YWVhYTA5ZmEyMDY1MGY2Mjc5NDMyMWNkMjIxYWFhODc5ZGUwZTE3YjE4ZTdiNzRjNWI1MWY3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhiMmRjOTdlYjA0NzBkOGEzMDFmMjAzNzkzNzgwODkwZTgyMDBlYTQ2ZDViYzYzNjBmMjA1NzM3OWU4NWQ3MSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L26-L47",
+          "version": "repo-lines-v1:sha256:f7686e0ff1ebad8bddac311f0943883c19ad781a13ebc61dd657da41f1da97c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGMyNTEzZDE3NjJjMmUxZjExNTVmZGNmYmY4NGM1ZTUxYzRhOGI0NzU5ZTU3ZDdmNTE2ODcxZWVlNDcxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMTVkYzA3NTEyMTZmMDYxOWVlNWJjYWI2ZDM0YTdlZWY4MmYzZjQxOTBjZjcwNWY2MjBkMjQyNzU2NTU2ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMTBlYmUwZGE0Mjg2MDRhN2FhNTJmNzU5OWJiNjdlMTMwNDQ2YTJlZDNhNmJmMTQwNWNmMjk1OTBkOThmYmYifQ"
+        },
+        {
+          "resource": "repo://package.json#L14-L14",
+          "version": "repo-lines-v1:sha256:551b18c075a648752da7862776867b2d6a252455ee76944633fd500923b210b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUxYjE4YzA3NWE2NDg3NTJkYTc4NjI3NzY4NjdiMmQ2YTI1MjQ1NWVlNzY5NDQ2MzNmZDUwMDkyM2IyMTBiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUxYjE4YzA3NWE2NDg3NTJkYTc4NjI3NzY4NjdiMmQ2YTI1MjQ1NWVlNzY5NDQ2MzNmZDUwMDkyM2IyMTBiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE2MzRlNmE3OTFjNzcyYzE4MmEyMGEwMjUwNTIwZGIwZTdmNTBlYzA5YWY2NDVkODJmNWFiOGI2MTNkNzM1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg3ZTk3NjU1MTNjMWU3YmJlNzc5MDExMTI3Yjg4ZDNmNjUyZWY0MWM1YmE1MWRiNDAxODA5YTc4Mjc0OGM5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ca46982d2484d2fa3afc9fee21f2eaa",
+      "statement": "CI's `ci.yml` is the repository's only merge-blocking gate: it runs a single `check` job on Node 22 (checkout, pnpm setup, setup-node, `pnpm install --frozen-lockfile`, then `pnpm lint` → `pnpm exec tsc --noEmit` → `pnpm test`), cancels superseded runs via a `concurrency` group on `github.ref`, holds a 15-minute timeout with `contents: read`, and needs no secrets because the unit suite makes no Supabase or Clerk call.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L43",
+          "version": "repo-lines-v1:sha256:344ac071ac6f32b5812eff267f1d05f8a1cf4c339d67299f771938eb0764ddfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjNhZDEyYjIyOWNmYWNiZWI5M2QwYjZjMjcxNzhhYjA2ZWRkYmEwM2EyN2IxMGE0OWIyMzczYmQ5ODE0ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30d135df229843bd8f93aaeb49fd6d0c",
+      "statement": "The other workflows do not gate code: `openwiki-update.yml` commits regenerated wiki pages, `claude.yml`/`claude-code-review.yml` post agent commentary, `stale.yml` closes idle issues, and `qodana.yml` runs the `qodana-js` starter profile whose `failureConditions` block is left commented out in `qodana.yaml`, so it reports findings without a severity threshold that can fail a run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/qodana.yml#L1-L29",
+          "version": "repo-lines-v1:sha256:142d87354cf58b355977bb4eac4ad902e4f98e05f5c33427cab0df7d15f38c8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjM2QyMmU1YTJlYzZmOTU2N2MzMzlkMjk4NzJhYmUyNzBmN2QxM2FiNjY0ZjJjZTJhNjUxYzE1YjNiOGU4ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxODY1OWQwNzUzZjk4MzQyZTNmMTJjMTYyZmZlZTdkZjJhNGZhMmQ3MGY0ZjAwOGZhYjkxNDQyM2YzOGU2NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://qodana.yaml#L26-L43",
+          "version": "repo-lines-v1:sha256:29c6925de4c810248e1c081024016d390250a2d69320aab0067a446e213c23aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYzM0ODNmNGJiZWFjNzUzYjA1NjVjYWFjZmRhNTMwNTc4OTdlYmM2NzExZGNhYjVjNGRiYzE5ZThlNTUxM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MjQ0YWNjZGQ3OWY1N2E3OTY0YmI1ODQ2NWYzMzhmYTIxZTk0NTUwZTkwYjUwMDQwNTg5NGJmMzgwZDg2Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNDgyNzZlZjczYWY5ZDlmY2Q3MGRjNTBmMDE0NjU0YjQzMzkwNWEwYTA0MTU4YjI1ODc0MDcyM2M2MzBiNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NWU4ZjczZTAwMzRlYThhZjI0ZDY3YjM3ZjYzZDg3ZGMyZjE1OTFmNjAyNjNjNjAxNjhmMTA4MmY3M2JlNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1daba5ee72ab4c43b2d945fa5b790715",
+      "statement": "A green check says nothing about RLS: `tests/integration/` and `tests/security/` — the directories `docs/IMPLEMENTATION_PLAN.md` §5.3 reserves for real-Supabase isolation and security tests — do not exist, so green covers domain and mapper correctness only and a tenant leak ships green; the nearest thing, `tests/unit/tenant-scope.test.ts`, is a pure test of the JS selection layer.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L123-L128",
+          "version": "repo-lines-v1:sha256:53993c0c457e16701d630200c7a7fa76be2feafc73608bbd5bf44449fc159d77:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQyYWE4ODYxZDUwMzdiOTIwZGU5MjMzZTE1NzE0MDNlN2FiMjZlNmUyODFlOTNiYjIyMGZjOTkwYmVkYmExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q1MDk4ODI2YjUwMjhkNjNhZTVlMTA5ZTVhMzNhZjg0NmZkZDNkNTg5ZTA1ZWIxZTE3YjYwZTJhZTE3ZGZjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L489-L497",
+          "version": "repo-lines-v1:sha256:7feb734727bc270a77e6a9d377de29afd43faa338487d3f30526222c284b31d0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdjZDE5MDFjZTgwZjM2NDYxMjExNTk4ZWM2YmQ2ZmMyZWQ5NDkzODZkNjU2MTgwYjZhYTJjZmM0MmE5ODYyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNiODljOGU5M2M1YTIzMjljZmJiNWQ3ZTIzMzFlMGQ2MjZhYTZiMDYxYTAxMDA2Yjc5NjQ5M2I0ZWIxOGIyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYzNDA1OWZlZGJhOGY3MjhmNWMwZjRiMjgyZGNmYTBlMjc1MDNmNDliY2QzNThmYzNlYWI2NjMxNzQ4ODFjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ5NTRmNTA5MTAzOGRhNzUwNWJjYmJlNGVjYzk3ZTQwMDJkMTliZDRmZTNlYTA5YTY3NGExZjhiMzgwMDEwZiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L1-L28",
+          "version": "repo-lines-v1:sha256:01fa1c2e1c96824570c1915f1cbf91f9dac336b51f96b0aa1e961283ca18e888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmM5NTFlOTljYWQwYTUyNmQ4YzNkMjdiZDc1ZTYxMWU3OWMwOTViZTRkOGEwYjk1ZjMzN2Y3NmU2N2E1NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMjhhZDA3MjE4NTc1OGJlOGY5MGZjZjVjZWY0MjJhMDA3NzVjYzljNDdlZjhjMjc0MTM0OTkzYTRhYzMyZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abf4bbb672c94fa5b54ef82e212401a5",
+      "statement": "Each of the three loop steps defends a distinct rule level and ordering is cheapest-signal first: `tsc --noEmit` is the `[types]` force behind the total `DB_TO_UI_STAGE` bridge, `pnpm lint` is the `[lint]` force behind the `import/no-restricted-paths` layer zones, and `pnpm test` is the only place `[review]`-tagged behaviour such as rule 19's guard ordering gets a pinned check.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L12-L14",
+          "version": "repo-lines-v1:sha256:69abf87335d57549c3737d955f672b4a9d2b29d3173f426a2d9a73079e4ffb3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmMWU0MWQ4OGY0YWViZjhmYjY3MGE2MWM5ZTZhNjc4ZjRiYTYzOWZiYjIzMTIyODEyMjExZDg2Yzg0MTU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI5NGIwNTgxZGI1ODc4OTg3N2IwOGY0NDk5ODM2ZTkxNDY4ZjFjNzY4OWU4NmFiODc5YjgyNmJhZmMzMjc2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE5MjFmYjg5YWVhYTA5ZmEyMDY1MGY2Mjc5NDMyMWNkMjIxYWFhODc5ZGUwZTE3YjE4ZTdiNzRjNWI1MWY3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L16-L48",
+          "version": "repo-lines-v1:sha256:7cf25b229c23bef6a0bf3f85f17bd1df54ac8237cc7afbd9d3ec30ca9abf0517:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDczMWQwNmMyNGRmZGM5ZjRjMTZlOTQ0MWI3OWFmZWMxZjQ5ZWVkOTAyNTA2ZTlmNGE5ZjJmOGUyZDc0MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZWM4N2E0Mzg0NTMzODdmMDU1NGRiNzk3MjU0N2I0NjdmNGI3NmFhZmFiZDczMGE4YTE4OTRhOTc3OTA4OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYjE4OWRjM2NhZjdmN2U4MTQ3YjEwMzYwZDNlNDMxMzUyZDVlMmVkNjIyMjgxNTc0OTc3NTYyOTI1NjVlNTUifQ"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L135-L178",
+          "version": "repo-lines-v1:sha256:38591bee68ed7562531a49f29b7e2c28eb50c8f1a0851dcbb65362edac8d66c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZDE5NTEzODhiYzc0NDhiYmVlZTk3ZWU1Y2NlOWE4MzIxNzBkNmJjNDc2NGIxMzVmZjFhNTY1MjVhYjFlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGViNmViZWE4MDBiMzk4MTc1YWQyMjgwMGVhNDBmYTc0MjQ0OGZhYWQ0YTVmYTIzYWE3OTcxYTFhN2QyODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNTBlNGIwYWM5M2QzODY3N2E1NDgyMmQ5MGEyNDNjNWNhMTc4M2JmYTZjYzEwMmY0ZmU4NDQyMjJjNDNiZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMmNhOWNiMTk2ZmVhZTZmMjJhYjI1NzM0ZWVhNjJmZGFlMDQ1YzdiZjFmMzY0NWFmNDZhMmY1NjA4NDkxYzIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-access.test.ts#L92-L98",
+          "version": "repo-lines-v1:sha256:1169ad8be849100ddd2e73a9c437534e2d778c7ac35d07196753b71ceb9d06fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFkOTlkYTgxNWU5YTNjMzg1ODc4MzAyMmZlNDRkNzc3NjJlMmMzMzQ2NzA5MTk2NDkxM2RiMjViNDczMjAzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIyY2NmYTkzYmY5MGEyNDU0Y2E5MjNlNzQ4OTQ2MjZiN2ZiYTk0NzcwN2NjMzEzYmQ2ZjgxZDY5MjI0NTJiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cd59478cee844428e479b604210256d",
+      "statement": "`vi.setSystemTime` is called exactly once in the entire suite — in `batches.test.ts`'s days-to-billing block, hooked in `beforeEach` with `vi.useRealTimers()` in `afterEach` — because the production mapper is the only place a real clock is read; the rest of the suite takes its as-of date as input, which is the preferred shape.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L145-L159",
+          "version": "repo-lines-v1:sha256:c03c8d9ef7921b9b1e7739d2e8e6b953e2b7dec36282486ac8b09952a85e6f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTc4MGFlOWVmMDQxNGQ3MzQ0YzI1YTQwMjlhYzlhMDQxMzkzNWUwYjViYzJmYjUwMDJjMTUxYWIwMDVmNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NmEzZDY4Y2E4MGEzMzJiODRlNWFhOWI4ZGFkMjk1MTI5NTgxN2M0MjBlZWZhYWQyYWVlOWYwODI1YjNmM2QifQ"
+        },
+        {
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L43",
+          "version": "repo-lines-v1:sha256:827003718fe1c4d1dd4491ea747922864f4f5b8301dfc899561d5f1316b47fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2QwMjkzNjc1M2VlZWYzMGQ1YTcxNWI2NzY0YTUzN2VmMzRhYmIyYjViZmY2OTY2ZWI0OTJmMzE4MmVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OGZhZWZkM2ZlMmYxMzkwYTA5ZDgxNzU0YTllNDExNzdjODA0YjVmYjRjZWZmMmQyYTVmNDFlYzk4ZWU1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ec125bf3e334358a66ad08f4ab51289",
+      "statement": "`E2E_CLERK_USER_EMAIL` and `E2E_CLERK_USER_PASSWORD` are declared in `.env.example` alongside a `pk_test_*`/`sk_test_*` pair with the instruction to use test keys only, while the single spec `e2e/auth.spec.ts` needs only the anonymous `/dashboard` → `/sign-in` redirect, so the signed-in e2e cases those variables serve are still unwritten.",
+      "evidence": [
+        {
+          "resource": "repo://.env.example#L1-L9",
+          "version": "repo-lines-v1:sha256:999832ddfbab819fea46e4a0fcadd71da941f150cf52d6b92707c54a9b70fc0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFiN2ZlOWRkYWNkNGFiNzY4YTBlM2JhZDRjZjY3NTg4YTg0YmJjZjRlMGRmOTk1YmEwMWM5MjZjNjA1MmVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FjYjBhMjg1MmQ0NmMyYzZhMmI2ODcyNzZkZWFhZTYxMmFiODhlOGU5Y2E4YTQzZWQ4MjliNDc0ZWYyNmE4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://e2e/auth.spec.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:354cc9613971f6951b935075b765487af67f029e3f73f65347e21b273d60c53a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f94cd95a72648499e525d7b73bf4e8c",
+      "statement": "RULES.md rule 34 is stale in two ways — the suite is no longer 31 specs (31 unit specs plus one e2e spec now exist) and `pnpm test:e2e` exists — while rule 35's substance (fixed as-of dates, no mocks for RLS) is the governing testing rule; `pnpm test` is real `vitest run` over `tests/unit/**/*.test.ts`, not a placeholder.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L118-L122",
+          "version": "repo-lines-v1:sha256:d8b5891a34261d220fcf2e695f116a9a0d42ee5ef9f75adf782a23bd3f7af0ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdjYWIzNDRiZTdhNjZlNTkwYzQ2OGI1NWMwNzlhYzk2MDAxMjZiOTI1OTBiODhkNGNjM2M1MzY5MGM0OWYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI2NjViNTlhYzY1YWY5YmMxYjc4MDM2MTIxNmVjNWQ2YTBmZmNjZTRiN2FmZWMxMjFlNjJjNDlkZDZiOWNkNyJ9"
+        },
+        {
+          "resource": "repo://package.json#L9-L17",
+          "version": "repo-lines-v1:sha256:0f35917dc3f9ba5fd5de1d808df0b457be5d528c1a8ba4371dfe8d90074424bd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNkYmQ3Y2EyZDEzYWQzNTFkMjBkNzYzOTJjNDI3MzI3NzdmYjU3MmVlZmRjZmI5NTU1ZjcwYjQ0NDQ5MTIyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQyYTc5YmMwN2UxZTM1YmNhNWFjYmM5NjFjMzkyZmU4ODU2MTIwNjFmOWEzYzAyNjExMmIxYjBlOGI0NzFhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ2N2ExMjFmNjJjYzJlMjk3Y2E0YzI3YWI4NzJjZDYxOTBhOTIwMjRmMjdmZTBlNzY3MWY5YTdhMjU1YWQyMSJ9"
+        },
+        {
+          "resource": "repo://vitest.config.mts#L9-L14",
+          "version": "repo-lines-v1:sha256:a2681652d70d20c68968f82b21192ad79e408b49c15cfb84f58d9434ef24ec6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ3MDdmMjIzMWRjNTcwNzM2MWI5MWEwMDk1YWNhZjU0YWVlZDVhOGIxNjMxYmZlZWU2NDFhYjM3MDI0OGY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13ba2cc2c615432eaf662512b04a70a2",
+      "statement": "The four-step loop is ordered lint → `pnpm exec tsc --noEmit` → `pnpm test` → `pnpm build` so a boundary breach or impossible enum fails before any test or build is paid for, and `pnpm build` comes last as the only step that catches Server Component compile errors.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L35-L43",
+          "version": "repo-lines-v1:sha256:bb21182497841622c6e03e3d6000976a8e6339fd8f90ef9548f8b1b5b8be57be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiM2FkMTJiMjI5Y2ZhY2JlYjkzZDBiNmMyNzE3OGFiMDZlZGRiYTAzYTI3YjEwYTQ5YjIzNzNiZDk4MTRlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU4NzA4YzllMWRlYjdmMzQxOWIyMmFjNzE2NDgyMGJjNjBmZTZlYWMyNmM0MTE2OGQ3NTI3MDg3NDZiMDI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L17-L24",
+          "version": "repo-lines-v1:sha256:96d9c85f6dd3f2469ba4091c6eb788f6243045da36a8c9c1bbc48e7133135083:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNkY2Q3ZWQyNWM4YWQ5YjQ3MDg4MTczMTk3Y2Y2OGU3M2I4ZTY1Y2Q3YTdjNmZjMDYxODYyNjAxZmJiM2JkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM0MWVmYmM3NmFjMzhjZTY5ZWE0NDg0Y2VjNzQzODdjY2JhYThjZWFjMmU0MmYxMDIxYTdhMmI0ZDRiYjYyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55fd458cef9d4ab6b7e9076cf8fd4f6f",
+      "statement": "A spec that has to exercise a real clock calls `vi.setSystemTime` on a fixed as-of date (`2026-06-01T00:00:00.000Z`) in `beforeEach` and restores with `vi.useRealTimers()` in `afterEach`; `vi.setSystemTime` works without a preceding `vi.useFakeTimers()`, and this is the only such call in the suite.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L142-L160",
+          "version": "repo-lines-v1:sha256:fb776c8b63e67916c9f0ebf979346ef4880b828b1b89fcb5157c935f76832a3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmM1NDQyY2VmNmEyM2I2YjRmYzk0YWVmMzBmYmVlNmE3NzE0MzAyNTc4NzQ3NWY0ZmE1MzFmNzY4YjBlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMjM1MzdiNWQ5MDg2ZDRkNDQyNjM4ODZlNDJiYjJmNTc0NDQzOWI4YmM5ODYyOWNjOWJjMDgwNzRiMTUwMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b13c462bccf42238a0b9891ab308841",
+      "statement": "Fixtures are copied from the nearest existing helper rather than invented as sparse object literals: `fixtureRow` in the batches spec derives its return type from `Parameters<typeof mapBatchRow>[0]`, so mapper-shape changes break the fixture instead of drifting from it, whereas a sparse literal type-asserts past fields the mapper actually reads.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L7-L45",
+          "version": "repo-lines-v1:sha256:b7c6459471201d5cf5c3293eee40efd9dba981651531e23d76bb0dd587a0556f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YTg0YTgwMDc4NTMzYTRhZWEyZjAzZWZkMTUxOTIzZmQ1ODU2MjZiM2JiNGZiMjNjMmIxODc1M2ZkNWVjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OTI0Mjk0NGY3NDc3OTQ1ODkzM2RmMzIwMjgyYjYwZWUyZDE0NWFkOWEzMTkwMmNjNTVhZTUyZjZmYWQyMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ZGE0ZTkzNWQ1MzY4Y2UwYjlhNjg5MjRkNTJkZGFlZWU2YjFkOTRjY2E5ZTc2ZjJlM2U5NTMzYjBkNGYwNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fa95a80a1054498b5ea5b9f706dce10",
+      "statement": "`tests/unit/rqm-action.test.ts` mocks a Server Action's whole environment (`next/cache`, `resolveRouteScope`, `resolveTrustedRole`, `appendActivity`, both batch data functions), so it proves the action's own policy — non-member and viewer denied before any write, unreadable profile as `error` not `denied` — but not that the page hands it a real scope.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L8-L62",
+          "version": "repo-lines-v1:sha256:1ece6b946a2a58c226457b1f74122c954c1c78eda7aa9ccef8eb54ba99e78418:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZThkNDdkNGE0ZmQ2MWQ0NDQ1NmMzZWE0ZTgxNzdmYjI0NDE3M2I1YzE1YzFiY2Q3OGE2ZDdlMTEwYmQ2MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMjNmMzMxOTAyYjc0NjJmMWFmOGIxMWRjNWYwMmYwNmU4ZjUzZDNmMGVmMTQwMmJmY2Y2MjkzODJhZGExNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYmM0OGFjMmYwMDUxMjg4MTE0YTAxMGIxMzAwMmI0NzYzYzJhZGY1Yzg5MzA2MzcwMjZkYjk5ODQyYjAxZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMDg1MjdiZTlkOGMzNDFmMGEwYzZhNTQwMWM5ZTBjMTkxZTc5NzQzZjliN2U2M2FhMDc0ZDRlZDVlNTczMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3562eee411a94db38efb7c6580975922",
+      "statement": "The write path of `importLearnersCsv` has no test at all: its domain half (parse, validate, reconcile) and the pure `summariseWrites` are covered while client construction, the batch tenant re-read, the inserts/updates and the catch that maps a thrown error to `sync-failed` are not — the uncovered half is exactly the I/O half.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L160-L218",
+          "version": "repo-lines-v1:sha256:45e30d1e2fc57bc621ad1bddab7d49cc7ba66cb7af9cb33103e0bdd0df9b3add:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMGE3YjVhMjcyMDM1ZTNiNGM4ZWNjZDA3OGU5MWNiMGVjMGE2NzUyZmVmN2FkNmUwYjlmNzNkNzQ1ZjA4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NmFjMzQ0Mzk2NjE4MGI1N2Y1NjhjMTQyODY1OGU3YjAyZGU1ZDA2MGZlZjRiYjVhOThiYjJjNjdmY2QwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/learner-import.test.ts#L118-L137",
+          "version": "repo-lines-v1:sha256:a5c8dcaea557f86c285215620d4075cb1d2f82728c529a24ec4bdaabe4f0100f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYTFlMDhjNmMzODJjZDRmZmU4ZWVkNDVlNWY0NDA1NjU5ZTg1ZjUxOGIxNTJjZDAzNDVmOGNkYTc3NWU1NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce2fcb3e9e234b26a8d43799f7e6c709",
+      "statement": "`e2e/auth.spec.ts` proves one thing — the dashboard gate lives in `requireAuthenticatedUser()` at the top of the `(dashboard)` layout, not in middleware — and covers no signed-in role, upload, focus trap or `/t/<school>` tenant segment, so the tenant-scoped office routes are untested end to end.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx",
+          "version": "repo-file-v1:sha256:bf569a02d138a7144e83863026a89caf8309eaf989d7b84bb6f2175c21406067"
+        },
+        {
+          "resource": "repo://e2e/auth.spec.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:2706660ca2cd119fb48c5eaa0d7fda2b02a784907b437ec03dd265525ab6832b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2QzNTAzNDY0YmQ4N2RlYzMxOTcwY2YxNWViNjk4ZDhjMmY5ZGJkZjFjMjBmMjkzOTJhYmMzZWEyMjA2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_079c8b9df5b04eeebe8f22742548cada",
+      "statement": "`docs/IMPLEMENTATION_PLAN.md` §5.3 specifies `tests/integration/*` and `tests/security/*` with isolation-proving security tests and the suite in CI, but `tests/` contains only `unit/`; the RLS suite will need to cover a cross-tenant read, a role a policy should refuse, a storage path outside the caller's folder, and a service-key client used where no RLS sits above it.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L120-L121",
+          "version": "repo-lines-v1:sha256:1d6fa190baab19038603d5e3e42a0656b2e30266ddffa4bfca0a909544329d02:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVlMzAyNWE3ZDFiMGFhZTlkM2I2OTg1OWExMzYyOTJmNTJjMDlmMmRhM2M3NWE0ODU3OTFhN2Q2MzgwZjMxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBmMGUwODg0YjAxMzdhM2VlODZiOWM3YzBlZTczNGRhMDZjMGVhMTgxNWZmZGYyYzZlNWY3MTVmMjY2Zjc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY3MGM5ZmY4YzgyM2E5MmNmZWIzZTdkOWE3MzYzNDNhOGNlYWFiMWU2ZjU2NzRmYTY0Mjk3OWE4ZDEyYTA4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViYzRmODU4N2Q1ZGI1MWI0NGM2YWRhNDY5M2Y1MjMzZmU1NDNjN2ZiMzY5ZTgyMjEzOWIzMzdiOWFmOWMxYiJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L490-L499",
+          "version": "repo-lines-v1:sha256:e6e4704bc15cbcffa6d5ef6ccb61ca25c5f6222716206607c0bfb88f532fb990:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDdkN2M0YzkzMDE0MDViZThlNWIyMzNkMzM2MjRhYjIxNzRhMzYwM2JmMTBjYTZiYTYxNzQyMTA0ZjNmZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMDJkYzFlMzFiNmU1YmE0MGU0ZDZmYWM4NmE0MzMwYTg3ODBjZTk5MWM5NWI3MDgwMGI1MjM5ZGY3YzA3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzM1MDkzZThhYmEyZjk3NzY5MzVjYmZkODhkNjEwMjI1MWI2M2NmYjA4YjkzZjYzZmJjMmFiMzgyYjBlMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2c6a8ae1ddf4b5fa805df1adc10b5a2",
+      "statement": "`tests/unit/evidence-path.test.ts` sits nearer the security boundary than any other spec because the first storage path segment is the tenant check `can_access_tenant` reads and the file is mostly separator-injection coverage — yet it still proves only the string the app builds, never that the policy accepts it.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/evidence-path.test.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:72a990d1a12c3434d9636bf180110a56bd03a6e420a8c3e465f840f6843aa9de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MmRkMzYxYmEzMjEzOWEyMGQ0ZTA1YmZjNWU2MjMwOWIyZWUwOGM5ZDIwMDU0M2IzZGMyODZmYjk1YTUwZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12d1868ab25f41ff8989f6e6669f3839",
+      "statement": "Green specs are compiled against `database.types.ts`, so a stale or hand-edited generated type can disagree with the live database and a hand-copied fixture containing a non-existent column is invisible to `tsc`, surfacing only as a `sync-failed` in a real run; regenerating after a migration is a precondition of trusting green (rule 20).",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L58-L59",
+          "version": "repo-lines-v1:sha256:2be861f83ed580c3307b74c55c16782f0362707112ea263fff0445e052e73024:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmNWFhMDJjNDc0OGVkZDM5N2I0NGYwNzUxZTllMmE3MWIxYjhiNmNlZjU0MDAyOTgwYTNiMWFlZTU0NWU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFlMDQ1MzYxODlmZmU0ZjY2Y2U4ZThiYzIwZjM0NWYxM2ZhYTE1MzM5MTQ0YmI3NjlkNDllZGI4ZDE3YWU5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAwNjJkOTcwOTI3Y2Y2NzFmOGVmNThkYzhkMzU1YWM2NTQyZWQ0NjIxMWZlYzAyZmFkNDAyYjFmMWVhNTA1ZCJ9"
+        },
+        {
+          "resource": "repo://lib/supabase/server.ts#L3-L3",
+          "version": "repo-lines-v1:sha256:4d61adad9c7613a0eef6f25f039d50bc8d24ec199cbc1c9f82a8cc047ae49d13:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ2MWFkYWQ5Yzc2MTNhMGVlZjZmMjVmMDM5ZDUwYmM4ZDI0ZWMxOTljYmMxYzlmODJhOGNjMDQ3YWU0OWQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ2MWFkYWQ5Yzc2MTNhMGVlZjZmMjVmMDM5ZDUwYmM4ZDI0ZWMxOTljYmMxYzlmODJhOGNjMDQ3YWU0OWQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAxMGE0ZWRhY2Y3NThhOTc5NTRkMzhhMzVkZTYxMWQ3NjY0NjBlZWUwYzY0ZDMwNDNkNmYwOGI5ZjA2MTI2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjUwYmI2OWZhZjA1ZGM3MzE0MDFmZDZjZTk4ZDY1NDUyMTY2ZDA1NmExZWM0MTVmYmQyMWI1ZmZhYjkzYjg3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9a0d054060f4f5cacc16873dc9f1dda",
+      "statement": "An assertion checkpoint belongs in a PR body because rule 37's reviewers keep `Bash` to reproduce the loop: a diff whose only defence is a `[review]` rule — guard ordering (rule 19), viewer server-denied on a write (rule 4), error shaping at the action boundary (rule 6) — must name the rule and how it was satisfied.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L148-L160",
+          "version": "repo-lines-v1:sha256:748c8da938343d46d1f3e59abecf24aa6d8ffcdaf9463defe59207102400d2c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA0Y2QzZmQwYWNkYWVjNmQ2MjkwMDYwMDUxOTdmNjFmMzAxMDVmYjc2OTIwNmVjYTk4Mzg3NTYxMjliMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNjY0MjcyYjVlZDljZjA0OWRjN2QzN2JjZTJlZTBjZWQ0MzQ2YjgzZTMwZjc3ZTNhN2RjZjQyNzYwMmQxNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNGY0MDg1NjQxN2ZhNjE3M2ZiZDhjZGI5NmZjYTU1ZWE2ZmNjNTVkNGZjZWQxYmY3MjRlNzdjNWQ1ZjNiNzEifQ"
+        },
+        {
+          "resource": "repo://RULES.md#L44-L56",
+          "version": "repo-lines-v1:sha256:3ff00e4e2cc02a89b6b0ab843f649a4c2774f8945547c557121327202c2c285e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZTIxYzU1YzFhYjNiYTE3NWU5OTgzY2M5YWJjZTI0YWIwNTg0MDZhOTgwYmE1NTMwYzg5OWE2NGUwYzM5MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjY4Y2FlYTIwYTNkNzcwYmU3YTUwNTY4ZDczMjJiNGZkNzk3ZjkzOWRhOWYzMTE4MzZmODA0NzcyZGRlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjFkMDJhNjIxMTZlMTBiMDU0OGQ0MzE2ZDJjZGI1YTdhOWU5NjYyMDdmNjkyYmZlYWJjY2I4NjU0MWNmOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aef8d7bc39c94df1a81de7d47045fcf6",
+      "statement": "RULES.md rule 34 is stale: it still claims there is no test runner and that `pnpm test` is a placeholder, while `package.json` defines `pnpm test` as `vitest run` over the specs in `tests/unit/` and `eslint.config.mjs` already enforces rules 7-10 through `import/no-restricted-paths`; rule 35 (fixed as-of dates, no mocks for RLS) is the governing rule.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L104-L109",
+          "version": "repo-lines-v1:sha256:31423693bc3ca172293aaab92c75807ce324ef9ef1aa0dbd9817bffdb57b485e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQwZGY4MWQ2NzhhNzNkZTA3NTI2MmMwYWVjZTdhMTEyMzZlN2Y3ZjMyY2Q2OWE3YWZlY2M5NzY1YjM0ZWJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4NGU2MGUzNjc1MThiNzkxMTdjZWQzNTczNWRjNjFkODE0ZDZiMGMwY2QzMjk1OWQyNzAyNzJkYTYzM2EyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFmMjFlNDA0OWYyZjQzMTc1OGRmNjY0NGYyZTIxN2E0YzViYzkzZTE0Y2UyYTFiZDhmZTI1ZDkxNjI2NWRhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRjOTE0YTA5NGRmZDY2OTI1OTJiNjVhZTUyZTdlY2NiNDJhODFmYTk3MzEzODhkOTcwYzBiYzIxNWNjYWEwMCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L20-L43",
+          "version": "repo-lines-v1:sha256:b3712523c6851f187b6aebfe43b040c53b4a473b5eedc3c5317389240d9ab8b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyM2FlYmEyZDYzOTkyYjVjNDA2OTg5OWIzN2YzOWQ4YTlmZWU4ZTc1MWJiYzJhZmQ5MmE1ODBiODliMTc2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZWIyOWY4ZDIyMGJiY2UwZjk3ZDI3NzAwNTJhMGNjNWY0MDY2YjYxNjE3MWRjNGVhOGM4ODQ4ODgyOWJkYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NzhlZTAwM2U0ZjNmZTNjNmU2NDQ1N2ZjZGRlN2IzMzhjODZiMzY2ZmMxYzQ1NDA3MDA1MGUzMzkwNWExY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MWQzYjE5ZmRjNjdjZTJhMzc3NTBlM2Q2OTEwOWE4MzM4OTk0MDA0NjUwN2Y1YmJiZWY4ZjAxMmEzZDU4NWEifQ"
+        },
+        {
+          "resource": "repo://package.json#L12-L16",
+          "version": "repo-lines-v1:sha256:ff8b5c84272d9a57831d9308cda277765379c46fcfbd83b337867e69c92245f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5MmY0ZDYxZWI0NjJjYTcwYjZlYTJmYzg4ZDk3OWFhYWJhNjlmMDdlNzg5OWUyMjRmMDMzN2I3ZTY1MGNhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE4NDA4MzllMzVkYWMwZTk5YmU0MmUyNTkxYjRjODY4YzkwNjFmM2QwM2QwMmI0NWUwNTZhMjMzMmQ3NDM4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJiNDdjYTJjZmUxMzYyYmFiNDM0ZjY3NzY5NDA3ZjU2OWU1MDZhOGI2NDcwYTMyMzc0MDEyNzNjZWM5NmE4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0902b69ec45645e1aaa2145b2ecde06a",
+      "statement": "`pnpm exec tsc --noEmit` has no dedicated npm script on purpose (CLAUDE.md lists it as a `pnpm exec` step): typecheck is a step in a sequence rather than a product command, and `tsconfig.json` is strict, `noEmit`, and includes `**/*.mts` so the Vitest config is typechecked too.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L20-L25",
+          "version": "repo-lines-v1:sha256:ecc75fa7255536cb21c2b65f92edca55616e1db2d63e7f731621154c839856de:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3YjczZWJiNjJmY2M4ZThjN2FmNWI3YmYyNWI1MDdmNGZlMDA2N2NiNjAwOTU2YTE5ZTA0MThhMWNkNTk1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA2OWJmYzhiZTRmOTI3MGZmNjVjZGY4ZjMxZGViOWE1ODUyYWUwNjU5ZjhkMmJkYjdhNmJlOTEyMzg5MDliZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ0ZTIyNDI2YzY2MjE2OTdmNjNjNzkzNWRiNGU1ZjhlZWVhZWEyODk1NWQ5ODQ1OWRiOTQ4MmM3MzNkZDVlNCJ9"
+        },
+        {
+          "resource": "repo://tsconfig.json#L25-L33",
+          "version": "repo-lines-v1:sha256:055d93654ff00bfa1095a94e31874cb745885f0163a715eb929cb0d680b382a8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYwMzY1NmVjZDJiNjlhYmFkZDg5OTc1MDc3MDk5NjBmNmQ1NzQ2MThmMWQ5ZjliZTM4MDJmY2Q1ZTdhN2I5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc0ZTAwMTM1M2VkMzg3ODBhMGJlNTBlZmQyOGM1NDA5ZTVjMGQxMjRlYmJlOTI4OGEyMzRkMWEyZTQ0ZmY5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDViMDQ5OWEwNjVhMzU1YzdmOTM2MGYzZGNhMTI2YTEwNzY0MjA0MTkxZGQ2MjEwYzk4NTMzOTQ4YTZkY2EwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f35fa2aa7ec4b2fa5635ce0c1ba257e",
+      "statement": "`pnpm lint` is the only automated defence of `shared/` leaf-ness, `database.types.ts` as a data-layer-only import, and the privacy of every module's `data/` folder, via `import/no-restricted-paths` in the `eslint.config.mjs` architecture block; a separate, warn-only `complexity: [\"warn\", 15]` block is an audit prompt that never turns lint red.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L20-L70",
+          "version": "repo-lines-v1:sha256:b7802d6d1d96f6782bf5e00e711c68fac8416523895fbe1e1a5cf3a14e73cde9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyM2FlYmEyZDYzOTkyYjVjNDA2OTg5OWIzN2YzOWQ4YTlmZWU4ZTc1MWJiYzJhZmQ5MmE1ODBiODliMTc2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZDI0MDVmYmZkNTM3ODM1YjJlMDgzMjZjNzVlMDU5NDdiYTA3NGRlNzQxODlkZDZmOTFlNThmMDg5NDEwOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NzhlZTAwM2U0ZjNmZTNjNmU2NDQ1N2ZjZGRlN2IzMzhjODZiMzY2ZmMxYzQ1NDA3MDA1MGUzMzkwNWExY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOTU3OGIyMjA3MDg3NTAwZTlmYmJkNmM5Y2JlM2E3ZTFkYjFkNDljOWJlYzVhNmUwNzFmZmRkMzUxYjA3NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6df0709199024c47aa79f6f2701c4b5c",
+      "statement": "`pnpm test` runs `vitest run` over `tests/unit/**/*.test.ts` in a `node` environment with a `@/` resolve alias mirroring tsconfig, so specs import application source directly.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.mts#L1-L14",
+          "version": "repo-lines-v1:sha256:40ccc5e88649bfdc682847f7a51907eac25c7cbce501e00ed2dd6e41a11bbc74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YTE5MjExYzNhMDNiOTg3OTQ3ZjI0YjY5YmRjYzQ2OWY0Nzk0ODI5YTVmNWE0YTE4OGVhMmUxODE2NTRiOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22db5bfd937a4714b89beb34a9a96bef",
+      "statement": "CI (`.github/workflows/ci.yml`) fires on every pull_request and every push to `main`, cancels superseded runs via a `ci-${{ github.ref }}` concurrency group, and runs one `check` job under a 15-minute timeout with `contents: read`: checkout, pnpm/action-setup reading `packageManager`, setup-node 22 with pnpm cache, `pnpm install --frozen-lockfile`, then `pnpm lint`, then `pnpm exec tsc --noEmit`, then `pnpm test`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L43",
+          "version": "repo-lines-v1:sha256:344ac071ac6f32b5812eff267f1d05f8a1cf4c339d67299f771938eb0764ddfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjNhZDEyYjIyOWNmYWNiZWI5M2QwYjZjMjcxNzhhYjA2ZWRkYmEwM2EyN2IxMGE0OWIyMzczYmQ5ODE0ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a880b8e71fd4a78be0eb4f7786e58e5",
+      "statement": "CI needs no secrets because the unit suite makes no Supabase or Clerk call; consequence: `pnpm build` and `pnpm test:e2e` are never CI steps, so a green PR proves lint, types and units only and never that the app builds or that browser flows work.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L3-L4",
+          "version": "repo-lines-v1:sha256:edbb2d45808c0d3b4ca68c8fd4c57b84ee763b6771b10d2797561f4fb0683b4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZmMzNmMGQ2NWVlMWQ1MjQ0ZWRhYzVkZDA3YmJlYjMxY2RhNDE0MDhjMjU3MWIwZjYyMzI0YmJhOTQ5NmZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcxNTIxYmE0YWEzZTI1ZDgzZDFhN2U1MzM5MDMyOGZiOTc2NjVlMDk1ZWZlM2MyMzUzMGMwY2M3NjJiNjJkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjQ0MzQyMjVkOWMyNThjZTE5NTEzZjgxNTJiYzhhZDljYzExMzE3MzdmMjc1ZjAzMDNlOGU0MjA2MzNiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkZWEzODhhYWNhNDg3M2NkM2Y1NzMzMzJiNTdmMzk2ZmJlYmZhMzRiZDNhMjNmYTU1MzIxZjBkYTBhMTE0ZSJ9"
+        },
+        {
+          "resource": "repo://package.json#L8-L18",
+          "version": "repo-lines-v1:sha256:3576e7a77827c50e8254ef5e6238a592ec79f88d4b96c1fac90476b65f746c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNjM4Yzc3ZGY5Njc0NzBkMDk2NzNkMzRlYTQ4NjlmY2RlMzlhMGY1Nzc0NzkyMmZjMjk4ODEwZjJkNmIyZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZGRmODcyZjVkY2FjNzFiNDQyMzZmNDAwYTc0ZjhiYjE4MjA3M2NhYjcwN2M2NWNmYjE5ODgyNjg2NDRkNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiOTk4NDc3ODI1ZjQ5YTAyYzdjNmI3MTJiOTA1OGQzMzEwNjhjYTY0YTJjZWY4NGU3MWIzODg2NTE4NjI0ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YTkyYmZmZTRlZGNjMWEzMjczMmQ3M2M1OGQzYjRmMzBmZjQxZWFkNDVjYjM2YTY3NWY0MjkyMmE4Y2VhMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30c985e83bb540f7949586fb6f92e74d",
+      "statement": "Node 22 is a startup requirement: `engines` pins `>=22` and `.nvmrc` holds `22`; Vitest's rolldown bundler calls `util.styleText` with an array, which throws `ERR_INVALID_ARG_VALUE` on Node 21 or older before any test file loads, producing a bundler trace rather than a test failure.",
+      "evidence": [
+        {
+          "resource": "repo://.nvmrc#L1-L1",
+          "version": "repo-lines-v1:sha256:f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE0YjQ5ODc5MDRiY2I1ODE0ZTQ0NTlhMDU3ZWQ0ZDIwZjU4YTYzMzE1MjI4OGE3NjEyMTRkY2QyODc4MGI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE0YjQ5ODc5MDRiY2I1ODE0ZTQ0NTlhMDU3ZWQ0ZDIwZjU4YTYzMzE1MjI4OGE3NjEyMTRkY2QyODc4MGI1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L27-L30",
+          "version": "repo-lines-v1:sha256:b5e0c724ce15fc89588a09589fb3d4d0214fd4f4bdc6a58e84160839d8a7786c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIyODkwNDllNzg5YjgwNzViMTllOWJhMmVmOGJiNmNlMWFlNGQ3ODRiYjY0MTgyMTgxY2RhMmY0YzMyNDk0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRmMTk1ZGQ0OTQyYTI1Y2Q5ODE4MjNiYmZmNjE1YThjYTIzOWZkMjY5NTZmZmU5Y2RkOGVjOGY1MzI4ZWUyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M1NDVkN2NjZDA2NDBlYTMwYWI0NjMwZGZiZTE5ZWU2M2FkODhmZTA0ZWE2MTEyNDAzZTkyZDJjOTE3ZDJiZSJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L8",
+          "version": "repo-lines-v1:sha256:fd2a79bc07e1e35bca5acbc961c392fe885612061f9a3c026112b1b0e8b471a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIzNWJmZjBkYTdiNTY1MTY3NGQ3YjE5YjNhY2M1ZTljYmE4MjZiOTE3YmQ3NTk3OWRlMWFkOGRjZjM0ZWU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM2MzhjNzdkZjk2NzQ3MGQwOTY3M2QzNGVhNDg2OWZjZGUzOWEwZjU3NzQ3OTIyZmMyOTg4MTBmMmQ2YjJlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY1MDVjNjEyY2I0NjgyMzlhMmUyZWM1ZjdiYTUwNDg1Yjg2NTc0YzYxNWJjMDcxOWJmN2YwYTc3OTgzMzgyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4NDA4MzllMzVkYWMwZTk5YmU0MmUyNTkxYjRjODY4YzkwNjFmM2QwM2QwMmI0NWUwNTZhMjMzMmQ3NDM4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23b7890042ad4bfd9ad832ae45a7a40e",
+      "statement": "`tests/unit/batches.test.ts` is the only `setSystemTime` call in the suite: it freezes `2026-06-01T00:00:00.000Z` in `beforeEach` (no `vi.useFakeTimers()`, which would throw) and restores with `vi.useRealTimers()` in `afterEach`, asserting a day count derived from two fixed calendar dates for the mapper's internal `Date.now()`.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/batches.test.ts#L144-L166",
+          "version": "repo-lines-v1:sha256:7debb6ebd3556ce7c80f0924614cf52cc4d2bfc0d6081edd77bed1476212bdb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU0YmI0ZGFiMGEwMzNmZTI5YTQzYTUxOWRlYTEyMWU0M2IyNDE2NjViZjAyZTEzZmRiNDAyNWQyZGMwNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MTBiNjczZDA0MjVjMTlhZWQyYTA5ZTQyOTc0YTc2NzRhMDQ5MjM3OTRlZmRjOWVmMTljNGRkZGFjMGNmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3YTZlOTI4ZDhmZGQ3NjBmY2FmNzEzN2UzZTdjMGU4ZGEzNThjZjg4ZTNmOGEwZGU4MzBjYmQxMmFiYzJiMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fae00796feb74d23b40eb435ba46b7c5",
+      "statement": "Seven of the 31 unit specs mock a dependency: `auth-provisioning` mocks the service client, `rqm-action` mocks the server-action environment, `rqm` replaces `@/lib/supabase/server` with `update`/`eq`/`is`/`select` spies, `sidebar` and `sign-in-verification` mock React and navigation/Clerk hooks, `supabase-server` mocks `createClient` and Clerk `auth`, and `tenant-scope` mocks the Clerk user; the rest are pure, so a green mock spec means the branch is written correctly, never that the call chain works.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/auth-provisioning.test.ts#L8-L10",
+          "version": "repo-lines-v1:sha256:822c212545bf5e46e23226e9f86f21af2420172673e67dee6394aaaf326bec4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRlOWY5NWM1MDJjMDAxYjRhNGU5ZGRmM2EzOTExMTE2ZmRkYzJhNWY3ZTE5OTkwMmJkMGIwNTE4ZDgyNDlhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI3NDFkMmMwOGU2ZjUxMGI3ZTlhMjY0ZjM3OGY5Y2UwMDQ5YTUwNGUwZTdlZjVkNjdjZDNlYTgxM2Y4NTQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIzOTllMDc2NzdlYjU0OWY3NGVjZjY4ZWJiY2I5OThkZjYwZTQ4MWYwNDg4ODVhYmEzMzEwZGQ4MTdkMDk5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJjZDdjNTQyMTc4YTViNTRkZjhhN2Y1MjYyMjE2OGEyZGJiMWVmYjY5ZGY0NzVhYjc1MzFmNDU2OGZlZWRjZiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L12-L19",
+          "version": "repo-lines-v1:sha256:6d5a8efbc725c5c2bc901cd7d4909802d0586c0d1697e7417b39ea3c18f19400:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ0ODJhMmU0YzhkNzEzOGM2NGMxYTk0YzUzYTdkMmQwNWNjMDljMjhlMmU2YTQ3ZGU3YWNkNTk3ZGRlODM3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI3NDFkMmMwOGU2ZjUxMGI3ZTlhMjY0ZjM3OGY5Y2UwMDQ5YTUwNGUwZTdlZjVkNjdjZDNlYTgxM2Y4NTQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIxYjc5MTZhNjMzMTdjMDM4ODczZTc2YTViY2QzM2RiODFjNDFiMWY1OTE2MDU1NjA0YmRjNGE1MDU5YjIzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FjOWIyY2MzOWZiNjkzYTllMTQ3M2VmNDliYzIyMjZlMDEyMjc4YjViMWVhOTMxZDMxNjcwMWY3OGNiNzY2YyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/rqm.test.ts#L19-L29",
+          "version": "repo-lines-v1:sha256:8ab95c1860284018fff3c6514cc37b745a46ff258e35726cd8be0e03be53d3fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNjJiNmMzOTJhMjU5NTYzZWJhYjVhM2Y0MTMzMzRiOWIyMGQ3ODI0YmUxNTU0NTkzZWU1ZTllNzk5MmNkYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NTU0NTBkYTcxMTA0MWNkMjA5Mzc3N2M2NzYxN2EyMDg0MzBmNDliMmMxZTQ2MDAwN2U2YTdjMTc4MDViM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MDA0MTI1MDQ5YzYzODU1MmZlZGNhNGZlMWQ5OGI0MGQ0NGJhOTBjYjJkODQyMjE4ZmYyMjZmYzhlOWZjOWMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sign-in-verification.test.ts#L13-L25",
+          "version": "repo-lines-v1:sha256:67f9b243a6393c2c02a870917c285e6f67f5a23f17cebffa5f7533740fb82415:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NDYxNDdlODExZTI0OGYxMTYzODJkNjkwOTU1YjZmMGQ2NGE1MzZlNWIxZTYzMzNkN2EwOGFlODY1NTVlMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzQxZDJjMDhlNmY1MTBiN2U5YTI2NGYzNzhmOWNlMDA0OWE1MDRlMGU3ZWY1ZDY3Y2QzZWE4MTNmODU0NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZGZkMDkzNmQwNzQyZDk0ZWUyNGFiNDc1MTVlMTdhMTRlZjA4NTRjNjBhZTNiMTMzMzNiMDAwMzEyMWUxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMTI5Yjk3Mjk1NjZjODE2OTJlYTA3NDFiZjlkZjVkNTM5MTAxNWY0OTYyNzA2OWM1M2JiMzUyZDM4Nzg3NTQifQ"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L7-L10",
+          "version": "repo-lines-v1:sha256:7ad682a5b4a53bfdf280cfbd2bf098425cf244e25fd990a538b3b48f144f1623:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVlYjRkMzFhNTQ3YTZiN2I3Yjg4Y2JjN2I0ODllOTEwZGFhYzE4M2FhNmNlZThhZmRjY2Q2YjI1MDAzOWRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI3NDFkMmMwOGU2ZjUxMGI3ZTlhMjY0ZjM3OGY5Y2UwMDQ5YTUwNGUwZTdlZjVkNjdjZDNlYTgxM2Y4NTQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMwNzQ1ZjRiNTlkNzgwOTc2YTFkZmE0ZGJhNDIzMzlkOGY3NjI3MzkxY2JiOGNjODkwYjIzYWRmNmZiMDM0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTViZGU4MDJmNDIxOWQ5MzM4YjdmYmQ4OTY4OGEyOGNhODkxMjJkMjIzYTI0YmFmZDAyYmQ1MTBhZWU3ZDUyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_87a3ef3ed5994241b09429c4b822507d",
+      "statement": "`docs/IMPLEMENTATION_PLAN.md` §5.3 reserves `tests/integration/*`, `tests/e2e/*` and `tests/security/*` for the PRD test matrix with \"security tests prove isolation\" and \"CI runs the suite\" as acceptance, and `tests/` holds only `unit/`, so a tenant leak ships with a green build.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L32-L34",
+          "version": "repo-lines-v1:sha256:5869f0ac0d041897204797cbf7f1422a3503b10442a231ae0b1900777d662c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIxYTc3NTczZTRlYTIyY2NlOTUxZWQ5MzExOTExY2Y3NmI5MTcyZDljNmZiMzQxNzkxNGYwMTFlM2MxZjdmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzNGU5MTkyNzA5ZGI2ZmEyMzlkZDQwYjE3ZDRkMTdhODUxZTJkNTEwNDg0NzkyYTVlZDhiOWI3MTA1NDU3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBlZDljZmIwZGYzMDcxMTU1ZGU4NDk0MDAxNzYwMzE1ZWVhMDJlNWY0MTE0MTUwZTE5NTMzZGJmNmJhYTI2MSJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md#L491-L501",
+          "version": "repo-lines-v1:sha256:7ae46efe0102391fb1b786785c976e27348fd690bcacd8f835e2ca414d5b1001:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTcxOTY3ODRjNzg5YzcyNjdlZDk0NWMwZDhhMWY3ZWI2YWM5YmRmYTlkMjYyMTc3MmRiNmY1MDY0NDAzYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OTIyNDM1NDZhMTVkOGI2ZDNkYTA2ZGFkMTgxMWY1ZWVjOWFmNzllNzU2ZjdlNTExNTNmOTcyOTgxOWVkM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMzAyYjFkNTg0MDFiZjlmOTNjNDgzYWQyMTRmNjQxMGU5YmI3OGY0Nzk0MWMwNTJiZDI5ZTFhOTNjNDIzNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMDJhNDIxM2Y2ZjM5ZjcwYmVlNzhhODA4ZjJmZDIwYTRiNDk1OTA3NDliNzE5ZTQzOWI4OTQxM2E4YjgwZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b3361acc0f847f48bcdf65bca7f9e76",
+      "statement": "`importLearnersCsv` in `modules/import-export/data/learnerImport.ts` is the one untested `data/` half: `tests/unit/learner-import.test.ts` covers only its `domain/` counterpart (parse, validate, reconcile) and the pure `summariseWrites`, and the module README records the write path as typechecked but never executed against a live database.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/README.md#L16-L19",
+          "version": "repo-lines-v1:sha256:636dc062beee0906a7b5c63d42045292fe9a58fa3aaa69bf7f903455e1b60c23:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ4MGE1ZGQ2ZGUxZmFhMDQwYmY1OTcyMzk0ZjEyYTEyOWMxMjAxMzE3NDA0ZDkzZThlM2I1NTJmN2JjZDIzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjYjZjOGZiOGZmZmU4YmNmZjg1NDQxMmMxMzg2NzMyNGZiYmQ3NmZlNDkxNzIxYWMxODcyZTVmYWMwOTRiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5ZjEyYmQyZGM4ODQ0ZDUzZmYwOThiZjIwY2NkOTk2OWQ3MDgxZDMwZTU5ZTViOWRkNjZjOTE2NjQwOWM4YiJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts",
+          "version": "repo-file-v1:sha256:9dc2e8c2aa9633d4154b2a18a68e5a3bfa4935853f133fad9c0d8c086c6b59c1"
+        },
+        {
+          "resource": "repo://tests/unit/learner-import.test.ts#L107-L137",
+          "version": "repo-lines-v1:sha256:5e411579126ab7bb99e8d296de50d6389b9057b60a9f287411e2940b1068e719:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYjM3ODRmNTljNGQwNGJmYTM2N2Q3NzA2MDA0MWZlNzUzNzA0OTg4MWIzZTQ3NjQ1YTA4NGQ0ZDkzYTM4ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_154bd94456c24220a016ca2539076920",
+      "statement": "Rule 37's reviewers keep `Bash` precisely so they can rerun lint, typecheck and the suite themselves, so an unverifiable \"tests pass\" claim in a PR costs the reviewer a full local run.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L150-L155",
+          "version": "repo-lines-v1:sha256:dd9bb3f6cf8b8a5a05c2a4266ac27ce93c0edb7c51e2cbf28417e15116e11159:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0NWQwYzI4ZjVjNWMzYTdmZThhZmE4MDdhMGE3NmU5NGU5ZWYyZGI5OGM1MDhkMzk3ZDBlY2QzNzliODI2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQwMGI1NTA4NmFiNjYzMzMxMTJmOTg5MDVkMTA2NGQwMWQwZjA4MjAwZTU3ODZjZDcyMzcyOTc0MDQ3NTM5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyZDViZTZjNDg1OTZiOTcwNDk2MjU4NzQwYTFmN2RlNjFhNzI2NzdhYjE2ODllNWJiMjkzY2UzMGNlY2YxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDIwMTFkODhmNjM2NTI1OWQzMGMxODg0YzQ0MTBkY2EyYzMyZGJmYmViODU1YjJlNGQ3YmRhZDQ3YzU3ZjgwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09bbfaa7e6f641308916e9069113c289",
+      "statement": "`app/(dashboard)/layout.tsx` is not the place to put the KPI row: a root layout does not re-render on client-side navigation, so a metric row kept here survived a school switch; only the two dashboard pages render one, each from its own page.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L44-L46",
+          "version": "repo-lines-v1:sha256:cece6800fa44f2d250df1523b583bba6d8b6a11a77986291f8461a623c27eaa9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNzM0ZjI5OWE2ZGVjNThjY2U5MzFjMTEyYTVhYTllNDYxNjJkY2Q5NTdlMzFiZTkxZDQwOTFhNDk2MThkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThiY2EyNjM4ZDRkNTFiNTExY2JkYzQwYjg4MTZhNWIwMWRkMjAxYjBmOTY5NDhkMzQ1NjFkMWY0NDNjZDkxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk3ZjRhOThkNDBmMTA5ZjE5YTFlZTM0YzAyOWQ5ZTBhZmYyOTQyN2I2ZmYyYjNjMDdiZGI2MGJmZjY4ZDVmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNmYWI3ZTZmMmU1YjkwNDY0M2ViNDRlZGUwZjk3YmM0YTY3YWJmNzcxYWMzNDBhYTdmMjg5MmEwMzk2NDcxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1916c90d70a84ad989b36566573509b1",
+      "statement": "The verification loop is ordered lint/typecheck → test → build with the build last, so boundary and compiler failures land before any test minutes, and a full-suite run (or the build) is not spent on a diff that an earlier step already rejects.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L37-L43",
+          "version": "repo-lines-v1:sha256:f2ff93e9a157dbead69e7a91ec36e831d9c523cab3ce3c9927404207bebffd35:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc4ODAzNDg4NzY0OTcwZDE5NTlmOWFhZGNhYTk1ZmFkYWJlNjExOWU1ZTY3YWEyNjc2NGQyYzI1MGRjMzU1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiM2FkMTJiMjI5Y2ZhY2JlYjkzZDBiNmMyNzE3OGFiMDZlZGRiYTAzYTI3YjEwYTQ5YjIzNzNiZDk4MTRlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZmOGYwMWZmNjNkMmQ1N2NjYjBjYzY1NjMxOTkwMmU4OGI5YzQ3Y2E5MDBjZDRkNmQ3M2ZiOWRkOGJhMDUxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L18-L25",
+          "version": "repo-lines-v1:sha256:b9c1208c316aaeb8d4d12f0dcfd6f43086e8dd8802424e13f09202e3d9240828:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUzOTZmYWM5MGQ5NDQzMmRlNTAxNmViNTRjYjE5MDFjNDcyZjAxYWQ1NTI3YWI5ZjgxYTUwMDE2OWUxNGQ0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRhNWExMmRmMTI0MDBjMDdjOWEzNmQ2M2Y5ODQ4MjE4YTI4MTJlMmU3N2M0ZTczMmFlNmU1MGNlYzEyOTE5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ0ZTIyNDI2YzY2MjE2OTdmNjNjNzkzNWRiNGU1ZjhlZWVhZWEyODk1NWQ5ODQ1OWRiOTQ4MmM3MzNkZDVlNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_67eb5b4e72b54f008bd3673cba8c62dd",
+      "statement": "The repository has two checked-in SQL verification suites, supabase/tests/profile_membership_hardening.test.sql (policy/privilege/trigger cases for migration 20261117120000) and supabase/tests/profile_membership_concurrency.test.sh (the first-membership race), and neither is wired into .github/workflows/ci.yml, which starts no database.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L17-L43",
+          "version": "repo-lines-v1:sha256:d62ac5b81ba2ecadac06424d72d023fdfadc1346673a354eca76ef76a84666a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYjNhZDEyYjIyOWNmYWNiZWI5M2QwYjZjMjcxNzhhYjA2ZWRkYmEwM2EyN2IxMGE0OWIyMzczYmQ5ODE0ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NGRmOGI1YWVhMjNkMzFmZWQ5ZTZlZGM3YTBjMzg3Y2I1MDZlYjkwYTBlY2E4MDI5OGVhMzNiMDE3MTkyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh",
+          "version": "repo-file-v1:sha256:c1da92b369493be4d5f475cd3932b9b1d8ed5286151db2ca3abd677bec41ce7a"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql",
+          "version": "repo-file-v1:sha256:5a56d8dabf5ace1d1f603525c2a1cb22a4d6c06ba37c710b300352852902e4a0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1513f9a2689b4930a88318b1d67790d8",
+      "statement": "Both supabase/tests files are designed to run against a throwaway local database and must never touch the hosted Supabase project: the SQL file does not clean up, the shell script commits its own CONC_A/CONC_B fixture rows and deletes them on exit, and neither records the migration in the hosted project's history.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/README.md#L10-L12",
+          "version": "repo-lines-v1:sha256:8d7599470f29cbf58bc7f8a26706df4d77ec27a8c2e749aedfc5b67e8d75b12c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNmYWFkZGJlNzNhNDQ4MWZkZGE1YjZmYjNkODgzZGE2NjRjMDQzNDI1M2Y5MWYxMTBkOTNjODI4OGM4NDU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlhMGJlNmY4ODE2NzU1NTU4MjVkNDQ5YjMzNzkwMjIxMTdlZDA2ODNlNTMxMzUyOGQ5ZGVmNzFkZjk0MTc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk4NTg2YzVhM2ExZGUxOWFkOTcwZjVhOGYwZjViMWI1NjVlMGRlODNjOWE0MTBkZWQwZGM5MWJkNTViMjFkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE0Y2M3MTlhNWY3OTFhYjM2YjMzMzM0ZGYzYTg3Y2Y1ZDBkOTI0MDAzMDNhNzM0MDU5NjA1ZWVhZmJhNGU2MSJ9"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L1-L14",
+          "version": "repo-lines-v1:sha256:24ad2039c0e701e028aa591d989fe7a0811542b2e42b0e211c6b4cf291fe9504:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NTZmMzc4YTYwNDI2NjJiZjFjMDI2NjVjZjBiMTUwODNiNTBhNTMyZmUxMTIwMWI3YWFkN2U5MGFjMWU5MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYzQ5Yjk2YzI5ODgxMDhmZThhMDQxOWY5NzkwMjY0YTM5NDYxYjkxYzgwYzUyNTIzMjFlY2Y0NzY1YjY5MTIifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L24-L36",
+          "version": "repo-lines-v1:sha256:823bafbcdd65d1edb655c4325e2d8d622fa47e9e5c9bb907153763a406041b22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmJkY2RhY2Y2ZGI3MDA0NWQzYzNmOTI0M2U0ZWJjZDBjZGQzYzdmYjk1NmU1MzA0YTZlNGQ0MDg5OWNjNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDk3NTBlMmRhMWM5Y2UzMmFlOWI1OWYwMTZiY2M4OGQ1Yjk5NDdmYzk0ZGVhYzZlZTdiNDFlMzI2MmE3NGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZTNhNWFjZjNmNmFhMzhlMTY1MjJlNWJmNDIxNzVhOWYwMDFjNGIzMGQxNDljMTU3YzY0NjQxYWVmYjNlY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTllN2IwYWExNDQ3ZGViZWNjNTMxYjViNDIwY2Y2YTNmMTBjZDU0NWE2MWQ3NTNhMGUxZGFhNDM2ZDhiNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_677bae8f07024583b05ea978fbaef08e",
+      "statement": "The hardening suite is plain SQL, not pgTAP: one PASS/FAIL notice per case, a summary that raises 'FAIL: % of % cases failed' so psql -v ON_ERROR_STOP=1 exits non-zero, and each case impersonates a persona the way PostgREST does (request.jwt.claims plus set local role authenticated or service_role) inside a sub-transaction that is always rolled back.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L1-L33",
+          "version": "repo-lines-v1:sha256:862e6ece275499703a435104488ac1f83eb65dc5fa869b9d53b6c93a9e8ee62e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NmEyYzYwZWYxMzZlZTdmNzdhYTgyODE5YzVlNGM2YmM1NjU1NWVjNmYyYTA2MWM4MzQ0NWJiZWM5NTNkNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MDk2ZWZhZGQ1NDFiNWFkNGIzZWI2ODYwYzVjYTQ3MjgyYjk4ZDhiZWQwMjMwYWVhZTNkZmZjNDMwYTRhMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5OTFmN2IxOWNlMTMzYmI1OGJhMDEyNGEyZmMzMzdmZTEyYjZmYmQ4OGQ3ZDI0YjQ0MDRmZjY0MTA5MDdmMzcifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L521-L543",
+          "version": "repo-lines-v1:sha256:4c816091b8ce8042e1696e39728c312a4e324bde1b2b02ed60bd01e19938cad5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMGVhZjRhOGY1NDliM2I3M2U2MjczMTFlYTA3ZmZiMmRiYzE4MjFlNzRiNjI2YjQzOTM0M2U5NTM2MWFlNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOGU5NDdmMzYxNGY0YmFiM2JmN2IwODM5OGFmMjBiM2ZiOTc5YzlkZTA0MzY5M2Y4YmFlMDgwNTQzMTlkMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhM2E5NTI2YWFmYjY4ZjdlMjQwNDBkMjg4ZTY1N2E0NjdhOTFhOGI4NjM3OTMxYjFlMDE0ZmE3Mjc4MjAyZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06e9d99284ba48979af6a75eb7bce76e",
+      "statement": "The hardening suite asserts the kind of every refusal separately — deny_zero for a row hidden by USING, deny_rls for a 42501 WITH CHECK refusal, deny_perm for a missing privilege, deny_unique for 23505 — and requires each denied statement to leave profiles and profile_tenant_memberships byte-identical to a snapshot taken before the cases ran, so a half-applied write cannot pass.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L180-L192",
+          "version": "repo-lines-v1:sha256:2e38cd908e5869dd6667ef2e50d21247433d666316cb91118408aed24eaac3e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NDlmZDY4NjEzYjE1NTFmODBiODA4ZTg5NTAyMzg0YzY4ZGY0YzJlMzAyOWU5ZmMyZGM3YWZmOTBmYWQ2MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhOTVlNjU4MTE0ODkxZTI3ZjVlM2JhNWNjZDI5Y2RiYjgwYjk0MmE3MTM2NjBmNzRjNGFhNzgxZGFjNWI0NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYzRiZDFjZGU3ZWMwODcwY2RiMmVkNTE4M2IxNmNhYWU1NjY2N2VkNTUwOWIwNTA3MTJlZGQyMDAyNjA2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyYzI0ZmJmNGI5YjA2NmY2YzExOWM4YzAwMjAzNWRlZjUyZGQ5ZDUwZWY0MmE2M2Y0NGQ5NThhMGU4NzMyOWEifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L92-L124",
+          "version": "repo-lines-v1:sha256:ea8ceb2cb2902adda1dfe5b9a1ba768465ec806962dbdb88c1adbffc92790d9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYWFiZjZhZjk0YjhkMDQ3YmI1ODlhOTE3YWQ1MTllM2ZhZTY4YTc3Mjg5ZTEyMTJlYzE5MjQ2NDBhYzQzNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOWFlYmQ4M2FkZjg3YWJkM2ZkNmE4YmMyYTU1MTNjYzRlM2NhNDRjZDg3ZGY3MWQ0NjM0Y2FmNGE2OTE1MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYjQwZDgyZTllMjk4MTM3ODY2ZGFhNzBjNmQ4ZDJiZmYwYjAxYWZiNTdjYjc1NWI1OWY5MTE5NzdkOTRkYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNTk2ZGQwN2QzMmE5ZWZhZDUzZDFiMjk4NTY5NThiM2NkOTc5ZGRmYjVhODU1MWRmYTQxNTMxMjk0N2VmMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdb133335eff41f6a53ac95b4d65c2d8",
+      "statement": "sees_exactly compares the set of profile ids a persona can select against an expected uuid array, so one assertion catches both under- and over-permission.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L131-L143",
+          "version": "repo-lines-v1:sha256:8841a4b5046a1b194563afc2c34de404a0e2fd8f93c87c28daa500706d0cd444:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNzViNzBkYWRmOWFjM2ZmMTM3ZjY5NDQ0MWQ2MWNiNjI2NjhhYjk0MmEwMzZhNzNiZjAyN2MxMDJlMTRhNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNWY3NmQ1NWY4ZjM1OTVmOGQxNjcwYzYxOGU5MTFmNjE3NGY1MGExODAyNzM5MjM4N2Y3NTkwZmVmMGM2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOGM1NzUzMTFiMDE3ZmY0YjVlNDc3OWRhMGFhMTNmMDZhMTJmMmQyNTA0ZDY2ZWFkYjg3Mjc5OTBlMWI3YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_519ba4104ad642659d7861c83742bc65",
+      "statement": "The concurrency script orders its two sessions with no timing guess: a third session holds an advisory lock as a gate, session A parks on it with its insert uncommitted, and the script polls pg_stat_activity until B is seen blocked on A specifically via pg_blocking_pids before releasing the gate; it then requires exactly one membership, A's success, and B's SQLSTATE 42501 with the trigger's message.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L78-L129",
+          "version": "repo-lines-v1:sha256:9df5111ed6791c180832075848585bcc9fd8af21b8e0fb505bc97344715c0396:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNzZiZTkyMzdkMTkxOTRkMjg2Y2NjN2MzODdmNDZlNmEwM2JmYjI0ZDVmMTg3YWNlOWEyZmIwMTVkMGEzMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1YjEwYWJkZjAzM2NkZmZkOTQwMzkxN2ZhMjg0ZGNjMWE2ZWRjMjA5N2JhMjJmZDAxNDhmNmY5YmY1N2M3OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNmY3YTI0ZWJiMTExMjkxYWNhZmY2MzgzNjIwMzlkMGFiOWZhODU0NzZlMmEzMjVjOWQ1OGI5NmIwYWU5YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMTc2YTdiN2JiN2I3MDBkMWU5MmFjZjEyNzFlOTEzZTg0NTczNmNjNDg1ODc4ODRiNWE1MmU3NDk2NDQzNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_faa48efd13ce48639876d1e471e511cb",
+      "statement": "Every wait in the concurrency script gives up after 10 seconds and reports TIMEOUT ('setup problem, not trigger result'), and every probe call is capped with timeout 5 so a stuck connection cannot hang the failure path; cleanup runs from an EXIT trap.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L18-L22",
+          "version": "repo-lines-v1:sha256:84c6db8f31dc5a6432445e5893ad4d5edb2db0a71fba228657030c97864abcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE1MTdhZDk4Y2Y1ODMyYTMzNjMyYzU4MGQwNzc1MGY1OTMyNmM3YWM2NGQ0ZDRmNzRjZjIyM2QwOTE4ZWYzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFiNjU2MmQ3ODcwYzU5MWZkMTA4NzdlNjJiZWYxYTYwZTllZDM5NTFiYTgyODI2MTg5YjJiNzRiMDA3NTRmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFjNDliOTZjMjk4ODEwOGZlOGEwNDE5Zjk3OTAyNjRhMzk0NjFiOTFjODBjNTI1MjMyMWVjZjQ3NjViNjkxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTViZDVkNzFjYjNiNzRmNGJiYzQ3YWE0YzBiYWRmMWQzYWIxNThhMTI1OGVmMmU5OTE2ZWJiZTc0Yzc1ODI1OCJ9"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L61-L77",
+          "version": "repo-lines-v1:sha256:1648cbdf526f3729747cb61ae89be9b5b0d158e257a92cc2a4862df66b1a61d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYzdkNzkwY2IzZTY0NTA2ZmNiMmRjNDUyMDEyM2RlYTg3OTUxNjM0OWZmOGM5Njc5ZjhhNWE3YWI1MDI0NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzZjZDZiODA1ZGMwYTg5YTc1OTFjNmU2MzVkNTI5MTMzZjExZGFlZDczZDQxZmE4OGViZjUxMWY1ZjEzZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNjVmYTUwZjUyZDRmZWMwOTUzNjE4NGY3YzlhMmIxNTEyNmQ4NWE5ZGRmZWUxMjQ5MmVhNGUyODM1MzZhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNzIxMGQ0ZGJlZDE4NzNiZjM5MDE0MzEzMWJmMjRjZTM0YjQ2NWU3ZmNiNDAwZTk3Y2MwOGU5NzFjMjcxOWIifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh#L96-L97",
+          "version": "repo-lines-v1:sha256:abf6ae84b8533973f590ce1a942aecb5321c280e7ada67c67f6cf16e64e9a588:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VjNzdiYjhlNzU4MWI2MmE0ZGIwYmUzMjMzM2UyYzUyZDM5NDU4YzE4YmNhMDczZmM3ZDZkZTQ1MDk4NzZmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA0ZDk5ODM1NGZkYjRhNWIxODFhNzEwYzRjZmJlMWNhMDIzNjc3NmIyYmJkMzcxNmQ2YTYyZDVhNmY2ZjUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg1NmQ3NDhlZGFkODgyODU0ZTQyMGRjN2MyNDMyYmMyM2Y5Y2RlNjU5YmRmZjkwZGZkZDhjNjM2NGUzOTRiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ce05410f5f2477db40fa942b7d044d5",
+      "statement": "Both SQL files carry a self-proof: run the hardening file against a database built without 20261117120000 (every security case fails) or drop the profile_tenant_memberships_serialize_first trigger (both inserts commit, two memberships), and docs/security/VERIFICATION_REPORT.md records 89 → 91 cases, 42 → 43 without-migration failures, and three consecutive script passes.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L105-L120",
+          "version": "repo-lines-v1:sha256:75dc1fd8b0f1f7547e56ab1ae99c7050fb708297dec65fb4834607dbbdc1d1f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZGQ1M2U0MTYzMDRlYzljYzE4ZmEyZmQyN2IwM2NjMWI2ZGVjMjUyMWY1ZGMwYzY0NzhiNGUyZGNiMDU2MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MDQyOWJlOTI2MTA0Y2ZlOGVjODk3YTBiZGQzMDdjOWMzODk5OWIzMmJhOTNjMzdmZjBkMWVkZmIzYjhkMTAifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/README.md#L46-L71",
+          "version": "repo-lines-v1:sha256:2b51b1d398b4b481d845f63b977cf7531f49e950d9685339275ed6c6b9c09b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZjUzNWFiYmNiMmY2M2IzMTdlMTNhYjA4MTVhYjAwY2ExYjQ4MjcyMjA0MjVjMTExMjY5N2U5MTUzYWIwODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZmNiNjZjNDRiNWRkMDQ1M2EwNWQ4NTk2NDNkZTY3NDA0MmI0ZTFiYmVlNDJlMWNiN2E2YmViZTExNWYyNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYmYwOGJiNjgxNmZjNTY2NzI0YjFmMzRhZDhkNGJhZmMyMmMzZjFlYmJhNzY5NzFiMDliMWRiZDM3MTgyZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3971842d1faf43cbaedd6451afc0684d",
+      "statement": "docs/security/VERIFICATION_REPORT.md states the recorded limits of that evidence: the tests ran on plain Postgres 16 with small stand-ins for Supabase's auth and storage schemas and have never run on a real local Supabase stack, so supabase db reset should come before applying the migration.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L120-L135",
+          "version": "repo-lines-v1:sha256:9feeefc028e9025323f024752d70303b281dea9327e0ae4419e1a83fcbe1eb0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhN2I5YjBkOTJiYTUzY2IwMWNkZGI3MmYyNmIxYTc5YWEyMTZlMGI1NDJlOWUzYzQ1MTYwNGJmYzUxNWI0MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMTg1NzRkNmYxYTFiYzc4NGZmNzRiMWFjYTBjZTBmN2U4MTNlMTFhODU3MDZmNjcwMWYxYWIxMDYyOTE2YjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d22329bc95d4b64830b5fa43e9ac1a4",
+      "statement": "Rule 35's RLS half has no automated coverage in the PR path: tests/ holds only unit/, the reserved tests/integration and tests/security directories from docs/IMPLEMENTATION_PLAN.md §5.3 are still absent, and the SQL suites live outside tests/ and outside CI, so a tenant leak ships green; there is no storage-policy suite at all.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L126-L129",
+          "version": "repo-lines-v1:sha256:6620e61e50713750d763beb9c73aa58c63fc44fa3ff15689ddabb8cece417d51:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0ODA4NzRhMmQ4M2YyYTM1ZmQ2MWU0NThjY2I5Njk3NjYxNGJjOWE1ODFlMDk5MzJmZmRkYzZhOWU4NDE0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmI2NjViNTlhYzY1YWY5YmMxYjc4MDM2MTIxNmVjNWQ2YTBmZmNjZTRiN2FmZWMxMjFlNjJjNDlkZDZiOWNkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU1Y2YyMWE3ZDZhMDQzNmY1NDkzZWZhZjgxNjFhYzFlZjdhMDRlYWE5MDEyNzRjMTdhNmIzOTk4MmI0NDBkZCJ9"
+        },
+        {
+          "resource": "repo://docs/IMPLEMENTATION_PLAN.md",
+          "version": "repo-file-v1:sha256:0d2019e00ad5bfa86db63f790ead17d093fb8656edfd191bf1ea212d2ddf1ab6"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts",
+          "version": "repo-file-v1:sha256:3cf88dda2befa6d49f62bded10d6556f23a2aac317d0241807a39e81cb00d72b"
+        }
+      ]
+    },
+    {
+      "id": "claim_2837762355ce4f0cb2042635543ce3c9",
+      "statement": "The checked-in types are a fourth structural hazard: green tests resolve through tsconfig.json so database.types.ts is assumed true, while the SQL suites run against a database built from migrations the hosted project may not yet have — their green is evidence about the intended schema only.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/README.md#L128-L141",
+          "version": "repo-lines-v1:sha256:58f0ff0f216879accda3bc96991c1c02451dbbc95c93b4db4b68b34b700c4ad9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNjQzNWEyNjdlNjU2ZDY4NWExN2MwM2I0YmNkYmVhNGI3ZjUzYzAyNDRkOGY0NzRlYmQ3MWEyODEzZTEyNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNGFkYWZiOWZmZDg5YWM4YzAwYzRmOTY0YmU4Mjg4MGQyNTcxMzhhYmU2OTI0NDM1NmMwZWEzYWVhZjNlY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNjE4ZjQ1YWQxMTljYzU2MzQwZWQ5YWI1NzFkYTE5MDBlNTQ0NTE2Njg3NjE0NTVjZjY5NGJhMmM5ZDliY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiYTZlMTljMWJiNjU0MWVkNGVmZDRlM2UxMzFhMWQ3MDQ4NmQzOGZmY2MwNmMwODFiMjg3YWRiMjBiY2Y0MDMifQ"
+        },
+        {
+          "resource": "repo://tsconfig.json",
+          "version": "repo-file-v1:sha256:ddefe313597fae73067988e15509ba124dbcc1ecb328916bb3e7a44a5b7aafad"
+        }
+      ]
+    },
+    {
+      "id": "claim_18edd92e4c284524898d63125934429d",
+      "statement": "A change that touches a policy, trigger or column privilege additionally owes a case in profile_membership_hardening.test.sql plus a concurrency run if it touches the first-membership path, with both the with-migration and without-migration results pasted into the PR.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/tests/README.md#L46-L52",
+          "version": "repo-lines-v1:sha256:78da587237590156e6dd949f5f7cdc6b23920d731a0c38d7098f30ce87893ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmNTM1YWJiY2IyZjYzYjMxN2UxM2FiMDgxNWFiMDBjYTFiNDgyNzIyMDQyNWMxMTEyNjk3ZTkxNTNhYjA4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEyNGRhMTkzMWVkMGI4MzExODAyZjg2MDQzNTU1YTVmYmM1YWYxNGE0ZWUxNWQ4NWY1MGYzNGIzZjFlMjNmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJiZjA4YmI2ODE2ZmM1NjY3MjRiMWYzNGFkOGQ0YmFmYzIyYzNmMWViYmE3Njk3MWIwOWIxZGJkMzcxODJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYwNjEwNGEzNDg3MWNmNzZjYzMxZGQ3ODIwMjNiZGM3MTRlMjVkNzUxMDI1NTI2Mjk3ZWZlZDkwNjg5NDVlMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-11T11:52:07.506Z"
+  }
+}
