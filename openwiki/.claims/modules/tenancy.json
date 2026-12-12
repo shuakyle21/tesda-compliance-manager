@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2f34e7f6ac65e8fc62d624cb7ae2130d5a389842a4c320eafeb35ca9f5fd6073",
+  "pageVersion": "sha256:15086d786f3eb042d53a8d952abb1673964293feeaaefacc9502ba05b48eba18",
   "claims": [
     {
       "id": "claim_9a83964e1a614b02a8ab689d0d75af0a",
@@ -160,33 +160,41 @@
     },
     {
       "id": "claim_d5d348323f7a43c1afa1a58c1e8bc5ff",
-      "statement": "The email lookup is escaped against `ILIKE` wildcards (backslash first) and then re-checked for exact normalized equality, because `assignUserAccess` changes the role of whatever row comes back and a wildcard match would grant access to the wrong person; `not-registered` stays deliberately ambiguous so another tenant's membership is not leaked.",
+      "statement": "The email lookup escapes `ILIKE` wildcards (backslash first) and then re-checks the returned row for exact normalized equality, because `assignUserAccess` changes the role of whatever row comes back and a wildcard match would grant access to the wrong person; `not-registered` stays deliberately ambiguous so another tenant's membership is not leaked, and hardening migration 20261117120000 widens what lands in that bucket rather than narrowing it.",
       "evidence": [
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L134-L177",
-          "version": "repo-lines-v1:sha256:13ec61834fa82772bff396c092faccb39e3af5dbffec1aeee056f689135ec578:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMzlhMGE4M2VkNmRlNzY3MDg1ZGFmZDRmZTFkNTAwMWQxYjlmN2ViNDBhNjFlMWI2NDg3OTA3MWIzMWVhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0OTBmMDM4NjhiMmI0NjFmM2I4MzIwZDY5MDcxYTdjZTEwYmRkN2ZlNTQ0NTMwZmUwMzM2ZGJlYzBmYTE4MGQifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L134-L186",
+          "version": "repo-lines-v1:sha256:d436266b847f489695de545cc02f91c827a27ad6db5397c1a6c44a30ac62e0b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMmNmZWNhY2RlYzUxNDE4ODYwNzY5ODNmNmUzYjM4YzNkMDdiYzgzMWNjNWFhMmE0Nzk2ZGI2Zjk0NDE5MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZmU4OGE5YmY0ZjI3ZDY5OWIxNWMwNjRjN2Y3ZGUwOTM0NjQxYjNkODVmMDgwNmY0OWRkZjMyY2E3NjZlNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
         },
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L40-L57",
-          "version": "repo-lines-v1:sha256:6dbdee60ef5838efc6ca75b8afee12a65eb7fc9cfd44a915005fb5ddc3d15473:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhODI2ZWY5OThmYWJlNjI0MDA2OTI2OGE1Y2JlZmQwMjQzYmQ1Yjc1OThhYzA3NDNlNTM5MjNjZjUxZjQ1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTI0NDAyZWFlMWE4YjkxNzQ0NDZjZWZjMGQ4NDYxMTU1NTk3Yzc4NGViYTBjODJhZTFlOWJiM2QzZDU4MzgifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L56-L60",
+          "version": "repo-lines-v1:sha256:b88f74539ed6e91c2a3526f1847ee977eb1669e72d796edcc8d1f5eb004dbe15:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ5NmU5NjA0ZWM0NDhkMWYyMjRmYjFjMDMyZGE3YzIzMTVlNzI4YzNiY2Q3MWM2ZmU2ZjI0ZGJmNTZlMzc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFhMGM1NjU5OWQ3YTkwNWM1YzhmYmI2ZWY5M2VlMmM0MTg5MDAyZGVmOGUzY2Y3MGNjNTE4ZjVjMDZiMTRlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmY1ZmMxYjliMjY2NmMzOWFlYmI0ZDU0MTc5ZGIxNWM2NDNhZTdjNmQ1YjgwYjI0NWNhN2MyNTFjYzQwNDM5NSJ9"
         },
         {
-          "resource": "repo://tests/unit/user-access.test.ts#L192-L212",
-          "version": "repo-lines-v1:sha256:bfcfc1d232eb9d170421647dcaa3e57bfde700de30dd809edff9b24c1d489c46:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L196-L212",
+          "version": "repo-lines-v1:sha256:3020444571ed01b2a9599b2b8ca0dc64236fe7c2bb67fe73d349ef0fd7e2972f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZjM1MzVhM2Y1MTU4N2M1Mzk2YTk5MDNkZjA4ZmNmYWM1ZmEzOTVlNTI5YmE3ZDgwYmZjOTY4ZjU3N2IwZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjRjNTVhMDliMWVkZDJlYjYxYWU2MmExMTg5OWU2NmMyZDY3OGNjNDU2NmE0NjI5ZGFiMWFiN2E5MGI3NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZWY4MGYyNGVkNjgyMGIyYWFkYTc0N2U0MmZiZWQ0ZjJkYmUyZmUwOWFiMTZlNzFjMTE5MGNlNDkzYWE0M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMTM5OGU0OWU5OTA5YjhiYTI1MDYyNDI3MDEwYzAwNzU2OTU1Njk1Y2E1MWE2OTg0ODU4ZmFhNDY4YTcxYWUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/user-access.test.ts#L186-L212",
+          "version": "repo-lines-v1:sha256:0fe0c7ba5e37027ad3d31a23cc8e4e300038bd8ed5aaafe2917e50c20f2b501c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MTQzOWIyMTU3OGE5NzZiODVhOGJhMzY2OWIwZTI4OWI4NTE0ZTEwOTM2ZDk2ZGExYjRhMzZiMTdmNGM3ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjAwYjlkZDcwZjkwN2U2YzMyZTYzMTk1OWU1ZDA0MjNjMjQ3MTBlMDJmMjg0OWRmMmFjZDM1YjM3MjRjZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_1c04a9da3c4f4c4ab9e6f2b76eb969ff",
-      "statement": "`assignUserAccess` runs the role UPDATE before the membership INSERT, treats zero updated rows as `denied` because an RLS-blocked UPDATE is not an error, and compensates with a best-effort `restorePriorRole` on INSERT failure — a half-applied promotion to `admin` could otherwise read and set roles across the whole unassigned profile pool.",
+      "statement": "`assignUserAccess` runs the role UPDATE before the membership INSERT, treats zero updated rows as `denied` because an RLS-blocked UPDATE is not an error in PostgREST, and compensates with a best-effort `restorePriorRole` on INSERT failure — the admin-branch profile policies are keyed on `current_role() = 'admin'` and match profiles belonging to no tenant, so a half-applied promotion to `admin` could otherwise read and set roles across the whole unassigned profile pool.",
       "evidence": [
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L251-L323",
-          "version": "repo-lines-v1:sha256:2ba1a1fcfbbfa109d37cbf81d1adf0f9590ad4fc8d78d257c76daf64428a1b0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMTBlZTFjNWMzN2EzZmJlYWVmNjZlYTlmZGRjNGZiNjVmNWMyNGI0MThlMzc1ZTU4ZDY0N2M5ZTc5MTg3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOTdlMmY3ZTQzMDExYzU3OGE2ZDc3ZjEwM2YzN2EzNjk1N2I3ZTNhNGEzMmYyOWZjNGNmODk5MmNlOWE3NjIifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L208-L224",
+          "version": "repo-lines-v1:sha256:86c8ceb134d8f622f640d531a0d50da75ec2dbce776d2465c72bfb4bb0987be5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYThhNzYzMWU1ODQ2NzA3YTIzMjc5YTI0YjZiZGNjYjA3OGNhMjdjMDAyZTkyYTk4ZjRiZTg3ZDQ2ZTQ2NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjM1ODVhMTUwZjE2MTVlYzczOTJhMjZmMjVmOGUyYmZkNDAxYjJlN2M5Yzk5ZjJjMmI3MjA4OTMyNWVjNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMjBjNzI5ZjM4Mjg0MDU4ODEyZGFjM2U2YTA4MzE3OTAwZTg5ZDBmYjQzYTY0ZTRkZjIwYmU3ZDYxNDAwNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyYjg4ZGQ1NDYwOTNiMWVlNTAzZjEwZWZlODgyZDhjZDkwODA1MDc2NDdiOTNkNjM3NjVlMTQyZTE0YzA2NTAifQ"
         },
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L325-L377",
-          "version": "repo-lines-v1:sha256:e37720add5e98ad48407e149e7d694ce40233098c0a98ee7b37678bb2f0adf42:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMDU1ZTc1MWJjOGYwMDljZDY5ZjNmNGIyMDUxNDBkMjUxYTc0MjgyOGZmZWRiN2MwOTMwZjkwYWFkNjgwYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5OGJjMDg2NDQ4NGE5YWE0NWM3YzU3NzI5NjA5NDE2YmIyMTEzOGQ1ZWMwYzk1OWQ3NmRkZjBiMDNjMDcyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5YzgwNjcxMWVlYjY5NDNkNjZlNDEyNWQ0MTZhNjNmZjFiNGJiY2FiNGFhODY1MTE2YTcwZmY0OThiZWNkNmEifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L235-L321",
+          "version": "repo-lines-v1:sha256:3a0a853dc56bf47d108e05561f69f342b59be090bf62d725f29dc7154773fb94:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNTI2NWQ3NDlkYzBkZDc1ZDZhMjRhYmY0Y2RlMGUxNzliMzEzY2JkNjk2NTBiMmZmMzc0NjI0M2U2NTBhMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNzYzZjFlZDQ5NTk5MDk4MDVkY2Y0NDBjZWUyNDJkYjFlZjRmMTU3YzIzYWI2MGQxYjYyY2E0MTgzYmE4NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMGE1ZmUwMGNiMDE2NDE2MzgxNmM3OTNjZWFkNmI2OTRhMGJjNzRhOWU5MThjZjg3OTIyMTM2MDNlM2U0MjEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L196-L232",
+          "version": "repo-lines-v1:sha256:96292ed430a771685fff52f22a3e198de6258578e8db2f6229e509fb4fc0f667:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZjM1MzVhM2Y1MTU4N2M1Mzk2YTk5MDNkZjA4ZmNmYWM1ZmEzOTVlNTI5YmE3ZDgwYmZjOTY4ZjU3N2IwZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTAxNWI3NzRjNmQxZWE3MGExYjJiN2U1MTJlMzY1Y2Q2MmQ2NWM1MjJmYTk2NDdkNWEyNGExM2NlMjNhYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZWY4MGYyNGVkNjgyMGIyYWFkYTc0N2U0MmZiZWQ0ZjJkYmUyZmUwOWFiMTZlNzFjMTE5MGNlNDkzYWE0M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNDdmMzEzNzI2OTBmYzg5NzViMjYxMjg1ZWU4MTQyM2QwMjQ5ODA1N2U0ZGNmYzc0MWJjOTkyNTMxNGNkNGYifQ"
         }
       ]
     },
@@ -199,8 +207,8 @@
           "version": "repo-lines-v1:sha256:56f488511f1af57b677cd857423957f079dd282c2f5843f9a2ee92c0177c6307:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NTJmYzA4ZTcyN2RiODA2MTk4N2NjZjEyYTQzNjQzNDQ4ODcxODRmMWQ4MTZmMmZjMzY3YTMyOTU5OGU4ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmJmNDgwMjU1M2ZmYmU2ZTNjZDlhOTgxYTdkY2Y0MjM2ODE1NzZlNTNlNzY1MDBjMTgxN2U4MmZlZDMzMGUifQ"
         },
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L279-L303",
-          "version": "repo-lines-v1:sha256:04cf154f30a861d5f1e486802916d05f9749821440ade017645ed8d58a7d1c24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODQ3YzA1ZThiNWU3YTkxYTFiOGU1ZWQyMjU3NWNiODk0YzQyOTg2YTE3YWJmOTY2N2QxMzhhNGNlN2RhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4OGExNzc3YjZhN2EyN2IxZTI4N2IwOThmMjJkZmIzNWJkYzYwMTIwYjU1NTRjMDZjODY1MmZkMzEwNzMyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNTM4ODVhNmZhNWJiODExZWQ0MGEyOTgwYjVkODI2ZDc5ZWRiY2I2NmJkMjM4NDFkM2ZmZjIxOGZhNDk3NWYifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L294-L311",
+          "version": "repo-lines-v1:sha256:08b06116a8dbf9dcf3a438cfb403905c5c8f9908ab2ec2f6e42b49ef2d386fd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODQ3YzA1ZThiNWU3YTkxYTFiOGU1ZWQyMjU3NWNiODk0YzQyOTg2YTE3YWJmOTY2N2QxMzhhNGNlN2RhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4OGExNzc3YjZhN2EyN2IxZTI4N2IwOThmMjJkZmIzNWJkYzYwMTIwYjU1NTRjMDZjODY1MmZkMzEwNzMyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNTM4ODVhNmZhNWJiODExZWQ0MGEyOTgwYjVkODI2ZDc5ZWRiY2I2NmJkMjM4NDFkM2ZmZjIxOGZhNDk3NWYifQ"
         }
       ]
     },
@@ -738,15 +746,19 @@
     },
     {
       "id": "claim_540788ce94024d3494a7f4117bab1183",
-      "statement": "The invitation path writes `is_default: true` through `ensure_profile_tenant_membership`, which is `security invoker` but granted to `service_role` only; `assignUserAccess` always writes `false` so the two never contend over the landing default.",
+      "statement": "The invitation path writes `is_default: true` through `ensure_profile_tenant_membership`, which locks the profile row, is `security invoker` but granted to `service_role` only, and skips the insert when the profile already has any membership; `assignUserAccess` always writes `false` so the two never contend over the landing default, and hardening migration 20261117120000's partial unique index would also make `true` correct there.",
       "evidence": [
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L280-L300",
-          "version": "repo-lines-v1:sha256:0ff81bc2248c9f362b6bfde9776ac2845aa17c7a20cd48c96c0e47c34da65b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTNhMmNjYTNkNDRjYjM3NWY4OTA5ZmU0NzMwZTJkMjFmZjE3YWY0NThlMzQ2ZWYzMTUyNjg4OGQxNjY5OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNGFjZGFiZmFlYjM3NjMxMmFjNzhhMTg0NjAyZjk4Yjk1MzIwZGI2Nzc5MmNlZGFlZWVmZDk4NDVkNDIwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyOGMzZDdhMzFkZjExZGZmODhkZmJjNzI5NzIzZDNiNTlhZTcxMjI5YTgwODlkNjYwZDE1NjQwNWFmMWU1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxN2QyMmUxMDMyNDE4NWI1NTE2OGZlM2ZkNDM2NDEwNThmMTFjZDNiMmQ5OWM2ZGM1M2JkMjM2YzA5MWQ1ODEifQ"
+          "resource": "repo://modules/tenancy/data/users.ts#L272-L288",
+          "version": "repo-lines-v1:sha256:a4ba0f63f36285ae6bc054fcec9cc7bfeb5b72fed8544250dfc7d2b842028d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ODM3NzZhMDE2OTI2NDY1MGMwMDRhMzZlNjI1MzM5N2EyZTU0ZjFkZTY3NGRhZWY4YTEwODM1Yzc4OWI2NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNWFjNThhODk5ZDE3OTYwMTFjMjE2OGU2MzFjMWRiZTdkZDJjNWUxYTg3YThlMmE4MGNhOGZlYzlmMThmMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzU3ZDg1OTc5ZDg5NDkzMDZlNjBkNmI2YjcxMTQ5ZDFlNTI0YmRmYTA4OTVhNmM4ZDFhZTIxODdiM2U0NTcifQ"
         },
         {
-          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L1-L35",
-          "version": "repo-lines-v1:sha256:72216c81345415f2209ff8c03894adc7c05a8cfd4727798058c485444846e353:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjZhOGU0ZDFjY2M5NGZkMWNjMTQyZDcxNTUzNTNlMzJmZTAzNmYwYTQ4MGEyNzQyNTc2NzRjYmJmMGZhMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NGE3MTRlZmUyMDY0OGEwYjEyNTAwYjdjZDk2ZTJkYzYxYWZmOGVkYTU2NmNlYzkwYzkzMmY2OTM4ZTA5MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql#L1-L32",
+          "version": "repo-lines-v1:sha256:037443b0589ff6ba33df2aa182fd775463f37477e03931c2b5b9c36ee56aab4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjZhOGU0ZDFjY2M5NGZkMWNjMTQyZDcxNTUzNTNlMzJmZTAzNmYwYTQ4MGEyNzQyNTc2NzRjYmJmMGZhMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOTkyZGQwNjE1NWI0MDhiZTQwMzM1NWE1M2E1YTBhZjU5ODM5YmVkZDZmNTY0Y2I4NDI3ODc3NTNiNDY1YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyM2U5NDY2YjQwMTUwYTE3ZTM2OWM1MzEwNDlhYTZhMDM0NDg3YTBkNDlhNGRmZGQ1Y2FjNTZjMmQ0ZTJkMTEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L386-L405",
+          "version": "repo-lines-v1:sha256:392bcb637ce525b29182ac4230d01bc1751fc6a2470a1891ffa2ec25b1bab9b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzA5YmIzODQwNWQ1MjY5YzZkY2VlOWQzOWFlZDViZjkzYWQyM2NhZGM0MTQ0OWI4NjNlMjcyNWQ0ZjQwMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjU3ZjJjZTgxYWM4ZTFjZTgwOWQxM2I2MGZkYjUxY2VjMGRiMTg3ZDZlOTU4YmMwMGFhZjhmNWE2MDZhZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZjMzN2Q5Y2RkNWU2NWIxZmU5YmMyZjRiODcyZDRiYzBlNjU2MmIyNjUyZTE1NmI4M2ZiNDJiYjZjMzJlODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhOTliZWI1ZTFlOWNhOGMwMzYwMWZlMzAzMzI0OWU2MjUzZTVlOTEwMzE4OTc4OWI5OTZjNzE0ZTE0N2M1YTUifQ"
         }
       ]
     },
@@ -905,11 +917,11 @@
       "statement": "Two narrowings live in the role-update helper: an admin-typed full name fills only a blank full_name and never overwrites the one the person set on their Clerk account, and a target already in the school returns assigned with alreadyMember true so only the role changes.",
       "evidence": [
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L245-L252",
+          "resource": "repo://modules/tenancy/data/users.ts#L260-L267",
           "version": "repo-lines-v1:sha256:ec5a0ae9e90c597e709b8e7715917dcaff50194a8cfad5fc23b3b3622b53d23c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU5MmM3NGZmOGMwMWFjNWJiYjk2MWJjMGJlM2IwZjcyMDhhZDJiYzRiY2I2ZWRmOTcxNTZjNzRlNDY1ZTI5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU2OWFiMjU1ODNjZDc2MTdhZWNhZGUxNjU3YmQ3OWIxYjg3OTk5OGNjYzk2NGJjNjdmM2FjYjkxNTVkNGRjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVmZGM2ZGJhZTAzN2FiNDY2YzdmZTA4NTkxMTU1MDE3OTY4ZmNiZDUzMWRkYmNkYjI4NGVkMDlmNWNlMjA1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYwNmQxYWVkOWZiNTkxZGMyOTY4YzhmZTViZTJmY2Q3ZDkzOTg0OTZkYTIxYzU1NmM4MThlMWZiNTg5ZmNhMCJ9"
         },
         {
-          "resource": "repo://modules/tenancy/data/users.ts#L358-L370",
+          "resource": "repo://modules/tenancy/data/users.ts#L372-L384",
           "version": "repo-lines-v1:sha256:db267886b28db4721a9e312cfdd0a4fc7bcd487259d4100231118277a07925a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMjRkMzM1Njc0ODI5ZTg2MDdmMTI1MTVlM2ZmZjEyMjA0YTMyMDk0MzIxNWZmMjMyNDIxNDdmMjYwMDkyZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMTY0Nzk2NzBhZTk1YzEyYWMxMDRiMmYxYmMwOTk2NGMwZTkwOThiMDMwZTgxZmQwMzk0YTI3MTZhN2U5ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1M2U4ZmZkYzVhNTBjNzJiNjM4OWZiZmZkZjNiZDk0ZjRlYTlkNzhiYzhiNDc3MWM5ZjhiYWExOTVjZTdhNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NjYzNDhiN2JkNjNjZjA5NDI4ZjY0N2YxMDc3MzY0ZjVmN2EyMzcyYWFmNGM4N2RmMzkzMmE3YTU5NjI4ODEifQ"
         }
       ]
@@ -1047,10 +1059,220 @@
           "version": "repo-lines-v1:sha256:2735bf509e1110f47f39af553d73b2a4caba27dbd63e51d43f99be8b5b043c52:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjJlOGFhYWU1MzY5MDdkZGIyZGQ4ZjIxMzYwMzNjZTYzNDliY2M2MGQ1Y2ExNjdhYzRjYzg3MjQwMTNmMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZGY2MGIzMTBmNjc0NzE1ODJhNDA1NzdmMWEyZjFiNmYxNzIyYzMyOTY2MTFjMWJkM2I4YzNmZDcxMTgzM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwYjAzMjQ3M2YzMzZlNzlmNzI0YjRjMmIzYmUyMzk2Mjk1OWRlMDNkZTE3YWFjMTlkNmNmMzkzMGMzY2ViNGMifQ"
         }
       ]
+    },
+    {
+      "id": "claim_11483241a0a24b219d72c098dcf71431",
+      "statement": "`tenancy.ts` is the read/write split's read half, and `getProfileSnapshot` deliberately takes the Clerk id as a parameter because the `profiles` SELECT policies admit 'own or same-tenant' rows; `getPlatformAdminSnapshot` wraps the `current_user_is_platform_admin()` RPC in `cache()` and reads `data === true` so an unexpected shape shows the smaller surface.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/platform.ts#L36-L58",
+          "version": "repo-lines-v1:sha256:45faef31a886a33bb6ef188203809570a6e54eb193e110dfc1bc4a581a3f18b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWY0YzE1MDY0ZjhiNmMyM2IwN2ZhZDJmNjE4OTFhZTIzZjdhMjIxZDk1Y2VjYzMwZThmMDM5OTEwZjY1ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYjBhMmQxZjFlN2QyNmY3NmJhNDc1NWRhZDZhYzNmZmRkMGMzYzNkNDY5NTQzZGQ4MzBiZDMxMDdhYzJiMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NWZiZDRiYTVjOGU4NGYzYzg1NGE3NDhkMDFkMDIyZWQ0ZWYyMmFlOTZkMTdjZWM5NTlmNTFlMGYwNjBiNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YzFjNjEwNDBlNWIzZTdhNTU3NjM4YjNmNWE1OTY5YTc0YzRkNDNjY2FjOTZlNjQ4NTkyOWM4OWJkYjA2YjYifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L117-L165",
+          "version": "repo-lines-v1:sha256:85d11508447e772547a56a9960d75bbfb671fcdfed8daf0e7bd28a2111ff254c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZTJkZjhjMjNmNTM3YTgwMTllMjEzZGEzZTgzMGIwYzYwNjJmMzZmMTdjZjVjY2I3ZDgzNDQ4ZjgzZGEzODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMGQ4MDk0NzRjN2E0YzBkYjgyNjMzOWQ4MDlhMTRhNDkyYmJiOWFjZTk2NzhiZWQzN2Y1MDg1ZDI1NzZkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MGI2MGMwNWFmM2U3OWIwZWZjNzAyM2RkNDg0ZTU4NjZmOWU5YzQyMTFiYjE2MjJiZWYxOTFmNTIzYTUzYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyY2ZjZjcyMTYzNWRmNTJkNTY5ZWNjN2U5ZmZiYzdlMDQ3MTBiNmY4NDZhMDkwNWZlOWM3ZjY2YThhMzAyMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b3de210d99f4f29aafddca2222c0f6a",
+      "statement": "`findUserByEmail` is the only path on which a school admin can see another person's profile row; after migration 20261117120000 that means someone who shares a school with the caller or belongs to no school at all, while other schools' members and platform admins are invisible to the lookup.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L132-L140",
+          "version": "repo-lines-v1:sha256:2708860c1f0c5e68a14b8a274b199f0e382c766c81b873b44021dff36f07e71e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZhMjgwYWYzOGNmNjFkY2YzNDk1ZmNlYmU4NmMxNjViZTQyNjIxNjUyZGQyZDQ2YWY1ZGQyMGFhYzBjODUwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M3NjgzNWMwMDA1ZjdlZjNhMmEyYmI0NDcxMzJhYmFmNGViZGFhYjM2NWNkOTYxODJiN2Q3Yjc0ZGVmNGFiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQwNmMwNzBjZDRlNWM0OGQ2Y2FkMTY5N2FlOTdiNDYxNGYzODgyZWQ4NjhkNzZmYzQyNzBhOGU2YmQwMjM5ZiJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L62-L77",
+          "version": "repo-lines-v1:sha256:ab8f284ad1893636076ebf8eb1180562bed61f0906ee70cfb122f6c04689b555:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZjRlZGFiN2Q1YzQwMWU3ZDFkZDM0ZWIwMGFjZmQ5Njg1MzQ4MGZhNzYxOTdjNzMyYWFkNmNjMjEyMTFlZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZGQ1NGU0OTE4MTkxNTE4ZTU1ZDhhYTk5OTgxYzdlNmZkYjU2OTllYWViNWZmMDMxYmMxMDE3ZGU4MTJlZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTI0NDAyZWFlMWE4YjkxNzQ0NDZjZWZjMGQ4NDYxMTU1NTk3Yzc4NGViYTBjODJhZTFlOWJiM2QzZDU4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3ZjVlMjZlODNlODNlYjIyYjgwZDliYzU2ODAxZGY5NzUzNjkzYjhmM2JlNGMyYmM4NjdjYTFlYTc3ZTg4YTEifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L194-L212",
+          "version": "repo-lines-v1:sha256:9c6dc51eea584d7372ee82650a75f0de3e7d6f671e44f5e72ed844f4a38c20f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNTkzZWM1MzIxYWIxYWI3ZThjODE4NWRiZGNmY2UxY2I2MDRhNmI1MmQyMDlhNjViZDA1NDQ5MDUwN2FkY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjRjNTVhMDliMWVkZDJlYjYxYWU2MmExMTg5OWU2NmMyZDY3OGNjNDU2NmE0NjI5ZGFiMWFiN2E5MGI3NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYjExZTY1YWVkYmMyNmMwZjc3YzM3ODM4OGYyZGQ4MzQzNWYxNDdjMmZlNGE2MTI2Y2FjNDFiM2ZjZDgzYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMTM5OGU0OWU5OTA5YjhiYTI1MDYyNDI3MDEwYzAwNzU2OTU1Njk1Y2E1MWE2OTg0ODU4ZmFhNDY4YTcxYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_252676e19771429d976443e14cc08e23",
+      "statement": "Migration 20261117120000 replaces the profile and membership policies with `security definer` boolean helpers (`profile_has_any_membership`, `profile_is_platform_admin`, `caller_is_admin_over_all_schools_of`) because a policy subquery runs as the caller, so 'this profile has no membership' silently meant 'no membership I may see' and every person in another school read as unassigned; the update policy repeats the same predicate in `using` and `with check`.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L228-L252",
+          "version": "repo-lines-v1:sha256:0ee70e4f5854ed7d24b1e1b16cd225962b011316d518edc7b1c4901f8e09c89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YjMzODI0ZGVkZjRkYzQyY2E0YzFlOTM2Y2ZkOWU0MjI5Njg5ZTQ5YjhmODE1YzYyYzY2NGIyMzk4YmFlODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkN2QzZmI4Y2I5MGE5ZGQ0OTg0Mzk3YjE2MWFkNGFiYjJjYTA4MDQxMmNhNzg1M2VmNDMzMDBkZmE5ZTFhN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNTBkYTlhY2U1NGZhYmQ3YzQ5YWM3NzFmNDQ0Njg0YjAxNjI3ZTgyYjVhNDhmNmY0NzU4NGFjNTFkZjUwMDcifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L25-L32",
+          "version": "repo-lines-v1:sha256:b2e7e0193a960e07ec4b2dd3ed7f522c4806c8252892c72c22e58116b1a5f7a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRhMTliZWZkMjlhMGM1MmVlNTU0MGE3MDBmMGY4NjUxMGM0YmMxODljZTJmZGZkY2Y2YmU2OWViY2FiOWE2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA1NTA3N2RiMWU3OTYzMzc3M2IzYWU0ZDYwMDljMGI3NmNlOTdmYWMyZWE2NWJkZWVmNzg1YzM2YjJhYmJjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmNjkyNzVmMGE5OTYzY2Y1YjgwMGU1M2M5NDMzOWMzMWQyMTI5YzExZTBkZDE4YmVjMWE5MmZjZWNiMWM1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU5YTUzYjgzY2ZjMzE0YjRhZjRkNDUyOTY1NjA3NzM4MTMwNDgwMjAxOGQzMjMxYmQyYjZlZTQyOTRhZmZmZiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L71-L144",
+          "version": "repo-lines-v1:sha256:1a32e737151c861ab463dcc1e23cebc647fb11cf8a62dd60488187f870a2f31b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmFhYWVhZGE3MWVhZDRiMGZjZjlkZDhkYTAxMzk1ZjAxYjcyYzkxMDdkNzc3ZTk3ZGY4NDc3NTNlNTAyNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTAyYTFiZDM3ZWI2YjU2OWYwYTc3YTc0ZGVkZWU4NGRhNGFkMGI1N2ZiNDAxOGNmMzE5YjRiZWU3ODU5ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzMTExZGZlZDEzZWYxMjU3NmQyYWQ5NDk5OTEwMTMwNWU0Mjk1YTg1NWQwY2E1Mzc0NTdkODZjNjdkYTg1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZTlhMTRhYWNjMjY5YmRkZjM4ZDlmMWJkMmUzMDg3MTg0MjNmYTUyZWU4ZGZmNjZlMmVjMTAwNzNiOTM1MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6555c226e71f4be8967acaae3c088876",
+      "statement": "Migration 20261117120000 revokes the table-wide `profiles` UPDATE (and the inert INSERT/DELETE and `anon`) grants and re-grants only `role`, `is_active` and `full_name` to `authenticated`, so `email` and the login-link column `clerk_user_id` are unreachable from this client regardless of policy text; a `security invoker` trigger backstops the two identity columns and raises `42501`, which the action reports as `denied`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L198-L204",
+          "version": "repo-lines-v1:sha256:dbf145aa8d6ebe1da84738ef0c459cace1cd58e25347384c620e87f4cf26024d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIyZmE3NmI1YzllNmU1YTAwYTdjMDNlYmU1N2Y0YTYzNjc5OTY2ZTNkYjhkMWFjNTgzYjU0ZmJlY2ZkOTE1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY4MzQ4ZGY1YTkyYWZjZTdhMWU5YmY2MGM1NmNmNWMyMjBjZjkxODJjOTM4OGI0Y2MwOTg4YmIyYzE1ZGE3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJhNzJlZGVmNjlhMDg4NzkzNDc2MmNiOWMyNjdlOTExZjhhYjMwMWRjNzczYzNkMTZjMzAyMjA3MWMwZjhlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUyMGM3MjlmMzgyODQwNTg4MTJkYWMzZTZhMDgzMTc5MDBlODlkMGZiNDNhNjRlNGRmMjBiZTdkNjE0MDA2NyJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L262-L266",
+          "version": "repo-lines-v1:sha256:732887125e9a81f5c9b28feb142be388b1d83d556c2889aaa8e69112d3694569:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdkYTQ4YmNhNDcyNDA1MGJhNzU5NjZjODg0N2U0NDVjNWE4ZjUzNWRlNzJkNGNkYTZhZTFiNWI3ZWMwZDRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMyNmY3OTgxZDNjNTE4NmQzMTJkOTMxZWZjMmE5YjBkMDU3ZjcxMzY4OWY1MDU2MzRlZDc0Y2VlMTI5MTQzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUxNGZkZDcxN2MwMjJhYTJhNjZmYjQ3MGE3NjFiMzEwMmRlZmY2MDg5ZmIwOTlkOWZjNGYwZmFlNDgzYzc3NiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L164-L191",
+          "version": "repo-lines-v1:sha256:922b091da91283a7b392fd81cb1cc0daa2b7545d07c5845d2249eb03d78f255a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzM0YTM5ODRkNjdkNWQ1NmYxNjA1ZDg3YWY0NjRlZDFmM2UzNDYxM2I4NWY2NmViODk0MzJkYjM4OWU0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NmZjMTdhMzViZTFkMmNlNjJkZDM0NWFhNDI0MjQyZGM0NGQzZDU0NWE3MmQyNDZkMDhhYzRiNGUzYTQ2MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2MjIyYmFmNDZkZTAyMmI2ZTIzYWMzNTBiNDBiMTUxODlhYjViZmFlM2MwMGMzYzFkNzg5NTI3ZTQ5ZWU2MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NjkyMzhkNjI0ZWNhYTEyNjIxZmEwNTU4YTViZDAzN2JlOGIyMzI5MGMzYTg3OTAzOTM2MTgxYmU0N2M1YjcifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L336-L369",
+          "version": "repo-lines-v1:sha256:dfcda94ab313745d88cf7633b79fcd989b2c9aab22e9b251a46b5c9329193364:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwY2RkYjc4ZGQ2MTFiMDM5OTU4ZmI2ZGQ2ZWQ5NjQ3NjIwOTQ5OTI0M2FmNDEzNDEyZTdmYzM5OWZhMWYxZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4OTQzNzk2OTVmZWRhZmM1YzVlNTQ2MDFkNDBkODEzYTRiZDViYjUyODI5ODMxNTM5Y2YwYzE2Y2JmMTkyYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZDllZjc2YjM3ZmJmODViOTkzMzRiMDBhOGY4NGE2YzQ1NDdmNDU5ZmU0Njg0YWQ1NDBhYzViNTBlYTYzMzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c24e1c2f84f4642b6217a7003977498",
+      "statement": "Because a role is global, the hardened membership INSERT policy requires the person to have no membership anywhere, so an active admin can no longer add a school member to a second school; the migration states that the rule is deliberately 'no school anywhere' rather than 'not already in mine' so school A cannot take a member of school B and lock B's admin out.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L106-L112",
+          "version": "repo-lines-v1:sha256:7ab7622f20b7a5138d67ab0fe1e492714d75dc47c55ed753a0d21a44a0e5d7ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjNTg4NzY1YzVjZjc2M2M3ODJlMTRmYmI0Nzk3M2NlOTI3NDVlZTg3MTViYmJhNGI2MTg4ZjE0OGU2NDFmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU2ZTI2NGViOGU1NjkwMzAyYmZjYmZkODJiNzA3YmU2MmZiOTlhMzZkZGNhZjYxZDc5NjI2N2E0NzlkYTA4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFkNjUwYTVjYWFjOGNiNDVhY2Y1NmQyYWJmMWVmYzU4NzlkYjFlZGFlMGMwMGY4YjVlMjY0MTQ1M2U2YThlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM0NTRhOTE4Y2Y1ZTQwNmQ1NWVjYWE5MzczMDlkYTQ5YjI5MDIwNmNiNzRmNjBjM2UwMThjNTRmMTBjNzVkNSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L266-L294",
+          "version": "repo-lines-v1:sha256:2b818acdbbdde0aaa64b03d6e994d0bae452c5e4d91fd1b07faa86b24ff2fe90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YzAyMjE3ZjI1ZGUxNGM5MGJjZTBkMjY1YWVhMzAxNGJhMGVhNmM2NjgzOTJhNGYxMTg0YWZhY2MxNTkxNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzhjYmY4OTVkMDVkNWY4OTU5YzU4ZmYzZDY1ZjcyZDRmYzQwNmJmOTI0ZTM0NjNjYWQyNjc1NGZlMDhkMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYzFhZGZlZTE0NmRiZjQ1NTYxYzEzODBiNThhYzBmYmE1MTBkMGYzNDJjMDNkNjg1NzA0OTcyNGYxYzQyNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NjA0ZDI4ZGRhZjExMmI3MjgyYzViYzg3NTA5YTBiZWI5Y2Q2ZmU2NmE2YjdhNmU5YmNjYTc3OTcwZmRkYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90ec20429292403caa006dde5d34df1c",
+      "statement": "`validateUserAccessDraft`'s `allowedTenantIds` and the `denied` state carry the same narrowing to the screen: a school admin submitting a colleague's existing school is saving a valid draft the actions' role UPDATE will now refuse, and the admin is pointed at the platform operator.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/domain/userAccess.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:08799456a20d1dfd798fe476b2a7726970e973937eda45d71286f35a22ed1992:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMWE0ZWQxYjNjMTZlNTU5NzAzM2QxNjQxOTM4NWVjYzRmY2I0ZjdhYjBjZDI1MmE0OTEzYjBkMzdlMWRiMzkifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/ui/CreateUserForm.tsx#L64-L84",
+          "version": "repo-lines-v1:sha256:9a9b61779f932531c3ffe2de5f7122d2fb05887c094082262ad3a6df216809c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYTg3M2Y4Mzk1ODk4MjFmYThkOWY5YWM3YmRmNTcxM2ExNjRkOWZkNjljYWMzMTM0MDZmZDYyZWI0MThkMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkODM2NGQ0MzY0Y2Y0ZWM2YmI5Yjg2YmUyNDU5N2ExZjdjMTQ3ZjY1NWRjMjM4NDQzMTYwMWRhNmY1MGIxOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4NGIxNTQyM2QxODNmOTY3NmVlNThhZmZiNGQ5MTQ4NTg5NzJkODgwYWYyYjMzZmVhZWMzMGZmY2NiNjNiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c4c1ff722d643309116572cde41c832",
+      "statement": "Rule 30 names the platform admin's reach as `tenants`, `qualifications`, `tenant_qualifications`, unassigned `profiles` and seating a tenant's first member, and says that granting `app_private.is_platform_admin()` to a compliance table or letting it seat itself needs its own ADR; after the hardening the actor helper appears in a second migration file, so the `grep is_platform_admin` check is about which clause a hit sits in, not which file.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L102-L112",
+          "version": "repo-lines-v1:sha256:cc8840840b7008b164a38af47b2a3aa3559a07dcd90a3e7b1a3cf167dc789a20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZmYzNjU2ZDk4YTBjMmMwYzQzZmFjYTA2MTUyNzdmYmQzMDNhODY0NzcwNDE1ODQ3ZTZmNmEyYjYxMTZjOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZTI1ZDEwMWI4NzYxYzJlYjcxOWQyZWYwOGM3MTk2OTliYjgxZGNmMDRjMDY3ZjQxZjczNzA3OWQ1MDdmYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2OGZlZGI1OTljN2Q0MDY5NDI2NWMxMmY3NWE5YjJjZjRkZWNiZTliYjViNDU2YzRkZGIwOGVmNWQ5MGM5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZmU5MmZkMGVjMDI1ODliYTE2YzVjNGQ4OTY4NjRmNGQ3Mzk3NjU0MzkzMmM1OGU5MTk4NmQ5ZGJjZjFjN2UifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L303-L308",
+          "version": "repo-lines-v1:sha256:325dbfb123f8c9b4691e2fcb44bce14d4015a17f7462f0184646b659f381b07f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNmZhMjhiZGIyNDc5MmU3NzZlNWVkYzhiZjdiZTI0NjMxNDRkMmM0ODkwMzhjMDVjODEwZmRjZmUzZjIxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM4NDk1MmYyNTJkZmIxNjcyYjk0ZGJhZDJjZWU5ZDZiNDM4ZDI1MzE5MTFhMWY2YzdmZGE1NTljN2IzZTZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk1YWFkMDA0NjE1OTg0ODc4OTA3ZmI4NTNmYTI0YzE4MjM3NTM2NzczNmFhNzU3N2Y2ZGI1NTBhNzMwYTAxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDhhMWI2YWY2ZTU4ZTMyYjY4NDUzNzU2MzBiYTAxNzI4YjkwNTE4YjIyMTMyNWVlOWVhNGUwZTFjM2NkYjlkMSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L300-L333",
+          "version": "repo-lines-v1:sha256:da7cabe8751f25fb59950bc1dfa8707ebfddf74176d562b5a6e6799ee59ce3f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZGJiZjU1YWZlMDkzYjE4Yjg5OTdlMmJmYjY3Yjk5OGI3MWZkYmRhYWNmOTI2ODJmZmFjZDZlNGY5MzNjYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOTVjY2ZkNzg1N2ExZmJhY2M2NmQ5ZDlhZjM2YjMwZDRiNTgxYWZlMmNhZTgyNGE3OTBmYjc0MzQxODQ0YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNTJkMWIzYjM0MGZjOGY4NmE0MjJkNzBkMTkwY2YzMDg1MDBlY2ExNDJjZDg5NWZkYzJlYWNlNTA4MmJhM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMjJiZDE1ODJlMWI2YzAwMGYyMjBmZDY4MWZjNTRhMTM3OWQxNTRjZWQzNDBhNmIwNjJjZjY5NjMzZTAyYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f082ea1ea6f442f9b821c11d8ef3731c",
+      "statement": "The seating INSERT policy gained three predicates (the person is active, is not a platform admin, and has no membership anywhere) — exactly the unassigned pool the operator can read, so no real flow narrows but an already-employed person can no longer be attached — while the unassigned-pool read itself moved onto the definer helper so it no longer depends on which sibling membership rows a policy shows.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L296-L333",
+          "version": "repo-lines-v1:sha256:94b16fdb48ecfb4f3194cb0ca304de01577282520488082f045162738c50ff0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMGY5MGYyNGNmODljMjVlYzMzN2QyYzUyZDkwZGIzZTQ5OTBkYjA0MjY1MzA1NDdlODFhZGJlZTBkYjI4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOTVjY2ZkNzg1N2ExZmJhY2M2NmQ5ZDlhZjM2YjMwZDRiNTgxYWZlMmNhZTgyNGE3OTBmYjc0MzQxODQ0YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZjc3YzM5MTNjZTMxOWVjM2RlYmMwMDg2NWU4YWU5Mzk1Mjk3NWYyNjM1ZGVmM2Y1MWU3M2NkZDhhMDFhYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMjJiZDE1ODJlMWI2YzAwMGYyMjBmZDY4MWZjNTRhMTM3OWQxNTRjZWQzNDBhNmIwNjJjZjY5NjMzZTAyYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_734403be3d8f45fbad96a710a3807e4b",
+      "statement": "The `serialize_first_membership` AFTER INSERT trigger fires for the `authenticated` role only, so it also covers the platform operator's seating insert, while `ensure_profile_tenant_membership`'s `service_role` call is exempt; it locks the person's profile row and raises `42501` when another membership exists, which the application reports as `denied`.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L198-L204",
+          "version": "repo-lines-v1:sha256:dbf145aa8d6ebe1da84738ef0c459cace1cd58e25347384c620e87f4cf26024d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIyZmE3NmI1YzllNmU1YTAwYTdjMDNlYmU1N2Y0YTYzNjc5OTY2ZTNkYjhkMWFjNTgzYjU0ZmJlY2ZkOTE1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY4MzQ4ZGY1YTkyYWZjZTdhMWU5YmY2MGM1NmNmNWMyMjBjZjkxODJjOTM4OGI0Y2MwOTg4YmIyYzE1ZGE3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJhNzJlZGVmNjlhMDg4NzkzNDc2MmNiOWMyNjdlOTExZjhhYjMwMWRjNzczYzNkMTZjMzAyMjA3MWMwZjhlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUyMGM3MjlmMzgyODQwNTg4MTJkYWMzZTZhMDgzMTc5MDBlODlkMGZiNDNhNjRlNGRmMjBiZTdkNjE0MDA2NyJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L407-L477",
+          "version": "repo-lines-v1:sha256:e3a1b45791e684cad77c18d1bbcf9c63e760fe4026d0370ef53fe4edc630081c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM5OTNhM2IyY2VhMDNkNDNiMDVjZjcwMjBiNTBjMzk1MmFmNThkY2MwMDRiZTUwMWNhMjVmY2M4NWUxMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMmI4MWY0NmMyYzU1NDE5ZGMyNDdjYzI3OWE0MjRmOTc3MTc2ZTUwODYzZmU4N2Y1NzJjMzVlYTYwYzVhMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_71f2866ea217493bb62dd73d883d82ba",
+      "statement": "`profile_is_platform_admin(target_profile_id)` is deliberately not filtered on `is_active` while the caller-side `is_platform_admin()` is, and the row-side helper is used by both INSERT policies: a deactivated platform admin stays invisible and unchangeable by a school admin, and cannot be seated into a school.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L93-L107",
+          "version": "repo-lines-v1:sha256:aa733c31fa88cb8766744cbc6b5b3973bf7d0d84d830cf0b84355b4b6d6c4250:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDJiMjkwNzlmZDYzOWQxOWIxYjc5M2QyYzQ3ZGFlMjE4MjY1OTA5MTY3YzQxMTFhMDM0ZDkxM2U2OGQ3YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNDRmZTc4MTAyNjdiODQwMDhhNTI4Yzc2MWUzNzM5OTRjZWNmOWZhNmIzOTFhNzAzYTc3MDYzODk4MjA2NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZjZmMzc5NzQ4YzkxMTZmM2Y4MDk1ZWE5ZWEwNTAwM2ZmZjZhNWNmNTJjNmUwYzgwNjRhNmM5ZDU4ZTE5MDAifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L89-L107",
+          "version": "repo-lines-v1:sha256:4b5214e31dd34943fd3b8014c63f8225840a65c600295fc19b2435de87c9daff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZWY0ZGRmZGMwNzk1ZjlhYjhiMjMzNzFjZDdkNTcxMWQ2NTE0ZDZiZjVjMTI0NjRmODRhMDIyMzhjZDhlN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZjIwMGQ0ZTcwMzUzNmViZmI5ZTczZWZiMzcyNWZhZDY1NDc1Y2ViOGQ2OWUwZTBhYjJlNGE5ZGExY2Q4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MDA5ODdiNGY0ODM3MTM5Mzk5ZGFjNjk2ODk3MDQzYzJkMzVkM2Y3YzgxYWNmZWEyOWY1Njc5OTk3ZjE2ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5YzU2Mjc0ZGRkZjc3ZGNlNzlmMjA0NWZhYTQ5ODUxZjBlMDNiMjNhNDRjYzNhOTU3Mjk0YzMxZGI1YTYyOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_958d68cd110b44b5be4f95c906dda1b1",
+      "statement": "The OLD policies' defect is F-01 plus F-02: because the 'no membership' test ran as the caller, any admin could read and update anyone in another school, the update's `with check` only re-checked 'caller is admin', and the table-wide UPDATE grant let that reach `email` and `clerk_user_id`; the rollback restores the old policy text verbatim.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L74-L92",
+          "version": "repo-lines-v1:sha256:e7bdeae84cf165764969a492fc7d9f9e0c9bd58a439379408ce97f6ae6688f04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MmI4Yzk5MGI1MjUwODAwMzI1NmY2YTllOTliOGE4OGFmY2M2M2I1NmJiODgzYWI2YTI5YjY1Yzc1OTkzNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NWU0NzhjMTAwMDllNzYwMGMzNTNlOTJkNTk5ZDIxOWVhMDgwNjliOTI4OTk5MzU0MDA1NTg1MTEzM2QxYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YTgyMDBkNDVkYzAxNzQ3ZTcyMzFhNzRhZGUyZDA2NjYyYzgzODEwMzBmNzQyYmU2YjM1OTlmNzVkZjc4MTQifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L1-L28",
+          "version": "repo-lines-v1:sha256:1aff58b84988a2c4b5372b52a13c10728d1afc0b0489882f0bad60dbb6c44e40:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlODhkZDM5ZGU4MmI5ZmU3NzdlY2UzYjRiOWVmNzNlN2JjNGJmYjIzNGVjMTM2NTRiMDU3NzFmMGQyZGFkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMDU1NTJkMWFlODMwNDQ0OTIwNDY0ZGMyMGFmMzkxZTkxMGQ3ZjViYmY4MzliMzNhZjVlZTk4MzhiNWU2ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZjNjZjM0ZjIyOWNhZjg0NzY2MTM2NWU4MTlkYTk4MjI1YmY4OGQ3NGQ0MjZlMzBkOWUxZTY0OTg1Mzg4ZTgifQ"
+        },
+        {
+          "resource": "repo://supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql",
+          "version": "repo-file-v1:sha256:6243c81b89331264fcd2c4920f6eca22e7304409fcae2bb5d902afe8db1d1bd8"
+        }
+      ]
+    },
+    {
+      "id": "claim_da1aa65110af40d6995559235ad4b9a7",
+      "statement": "The hardening migration is written but not applied — owner approval is needed per rule 36 — and its own header says it was tested only on a throwaway local Postgres 16, so the running project still enforces the old policies and the SQL suite has not run on a real local Supabase stack.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L92-L100",
+          "version": "repo-lines-v1:sha256:2bb9b97a9718dad434c444492bc3ffa4e36d5c02104be63ac5ff5be922e23a4e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYyYjhjOTkwYjUyNTA4MDAzMjU2ZjZhOWU5OWI4YTg4YWZjYzYzYjU2YmI4ODNhYjZhMjliNjVjNzU5OTM1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEyMzMyNDVhYTlkODU5MTQ2MWU3NTFlMzM5NGRjYzZjNTY2OWJhMzUxYzI2ZmQ2OTkzNWQ5MmEyMDJjOWYyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzYyOGFjODQxOWQ4ZmVkNDg1MGU0NWY1OTM3ZWJlN2Q2YjJlNjc2NGZmNDI4OTU2MzQ2ZDA0ZTRlYTk4ZTdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I3YWE4MTVkMjlmZDY0NTNmOWIzYmQ3YTg0ODM3NzI0Zjk2MjAyZjJlNGJkZjg2NjM0MTBiZTAxYTBjZTMyMiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L9-L13",
+          "version": "repo-lines-v1:sha256:1d35ff6c5089b2b7f8b6ae587761af0c508d45930e4c97ade74db907725cea94:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNmM2M3ZjIxZDEzOWI1Nzk4YmQ2N2JlMTViMjM2N2UwMGEyYzFlZjY2MGI5NDdkYTZmYzFkOGU0ZDRkMjljMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzNGY0YjA3YTZmZjdkMmFhNWQwMDY0ZjQ5MGUyZDAzNWJjMTgzMmZjZGNiNDIxNDMwMzMwMDVmM2RiZTk5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFmNGM4MWNmZjI2OTc3OGQ0M2ExMmIwZDJhNGM4YWRkZjY5YWEyNzZmZDE4MjZhYTAwYjM4NzlkNTFlZmU1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhmMjZjNzg4NzVmMWVlZmYwNWMyY2UwOGMwMmFiMDc5YjAzN2UzY2FlZWNiODMxZWExNTYwNDIxODI4NzMxYiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L128-L136",
+          "version": "repo-lines-v1:sha256:4c179468d5a025a1b07472420c3bde14d1b4061f2ff26ebd17936d5cd6545cc6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE2NDM1YTI2N2U2NTZkNjg1YTE3YzAzYjRiY2RiZWE0YjdmNTNjMDI0NGQ4ZjQ3NGViZDcxYTI4MTNlMTI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNmNWNlMTM4OTRiNjY3NjY0OWI4YzNmYzNlZjUwNDYwMmNlNWYzNmI1ZjJiNzM3Y2E5YzQ5MTBmZjIwNjAzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI2MThmNDVhZDExOWNjNTYzNDBlZDlhYjU3MWRhMTkwMGU1NDQ1MTY2ODc2MTQ1NWNmNjk0YmEyYzlkOWJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdmMWExMzZkZDcxNzUyZTYwYTg0YzNlN2M4MDM4OTQ2M2ViM2ViOTc2YTUyMTQ3YTFjNDdmNmNlZjNkOWY1MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74e3eedcf84f423c82a6fe7587d11f8c",
+      "statement": "The RLS hardening is covered only by the migration's own SQL suite — `profile_membership_hardening.test.sql` and the two-session `profile_membership_concurrency.test.sh` — with each security case failing against the pre-migration schema; nothing exercises `assignUserAccess` or `createSchool` against a database from the application suite.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L78-L148",
+          "version": "repo-lines-v1:sha256:e6f3e9fe6af017c410f1f58fe9d421aa4d886c7e91e5b8af5f50fb9d6df58fda:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YmY5ZTViZTkwMDFmYzRlYjljNDI3MzZkOTA5MzRmZWU0YzFjMDYyNDNmNzFmZTdjOTQ4N2UzY2U5YTQ5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzJiNDQxZTc0OWQyMTVjZWE5NWM1YTU5MzJjNTM4MDM3ODcwNWI5ZDFiYzZkYzE1YWUxYjFmNzkzNjQ0ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZTkzY2UyNjlkYTU1OTcwNDM3ZmVjMzhiOWI3ODE2MGEzN2NlNzNjZDBjYzY5Zjk0MTg4MjFlMWM4NGFhZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh",
+          "version": "repo-file-v1:sha256:c1da92b369493be4d5f475cd3932b9b1d8ed5286151db2ca3abd677bec41ce7a"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql",
+          "version": "repo-file-v1:sha256:5a56d8dabf5ace1d1f603525c2a1cb22a4d6c06ba37c710b300352852902e4a0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T03:35:17.637Z"
+    "at": "2026-12-11T11:52:07.506Z"
   }
 }

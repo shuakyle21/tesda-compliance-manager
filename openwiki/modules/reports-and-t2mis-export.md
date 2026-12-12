@@ -1,28 +1,93 @@
 ---
 type: "Reference"
 title: "Reports Module — EGACE/Employment and the T2MIS Export"
-description: "The reports module (FR-15): its domain-free shape, the trainer/office gate on its one route, the EGACE and employment rollups and their dash-versus-zero rules, the record selection behind the T2MIS sheet, and the dependency-free XLSX writer with what its tests pin."
-tags: ["reports", "fr-15", "egace", "employment-follow-up", "t2mis", "xlsx-export", "rule-23", "rule-27", "module-boundaries"]
+description: "The reports module (FR-15): its domain-free shape, the trainer gate on its one route, the EGACE and employment rollups with their dash-versus-zero rules, the record selection behind the T2MIS sheet, and the dependency-free XLSX writer with what its tests pin."
+tags: ["reports", "fr-15", "egace", "employment-follow-up", "t2mis", "xlsx-export", "rule-14", "rule-23", "rule-27", "module-boundaries"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T03:35:17.637Z
+    at: 2026-12-11T11:52:07.506Z
+sources:
+  - id: openwiki-source-c30669730475f4aa9f33c2b1
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
+  - id: openwiki-source-79e2020a0930b43798845956
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
+  - id: openwiki-source-20d1ca31256bf756f33f5462
+    resource: repo://app/(dashboard)/tenant-scope.ts
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
+  - id: openwiki-source-3da0446fc6c5da744a43e0a3
+    resource: repo://modules/auth/data/role.ts
+  - id: openwiki-source-fa1460427741e716baf8631a
+    resource: repo://modules/batches/data/batches.ts
+  - id: openwiki-source-ad910b8b276ad30bfcde3f16
+    resource: repo://modules/batches/data/learners.ts
+  - id: openwiki-source-2324d67488d8ea101a8f9976
+    resource: repo://modules/batches/ui/dashboard/EgaceOutcomes.tsx
+  - id: openwiki-source-4bbff9da266e44025f34a633
+    resource: repo://modules/import-export/domain/learnerImport.ts
+  - id: openwiki-source-db11994fd3a6b99fac496ccf
+    resource: repo://modules/import-export/domain/t2mis.ts
+  - id: openwiki-source-c032e4e9fbbcfed20df0ba5e
+    resource: repo://modules/reports/domain/egace.ts
+  - id: openwiki-source-b5b5aeb3092bd9dc7d152cfb
+    resource: repo://modules/reports/domain/employment.ts
+  - id: openwiki-source-31c2b748e4e101720403cc64
+    resource: repo://modules/reports/domain/xlsx.ts
+  - id: openwiki-source-b65321b43647f8e93e80e002
+    resource: repo://modules/reports/README.md
+  - id: openwiki-source-7a177804d85d11583b343f07
+    resource: repo://modules/reports/ui/EgaceOutcomesTable.tsx
+  - id: openwiki-source-03079d557e33e02db9dc42c0
+    resource: repo://modules/reports/ui/EgaceSummaryStrip.tsx
+  - id: openwiki-source-ce0e2b2279de233be11f1468
+    resource: repo://modules/reports/ui/EmploymentCohortList.tsx
+  - id: openwiki-source-29c54b3fdfcf88464464229f
+    resource: repo://modules/reports/ui/EmploymentReportTable.tsx
+  - id: openwiki-source-1b98d4470d88d5f67c6f9e45
+    resource: repo://modules/reports/ui/exportXlsx.ts
+  - id: openwiki-source-978845925045f9be68119339
+    resource: repo://modules/reports/ui/ReportView.tsx
+  - id: openwiki-source-6d398bd6713150c971d852b0
+    resource: repo://modules/tenancy/data/tenancy.ts
+  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
+    resource: repo://modules/tenancy/domain/access.ts
+  - id: openwiki-source-6a8e8eb585b473f51007f9ea
+    resource: repo://modules/tenancy/domain/schoolDraft.ts
+  - id: openwiki-source-f7ae5e0747518115ed202c7e
+    resource: repo://RULES.md
+  - id: openwiki-source-2e8379a4bf1745c859be64a8
+    resource: repo://shared/dates.ts
+  - id: openwiki-source-d9a6154810528b0710445f92
+    resource: repo://shared/types.ts
+  - id: openwiki-source-eb30361b2d93d2c44af8dc85
+    resource: repo://shared/vocab.ts
+  - id: openwiki-source-10f9f8c998debff047489862
+    resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
+  - id: openwiki-source-2f2a720146c933f535328706
+    resource: repo://tests/unit/report-xlsx.test.ts
+  - id: openwiki-source-f74f903bb060be835aa57c10
+    resource: repo://tests/unit/reports-domain.test.ts
+  - id: openwiki-source-9643403557bfc8e75aa7f9e4
+    resource: repo://tests/unit/t2mis.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Reports Module — EGACE/Employment and the T2MIS Export
 
 `modules/reports` is FR-15, and it owns the only artifact in this app that leaves the system as a
 file. It has no `data/` layer: the route under `app/` does all the fetching, and the module is
-`domain/` (pure rollups plus the writer) and `ui/` (the screen and the DOM adapter). It is the
-module that renders the EGACE funnel, the post-training employment follow-up, and the
-T2MIS-shaped workbook that is assembled from the same batch tree.
+`domain/` (pure rollups plus the writer) and `ui/` (the screen, its section components, and the DOM
+adapter). It is the module that renders the EGACE funnel, the post-training employment follow-up, and
+the T2MIS-shaped workbook that is assembled from the same batch tree.
 
 Two framings govern the page:
 
 - **Producing the file is not a submission.** TESDA SIS/T2MIS/BSRS stay authoritative, so no copy
-  may say a report was *filed* or *sent* (rule 27). The layout file states it in its own header —
-  "This is an internal working copy. Producing the file is not a submission." — and the employment
-  footnote says schools "must file" with TESDA, not that this app does. A `submitted` packet mark
-  elsewhere ([billing](billing.md)) does not make the workbook one.
+  may say a report was *filed* or *sent* (rule 27). The layout contract lives in
+  [`import-export/domain/t2mis.ts`](import-export.md), whose header says "This is an internal working
+  copy. Producing the file is not a submission." — and the employment footnote says schools "must
+  file" with TESDA, not that this app does. A `submitted` packet mark elsewhere
+  ([billing](billing.md)) does not make the workbook one.
 - **The workbook is split across two modules on purpose.** The 48-column layout (`T2MIS_COLUMNS`,
   `T2MIS_HEADERS`, `buildT2misRows`, `isoToT2misDate`) lives in
   [`import-export/domain/t2mis.ts`](import-export.md) — the same header contract the import side
@@ -43,11 +108,12 @@ batch snapshot plus the roster `modules/batches/data` fetches and maps, and `mod
 lists `data/` under **Planned** — "if report-specific aggregation needs its own fetch layer".
 
 **And the rider is deliberate.** `modules/batches/ui/dashboard/EgaceOutcomes.tsx` — the dashboard's
-EGACE panel — renders the same five stages but filters to `active` batches and receives
-`DashboardMetrics`, so it cannot carry a portfolio funnel. Reports is the surface that spans completed
-and historical cohorts. That is why the one data path is `app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx`:
-reports "rides" batches' data contract with a route of its own rather than duplicating a fetch layer
-or narrowing the shared snapshot.
+EGACE panel — renders the same five stages, but it hides itself entirely unless some batch carries an
+`egace` block and it reads its own `DashboardMetrics`-era batch list, so it cannot carry a portfolio
+funnel over completed and historical cohorts. Reports is the surface that spans them. That is why
+the one data path is `app/(dashboard)/t/[tenantCode]/(sections)/report/page.tsx`: reports "rides"
+batches' data contract with a route of its own rather than duplicating a fetch layer or narrowing the
+shared snapshot.
 
 Three structural reasons the fetch stays in the route. `getBatchesSnapshot` is `cache()`-wrapped
 precisely so a layout and its page share one query per request, and the report route is nested under
@@ -55,20 +121,20 @@ that layout, so it already issues no duplicate batch read; a report-scoped `data
 re-fetch and would either miss the `cache()` or duplicate it. The roster is not report-scoped at all —
 see below. And `eslint.config.mjs` lists `reports` in the `domains` array that builds the
 `import/no-restricted-paths` zones, so `modules/reports/data/**` would be private to every other
-module, including from `reports` itself: `target: './modules/!(${d})/**'` also matches
-`modules/reports/data/**` for the entry `d = reports`, so a future layer must not import its own
-`data/` either — the concrete form is to import `modules/batches/domain` or to keep fetching in
-`app/`. The zone mechanics are on
+module *and* is not reachable from the module's own `domain/`/`ui/` as a public surface: the resulting
+zone is `target: './modules/!(${d})/**'` also matches `modules/reports/data/**` for the entry
+`d = reports`. Only `app/` may import a module's `data/`. The zone mechanics are on
 [module boundaries and the data pattern](../architecture/module-boundaries-and-data-pattern.md).
 
 ### Where a new export goes
 
 `ui/exportXlsx.ts` is the first real-tooling export in the repo and the unit the import side can
 reuse. It got that way by extraction, in this order: the writer was moved verbatim out of `ReportView`
-into `domain/xlsx.ts` first, because rule 35 wants `domain/` unit-tested and rule 8 makes `domain/`
-the importable direction; only the DOM adapter stayed in `ui/`. Repeating that order — extract the
-pure part to `domain/`, keep DOM work in one `ui/` function — is the template. A second export
-*function* in `ui/` is right; a second writer is not.
+into `domain/xlsx.ts` first — the file's own header names rule 35 (module `domain/` must be
+unit-tested) and rule 8 (a module's public surface is `domain/` + `ui/`); the only writer function is
+`buildXlsx`, and `xmlEsc`/`colRef`/`zipStore`/`crc32` stay in `domain/` beside it. Repeating that
+order — extract the pure part to `domain/`, keep DOM work in one `ui/` function — is the template. A
+second export *function* in `ui/` is right; a second writer is not.
 
 A new format also belongs in *this* module: its `domain/` is already where the pure transforms live,
 and the alternative — hanging a writer off `billing` or `analytics` — would duplicate either the
@@ -82,6 +148,7 @@ roster access or the stringification rules the writer encodes.
 ```mermaid
 flowchart TD
   A[requireScope] -->|null| Z[render nothing]
+  A -->|trainer in requireScope| T0[redirect /trainer]
   A -->|scope| B[getAuthUserId + getProfileSnapshot]
   B --> C[deriveTenantAccess from the same snapshot]
   C --> D[resolveTrustedRole on profiles.role]
@@ -89,12 +156,9 @@ flowchart TD
   D -->|office or null| E[withTenantAccess getBatchesSnapshot scope.tenantId]
   E --> F[getTenantRosterSnapshot scope.tenantId]
   F --> G[selectBatchesForDisplay + attachRoster]
-  G --> H{syncFailed?}
-  H -->|yes| I[warning callout with Retry, still render]
-  I --> J{batches empty?}
-  H -->|no| J
-  J -->|yes| K[NoTenantAccessState or EmptyState]
-  J -->|no| L[ReportView with asOf, tenants, rosterFailed]
+  G --> H{batches empty?}
+  H -->|yes| I[syncFailed callout, then NoTenantAccessState or EmptyState]
+  H -->|no| J[syncFailed callout, then ReportView with asOf, tenants, rosterFailed]
 ```
 
 1. **`requireScope()`** (`app/(dashboard)/tenant-scope.ts`) resolves the URL's school against the
@@ -161,9 +225,9 @@ file is **not re-runnable**.
 
 ## EGACE as rates over an enrolled base
 
-`domain/egace.ts` is pure (rule 14) and has no `EgaceCounts` source anywhere: `mapBatchRow` never sets
-`Batch.egace`, so on live data every batch reads as untracked. The helpers are written for the day a
-mapper does.
+`domain/egace.ts` is pure (rule 14 — business rules, no I/O) and has no `EgaceCounts` source
+anywhere: no `data/` mapper sets `Batch.egace`, so on live data every batch reads as untracked. The
+helpers are written for the day a mapper does.
 
 - **Enrolled is the denominator, and it degrades safely.** `egaceVal(b, 'enrolled')` falls back to the
   batch's scholar count, a number that exists even when outcomes do not; every other stage returns `0`
@@ -210,8 +274,8 @@ The table is also where the only dates on this screen are printed, start and end
 - **Totals** roll up `certified`, `employed` (wage *and* self-employed), `awaiting` and `unemployed`.
   The buckets deliberately **do not sum to `certified`**: `EMPLOYMENT_STATUSES.na` is `''`, so an
   uncaptured status counts as certified but lands in no outcome bucket rather than counting as
-  unemployed, which would overstate a negative outcome in a TESDA report. `empTone` returns `neutral`
-  for it — an absent status is not evidence of unemployment.
+  unemployed, which would overstate a negative outcome in a TESDA report. `empTone` returns
+  `neutral` for it — an absent status is not evidence of unemployment.
 
 Live data is entirely in that bucket, because the mapped `ScholarRow.employmentStatus` is the
 hardcoded `''`. So today every certified scholar appears as certified-but-unclassified:

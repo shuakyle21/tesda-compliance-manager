@@ -5,7 +5,109 @@ description: The auth module's contract — Clerk supplying identity only while 
 tags: [auth, clerk, provisioning, webhook, gate, service-role, invitation, role-authority]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T03:35:17.637Z
+    at: 2026-12-11T11:52:07.506Z
+sources:
+  - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
+    resource: repo://app/(dashboard)/layout.tsx
+  - id: openwiki-source-c6dae8084d42ad61957f6c24
+    resource: repo://app/(dashboard)/overview/page.tsx
+  - id: openwiki-source-1eaeb220c49c9c71658189ce
+    resource: repo://app/(dashboard)/profile/page.tsx
+  - id: openwiki-source-0555213af97e8aa00bf4b119
+    resource: repo://app/(dashboard)/schools/new/actions.ts
+  - id: openwiki-source-75140e138296a68cc258200e
+    resource: repo://app/(dashboard)/schools/new/page.tsx
+  - id: openwiki-source-c30669730475f4aa9f33c2b1
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
+  - id: openwiki-source-b2197972d3af51fefd258a4a
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
+  - id: openwiki-source-79e2020a0930b43798845956
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
+  - id: openwiki-source-ce194fb513f902915fafa99b
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
+  - id: openwiki-source-fac1d0830b5bfbb903fdd40f
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
+  - id: openwiki-source-34483bdeb5950b355468581b
+    resource: repo://app/(dashboard)/tenant-access.ts
+  - id: openwiki-source-20d1ca31256bf756f33f5462
+    resource: repo://app/(dashboard)/tenant-scope.ts
+  - id: openwiki-source-6e6cc525e98e274ad6c10b29
+    resource: repo://app/(dashboard)/users/new/actions.ts
+  - id: openwiki-source-c03196c12ed34c5537bd329f
+    resource: repo://app/(dashboard)/users/new/page.tsx
+  - id: openwiki-source-10b3652cdf3b3671bcca6980
+    resource: repo://app/api-docs/page.tsx
+  - id: openwiki-source-b7d17004edb699b9eb5177e1
+    resource: repo://app/api/openapi.json/route.ts
+  - id: openwiki-source-c0ad955c03733d7d70ef6ec6
+    resource: repo://app/api/webhooks/clerk/route.ts
+  - id: openwiki-source-f63ba5482783f8aa31cd7fbd
+    resource: repo://app/page.tsx
+  - id: openwiki-source-08782e1b7077ef07824427d4
+    resource: repo://app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx
+  - id: openwiki-source-d9ee1df1a1fa6105c9c562bf
+    resource: repo://app/sign-in/%5B%5B...sign-in%5D%5D/sign-in-page.tsx
+  - id: openwiki-source-6d7c67f575c1c25ce311b374
+    resource: repo://app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx
+  - id: openwiki-source-624c50c8276ea1f31b187ca3
+    resource: repo://docs/adr/ADR-005-demo-account-tenant-scoping.md
+  - id: openwiki-source-77b021311c7cb4c8d8432fb2
+    resource: repo://e2e/auth.spec.ts
+  - id: openwiki-source-2fda883e9b76745f69f487f7
+    resource: repo://eslint.config.mjs
+  - id: openwiki-source-4afc6c67d0142492979e14f5
+    resource: repo://lib/supabase/service.ts
+  - id: openwiki-source-ef35f26971a6d0a70c82ba10
+    resource: repo://modules/auth/data/auth.ts
+  - id: openwiki-source-485aa6e8f0db9dbe43144a50
+    resource: repo://modules/auth/data/invitations.ts
+  - id: openwiki-source-2aff630ed0688d80b1b707c8
+    resource: repo://modules/auth/data/provisioning.ts
+  - id: openwiki-source-3da0446fc6c5da744a43e0a3
+    resource: repo://modules/auth/data/role.ts
+  - id: openwiki-source-ea48dab7d1c137cf2f1308ae
+    resource: repo://modules/auth/domain/invitationMetadata.ts
+  - id: openwiki-source-fff5b0f28701e5c247650fab
+    resource: repo://modules/auth/domain/oauthSignIn.ts
+  - id: openwiki-source-d8c97a76fddda28591be8a4c
+    resource: repo://modules/auth/domain/redirectUrl.ts
+  - id: openwiki-source-8a957fbe8858dc98cb72f611
+    resource: repo://modules/auth/domain/sessionExists.ts
+  - id: openwiki-source-441c929f0fdee80447fbdaa9
+    resource: repo://modules/auth/README.md
+  - id: openwiki-source-586bf9fb3398070c925f5596
+    resource: repo://modules/auth/ui/clerkAppearance.ts
+  - id: openwiki-source-29c6cd7beade9bbc9186ac24
+    resource: repo://modules/auth/ui/SignOutButton.tsx
+  - id: openwiki-source-128693abfd554d0f93b3a906
+    resource: repo://modules/auth/ui/SignUpModal.tsx
+  - id: openwiki-source-e942cb2f2c6b2538f046eef6
+    resource: repo://proxy.ts
+  - id: openwiki-source-f7ae5e0747518115ed202c7e
+    resource: repo://RULES.md
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-6d151b9adff3e78556c9a327
+    resource: repo://supabase/migrations/20260904120000_add_user_admin_write_policies.sql
+  - id: openwiki-source-13117a840913dd27670d0422
+    resource: repo://supabase/migrations/20260906120000_ensure_invitation_membership_atomic.sql
+  - id: openwiki-source-5daac74a025cc0c7c162bd20
+    resource: repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql
+  - id: openwiki-source-c25ad52388e27abc8c91b43f
+    resource: repo://tests/unit/auth-provisioning.test.ts
+  - id: openwiki-source-e1c58fb209c8aac5e0abb15d
+    resource: repo://tests/unit/display-role.test.ts
+  - id: openwiki-source-5bc4f9b38f499221e4ccd2ab
+    resource: repo://tests/unit/oauth-sign-in.test.ts
+  - id: openwiki-source-34d1790c8509224339ebf77e
+    resource: repo://tests/unit/redirect-url.test.ts
+  - id: openwiki-source-14ec284a27da0fe167f9a1ef
+    resource: repo://tests/unit/session-exists.test.ts
+  - id: openwiki-source-5840c4db50eac7206a874ca9
+    resource: repo://tests/unit/sign-in-verification.test.ts
+  - id: openwiki-source-fe5bad314b3fc436410eb4b1
+    resource: repo://tests/unit/user-access.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Auth Module: Identity, the One Gate, and Service-Role Provisioning
@@ -34,12 +136,15 @@ returning the `userId` of `auth()`, and `requireAuthenticatedUser()` — read th
 
 **It is not the gate because it is called often — it is the gate because everything else is soft.**
 Exactly two callers hard-redirect through it: the first statement of `app/(dashboard)/layout.tsx`
-and `app/api-docs/page.tsx`, which sits outside the route group. Every other consumer uses
-`getAuthUserId()` and handles `null`: `tenant-scope.ts` and `tenant-access.ts` (both `.catch(() =>
-null)` and map the result onto an explicit state), `/schools/new` (page and action), `/users/new`
-(page and action), the billing and report pages. `app/api/openapi.json/route.ts` also uses the soft
-read but answers `401`, because a redirect is meaningless to a machine. `getCurrentUser()` has a
-single caller, the `/profile` page, which needs names and email addresses and not just the id;
+and `app/api-docs/page.tsx`, which sits outside the route group
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+([layout](../../app/(dashboard)/layout.tsx#L12-L13), [api-docs](../../app/api-docs/page.tsx#L4-L7)).
+Every other consumer uses `getAuthUserId()` and handles `null`: `tenant-scope.ts` and
+`tenant-access.ts` (both `.catch(() => null)` and map the result onto an explicit state),
+`/schools/new` (page and action), `/users/new` (page and action), the billing and report pages.
+`app/api/openapi.json/route.ts` also uses the soft read but answers `401`, because a redirect is
+meaningless to a machine ([route](../../app/api/openapi.json/route.ts#L5-L10)). `getCurrentUser()`
+has a single caller, the `/profile` page, which needs names and email addresses and not just the id;
 `getAuthPayload()` currently has none.
 
 The rule to keep: a Server Component that *renders* under a denial calls `requireAuthenticatedUser`;
@@ -75,20 +180,29 @@ flowchart TD
 
 ## Sign-in and sign-up
 
-The sign-in route is a client island driven by Clerk's hooks: the UI is owned here, Clerk owns the
-auth. The layout above it is the mirror case — it reads `getAuthUserId()` and redirects `/` when the
-visitor already holds a session. `/sign-up` owns no screen: it forwards to the sign-in route with the
-modal's open flag, which is also where `inviteUser`'s `redirectUrl` sends an accepted invitation.
+The sign-in route is driven by Clerk's hooks: the UI is owned here, Clerk owns the auth. `/sign-up`
+owns no screen — it forwards to the sign-in route with the modal's open flag, which is also where
+`inviteUser`'s `redirectUrl` sends an accepted invitation ([invitations](../../modules/auth/data/invitations.ts#L75-L77)).
+The root `/` holds no session logic of its own; it answers a static `redirect('/dashboard')`
+([root page](../../app/page.tsx#L32-L34)), so the gate above it is what decides whether a visitor
+sees the shell or the sign-in screen.
 
 `SignUpModal` deliberately does **not** call `setActive()` when verification completes; at the
 `done` status it reads "An administrator will assign your school and role. You can sign in now."
-([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L14-L22),
-[L560-L568](../../modules/auth/ui/SignUpModal.tsx#L560-L568)). A fresh self sign-up has neither role
-nor school, so activating a session into an empty dashboard would explain nothing — and the promise
-is only honest while provisioning grants nothing on self sign-up. Google OAuth on the modal instead
-returns through `/sign-in/sso-callback` and lands signed in. An optional invite-code field behind
-`NEXT_PUBLIC_REQUIRE_INVITE_CODE` is recorded as `unsafeMetadata`
+([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L8-L25), [L368-L380](../../modules/auth/ui/SignUpModal.tsx#L368-L380)).
+A fresh self sign-up has neither role nor school, so activating a session into an empty dashboard
+would explain nothing — and the promise is only honest while provisioning grants nothing on self
+sign-up. Google OAuth on the modal instead returns through `/sign-in/sso-callback` and lands signed
+in. An optional invite-code field behind `NEXT_PUBLIC_REQUIRE_INVITE_CODE` is recorded as
+`unsafeMetadata`
 ([L487](../../modules/auth/ui/SignUpModal.tsx#L487)); it is a gate, not the invitation grant.
+
+Clerk's widgets are themed and localised through
+[`clerkAppearance.ts`](../../modules/auth/ui/clerkAppearance.ts) and
+[`clerkLocalization.ts`](../../modules/auth/ui/clerkLocalization.ts), and
+[`SignOutButton.tsx`](../../modules/auth/ui/SignOutButton.tsx#L18-L22) is the one exit — it calls
+`signOut({redirectUrl: '/sign-in'})` with no session-scoped cleanup of its own. Design-system rules
+for any of these screens live in RULES.md §4; this page does not restate them.
 
 ### Redirect sanitization
 
@@ -144,17 +258,19 @@ the chain. `sign-in-verification.test.ts` mocks `@clerk/nextjs`, `next/navigatio
 hand-written `from`/`rpc` shape. Nothing in either suite would catch a Clerk field rename, a
 PostgREST builder whose method order changed, or an RPC signature drift — the RPC-name and
 argument-shape assertion in `auth-provisioning.test.ts` is the only thing tying the unit tests to the
-SQL. Note also that the dashboard (`layout.tsx`, `api-docs`) and the sign-in/sign-up files sit under
-route folders `(dashboard)` / `[[...sign-in]]` / `[[...sign-up]]`, whose brackets some directory
-listings here do not surface — grep for a symbol rather than trusting a bare `ls`.
+SQL. Note also that the dashboard (`layout.tsx`, `api-docs`) sits under the `(dashboard)` route
+group and the sign-in/sign-up files under `[[...sign-in]]` / `[[...sign-up]]` folders; some
+directory listings here do not surface the bracketed folders or their `page.tsx` files at all —
+grep for a symbol rather than trusting a bare `ls`.
 
 ## The webhook: unauthenticated by design, signed by Clerk
 
 [`app/api/webhooks/clerk/route.ts`](../../app/api/webhooks/clerk/route.ts#L20-L26) has no session to
-check — Clerk is calling. It verifies the body signature with `verifyWebhook()` against
-`CLERK_WEBHOOK_SIGNING_SECRET` and answers `400` on failure. Signature verification is the whole
-authentication story, which is why the route is safe without the gate: without it the endpoint would
-be a public "write me a profile" API.
+check — Clerk is calling. `verifyWebhook()` runs **before** any event is inspected and validates the
+body signature against `CLERK_WEBHOOK_SIGNING_SECRET`, logging and answering `400` on failure
+([L20-L26](../../app/api/webhooks/clerk/route.ts#L20-L26)); nothing downstream sees an unverified
+payload. Signature verification is the whole authentication story, which is why the route is safe
+without the gate: without it the endpoint would be a public "write me a profile" API.
 
 | Event | Effect |
 | --- | --- |
@@ -162,22 +278,27 @@ be a public "write me a profile" API.
 | `user.updated` | sync `full_name`/`email`, then repair a missing invitation membership |
 | `user.deleted` | set `is_active = false` (skipped when the payload carries no id) |
 
-Anything else is acknowledged with `{received: true}`; a thrown provisioning error is logged and
-answered `500`.
+`user.created` and `user.updated` share one handler; the route only extracts
+`{id, email_addresses, first_name, last_name, public_metadata}`
+([L29-L36](../../app/api/webhooks/clerk/route.ts#L29-L36)). Anything else is acknowledged with
+`{received: true}`; a thrown provisioning error is logged and answered `500`.
 
 ### Why this is the one service-role path
 
 `user.created` arrives before the person has ever signed in, so there is no session to scope a query
-by. [`lib/supabase/service.ts`](../../lib/supabase/service.ts#L16-L24) bypasses RLS entirely, and
+by. [`lib/supabase/service.ts`](../../lib/supabase/service.ts#L1-L33) bypasses RLS entirely, and
 `SUPABASE_SERVICE_ROLE_KEY` is read nowhere outside that file — unprefixed by `NEXT_PUBLIC_`, per
 [rule 3](../../RULES.md#L26-L33), whose enforcement level is `[review]`: `eslint.config.mjs` encodes
 no zone for it, so a second importer is a review obligation, not a lint failure.
 
 The client throws when either variable is missing rather than degrading to `anon` — a silent anon
 fallback would make the write fail on RLS with a far less obvious error than a boot-time throw.
+
 Because `data/provisioning.ts` is the only consumer, the module owns the whole no-session surface:
 whoever calls it runs with RLS bypassed, so the client's own `where` clauses are the only narrowing
-left, and a caller outside the webhook is a security change, not a refactor.
+left, and a caller outside the webhook is a security change, not a refactor. The webhook itself is
+the only way in: there is no Postgres INSERT policy for `profiles` and no authenticated EXECUTE on
+the membership RPC, so the anon-key client cannot reproduce these writes.
 
 ### The provisioning rules
 
@@ -203,7 +324,7 @@ left, and a caller outside the webhook is a security change, not a refactor.
   ([test](../../tests/unit/auth-provisioning.test.ts#L57-L85)).
 - **Delete deactivates, never hard-deletes.** A cascade or orphaned FK would destroy the compliance
   audit trail, and `current_profile_id()` already filters `is_active = true`, so access stops at the
-  next request while history survives.
+  next request while history survives ([L146-L167](../../modules/auth/data/provisioning.ts#L146-L167)).
 - **The rethrow is load-bearing.** A swallowed error would produce the worst state available: a
   signed-in Clerk user with no profile row, hence `null` role, failing predicates, an empty
   dashboard, and nobody able to say why. `500` hands the problem to Clerk's retry.
@@ -217,6 +338,37 @@ repair narrows the never-re-grant invariant rather than breaking it: a membershi
 when there is none**, so an admin can still seat a tenantless profile through Clerk's Backend API and
 still cannot overwrite anything set here.
 
+### Interaction with the hardened profile policies
+
+`20261117120000_harden_profile_and_membership_policies.sql` is **written and verified locally but
+not applied**, so it changes today's live policy surface not at all — but it is the direction of
+travel and it reshapes what this module may rely on
+([status](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L11-L14)).
+Three of its moves touch the provisioning path directly:
+
+- It **revokes the table-wide INSERT/UPDATE/DELETE grant** and the `anon` grants on `public.profiles`
+  and grants `update (role, is_active, full_name)` only
+  ([L36-L40](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L36-L40),
+  [grant](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L184)).
+  A row-creating write therefore stays a `service_role` job by privilege rather than by convention
+  alone, which *confirms* rather than challenges this design.
+- Its `profiles_guard_identity_columns` trigger throws `42501` if `id`/`clerk_user_id` change
+  outside `service_role`, a superuser, or the table owner — and it names `service_role` as the
+  allowed caller precisely because this webhook is it
+  ([trigger](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L340-L377)).
+- Its `profile_tenant_memberships` policy and `after insert` serialization trigger are scoped to
+  `authenticated` and deliberately stand aside for `service_role`
+  ([L432](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L432)),
+  where several memberships stay legitimate and the RPC's own lock is the arbiter. The
+  one-default-per-profile unique index **does** apply to `service_role`, because it is a data rule
+  and not a policy, which is another reason the helper only ever writes one `is_default: true` row
+  per profile. The full policy map is in
+  [Tenant Isolation and RLS](../architecture/tenant-isolation-and-rls.md).
+
+The provisioning code needs no change for any of it — service role bypasses both RLS and column
+privileges — which is the point worth recording: the hardening inherits the module's existing
+assumption instead of renegotiating it.
+
 ### Why invitation metadata can be trusted
 
 `profiles.clerk_user_id` is `not null unique`, so no profile exists before a person signs up — an
@@ -229,15 +381,19 @@ the client, so the signing-up person cannot author or tamper with what arrives. 
 honours is the inviting admin's authority — the single exception to "provisioning never grants tenant
 access", still an admin assignment, merely made before the account existed.
 [`parseInvitationGrant`](../../modules/auth/domain/invitationMetadata.ts#L67-L78) is strict and
-all-or-nothing under namespaced keys: a half-formed grant is `null`, costing one manual assignment,
-where a partial apply could hand out access nobody authorised.
+all-or-nothing under namespaced keys (`tvicamsRole`, `tvicamsTenantId`): a half-formed grant, an
+out-of-enum role, or unrelated metadata is `null`, costing one manual assignment, where a partial
+apply could hand out access nobody authorised
+([tests](../../tests/unit/user-access.test.ts#L142-L190)).
 
 That reasoning holds only while the invitation path is admin-gated, and it is — but not by RLS:
 `inviteUser` writes to *Clerk*, which never sees a Postgres policy. `authorizeAdminCaller` in
 `users/new/actions.ts` therefore resolves the caller's profile and checks `resolveTrustedRole`
-against `'admin'` *before* the invitation branch — never `resolveRouteRole`, whose `?role=` override
-would let any signed-in user claim admin. A `not-found` snapshot is `denied` for the same reason: no
-row, no role.
+against `'admin'` *before* the invitation branch
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+([action](../../app/(dashboard)/users/new/actions.ts#L56-L86)) — never `resolveRouteRole`, whose
+`?role=` override would let any signed-in user claim admin. A `not-found` snapshot is `denied` for
+the same reason: no row, no role.
 
 `inviteUser` also keeps `ignoreExisting` off, so a second invitation for one address is reported
 (`duplicate`) rather than created: two live invitations carrying different grants would make *which
@@ -261,7 +417,7 @@ sequenceDiagram
     else profile exists
         Action->>DB: assign role + membership directly
     end
-    Hook->>Hook: verifyWebhook
+    Hook->>Hook: verifyWebhook (400 on bad signature)
     Hook->>Prov: upsertProfileFromClerkUser with public_metadata
     Prov->>DB: insert profiles row, role from grant or viewer
     Prov->>DB: ensure_profile_tenant_membership only if no membership
@@ -282,6 +438,8 @@ sequenceDiagram
 - **A redirect value passed to navigation unsanitized.** Open redirect.
 - **A new route outside `(dashboard)` without its own gate.** Unauthenticated until someone adds the
   call; nothing in `proxy.ts` catches it.
+- **A signed but unexpected event type.** Acknowledged with `200` and no write; a new Clerk event that
+  matters needs a branch, not a hope.
 - **A green unit suite read as proof.** The Clerk and Supabase clients are mocked on both sides of
   this module; only the e2e redirect test and a real deployment exercise the chain.
 
@@ -297,17 +455,17 @@ The preview layer above it is presentation and must be labelled as such:
 
 | Helper | Role | Live caller |
 | --- | --- | --- |
-| `resolveTrustedRole` | authority — redirects, writes, menu | `app/(dashboard)/layout.tsx` (admin nav row); `documents` and `dashboard` pages narrow it with `toOfficeRole`; `authorizeAdminCaller` |
-| `resolveRouteRole` | `?role=` first, then the DB role | integrated routes (`billing` page) |
-| `toOfficeRole` | least-privilege narrowing: anything non-office → `viewer` | the three pages above, applied to a trusted role |
+| `resolveTrustedRole` | authority — redirects, writes, menu | `app/(dashboard)/layout.tsx` (admin nav row); page gates in `overview`, `users/new`, `report`, `batch-cards`, `table-view`; `t/[tenantCode]/actions.ts`; `authorizeAdminCaller`; `documents` and `dashboard` narrow it through `toOfficeRole` |
+| `resolveRouteRole` | `?role=` first, then the DB role | the `billing` page only |
+| `toOfficeRole` | least-privilege narrowing: anything non-office → `viewer` | `documents`, `t/[tenantCode]/dashboard`, the `billing` preview, applied to a trusted role |
 | `resolveDisplayRole` | `?role=` else the trusted role, synchronous | **available — no live caller**; only `tests/unit/display-role.test.ts` |
 
-Only the two integrated routes honour `?role=`, and both narrow its result through `toOfficeRole`
-first, so an override can never widen past an office variant. The override outranks the database
-role by design, which is why [ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md) keeps
-the viewer demo account internal-only: "viewer" stops being enforced against anyone willing to edit
-the URL. **Redirects and writes gate on `resolveTrustedRole`; a preview override is never a security
-signal.**
+Only the billing screen honours `?role=`, and it narrows the result through `toOfficeRole` first, so
+an override can never widen past an office variant — but it also means the preview is inconsistent
+across the dashboard. The override outranks the database role by design, which is why
+[ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md) keeps the viewer demo account
+internal-only: "viewer" stops being enforced against anyone willing to edit the URL. **Redirects and
+writes gate on `resolveTrustedRole`; a preview override is never a security signal.**
 
 ## Unbuilt / not yet wired
 
@@ -316,4 +474,6 @@ signal.**
   `publicMetadata`, written only by `inviteUser`.
 - `resolveDisplayRole` (above) is written, tested and exported with no production caller.
 - `resolveRouteRole` is wired on the `billing` page only; other office screens read the trusted role
-  directly, so the `?role=` preview is inconsistent across the dashboard rather than universal.
+  directly, so the `?role=` preview is inconsistent rather than universal.
+- The hardening migration is unapplied, so the privilege-and-trigger scaffolding described above is
+  checked-in intent until an owner approves it.

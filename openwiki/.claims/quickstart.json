@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:00d47894534f193c1e59e5c91171543b73155788e818f51ad08aa7725712a55a",
+  "pageVersion": "sha256:2cd9bd73ae4661d0fada02f4c0dcb47c5753dc80468c679b476b3d426cba59d6",
   "claims": [
     {
       "id": "claim_989cf53fa86c46e3a2f936984aa0acee",
@@ -234,15 +234,15 @@
     },
     {
       "id": "claim_8f73fa2743864c9188a3c1f25db411ab",
-      "statement": "The task-routing table assigns each change type to an owning page and to the invariants the diff must satisfy, and covers all twenty-three pages of the set: a new route or route move to the routing page (rule 26, and a new route group stays unguarded until it calls the gate itself), a module data function or entity contract to the data-pattern page (7–10, 14, 17, 18, 19), an import move to the same page (7–10 lint-enforced, 13), schema or policy to data-model plus live-Supabase (1, 20, 30, 36), a new unit test to verification (34 stale, 35), a cross-school leak to tenant isolation (1–3), cross-cutting chrome/analytics/settings to their module page (15, 25), and documents or billing to their workflow and module pages with ADR-004 / ADR-001+003+008.",
+      "statement": "The task-routing table assigns each change type to an owning page and to the invariants the diff must satisfy, and covers all twenty-three pages of the set: a new route or route move to the routing page (rule 26, and a new route group stays unguarded until it calls the gate itself), a trainer-facing office refusal to routing plus audit status (1.11 unapplied), a module data function or entity contract to the data-pattern page (7–10, 14, 17, 18, 19), an import move or new module code to the same page (7–10 lint-enforced, 11–14), schema or policy to data-model plus live-Supabase plus audit status (1, 20, 30, 36), a new unit test to verification (34 stale, 35), a cross-school leak to tenant isolation (1–3), cross-cutting chrome/analytics/settings to their module page (15, 25), and documents or billing to their workflow and module pages with ADR-004 / ADR-001+003+008.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L43-L53",
           "version": "repo-lines-v1:sha256:6766c038fba54eb78c99be37845efd0f1a025f5d449772b0d4aa9c09270ecac1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlM2E4NWRhMmQ3ZWY2YzdhMmYyMDRhMWI2YjIzNjVlNDQzZWVlMDE0MDI2NmQ3NzQ3Nzg5YmZjY2Y1ZGNjY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjODlkODgzNzM0YmMzNjNhZTlmZjA3ZWE2MTA2MWY1NDJjYTNkYmE5ZmRjOTE5YjcyMTZlZmQ1N2FmMWY5NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNDhiNGRjNDgwNDNhYjcxZDM5Yzg3MWQzNDZiMGJjODcxODhmNGRhOTdlZjI4YjgyMzZmYzQ3OTU5Nzk1NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZDI1ZDE2NWU4ZjIyZTQ5NWVjOTFiMmMwZDJhOGFkMjAwM2QyYmU0OTc1MDc2ZTNiN2VmYzY3YzMxZWEzMmIifQ"
         },
         {
-          "resource": "repo://RULES.md#L37-L87",
-          "version": "repo-lines-v1:sha256:c62a124de4575bda527888024d5677fc3c489dc49d2612959c860cc017541ec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjI0NTM3NGFhYTEzZDBhZTUxOTVhNTcxYjBlM2Q1ZDhiMDZiNjNjNDE2MjE4ZGI4MmUyNGMyZDdhY2E5MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmZTVkYmIyOWJkYzA4OWU4ODdiNGQ3ZGJlOTBiOTZiNDYzY2NhZTAwYzI4OTI5M2MxOWI2ZjcxNTdmYTNmMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYzJiZDRlM2VhNzU4ZTE2NzAwNDlhMDM1MWVlM2IwZTZiMzgxNDBhOGJjN2Y5MmUwZDVkMjNkZmQ1MGM2NmMifQ"
+          "resource": "repo://RULES.md#L37-L122",
+          "version": "repo-lines-v1:sha256:b1b7059d969161b1719a264a3747ae91dd475a648bb8e873406b871e38bf19ca:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjI0NTM3NGFhYTEzZDBhZTUxOTVhNTcxYjBlM2Q1ZDhiMDZiNjNjNDE2MjE4ZGI4MmUyNGMyZDdhY2E5MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmZTVkYmIyOWJkYzA4OWU4ODdiNGQ3ZGJlOTBiOTZiNDYzY2NhZTAwYzI4OTI5M2MxOWI2ZjcxNTdmYTNmMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNjY1YjU5YWM2NWFmOWJjMWI3ODAzNjEyMTZlYzVkNmEwZmZjY2U0YjdhZmVjMTIxZTYyYzQ5ZGQ2YjljZDcifQ"
         },
         {
           "resource": "repo://eslint.config.mjs#L16-L52",
@@ -541,10 +541,64 @@
           "version": "repo-lines-v1:sha256:c49daf9b49613b6ca251e4e7ee87f66e9b0312773b2e1eb4fe2be879db8002d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDczMWQwNmMyNGRmZGM5ZjRjMTZlOTQ0MWI3OWFmZWMxZjQ5ZWVkOTAyNTA2ZTlmNGE5ZjJmOGUyZDc0MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiODZhY2JiOWJiNjVkZDBkMzQ0NjQxOWYxZTg5YmQwYjVlYTZhYzNhMjM1ZGNmYzJhMDgyZTU2NzQyNGNjMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZWM4N2E0Mzg0NTMzODdmMDU1NGRiNzk3MjU0N2I0NjdmNGI3NmFhZmFiZDczMGE4YTE4OTRhOTc3OTA4OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyZTJjZGQzZTVkMDY1YTgwNGU5NGE5ZDRmYWExZGZiYmI0M2NhMzQ0ZTYzN2RiNGY2MjA5ODBhNjMwMmU3OTgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e8f93bf2f04b48f68287697e343585c6",
+      "statement": "The remediation migration for item 1.1 (20261117120000_harden_profile_and_membership_policies.sql) is written and tested only on a throwaway local Postgres and is NOT APPLIED to the hosted project, and every other remediation item besides it is still open — so from the quickstart's live-database section, policy work routes through both live-supabase-and-migrations and audit-and-remediation-status, and no vendor-facing or policy claim may assume the hardening is live.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md#L1-L5",
+          "version": "repo-lines-v1:sha256:ce08825f7f889a0dc7d2637d382ed197f9631ac5534cd164147cbfec7f6efb29:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUxOGUwNTIyNWViMmMyMzEyYmEyNzZmYzE2NjUzZmVjODlkYTk1YTZjZmY0NWE4NWE1ZmQzN2NhZGE1YjFkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdlZTc3Y2FlY2EwOWVhZWU3YjAzZWY5ODM0ODQ4ZmY3NWJlYTlkNTY1YjM0Nzk0YWUzNzBjMzdjODRkYzM0NSJ9"
+        },
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L1-L6",
+          "version": "repo-lines-v1:sha256:7ba118c784135bfb4231fd6ecce6c8a6657664abff616c24d925554bd23d2838:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM1MWZjM2Y5NGYxMWU2ODllZTMwOWNjMjBiOTgzOWYxYzQ1YThiMGQxZDgyODM3OTI0MDIxZGJhMDA5NDI0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY3ZDcxYzU0MGY1Y2YyMzAyYmI1Yjg4N2QzYmQyMWU3MjM0MjI0MGM0NDFiZjE2M2QyMjJjMzI0ZTBjZjI1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFmMWI4MWNmNTQ2NWQ3MjIzMzYzYTA2OWZkN2Q1MjhmMTc0MWU3NWYzYzE1NjYzOWIyN2M3YWU2Yzk4MzlmZSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L138-L146",
+          "version": "repo-lines-v1:sha256:d01396a41303c9cd6088c432ea3f6c5c95e0a9be1a395091b3b8fe2a59f74542:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRhYjJkYmJjNTg5M2JiZWM4MTc0MDg0ZjU5ZjkyNWMwMWFmZGM2OTYyN2I5YjhlOGY2NDZlNTQ2ODM1NzM1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MzMTI4YmE0OWQzYmJmYTdkYTZmOWVkNDgwM2YwMmZhMzUzNzMyMGRmMGMyNGRmOGZiM2UxNTE0ZTNjYzJmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgzZmJkMTkxMDgzZDNlYTQzMWNlNzk1YzU0NGEwZDQwY2IwMDNkNTA3ZGM4OWQzZDczNTUyY2IwZmFkNTRmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_80df287e4f754f9881fa7a6ccf9e6697",
+      "statement": "A local `supabase db reset` is safe under rule 36 because the deny list and the rule cover pushes to the single hosted project rather than the local stack; the only policy test suite, supabase/tests/profile_membership_hardening.test.sql, is plain SQL run by hand against that local stack with `psql -v ON_ERROR_STOP=1`, outside `pnpm test` and outside CI, so nothing forces it into the loop.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json#L22-L30",
+          "version": "repo-lines-v1:sha256:973b140de9f8b9363ec00d3b2a65c34b12368985085415b2ac1ec849d3305330:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVhNTNiMGU5NTZjOTQ1MmI3NjA4MDU3NDA2OGRhNjA1Yzc0ZjY0NjYzOTc1M2IzZThmOTgwNjdjNDU1MWJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2NjE4YzBhYjE3ZDljYzE2ZDcyNTNkNGYxMjc2MWE5NTNmYzhjMTZmNmM4M2ZlNjY0MDRlZWUyMjQ4MTBkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRmYmVjNDY2NDlkNWZlMjZiYzFhMzEyNzhjZDA2M2UyN2U3ZDBkMjM4MTEwNjZkM2Q3OGMyMjZkMGU4YzkwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY1MmJkMTVkYzVmYTc3NmE5OTRmMzEwOGJkNmY0ZmUwYTY3ODZhMDJmN2RiMTljYTExMzBkZmRiMTAwYWNiNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L35-L43",
+          "version": "repo-lines-v1:sha256:bb21182497841622c6e03e3d6000976a8e6339fd8f90ef9548f8b1b5b8be57be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiM2FkMTJiMjI5Y2ZhY2JlYjkzZDBiNmMyNzE3OGFiMDZlZGRiYTAzYTI3YjEwYTQ5YjIzNzNiZDk4MTRlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU4NzA4YzllMWRlYjdmMzQxOWIyMmFjNzE2NDgyMGJjNjBmZTZlYWMyNmM0MTE2OGQ3NTI3MDg3NDZiMDI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql#L16-L22",
+          "version": "repo-lines-v1:sha256:4e275f51a630596f42c38294c0e989c2459149d11fde548581eaf25b86a3c0b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQyYWFhZWFkYTcxZWFkNGIwZmNmOWRkOGRhMDEzOTVmMDFiNzJjOTEwN2Q3NzdlOTdkZjg0Nzc1M2U1MDI3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNhODAyMGY0MGZjNGE5ZTkwZGJmYWQ4Y2VlZGFhZjliM2UwZjI5OWUxMzBmM2M0MTBmNWY0ZTg1NzgyYmY3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJhMmViN2Q3MjVmZmQxYjIzNDJjNGRjOGIwMDI3NDdhZDQxZDc0ZTIxODg0YmNiMmMwMjZiYzVlYmMyZjdmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY2ZDIwN2ZjNDY2OTJiMDFjMzVmOGJiZjg1NzY2NTYwOTdkZWM2NmJhOThlNjI0ODFlMTkyNjRjZWNhMDNiYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7d1f598e44748e4a8d974f21ee917a3",
+      "statement": "F-08 (office pages under /t/ not refusing a trainer) is still unfixed in application code: app/(dashboard)/layout.tsx only derives an `isTrainerRoute` boolean for Sidebar/Topbar chrome and enforces nothing, so a trainer-facing refusal row routes to the routing page plus the audit-status page under rules 4 and 5 and remediation item 1.11 (unapplied, F-08 marked Not started).",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx#L12-L30",
+          "version": "repo-lines-v1:sha256:b07826b6fca7465672e85c574a979ba7a8abb7b6b6963b4ff5e6f05c20f18dfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTc0ZDMxNWNhNTNhZDNjNjYxNTlkNGFkY2FlYmRhYzAwMTEwYzY5YzM4YzM4MTRiOTgxZWZmZWU5NzM3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMDBjNWVjOTZkMzRiYWI4ZjdiYzBiM2ZmMGNiMmZmMDc0YjJkODEwNzkwMWU1MTRlZWNlMmU5NmVjNjdmOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZjAyNmZlNWMxNzIxZDA3MDg3NTc0ZGEyMWU2ZWYyYzQ5MDY2NTdkYTE4OTk4ODU5MDcxOTAxZTMzNjcxZGIifQ"
+        },
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md#L112-L112",
+          "version": "repo-lines-v1:sha256:f51e95566a87b46e1d9b24bf26c9e7151275f8e13567115a734e0a974ca16760:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxZTk1NTY2YTg3YjQ2ZTFkOWIyNGJmMjZjOWU3MTUxMjc1ZjhlMTM1NjcxMTVhNzM0ZTBhOTc0Y2ExNjc2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxZTk1NTY2YTg3YjQ2ZTFkOWIyNGJmMjZjOWU3MTUxMjc1ZjhlMTM1NjcxMTVhNzM0ZTBhOTc0Y2ExNjc2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ5MzQ4YTI1ZjBmMDY0NTc1NGZjOGRmOTAzNzE4YWUyYzMyMjhiOTUxZjBiZThhMjdlOWYzNjA5NGM2MGEwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTFjYTliYTlhZTJmNjRmZGQyMWYwZTNjM2ZmMTA0YTdmNWExN2E1NWZlZTA1MjAyMzA0NDY1MDNiYmZmYjYxOCJ9"
+        },
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L53-L53",
+          "version": "repo-lines-v1:sha256:ad57b98df2f64e6fac63055a9f317c4d56ee547a054cdb54bf544f99b999e269:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ1N2I5OGRmMmY2NGU2ZmFjNjMwNTVhOWYzMTdjNGQ1NmVlNTQ3YTA1NGNkYjU0YmY1NDRmOTliOTk5ZTI2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ1N2I5OGRmMmY2NGU2ZmFjNjMwNTVhOWYzMTdjNGQ1NmVlNTQ3YTA1NGNkYjU0YmY1NDRmOTliOTk5ZTI2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFiMDdmNjJkNDI5OTZjNjAyYTExYzhhNGZkMDgzODRlZmFjMWI2N2JmNTU0MDk2ZGIyNjZiNWYwMGVlNWViOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTcyZmEyYTFkMTcwNzljMmJhODIzZGRhNWY4MjNmZTNhYzYyZDYzZjdkM2MyZWRlZGE1YzI1NTVlNmQxOWMyNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T03:53:19.438Z"
+    "at": "2026-12-11T11:52:07.506Z"
   }
 }
