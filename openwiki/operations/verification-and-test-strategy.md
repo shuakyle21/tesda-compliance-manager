@@ -1,8 +1,11 @@
 ---
 type: "Reference"
-title: "Verification, Tests and CI"
-description: "The ordered verification loop, what each step uniquely proves, the fixture and fixed-as-of-date habits the suite depends on, why Node 22 is mandatory, what CI runs and omits, the local-only SQL policy and concurrency suites in supabase/tests, and the four things the loop structurally cannot prove."
-tags: ["testing", "ci", "verification", "vitest", "playwright", "rls"]
+title: "Verification And Test Strategy"
+description: "The ordered verification loop, what each step uniquely proves, the fixture and fixed-as-of-date habits the 33-spec unit suite depends on, why Node 22 is mandatory, what CI runs and omits, the local-only SQL policy and concurrency suites in supabase/tests, and the four things the loop structurally cannot prove."
+tags: ["testing", "types", "ci", "verification", "vitest", "playwright", "rls"]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-12T12:02:17.805Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -66,12 +69,18 @@ sources:
     resource: repo://tests/unit/evidence-path.test.ts
   - id: openwiki-source-d779956f2a715b2e3f40cf22
     resource: repo://tests/unit/learner-import.test.ts
+  - id: openwiki-source-5bc4f9b38f499221e4ccd2ab
+    resource: repo://tests/unit/oauth-sign-in.test.ts
+  - id: openwiki-source-3b1d5b249cfd451f78dd0978
+    resource: repo://tests/unit/overview-render.test.ts
   - id: openwiki-source-e251531b107f39bce86744e7
     resource: repo://tests/unit/rqm-action.test.ts
   - id: openwiki-source-a44fada99b4a2a21da27cb2e
     resource: repo://tests/unit/rqm.test.ts
   - id: openwiki-source-5840c4db50eac7206a874ca9
     resource: repo://tests/unit/sign-in-verification.test.ts
+  - id: openwiki-source-bd488927017b83e124fb024a
+    resource: repo://tests/unit/status-render.test.ts
   - id: openwiki-source-763cabdcd60de0e5da8f9a60
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-0fd3605db2590862922583b6
@@ -82,17 +91,14 @@ sources:
     resource: repo://tsconfig.json
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Verification, Tests and CI
 
 `RULES.md` §9 is headed "Testing (when the runner exists)" and its first rule is stale. Rule 34 still
 says there is "no test runner yet" and that `pnpm test` is a placeholder; [`package.json`](../../package.json)
-defines `pnpm test` as `vitest run` over 31 specs in `tests/unit/`, and rules 7–10 are already
+defines `pnpm test` as `vitest run` over 33 specs in `tests/unit/`, and rules 7–10 are already
 enforced by `import/no-restricted-paths` in [`eslint.config.mjs`](../../eslint.config.mjs). Read rule
 34 as history, not status.
 
@@ -109,7 +115,7 @@ impossible enum is reported before a test wastes a minute proving it, and the bu
 is not spent on a diff that lint would reject.
 
 1. **`pnpm exec tsc --noEmit`** — rule 18 (`[types]`). `DB_TO_UI_STAGE` in
-   [`modules/batches/data/batches.ts`](../../modules/batches/data/batches.ts#L135-L145) is typed
+   [`modules/batches/data/batches.ts`](../../modules/batches/data/batches.ts) is typed
    `Record<DbLifecycleStage, …>` and is deliberately total, so a new DB enum variant fails
    compilation until someone chooses its UI treatment. The typecheck is also the only thing standing
    behind every "typed against real Supabase" claim in the data layer, since no test resolves a live
@@ -129,7 +135,7 @@ is not spent on a diff that lint would reject.
    ([`vitest.config.mts`](../../vitest.config.mts)). The suite is mostly fixture-in/function-out: it
    covers `domain/` layers, mappers, `shared/ui` render output, and the pure halves of `data/`
    functions. Rule 19's guard ordering is pinned where it lives —
-   [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L78-L99) asserts that
+   [`tests/unit/tenant-access.test.ts`](../../tests/unit/tenant-access.test.ts#L92-L97) asserts that
    `withTenantAccess` never overwrites a `sync-failed` or `unconfigured` snapshot with the tidier
    `no-tenant-access` story, so a refactor to `status === 'ok' ? … : …` goes red instead of
    silently swallowing the banner.
@@ -200,21 +206,22 @@ just edited. If `pnpm test` dies with no summary at all, check `node -v` first.
 A domain rule that compares a deadline to *now* reads the real clock if the spec lets it, so the
 spec turns red on an unrelated Tuesday and green again on Wednesday. Rule 35 (`[review]`) names
 fixed as-of dates as the pin, and the shape to copy is
-[`tests/unit/dashboard-domain.test.ts`](../../tests/unit/dashboard-domain.test.ts#L9-L40): it says
+[`tests/unit/dashboard-domain.test.ts`](../../tests/unit/dashboard-domain.test.ts#L10-L41): it says
 outright that `daysToBilling` is precomputed by the mapper, then builds every case from a
 `dated(days)` helper with `daysToBilling` baked in — `-5` for overdue, `BILLING_DUE_WINDOW_DAYS + 1`
 for just past the window. No clock is read anywhere in that file.
 
 The mapper is the one place a real clock *is* read (`daysUntil` calls `Date.now()` downstream), so
 the spec that exercises it freezes time instead of accepting it:
-[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L145-L180) calls
+[`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L146-L188) calls
 `vi.setSystemTime(new Date('2026-06-01T00:00:00.000Z'))` in `beforeEach` — with no
 `vi.useFakeTimers()`, which would throw on its own — and restores with `vi.useRealTimers()` in
 `afterEach`. Its assertion is a day count (`19`) derived from two fixed calendar dates, never from
 "about 19 days from whenever". It is the only `setSystemTime` call in the whole suite, which is a
 measure of how much of the code takes its as-of date as input instead. The same describe block pins
-the sentinel outcomes as pinned as the number: a `null` or unparseable `billing_deadline` must yield
-`Number.POSITIVE_INFINITY`, never `NaN` and never a countdown.
+the sentinel outcomes as hard as the number: a `null` or unparseable `billing_deadline` must yield
+`Number.POSITIVE_INFINITY`, never `NaN` and never a countdown
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L161-L169)).
 
 Two habits follow. **Prefer the domain shape to the timer shape**: if a function can take the
 as-of date as input, fixtures become literals with no setup to forget. **Pin holiday and boundary
@@ -227,7 +234,7 @@ email ends `@example.test`, so nothing depends on who happens to be signed up.
 ## Fixtures: derive the shape, do not invent one
 
 Rule 35 covers fixture *shape* as much as the clock. Copy the nearest `fixtureRow` helper
-([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L45)) or the `batch`/`dated`
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L9-L40)) or the `batch`/`dated`
 builders in `dashboard-domain.test.ts` rather than inventing a sparse object literal: a sparse
 invent type-asserts its way past fields the mapper reads, so the spec passes against a row shape the
 database never returns.
@@ -240,7 +247,7 @@ so an override names the one field the case is about (`fixtureRow({ billing_dead
 instead of omitting the other thirty.
 
 The same derive-don't-invent instinct makes a deliberate omission legible. One case deletes a column
-([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L226-L232)):
+([`tests/unit/batches.test.ts`](../../tests/unit/batches.test.ts#L225-L232)):
 
 ```ts
 const row = fixtureRow();
@@ -254,17 +261,18 @@ distinction at all.
 ## What the unit suite does and does not prove
 
 It proves pure logic and the *decision* a function makes. It does not prove the database, and it
-does not prove a call chain. Seven of the 31 specs mock something; the rest are pure.
+does not prove a call chain. Seven of the 33 specs mock something; the rest are pure.
 
-[`tests/unit/supabase-server.test.ts`](../../tests/unit/supabase-server.test.ts#L1-L19) mocks
+[`tests/unit/supabase-server.test.ts`](../../tests/unit/supabase-server.test.ts#L1-L16) mocks
 `createClient` and Clerk's `auth` outright and says so in its header: it is a test of how
 [`lib/supabase/server.ts`](../../lib/supabase/server.ts) chooses to call them — the `accessToken`
 callback receives no template argument
-([`lines 72-81`](../../tests/unit/supabase-server.test.ts#L72-L81)), and a missing token rejects with
+([`lines 74-83`](../../tests/unit/supabase-server.test.ts#L74-L83)), and a missing token rejects with
 `NO_CLERK_TOKEN_MESSAGE` instead of degrading to an `anon` client
-([`lines 93-112`](../../tests/unit/supabase-server.test.ts#L93-L112)) — "not an integration test
+([`lines 95-117`](../../tests/unit/supabase-server.test.ts#L95-L117)) — "not an integration test
 against real Supabase/Clerk". The same holds for `auth-provisioning` (service client mocked),
-`sign-in-verification` (Clerk hooks and the router mocked), and `sidebar` (React hooks and
+`sign-in-verification` (Clerk hooks and the router mocked), `oauth-sign-in` (a hand-built fake Clerk
+`signIn` that reproduces the stale-`status` window) and `sidebar` (React hooks and
 `next/navigation` mocked).
 
 [`tests/unit/rqm-action.test.ts`](../../tests/unit/rqm-action.test.ts#L4-L19) is the sharpest
@@ -275,6 +283,12 @@ write, while an unreadable profile is `error` rather than `denied` because the t
 things. It cannot prove that the page passes the action a real scope, or that the mocked batch
 module's real `setBatchRqmCode` behaves the same. Read a green mock spec as "this branch is written
 correctly", never as "the chain works".
+
+The rendered-output specs (`status-render`, `overview-render`) sit a step below that: they compose
+real components over fixed fixtures through `renderToStaticMarkup` and assert copy contracts —
+`NOT RECORDED` instead of "Infinity days", a population on every total, no fabricated zero from a
+no-source figure ([`tests/unit/overview-render.test.ts`](../../tests/unit/overview-render.test.ts#L12-L14)).
+They prove strings, not data.
 
 The `data/` half is less covered than the domain half, and where it is covered the database is
 doubled. [`tests/unit/rqm.test.ts`](../../tests/unit/rqm.test.ts#L19-L29) replaces
@@ -339,16 +353,17 @@ one production project, and neither will record the migration in its history.
 
 The SQL file is plain SQL, not pgTAP — pgTAP is not installed on the local test cluster — and its
 idiom is one `PASS:`/`FAIL:` notice per case plus a summary that raises `FAIL: % of % cases failed`
-so `psql -v ON_ERROR_STOP=1` exits non-zero ([`summary`](../../supabase/tests/profile_membership_hardening.test.sql#L521-L543)).
-Each case impersonates a persona exactly as PostgREST would: `set_config('request.jwt.claims', …)`
-then `set local role authenticated` or `service_role`, so the real policies and column privileges are
-what decide, inside a sub-transaction that is always rolled back. `sees_exactly` compares the *set* of
-selectable profile ids against an expected array, which is how it catches under- and over-permission
-in one assertion. A denial has to be of the expected **kind** — `deny_zero` for a row hidden by a
-`USING` clause, `deny_rls` for a `WITH CHECK` refusal (`42501` "row-level security"), `deny_perm` for
-a missing column/table privilege, `deny_unique` for `23505` — *and* has to leave `profiles` and
-`profile_tenant_memberships` byte-identical to a snapshot taken before the cases ran, so a policy that
-refuses the second statement of a half-applied write cannot pass.
+so `psql -v ON_ERROR_STOP=1` exits non-zero
+([`summary`](../../supabase/tests/profile_membership_hardening.test.sql#L526-L541)). Each case
+impersonates a persona exactly as PostgREST would: `set_config('request.jwt.claims', …)` then
+`set local role authenticated` or `service_role`, so the real policies and column privileges are
+what decide, inside a sub-transaction that is always rolled back. `sees_exactly` compares the *set*
+of selectable profile ids against an expected array, which is how it catches under- and
+over-permission in one assertion. A denial has to be of the expected **kind** — `deny_zero` for a row
+hidden by a `USING` clause, `deny_rls` for a `WITH CHECK` refusal (`42501` "row-level security"),
+`deny_perm` for a missing column/table privilege, `deny_unique` for `23505` — *and* has to leave
+`profiles` and `profile_tenant_memberships` byte-identical to a snapshot taken before the cases ran,
+so a policy that refuses the second statement of a half-applied write cannot pass.
 
 The script is the part a single psql session cannot express, and it takes no timing guesses. A third
 session (`conc_gate`) holds an advisory lock; session A inserts as school A's admin and parks on that
@@ -362,9 +377,9 @@ connection cannot hang the failure path.
 The self-proof in both files is the reason to trust them: run the SQL file against a database built
 *without* `20261117120000` and every security case must fail, or drop the trigger and the concurrency
 script must report two memberships. [`docs/security/VERIFICATION_REPORT.md`](../../docs/security/VERIFICATION_REPORT.md#L105-L120)
-records the measured numbers (89 → 91 cases as the trigger cases were added; 42 → 43 failures without
-the migration) and the three consecutive script passes, and also its limits: plain Postgres 16 with
-small `auth`/`storage` stand-ins, never a real local Supabase stack. [`supabase/tests/README.md`](../../supabase/tests/README.md)
+records the measured numbers (91 cases, 43 failing without the migration; three consecutive script
+passes) and also its limits: plain Postgres 16 at READ COMMITTED with small `auth`/`storage`
+stand-ins, never a real local Supabase stack. [`supabase/tests/README.md`](../../supabase/tests/README.md)
 carries the full run recipe for both the local stack and the stand-in cluster; read it before
 running either file, not after.
 
@@ -374,20 +389,26 @@ Each is a property of the loop's reach, not a missing assertion someone forgot t
 
 **1. RLS has no automated coverage in the PR path.** Rule 35 requires real-Supabase RLS and
 tenant-isolation tests with **no mocks** — two tenants, two users, prove user A cannot read tenant B.
-[`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) §5.3 reserves `tests/integration/`,
-`tests/e2e/` and `tests/security/` for them ("security tests prove isolation", with "CI runs the
-suite" as the acceptance criterion), but `tests/` holds only `unit/`, and neither `supabase/tests`
-file is wired into `ci.yml`. Green CI means domain and mapper correctness only; **a tenant leak
-ships green.** [`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the
-closest thing to a tenant test and it is pure — it pins the JS selection layer, not the policies
-underneath it. The storage path spec is nearer the boundary, because the first path segment *is* the
-tenant check `can_access_tenant` reads
-([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11)) — but it proves
-the string the app builds, not that the policy accepts it. Concretely, whatever eventually lands in
-those reserved directories (or in CI calling `supabase/tests`) has to cover: a cross-tenant read
-(tenant A's session, tenant B's row), a role a policy should refuse, a storage path outside the
+[`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) reserves them twice: §0.4's
+acceptance criteria name cross-tenant read denial, trainer unassigned-batch denial and viewer write
+denial "all against real Supabase" ([§0.4](../../docs/IMPLEMENTATION_PLAN.md#L112-L121)), and §5.3
+plans `tests/integration/`, `tests/e2e/` and `tests/security/` with "security tests prove isolation"
+and "CI runs the suite" as the acceptance criterion
+([§5.3](../../docs/IMPLEMENTATION_PLAN.md#L487-L497)). None of it exists: `tests/` holds only
+`unit/`, `e2e/` is a sibling of `tests/` holding one auth spec, and neither `supabase/tests` file is
+wired into `ci.yml`. Green CI means domain and mapper correctness only; **a tenant leak ships
+green.** [`tests/unit/tenant-scope.test.ts`](../../tests/unit/tenant-scope.test.ts) is the closest
+thing to a tenant test and it is pure — it pins the JS selection layer, not the policies underneath
+it. The storage path spec is nearer the boundary, because the first path segment *is* the tenant
+check `can_access_tenant` reads
+([`tests/unit/evidence-path.test.ts`](../../tests/unit/evidence-path.test.ts#L1-L11)) — but it
+proves the string the app builds, not that the policy accepts it. Concretely, whatever eventually
+lands in those reserved directories (or in CI calling `supabase/tests`) has to cover: a cross-tenant
+read (tenant A's session, tenant B's row), a role a policy should refuse, a storage path outside the
 caller's folder, and a service-key client used where no RLS sits above it. Today the hardening file
-covers the first two for `profiles` and memberships only; there is no storage-policy suite at all.
+covers the first two for `profiles` and memberships only; there is no suite for the
+`compliance-evidence` bucket's `storage.objects` policies (select/insert/update/delete), even though
+`storage.foldername(name)` is what every one of them keys on.
 
 Two things follow. Any test that does call the hosted project walks through rule 36 (`[deny]`): no
 statement against live Supabase without explicit permission, read-only `select` included. And

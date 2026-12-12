@@ -10,6 +10,8 @@ sources:
     resource: repo://app/(dashboard)/legacy-redirect.tsx
   - id: openwiki-source-c6dae8084d42ad61957f6c24
     resource: repo://app/(dashboard)/overview/page.tsx
+  - id: openwiki-source-f58ae64a916f7cb6fffb67c4
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx
   - id: openwiki-source-b20398739f9d1bb1e83b20b2
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/batch-cards/page.tsx
   - id: openwiki-source-c30669730475f4aa9f33c2b1
@@ -66,8 +68,8 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+    at: 2026-12-12T12:02:17.805Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Tenant Scoping and Role Authority
@@ -114,10 +116,6 @@ gates sit outside the redirect mechanism for the same reason: `users/new`'s acti
 `resolveTrustedRole` because its Clerk-invitation branch has no RLS beneath it, and `/schools/new` uses
 neither resolver because platform admin is a different axis (ADR-006, [rule 30](repo://RULES.md#L104-L112)).
 
-`resolveRouteRole` has exactly one importer in `app/`: `billing`, where its return value is immediately
-narrowed by `toOfficeRole`. On every other scoped page a crafted `?role=` is inert — page comments say
-"never `resolveRouteRole`" because the *next* screen to adopt it is where the mistake gets made.
-
 ## Three narrowings, one of them dead
 
 `toOfficeRole` is the least-privilege narrowing: anything that is not `admin`/`coordinator`/`viewer` —
@@ -125,11 +123,11 @@ narrowed by `toOfficeRole`. On every other scoped page a crafted `?role=` is ine
 `tests/unit/display-role.test.ts` pins it as a rule rather than a cosmetic default.
 
 `resolveDisplayRole(queryRole, trustedRole)` is the same override in front of the same narrowing. It is
-**pure, synchronous, and has no live caller in `app/`** — it survives only as the tested composition of
-the two halves. Every screen that needs a variant calls `toOfficeRole(await resolveTrustedRole(...))`
-itself (or, uniquely, `toOfficeRole(await resolveRouteRole(...))` in `billing`). So "the page already
-imports a resolver" is not evidence that a redirect is defended; adding `?role=` support anywhere means
-adopting `resolveRouteRole` deliberately.
+**pure, synchronous, and has no live caller in `app/`** — `grep` finds no importer at all, and it
+survives only as the tested composition of the two halves. Every screen that needs a variant calls
+`toOfficeRole(await resolveTrustedRole(...))` itself (or, uniquely, `toOfficeRole(await resolveRouteRole(...))`
+in `billing`). So "the page already imports a resolver" is not evidence that a redirect is defended;
+adding `?role=` support anywhere means adopting `resolveRouteRole` deliberately.
 
 ## The ordered path
 
@@ -240,9 +238,12 @@ which never re-check the role.
 Every scoped screen is a full office screen, so once the trainer has gone the remaining role is an
 office role and the only open question is *how much of the screen to render*. `toOfficeRole` answers
 least-privilege, and screens take the trusted role straight off the profile `requireScope` returned —
-no second read. `documents` and the school dashboard run `toOfficeRole`; `batch-cards` and `table-view`
-build the RQM editor only for a trusted `admin`/`coordinator` and hand every other role a read-only
-card.
+no second read. Only two of the eight pages render a role-derived variant at all: the school dashboard
+runs `toOfficeRole(profile.role)` and `billing` runs `toOfficeRole(await resolveRouteRole(...))`, which
+is also the only place a `?role=` can reach the DOM. `documents`, `analytics`, `activity-log` and
+`report` narrow nothing and are byte-for-byte the same screen for every office role; `batch-cards` and
+`table-view` build the RQM editor only for a trusted `admin`/`coordinator` and hand every other role a
+read-only card.
 
 The interesting case is **`?role=trainer`**. The redirect has already happened, so a previewed trainer
 role is not one the screen can honour; the narrowing turns it into `viewer` and the screen renders its
@@ -365,6 +366,11 @@ column only show up in markup.
   switch carry it; a "simplification" tells a provisioned coordinator they were never assigned.
   `/overview` carries the same split on the unscoped side: `unknown` renders a retry state and never
   falls through to `none`'s redirect ([`overview/page.tsx`](repo://app/(dashboard)/overview/page.tsx#L24-L31)).
+- **Junk previews.** Only `admin`, `coordinator`, `viewer` and `trainer` are recognised in `?role=`
+  (`asResolvedRole`); `?role=admin` on an office screen already rendering is a no-op, `?role=superuser`
+  falls through to the trusted role, and `?role=" admin"` (with a space) is unrecognised. None of the
+  three is a wide-open hole — none of them can escalate — but each is a stale URL that reads as if it
+  did something.
 - **`empty` checked before `error`.** A broken fetch reads as a tidy empty screen and the retry banner
   disappears (rule 19).
 - **A dead `cache()`.** Two profile reads per request is a cost until the page consumes a snapshot the

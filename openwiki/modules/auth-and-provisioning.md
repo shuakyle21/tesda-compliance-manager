@@ -1,11 +1,11 @@
 ---
 type: module
 title: "Auth Module: Identity, the One Gate, and Service-Role Provisioning"
-description: The auth module's contract — Clerk supplying identity only while profiles.role stays sole authority, requireAuthenticatedUser as the single hard gate with two callers, redirect sanitization and session_exists handling, trusted and preview role helpers, and the signature-verified Clerk webhook that is the only service-role path, provisioning profiles as viewer and deactivating on delete.
-tags: [auth, clerk, provisioning, webhook, gate, service-role, invitation, role-authority]
+description: The auth module's contract — Clerk supplying identity only while profiles.role stays sole authority, requireAuthenticatedUser as the single hard gate with two callers, the sign-in card's view/state machine with redirect sanitization and session_exists forwarding, trusted versus preview role helpers, and the signature-verified Clerk webhook that is the only service-role path, provisioning profiles as viewer and deactivating on delete.
+tags: [auth, clerk, provisioning, webhook, gate, service-role, invitation, role-authority, sign-in]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
+    at: 2026-12-12T12:02:17.805Z
 sources:
   - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
     resource: repo://app/(dashboard)/layout.tsx
@@ -19,8 +19,6 @@ sources:
     resource: repo://app/(dashboard)/schools/new/page.tsx
   - id: openwiki-source-c30669730475f4aa9f33c2b1
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx
-  - id: openwiki-source-b2197972d3af51fefd258a4a
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
   - id: openwiki-source-ce194fb513f902915fafa99b
@@ -37,6 +35,8 @@ sources:
     resource: repo://app/(dashboard)/users/new/page.tsx
   - id: openwiki-source-10b3652cdf3b3671bcca6980
     resource: repo://app/api-docs/page.tsx
+  - id: openwiki-source-006d9f24c9449e896a1cf6cf
+    resource: repo://app/api/debug/auth-check/route.ts
   - id: openwiki-source-b7d17004edb699b9eb5177e1
     resource: repo://app/api/openapi.json/route.ts
   - id: openwiki-source-c0ad955c03733d7d70ef6ec6
@@ -51,6 +51,8 @@ sources:
     resource: repo://app/sign-up/%5B%5B...sign-up%5D%5D/page.tsx
   - id: openwiki-source-624c50c8276ea1f31b187ca3
     resource: repo://docs/adr/ADR-005-demo-account-tenant-scoping.md
+  - id: openwiki-source-c06996997d123afe275c62d8
+    resource: repo://docs/security/FINDINGS.md
   - id: openwiki-source-77b021311c7cb4c8d8432fb2
     resource: repo://e2e/auth.spec.ts
   - id: openwiki-source-2fda883e9b76745f69f487f7
@@ -107,7 +109,7 @@ sources:
     resource: repo://tests/unit/sign-in-verification.test.ts
   - id: openwiki-source-fe5bad314b3fc436410eb4b1
     resource: repo://tests/unit/user-access.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Auth Module: Identity, the One Gate, and Service-Role Provisioning
@@ -138,14 +140,17 @@ returning the `userId` of `auth()`, and `requireAuthenticatedUser()` — read th
 Exactly two callers hard-redirect through it: the first statement of `app/(dashboard)/layout.tsx`
 and `app/api-docs/page.tsx`, which sits outside the route group
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-([layout](../../app/(dashboard)/layout.tsx#L12-L13), [api-docs](../../app/api-docs/page.tsx#L4-L7)).
+([layout](../../app/(dashboard)/layout.tsx#L13-L13), [api-docs](../../app/api-docs/page.tsx#L4-L4)).
 Every other consumer uses `getAuthUserId()` and handles `null`: `tenant-scope.ts` and
 `tenant-access.ts` (both `.catch(() => null)` and map the result onto an explicit state),
 `/schools/new` (page and action), `/users/new` (page and action), the billing and report pages.
 `app/api/openapi.json/route.ts` also uses the soft read but answers `401`, because a redirect is
 meaningless to a machine ([route](../../app/api/openapi.json/route.ts#L5-L10)). `getCurrentUser()`
-has a single caller, the `/profile` page, which needs names and email addresses and not just the id;
-`getAuthPayload()` currently has none.
+has a single caller, the `/profile` page, which needs names and email addresses and not just the id
+and is the one place that repeats the gate by hand (`if (!clerkUser) redirect('/sign-in')`) instead
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+of calling it ([page](../../app/(dashboard)/profile/page.tsx#L208-L210)); `getAuthPayload()`
+currently has none.
 
 The rule to keep: a Server Component that *renders* under a denial calls `requireAuthenticatedUser`;
 a caller that converts identity into a status or snapshot calls `getAuthUserId`. Swapping the soft
@@ -164,7 +169,8 @@ Consequences worth internalising:
   [`proxy.ts`](../../proxy.ts#L1-L16) only stamps `x-pathname` and gates nothing. Its matcher
   nevertheless includes `/(api|trpc)(.*)`, which is how the webhook route receives unauthenticated
   POSTs without an exclusion list. A route outside `(dashboard)` is unguarded until it adds its own
-  call. The redirect itself is pinned end-to-end by [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts),
+  call — which `/api-docs`, `/api/openapi.json` and `/api/debug/auth-check` all do, in their own
+  way. The redirect itself is pinned end-to-end by [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts),
   which asserts `/dashboard` lands on `/sign-in`.
 
 ```mermaid
@@ -180,22 +186,74 @@ flowchart TD
 
 ## Sign-in and sign-up
 
-The sign-in route is driven by Clerk's hooks: the UI is owned here, Clerk owns the auth. `/sign-up`
-owns no screen — it forwards to the sign-in route with the modal's open flag, which is also where
-`inviteUser`'s `redirectUrl` sends an accepted invitation ([invitations](../../modules/auth/data/invitations.ts#L75-L77)).
+The sign-in route is driven by Clerk's hooks: the UI is owned here, Clerk owns the auth. The
+`[[...sign-in]]` catch-all exists so Clerk's own sub-paths (`/sign-in/sso-callback`, factor steps)
+resolve to the same card instead of 404ing.
+
+`SignInCard` is exported by name from the route file, and the route file has no default `page.tsx`
+export visible to `grep` in this checkout — treat `app/sign-in/[[...sign-in]]/` as the folder to open
+rather than searching for the symbol if you need the source.
+
+**The layout above the route is the mirror case:** it calls `getAuthUserId()` and sends an already
+<!-- openwiki: broken internal link [../../app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx] file "../../app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx" does not exist. Fix the href or restore the target, then delete this comment. -->
+signed-in visitor to `/` ([layout](../../app/sign-in/%5B%5B...sign-in%5D%5D/layout.tsx)). A live
+session short-circuits the whole card, which is why `session_exists` below is rare enough in practice
+to be worth forwarding instead of surfacing.
+
+`/sign-up` owns no screen of its own. It forwards to the sign-in route with the `SignUpModal`'s
+open flag, and the same sign-in route is where `inviteUser`'s `redirectUrl` sends an accepted
+invitation (`${NEXT_PUBLIC_APP_URL}/sign-up`, and the parameter is omitted entirely when no app URL
+is configured so Clerk falls back to the instance setting —
+[invitations](../../modules/auth/data/invitations.ts#L58-L83)). An accepted invitation therefore
+lands on the sign-in card with the sign-up modal already open: the grant rides on the Clerk user,
+while the person still signs in normally.
+
+`SignUpModal` is a modal, not a route: `open`/`onClose` are props owned by the sign-in card
+([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L390-L393)), the card owns the
+`signUpOpen` state, and it is a three-step client flow (`form` → email `verify` → `done`) plus its
+own Google branch ([L467-L522](../../modules/auth/ui/SignUpModal.tsx#L467-L522)).
+
 The root `/` holds no session logic of its own; it answers a static `redirect('/dashboard')`
 ([root page](../../app/page.tsx#L32-L34)), so the gate above it is what decides whether a visitor
 sees the shell or the sign-in screen.
 
+### What the sign-in card actually does
+
+The card is not only a password form. Its handlers are the whole authentication ladder, and each
+step's failure mode is the one worth knowing:
+
+- A password attempt first calls `signIn.reset()` **when a stale `status` exists**, then submits —
+  order matters, and the suite asserts `reset` is called first by invocation order and is *not*
+  called when no attempt is in flight ([test](../../tests/unit/sign-in-verification.test.ts#L269-L285)).
+  Dropping the reset lets an abandoned client-trust attempt leak into the next sign-in.
+- `needs_second_factor` moves to an MFA view, clearing the code and forcing the authenticator
+  variant; `needs_client_trust` emails a device-trust code and only advances if the send succeeds —
+  otherwise the code box would be shown for a code nobody received.
+- Password reset has two extra landmines: `create({identifier})` runs before
+  `resetPasswordEmailCode.sendCode()`, so an unknown address never shows a code form; and a second
+  factor *after* `submitPassword` is the next step, not an error, because the password has already
+  changed by then.
+- Reaching `complete` calls `signIn.finalize()` and pushes **`decorateUrl(sanitized)`** — pushing
+  the bare URL drops the handshake parameters and bounces the user back to sign-in.
+  `?reason=auth-required` seeds the error slot with "Please sign in to continue." so a redirected
+  visitor knows why they are here.
+
+Errors are shaped by origin, per RULES.md: only text Clerk itself produced is shown (a `longMessage`
+from `errors[]`, or a `clerkError`-flagged message), and everything else collapses to
+"Something went wrong. Please try again." so a `ECONNREFUSED db.internal:5432` never reaches the
+screen ([tests](../../tests/unit/sign-in-verification.test.ts#L445-L490)).
+
 `SignUpModal` deliberately does **not** call `setActive()` when verification completes; at the
-`done` status it reads "An administrator will assign your school and role. You can sign in now."
-([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L8-L25), [L368-L380](../../modules/auth/ui/SignUpModal.tsx#L368-L380)).
+`done` status it reads "An administrator will assign your school and role. You can sign in now." and
+a "Go to sign in" button calls `onClose()`
+([`SignUpModal.tsx`](../../modules/auth/ui/SignUpModal.tsx#L12-L23),
+[L374-L386](../../modules/auth/ui/SignUpModal.tsx#L374-L386), [L467-L481](../../modules/auth/ui/SignUpModal.tsx#L467-L481)).
 A fresh self sign-up has neither role nor school, so activating a session into an empty dashboard
 would explain nothing — and the promise is only honest while provisioning grants nothing on self
-sign-up. Google OAuth on the modal instead returns through `/sign-in/sso-callback` and lands signed
+sign-up. Google OTP on the modal instead returns through `/sign-in/sso-callback` and lands signed
 in. An optional invite-code field behind `NEXT_PUBLIC_REQUIRE_INVITE_CODE` is recorded as
-`unsafeMetadata`
-([L487](../../modules/auth/ui/SignUpModal.tsx#L487)); it is a gate, not the invitation grant.
+`unsafeMetadata` ([L487-L491](../../modules/auth/ui/SignUpModal.tsx#L487-L491)); it is a gate, not
+the invitation grant.
 
 Clerk's widgets are themed and localised through
 [`clerkAppearance.ts`](../../modules/auth/ui/clerkAppearance.ts) and
@@ -223,10 +281,11 @@ which a browser resolves off-site:
 `evil.com` and `dashboard` also fall back to `/` — a scheme-less host is not a same-origin path.
 [`tests/unit/redirect-url.test.ts`](../../tests/unit/redirect-url.test.ts) pins each trap, the
 whitespace trim, and the pass-through of `/batches?tab=2`. The sanitized value is the single place to
-get right: the sign-in card uses it for both the post-sign-in `router.push` destination and the
-`redirectUrl` handed to Clerk's OAuth start, and
-[`sign-in-verification.test.ts`](../../tests/unit/sign-in-verification.test.ts) asserts the fallback
-end-to-end through the card (`redirect_url=https://evil.com` → `push('/')`).
+get right: the sign-in card uses it for both the post-sign-in `finalize`/`router.push` destination and
+the `redirectUrl` handed to Clerk's OAuth start, and
+[`sign-in-verification.test.ts`](../../tests/unit/sign-in-verification.test.ts#L260-L267) asserts
+that `?redirect_url=https://evil.com` ends in a push of `/?__decorated=1` rather than the attacker
+host.
 
 ### `session_exists` is a forwarding case, not an error
 
@@ -243,6 +302,40 @@ plain function with `useState` stubbed, so there is no renderer and no DOM: `SLO
 `useState` position, is checked against both the slot count and each initial value on every render,
 and therefore must be updated whenever a hook is added, removed, or reordered.
 
+### The card is a state machine, and the tests pin the transitions
+
+`SignInCard` owns a `view` slot whose steps the suite exercises by name: `signin` → `mfa` (Clerk
+answered `needs_second_factor`), `signin` → `trust` (Clerk answered `needs_client_trust`, which
+first emails a device-trust code), and `forgot` → `mfa`/`trust` when a password reset lands in either
+challenge. Each transition carries one invariant the suite fails on:
+
+- **A stale attempt is cleared first.** `reset()` is called before `password()`, and the assertion
+  compares `invocationCallOrder` rather than mere presence
+  ([test](../../tests/unit/sign-in-verification.test.ts#L268-L282)) — a leftover attempt state
+  otherwise leaks into the next sign-in. Backing out of the `trust` step calls `reset()` too, because
+  unlike the other back buttons that attempt is mid-verification.
+- **A step is entered only when the thing it asks for has happened.** A failed device-trust email
+  keeps the user on the sign-in view instead of showing a code box for a code never sent; an unknown
+  address never advances to a reset code form; a verified code that still leaves the status
+  incomplete reports an error instead of finalizing.
+- **A `needs_*` answer after the reset already changed the password is not an error.** Leaving the
+  reset flow on "Additional verification is required" would tell a user their (successful) reset
+  failed, so the reset handler routes those statuses into the MFA/trust steps.
+- **Only Clerk's own text reaches the screen.** A thrown non-Clerk error collapses to "Something went
+  wrong. Please try again." so a driver error like `ECONNREFUSED db.internal:5432` never shows;
+  `longMessage` from a Clerk error array (or a `clerkError`-flagged one) is shown as-is
+  ([tests](../../tests/unit/sign-in-verification.test.ts#L441-L447)).
+- **A forced re-entry explains itself.** `?reason=auth-required` seeds the error slot with "Please
+  sign in to continue."
+
+The same generic-vs-Clerk split runs the other way on the sign-up modal: a wrong code sets only the
+code-field flag (`form_code_incorrect`), anything else the general error.
+
+Password reset lives in the same card (`resetPasswordEmailCode.sendCode` /
+`submitPassword`), which is why the `forgot` view needs the same status handling as `signin` rather
+than a "done" flag. The `<sign-in>` catch-all also carries the `signUpOpen` slot that opens the
+sign-up modal — the only reason the sign-in URL can host a sign-up screen at all.
+
 The Google path is orchestrated by [`startGoogleSignIn`](../../modules/auth/domain/oauthSignIn.ts#L26-L39)
 with a fake-able client. Its load-bearing detail: a stale `status` from an abandoned attempt must be
 **awaited**-cleared with `reset()` first, because `sso()` silently declines to start when it sees a
@@ -258,10 +351,11 @@ the chain. `sign-in-verification.test.ts` mocks `@clerk/nextjs`, `next/navigatio
 hand-written `from`/`rpc` shape. Nothing in either suite would catch a Clerk field rename, a
 PostgREST builder whose method order changed, or an RPC signature drift — the RPC-name and
 argument-shape assertion in `auth-provisioning.test.ts` is the only thing tying the unit tests to the
-SQL. Note also that the dashboard (`layout.tsx`, `api-docs`) sits under the `(dashboard)` route
-group and the sign-in/sign-up files under `[[...sign-in]]` / `[[...sign-up]]` folders; some
-directory listings here do not surface the bracketed folders or their `page.tsx` files at all —
-grep for a symbol rather than trusting a bare `ls`.
+SQL.
+
+The `SLOTS` table in `sign-in-verification.test.ts` is a coupling worth remembering for the card
+specifically: it lists ten positional `useState` slots, including `signUpOpen`, and fails whenever a
+hook is added, removed, or reordered.
 
 ## The webhook: unauthenticated by design, signed by Clerk
 
@@ -391,7 +485,7 @@ That reasoning holds only while the invitation path is admin-gated, and it is �
 `users/new/actions.ts` therefore resolves the caller's profile and checks `resolveTrustedRole`
 against `'admin'` *before* the invitation branch
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-([action](../../app/(dashboard)/users/new/actions.ts#L56-L86)) — never `resolveRouteRole`, whose
+([action](../../app/(dashboard)/users/new/actions.ts#L56-L86)) — never `*resolveRouteRole*`, whose
 `?role=` override would let any signed-in user claim admin. A `not-found` snapshot is `denied` for
 the same reason: no row, no role.
 
@@ -438,8 +532,23 @@ sequenceDiagram
 - **A redirect value passed to navigation unsanitized.** Open redirect.
 - **A new route outside `(dashboard)` without its own gate.** Unauthenticated until someone adds the
   call; nothing in `proxy.ts` catches it.
+- **One of the two soft-call consumers forgetting its own `.catch`/null branch.** These pages render
+  a shell to a signed-out visitor rather than redirecting, which the layout normally hides — unless
+  the page is reached outside the group.
+- **A soft consumer that only *looks* gated.** `/api/debug/auth-check` is guarded by `NODE_ENV`
+  alone and reads no identity; `/api-docs` and `/api/openapi.json` sit outside `(dashboard)` and each
+  repeat the gate — the page with `requireAuthenticatedUser`, the JSON route with `401`
+  ([debug](../../app/api/debug/auth-check/route.ts#L25-L28),
+  [api-docs](../../app/api-docs/page.tsx#L4-L7),
+  [route](../../app/api/openapi.json/route.ts#L5-L10)).
 - **A signed but unexpected event type.** Acknowledged with `200` and no write; a new Clerk event that
   matters needs a branch, not a hope.
+- **An incomplete payload is treated as absence.** `user.deleted` without an `id` is skipped; the
+  address is `email_addresses[0]` only. Both are silent, so a Clerk payload change shows up as a
+  missing name or a no-op deletion rather than an error.
+- **Clerk accepts the profile write but the membership RPC does not.** The route answers `500` and
+  is retried, because the profile row already exists: the retry takes the update path and reaches the
+  repair only when a grant is present in `public_metadata`. Without one, nothing re-attempts.
 - **A green unit suite read as proof.** The Clerk and Supabase clients are mocked on both sides of
   this module; only the e2e redirect test and a real deployment exercise the chain.
 
@@ -455,25 +564,54 @@ The preview layer above it is presentation and must be labelled as such:
 
 | Helper | Role | Live caller |
 | --- | --- | --- |
-| `resolveTrustedRole` | authority — redirects, writes, menu | `app/(dashboard)/layout.tsx` (admin nav row); page gates in `overview`, `users/new`, `report`, `batch-cards`, `table-view`; `t/[tenantCode]/actions.ts`; `authorizeAdminCaller`; `documents` and `dashboard` narrow it through `toOfficeRole` |
+| `resolveTrustedRole` | authority — redirects, writes, menu | `app/(dashboard)/layout.tsx` (admin nav row); page gates in `overview`, `users/new`, `report`, `batch-cards`, `table-view`; `t/[tenantCode]/actions.ts`; `authorizeAdminCaller` |
 | `resolveRouteRole` | `?role=` first, then the DB role | the `billing` page only |
-| `toOfficeRole` | least-privilege narrowing: anything non-office → `viewer` | `documents`, `t/[tenantCode]/dashboard`, the `billing` preview, applied to a trusted role |
+| `toOfficeRole` | least-privilege narrowing: anything non-office → `viewer` | `documents`, the school dashboard's own role, the `billing` preview — each applied to `profile.role`, never to a query value |
 | `resolveDisplayRole` | `?role=` else the trusted role, synchronous | **available — no live caller**; only `tests/unit/display-role.test.ts` |
 
 Only the billing screen honours `?role=`, and it narrows the result through `toOfficeRole` first, so
 an override can never widen past an office variant — but it also means the preview is inconsistent
-across the dashboard. The override outranks the database role by design, which is why
+across the dashboard. Two related limits are worth stating plainly, because the hatching around this
+helper is denser than the wiring:
+
+- `resolveRouteRole` is not the only `?role=` reader — its exported sibling `firstParam(params.role)`
+  is used elsewhere (the `?state=` previews), and the school dashboard `/t/[tenantCode]/dashboard`
+  reads **no** role from the URL at all: it narrows `profile.role` through `toOfficeRole` and drives
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+  its `ROLE_NOTE`/guard states from that ([page](../../app/(dashboard)/t/[tenantCode]/dashboard/page.tsx#L76-L87)).
+  The school dashboard therefore cannot be previewed into another role, while the billing queue can.
+  Nothing is unsafe in either shape; they simply disagree.
+- The billing page passes the *trusted* `dbRole` in and keeps its trainer redirect on the trusted
+  role, so the override reaches only the `billingRole` handed to `BillingQueueView` — never the
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+  redirect ([billing](../../app/(dashboard)/t/[tenantCode]/(sections)/billing/page.tsx#L51-L67)).
+
+The invitation-draft screen extends the same rule: its page and its Server Action both gate on the
+trusted role, so `?role=` cannot preview yourself into an admin screen, and the action's
+`authorizeAdminCaller` re-checks on the server because the Clerk invitation branch has no RLS behind
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+it ([page](../../app/(dashboard)/users/new/page.tsx#L92-L100),
+<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
+[action](../../app/(dashboard)/users/new/actions.ts#L54-L86)).
+
+The override outranks the database role by design, which is why
 [ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md) keeps the viewer demo account
 internal-only: "viewer" stops being enforced against anyone willing to edit the URL. **Redirects and
 writes gate on `resolveTrustedRole`; a preview override is never a security signal.**
 
 ## Unbuilt / not yet wired
 
-- The invite-code field in `SignUpModal` is **UI only**: it is stored on the Clerk user as
-  `unsafeMetadata`, but nothing reads it back. The grant that actually provisions role and school is
-  `publicMetadata`, written only by `inviteUser`.
+- The invite-code field in `SignUpModal` is **UI only** — and, per
+  [`docs/security/FINDINGS.md`](../../docs/security/FINDINGS.md) (F-16, Low), only a check that it is
+  non-empty rather than a comparison. It is never read back; the grant that actually provisions role
+  and school is `publicMetadata`, written only by `inviteUser`. The direct risk is small precisely
+  because self sign-up grants nothing.
 - `resolveDisplayRole` (above) is written, tested and exported with no production caller.
 - `resolveRouteRole` is wired on the `billing` page only; other office screens read the trusted role
   directly, so the `?role=` preview is inconsistent rather than universal.
 - The hardening migration is unapplied, so the privilege-and-trigger scaffolding described above is
   checked-in intent until an owner approves it.
+- There is **no test of the webhook route itself** and none of the profile INSERT path: the only
+  cover for `data/provisioning.ts` is `auth-provisioning.test.ts`, whose mock always answers
+  `maybeSingle` with an existing profile, so the insert branch, the `viewer` default and the
+  `is_active: true` write are asserted by inspection only.

@@ -1,14 +1,16 @@
 ---
 type: workflow
 title: "Workflow: Attendance and Dropout Eligibility (ADR-007)"
-description: "The ADR-007 dropout rule exactly as code must implement it — the two independent triggers, the excused flag's safe default, the consecutive-recorded-row reading with its unmarked-date limit and as-of cap, why dropout stays a computed signal with manual is_active flip, and why the attendance module is still README-only."
+description: "The ADR-007 dropout rule exactly as code must implement it — the two independent triggers, the excused flag's safe default, the consecutive-recorded-row reading with its unmarked-date limit and as-of cap, why dropout stays a computed signal with a manual is_active flip, and why the attendance module holds only a README."
 tags: ["attendance", "dropout", "eligibility", "adr-007", "max-absence-percent", "excused", "unexcused-streak", "not-built"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
+    at: 2026-12-12T12:02:17.805Z
 sources:
   - id: openwiki-source-8f796c53c61a2ef746e1465c
     resource: repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx
+  - id: openwiki-source-6dcf63b91d0ebde445efd272
+    resource: repo://app/(dashboard)/trainer/classes/page.tsx
   - id: openwiki-source-f8cfb11c14504e1f5bffb66c
     resource: repo://app/(dashboard)/trainer/page.tsx
   - id: openwiki-source-6c5e30490a0c4602d7931405
@@ -51,6 +53,8 @@ sources:
     resource: repo://modules/billing/domain/packets.ts
   - id: openwiki-source-59b33492a169d8eadf1c8ad1
     resource: repo://modules/billing/domain/readiness.ts
+  - id: openwiki-source-1d56d4ea0a3a5a0ef9c322a5
+    resource: repo://modules/shell/ui/MetricsRow.tsx
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
   - id: openwiki-source-d9a6154810528b0710445f92
@@ -67,7 +71,7 @@ sources:
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-4b1944144311805b722ef6ef
     resource: repo://tests/unit/dashboard-domain.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Workflow: Attendance and Dropout Eligibility (ADR-007)
@@ -162,22 +166,30 @@ only — the percentage trigger counts absences, excused or not.
 **Eligibility is derived on read, and dropout is a signal, not a write (Elig-5).** Crossing
 either threshold surfaces an at-risk state; flipping `learners.is_active = false` stays a manual
 registrar action, per JJ1 (alerts computed on read, no cron). The column is already carried: the
-canonical migration's `learners` table has it, and `getBatchLearnersSnapshot` deliberately
-returns every learner regardless of it, leaving the exclusion policy to the caller. Neither the
-shared `Batch`/`ScholarRow` types nor `database.types.ts` expose an `is_active` yet, though — so
-there is nothing for a grid to branch on until one of them does. The app's only *write* of an
-`is_active` today is `profiles` deactivation (`deactivateProfileFromClerkUser`, when a Clerk user
-is deleted) — a different table owned by `modules/auth/data/`, so `learners.is_active` is
-untouched by access management and a registrar's dropout cannot be conflated with it.
+canonical migration's `learners` table has it (`is_active boolean not null default true`), and
+`getBatchLearnersSnapshot` deliberately returns every learner regardless of it — its docstring
+leaves the exclusion policy to the caller, noting that a dropped-out scholar's place on a billing
+roster is a domain decision, not a silent fetch filter. `mapLearnerRow` drops the floor, though: neither `ScholarRow` nor any type derived from `database.types.ts`'s `learners` row
+exposes an `is_active`, so a grid has nothing to branch on until one of them does. The app's only
+*write* of an `is_active` today is `profiles` deactivation (`deactivateProfileFromClerkUser`, when
+a Clerk user is deleted) — a different table owned by `modules/auth/data/`, so `learners.is_active`
+is untouched by access management and a registrar's dropout cannot be conflated with it.
 
-**Progress is not eligibility.** `sessionProgress()` returns `null` when either half of the pair
-is missing and caps the percentage at 100; `describeSessionProgress()` renders that null as
-"Sessions not recorded", and the UI repeats the unavailable state ("Attendance not recorded yet"
-in `BatchCard`, `BatchModal` and `KpiSummary`). `deriveDashboardMetrics` averages the pair over
-batches that have one, excluding untracked batches rather than scoring them zero, and
+**Progress is not eligibility, and neither is the existing "Dropouts" tile.**
+`sessionProgress()` returns `null` when either half of the pair is missing and caps the
+percentage at 100; `describeSessionProgress()` renders that null as "Sessions not recorded", and
+the UI repeats the unavailable state ("Attendance not recorded yet" in `BatchCard`, `BatchModal`
+and `KpiSummary`). `deriveDashboardMetrics` averages the pair over batches that have one,
+excluding untracked batches rather than scoring them zero, and
 `tests/unit/dashboard-domain.test.ts` fixes both the `null` and the cap. Eligibility scores a
 *learner* and answers a yes/no. Because progress divides by the same snapshot, a scholar can sit
 at 100% progress and still be dropped on absences.
+
+`Batch.dropouts` is the one learner-count the batch contract already carries, and it is
+**unwired**: no mapper assigns it (only `mapBatchRow` builds a `Batch`), so the "Dropouts" cell in
+`BatchModal`'s scholars grid prints the `?? '—'` fallback for every batch, and the red tone it
+computes can never win. A dropout signal cannot ride on that field — it has to be derived, then
+either summed into the batch or shown per scholar.
 
 ## Threshold resolution
 
@@ -188,8 +200,10 @@ default**, so null means "inherit the program rule" and an override cannot be bo
 A consumer resolves `tenant ?? program`, treats a null in both as the program default, and never
 hardcodes a second 20.
 
-**Needs confirmation:** no code resolves either column, so the precedence is what the ADR and the
-migration comments describe, not shipped behaviour.
+**Needs confirmation:** no code resolves either column — a grep over `app/ modules/ shared/ lib/`
+for `max_absence` finds nothing, neither in a query nor in `database.types.ts`, which carries no
+`program_billing_rules`/`tenant_settings` threshold field at all. The precedence is what the ADR
+and the migration comments describe, not shipped behaviour.
 
 ## What exists today
 
@@ -207,14 +221,42 @@ zero-defaulted — which is what keeps a missing denominator distinguishable, wh
 row per learner, so the rule's input does not exist yet. The select is `'*'` plus the embed on
 `batches`, so a per-learner read is genuinely a new query, not a wider select.
 
-The trainer surfaces are placeholders. `/trainer/classes/[batchId]/attendance` renders "Mark
-attendance", echoes `batchId`, and states the contract for later (verify the trainer is assigned
-before returning a roster or accepting writes); `/trainer` renders a `MetricsRow` from the batch
-snapshot. Both rewire when the module lands — `attendance` is already listed in
-`eslint.config.mjs`'s `domains` array, so the boundary is live before any of its code is: the
-generated zone makes every other `modules/*/data/` private against `modules/attendance/**`, and
-`modules/batches/**` private against it in turn (rules 7–8), while only `app/` may reach into a
-module's `data/` at all.
+The trainer surfaces are placeholders, but not equally so.
+`/trainer/classes/[batchId]/attendance` is 12 lines: a heading reading "Mark attendance" plus
+`EmptyState` with "This screen isn't available yet." — it echoes no `batchId` and imports only
+`@/shared/ui/EmptyState`, so nothing of the later contract (verify the trainer is assigned before
+returning a roster or accepting writes) is written down in the file itself; it lives in this page
+and in ADR-001 M2's trainer-assignment table, which is what RLS's `can_trainer_write_batch` already
+enforces at the database instead. `/trainer/classes` and the `[batchId]` documents
+route are the same `EmptyState`. `/trainer` alone is wired: it calls `getBatchesSnapshot()` and
+renders `MetricsRow` from `deriveTrainerMetrics(selectBatchesForDisplay(snapshot))`, with the
+billing keys stripped from the object rather than CSS-hidden (rule 5). `MetricsRow` is a thin
+placement wrapper around `KpiSummary` used by that dashboard alone, so a trainer does see the
+"Session progress" card — its "Attendance not recorded yet" line is the dropout signal's nearest
+existing neighbour, and the one copy a trainer will meet.
+
+Attendance is still the module with no code — `modules/attendance/` holds only its `README.md`,
+which declares "No code yet" and lists `data/attendance.ts`, `domain/eligibility.ts` and `ui/` as
+planned. Every seeding idea meets that: the trainer-attendance screen writes to
+`attendance_records` only after the module exists (`docs/IMPLEMENTATION_PLAN.md` 3.2/4B.2), and
+`docs/DEMO_DATA_VALIDATION_PLAN.md` excludes attendance from demo seeding outright because no
+column or screen can consume the rows.
+
+The boundary is nonetheless live before any of that code is. `attendance` is already a member of
+`eslint.config.mjs`'s `domains` array, so the generated `import/no-restricted-paths` zone makes
+every other module's `data/` private against `modules/attendance/**` and `modules/batches/**`
+private against it in turn (rules 7–8), while only `app/` may reach into any module's `data/` at
+all — the escape hatch rule 12 sends new attendance code to `modules/attendance/` and rule 8's
+"or fetch in `app/`" clause narrows a per-learner eligibility read to exactly one of two homes.
+
+Both the live attendance read and the eventual eligibility read also sit awkwardly on rule 8 in the
+other direction: `completedSessions()` is `modules/batches`'s private logic, or a batch-list fetch
+(`getBatchesSnapshot()`, which is where every attendance byte in code today arrives from), and a
+**sibling** module can import neither. Reusing it from an attendance surface therefore means one of
+three things — the evaluator takes `Batch` values an `app/` caller already fetched, the batch
+mapper's batch-level `completedSessions` is re-derived per learner in `modules/attendance`, or the
+trainer route fetches both itself in `app/` and hands each module its own slice. Rule 8 forbids the
+obvious fourth answer, a cross-module import.
 
 ```mermaid
 flowchart LR
@@ -222,7 +264,8 @@ flowchart LR
   DB -->|"embed: date + present only, batch-level"| CS["completedSessions(): distinct attended dates"]
   BATCH[("batches.total_sessions snapshot")] --> CS
   CS --> SP["sessionProgress() / KPI average"]
-  STORED[("batches.progress_percent, hand-typed")] --> PP[progressPct] --> GATE["isBillingReady / billingGate (80%)"]
+  STORED[("batches.progress_percent, hand-typed, orZero-ed")] --> PP[progressPct] --> GATE["isBillingReady / billingGate (80)"]
+  PP --> PKT["buildPacket: final-tranche blockers (BILLING_READY_THRESHOLD 80)"]
   DB -.->|"per-learner absences, excused, ordered dates"| ELIG["attendance/domain/eligibility.ts - NOT BUILT"]
   BATCH -.->|"floor(total * pct / 100)"| ELIG
   RULES[("program_billing_rules.max_absence_percent / tenant override")] -.-> ELIG
@@ -230,37 +273,57 @@ flowchart LR
   ELIG -.->|"signal only (Elig-5)"| MAN["registrar flips learners.is_active"]
 ```
 
-**A caveat on the gate box:** `isBillingReady` and the packet unlock's `PACKET_READY_THRESHOLD`
-(`modules/billing/domain/packets.ts`) compare `progressPct` — the hand-typed `progress_percent`
-column, `orZero`-ed in the mapper — against 80, not the attendance-derived pair.
-`modules/batches/domain/metrics.ts` says progress "comes from attendance … never the hand-typed
-`progress_percent`" and the KPI average honours that, but the billing gate still reads the typed
-number. A batch whose typed percent has drifted from its attendance inherits that drift at the
-gate.
+**A caveat on the gate boxes:** `BILLING_READY_THRESHOLD = 80` lives in
+`modules/billing/domain/readiness.ts` and backs `isBillingReady`/`billingGate`;
+`modules/billing/domain/packets.ts` imports that same constant and uses it to cut its own
+blockers — "the final tranche unlocks at N%" — so `buildPacket` keeps a packet in `draft` on
+`batch.progressPct < 80` as well. Both compare the hand-typed `progress_percent` column,
+`orZero`-ed in the mapper, not the attendance-derived pair, and no constant named
+`PACKET_READY_THRESHOLD` exists. `modules/batches/domain/metrics.ts` says progress "comes from
+attendance … never the hand-typed `progress_percent`" and the KPI average honours that, but both
+billing paths still read the typed number, so a batch whose typed percent has drifted from its
+attendance inherits that drift at the gate *and* in the packet queue.
 
 ## The retired rule is still quoted
 
-ADR-007 wins over both product documents, but neither was rewritten, so the `≥5 absences` rule is
-still the wording a builder meets in them:
+ADR-007 wins over both product documents, and neither was rewritten, so the `≥5 absences` rule is
+still the wording a builder meets in them. Four sites, increasingly misleading rather than
+decreasingly:
 
-- [`docs/MASTER_PRD_SRS.md`](../../docs/MASTER_PRD_SRS.md), in the billing business rules: "a
-  scholar with **≥ 5 absences** is excluded from TSF billing."
+- [`docs/MASTER_PRD_SRS.md`](../../docs/MASTER_PRD_SRS.md) (line ~570), in the billing business
+  rules: "a scholar with **≥ 5 absences** is excluded from TSF billing." Stated flatly, with no
+  supersession note.
+- [`docs/MVP_PRD.md`](../../docs/MVP_PRD.md) §7.7.2: "A scholar with **5 or more absences is
+  ineligible** for" — the same flat assertion, second copy.
+- [`docs/LIVE_DATA_MIGRATION_PLAN.md`](../../docs/LIVE_DATA_MIGRATION_PLAN.md): lists "a scholar
+  with **≥5 absences is ineligible**" under "Locked fact", which is exactly the heading a reader
+  would trust most.
 - [`docs/TRD.md`](../../docs/TRD.md) hands eligibility to `modules/billing/domain/*` and calls the
-  eligibility and tranche math "TESDA-fixed constants", which is also where the flat count came
-  from (rule 31 ranks both documents *below* the ADRs).
+  eligibility and tranche math TESDA-fixed constants, which is also where the flat count came
+  from. **TSF/Allowance absence deduction, though, is still a fixed per-absence amount** — the
+  TRD is right about the shape of FF2 and only wrong about the threshold (rule 31 ranks both
+  documents *below* the ADRs).
 
-[`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) is the third site, but the
-least misleading: its billing phase says `modules/billing/domain/*` "eligibility (`absences ≥ 5`
-→ ineligible)" while `modules/attendance/README.md` and ADR-007 both place the file in the
-attendance module.
+[`docs/IMPLEMENTATION_PLAN.md`](../../docs/IMPLEMENTATION_PLAN.md) is the fifth, but the least
+misleading: its billing phase says `modules/billing/domain/*` "eligibility (`absences ≥ 5` →
+ineligible)" and even names the file `modules/billing/domain/eligibility.ts` — while
+`modules/attendance/README.md` and ADR-007 both place the file in the attendance module. Note the
+plan's file list does not match reality in either direction: `packets.ts`, `rates.ts` and
+`statement.ts` exist, while neither `eligibility.ts` nor `tranches.ts` nor `amounts.ts` does.
 
 Consequences: the file the plan names does not exist, and `modules/billing/domain/` holds amount,
 packet, rate, readiness and statement math but no eligibility — so the *location* an old plan
 points at is off by a module. The retired rule was a **TSF-billing exclusion**, so copying it
-keeps a dropped scholar in the allowance roster; the ADR makes dropout an enrollment outcome. And
+keeps a dropped scholar in the allowance roster within reach of an FF2 deduction; the ADR makes
+dropout an enrollment outcome on top. And
 `max_absences` is gone from both tables, so nothing holds `4` any more — but `4` is not usable as
 a percent: cast to `4.00` it drops a scholar one absence into a 45-session batch instead of
 allowing nine.
+
+Two documents at least point forward: ADR-001's own **Elig** row is struck through in place with a
+"Do not implement the rule as stated below" banner, and `RULES.md`'s locked-facts list already
+carries the ADR-007 wording. A builder who checks the ADR or the rules file is safe; one who
+checks the PRD, MVP PRD, migration plan or TRD is not.
 
 ## Where the rule lands in storage
 
@@ -275,14 +338,21 @@ two units on one axis is exactly the "silently disagree" failure.
 It shipped as a new file because Supabase keys applied migrations on the version string:
 editing a recorded file changes the repository and never the database, leaving the repo claiming
 `max_absence_percent` while the live column stayed `max_absences`. Migrations run in filename
-order, so the additive file is correct either way — rule 20's standing additive requirement, and
-the safe answer while the applied/unapplied question is unanswered.
+order, so the additive file is correct either way. (The migration's header cites rule 3 for the
+additive requirement; rule 20 is the one that actually governs — new migrations are additive and
+`database.types.ts` is regenerated after — while rule 3 is about the service-role key. The
+mechanical conclusion is the same.)
+
+The same shape, incidentally, is why re-labelling the old column is not an option: `4` counts
+sessions and `20.00` is a percent, so altering the type would reinterpret every stored row rather
+than migrate it.
 
 Two operational details are worth carrying. The migration was recorded live under a version
 differing from its original filename, and `supabase/migrations/README.md` says to rename the
 file to the recorded version rather than leave a filename no ledger row matches; that same
 README's 2026-10-24 block records each ADR-007 column as present live, verified by name, with no
-`max_absences` left on either table. Ledger and apply procedure:
+`max_absences` left on either table. The repository file *is* now on the recorded version
+(`20261024071359`), so the rename is done. Ledger and apply procedure:
 [Data Model and RLS](../architecture/data-model-and-rls.md) and
 [Live Supabase and Migrations](../operations/live-supabase-and-migrations.md).
 
@@ -291,8 +361,16 @@ Rows stay editable in place, with no lock flag, even after billing (ADR-001 **X2
 `can_trainer_write_batch(batch_id)` **or** `can_manage_tenant(tenant_id)`, DELETE is
 `can_manage_tenant` only — a trainer corrects by updating `present`/`excused`, not by deleting
 evidence. The existing policies already cover `excused`; ADR-007 adds no policies. Each
-correction should append an `activity_log` event (X2), but **no trigger writes one** — a new
-attendance write path has to author its own event or the audit trail quietly stops.
+correction should append an `activity_log` event (X2), but **no trigger writes one** — the only
+migrations that create triggers for these tables are the `*_set_updated_at` ones — so a new
+attendance write path has to author its own event or the audit trail quietly stops. The helper
+exists and is deliberately best-effort: `appendActivity()` in
+`modules/activity/data/activity.ts` inserts one row and returns `{ ok: false }` on failure rather
+than throwing, because the caller's write has already landed. Its one caller today is the
+tenant-scoped RQM action (`app/(dashboard)/t/[tenantCode]/actions.ts`), which is the shape an
+attendance action should copy. Note the direction: `appendActivity` lives in another module's
+`data/`, legal only from `app/` — a write already inside `modules/attendance/data/` cannot import
+it, so either the action lives in `app/` or the module re-implements the insert.
 
 The table also carries a unique constraint on `(tenant_id, batch_id, learner_id,
 attendance_date)`, so a second write for one learner-date is an UPSERT or a merge, and an
@@ -304,34 +382,46 @@ Order is forced by the data:
 
 1. **A per-learner attendance read** in `modules/attendance/data/attendance.ts`, following the
    snapshot → map → derive contract of rule 17 (rules 14/17 are `[review]`; the import boundary is
-   `[lint]`). Extend the select with `excused`, and order by `attendance_date` at the database
-   rather than in the component — an unordered result is a silent streak bug.
+   `[lint]`). Widen the select past the module boundary's current `attendance_date, present` pair
+   to include `excused`, and order by `attendance_date` at the database rather than in the
+   component — an unordered result is a silent streak bug. Until `database.types.ts` is
+   regenerated there is no `attendance_records` table type to lean on, so this contract declares
+   its own row shape exactly as `batches.ts` does for its embed.
 2. **`modules/attendance/domain/eligibility.ts`**, pure over injected rows (rule 14): the floor,
    the ordered unexcused streak that survives unmarked gaps, and an unavailable result when
    `total_sessions` is missing — mirroring `sessionProgress()` rather than inventing a second
    unavailable style. The as-of date goes in as a parameter, sourced from `todayInManila()`.
-3. **Types.** `database.types.ts` carries neither new column and has no `attendance_records` table
-   at all — it exists in code only as an inline embed shape under the batch query's row type —
-   while neither `shared/types.ts` nor `database.types.ts` carries `learners.is_active`. Rule 20
-   wants regeneration first, but the file is hand-maintained and carries columns ahead of their
-   records (`batches.billing_deadline` is the live example), so until it is regenerated a
-   hand-written wrapper must carry all three columns optionally rather than trust the generated
-   `Row`.
+3. **Types.** `database.types.ts` carries none of the three new columns and has no
+   `attendance_records` table at all — the table exists in code only as a two-field inline embed
+   shape under the batch query's row type — and nothing carries `learners.is_active` into the UI
+   domain. Rule 20 wants regeneration first, but the file is hand-maintained and carries columns
+   ahead of their records (`batches.billing_deadline` is the live example), and a regeneration
+   swaps the whole file, so until it happens a hand-written wrapper must carry the two
+   `attendance_records` columns — and the threshold columns — optionally rather than trust the
+   generated `Row`. Note that `learners.is_active` also needs a
+   home on `ScholarRow`, which no mapper currently fills.
 4. **The signal surface**, showing "not recorded" distinctly from "0 absences" (rule 23: text +
    icon, never colour alone; an unsourced metric renders "—" plus what is missing, never 0).
-   `BatchCard`'s "Attendance not recorded yet" fallback is the precedent.
-5. **Marking UI** on `/trainer/classes/[batchId]/attendance`, writing through the unique
-   constraint rather than inserting blindly.
+   `BatchCard`'s "Attendance not recorded yet" fallback is the precedent. Do not reach for
+   `Batch.dropouts` — it is typed but never mapped.
+5. **Marking UI** (new) on `/trainer/classes/[batchId]/attendance`, writing through the unique
+   constraint rather than inserting blindly, and appending each correction's `activity_log`
+   event. The surface is currently an `EmptyState` with no `batchId` in its signature and no
+   `params`, so the route also needs the batch resolution and the gating this page describes: RLS
+   already refuses writes to an unassigned batch, but the screen has to know a denominator before
+   it can offer a form at all.
 
 There is no test to inherit on the eligibility side: the existing pins are all progress —
 `tests/unit/batches.test.ts` fixes distinct-date counting and the two null `completedSessions`
 cases (an empty embed, and a null `total_sessions`), `tests/unit/dashboard-domain.test.ts` the
 `null`/cap behaviour of `sessionProgress()` and the KPI average that excludes untracked batches.
-Nothing touches `excused`, `max_absence_percent` or a dropout boundary. Rule 35's standing
-convention is that domain layers are tested with fixed as-of dates — `dashboard-domain.test.ts`
-builds its clocks "by construction" rather than reading one — so an eligibility suite supplies
-the as-of date as a fixture parameter. The ADR's own worked example — 45 sessions, 9 allowed,
-the 10th dropping — belongs in a fixture beside a 2-consecutive-then-marked case, an
+Nothing touches `excused`, `max_absence_percent` or a dropout boundary; the closest anything comes
+is `fixtureRow`, whose `attendance_records` entries carry only `attendance_date` and `present`, so
+a widened read breaks that fixture before it breaks a test. Rule 35's standing convention is that
+domain layers are tested with fixed as-of dates — `dashboard-domain.test.ts` builds its clocks "by
+construction" rather than reading one — so an eligibility suite supplies the as-of date as a
+fixture parameter. The ADR's own worked example — 45 sessions, 9 allowed, the 10th dropping —
+belongs in a fixture beside a 2-consecutive-then-marked case, an
 unmarked-gap case, a shuffle-proof out-of-order row set, and a scholar marked past the as-of
 date.
 
