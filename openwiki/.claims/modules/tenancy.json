@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:15086d786f3eb042d53a8d952abb1673964293feeaaefacc9502ba05b48eba18",
+  "pageVersion": "sha256:539164ebe92f385dc645af1b4078a2b59833e27de24f5139e237f16dc5ff395b",
   "claims": [
     {
       "id": "claim_9a83964e1a614b02a8ab689d0d75af0a",
@@ -39,7 +39,7 @@
           "version": "repo-lines-v1:sha256:c92f58d7f146fce84f904c8e6be4129b7d60150df8d64e97623520ff143e9e09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZmYyMDMzYmEyYjZmMjExMjExMDQ0MDY3MTI3NzgwYjViMDlhYjhhYjUxYTI0YzNmM2Q1MjA4NTA0ODdhODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzODg2MWE2Y2JmMjRiYTA4ZTAzNWZmMWQ4Mzk0MWQ4MWQzMDE0YzllMGJkYWJjZTBlNzY4ZWJlNGJkNGU5OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L28-L45",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L27-L44",
           "version": "repo-lines-v1:sha256:4aa6d46ede021fbf67d8f547cf077ae75d52aff42a65d42f743c10dc75f55e70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwOTNiMWI2MjFmY2YwYmUwOGNmNmExNjk2OGZiN2YzYTRkZGZjOTM5MjY4YjkwOWYzMjhmNzEwNjAxMDM2MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkZjM4MmIzYmMwMmQwMDZiM2Q1MzQwMjQ0YzNmOWNhOWM0ZDY2MDhjNzEyYjQ1MWE3Y2IyNGRlNzVlYzZkMDYifQ"
         },
         {
@@ -246,15 +246,19 @@
     },
     {
       "id": "claim_1e2433e224e74c1493d2a5d0c4e739ff",
-      "statement": "Platform admin is a surface-tenant axis: holding `admin` at a school grants nothing on `/schools/new`, and the reach is the registry only (`tenants` with no DELETE policy, `qualifications`, `tenant_qualifications`, unassigned profiles, seating a tenant's first member). `grep is_platform_admin` over the migrations is the check that it stops there — widening it to a compliance table or letting the operator seat itself needs its own ADR (rule 30).",
+      "statement": "Platform admin is a surface-tenant axis: holding `admin` at a school grants nothing on `/schools/new`, and the reach is the registry only (`tenants` with no DELETE policy, `qualifications`, `tenant_qualifications`, unassigned profiles, seating a tenant's first member). `grep is_platform_admin` over the migrations is the check that it stops there — widening it to a compliance table or letting the operator seat itself needs its own ADR (rule 30). `CLAUDE.md` does not mention the platform admin at all, so rule 30's enumeration in `RULES.md` is the list a grep hit is checked against.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:3cfa0ae4e23a83ca9a138970dca11c9932529a1469b56738d372e0c2324bf94f"
+          "version": "repo-file-v1:sha256:f1ec0ba2276009de93c4c73ea687f0dfc29ccca5cba2b5f1848bac5ad607e975"
         },
         {
           "resource": "repo://RULES.md#L100-L113",
-          "version": "repo-lines-v1:sha256:b0b9832fa243c741481d0d4fbb210cee4dd938ec75bedfd924bb4b6507a2c27d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMzg3ZTRjNDdkYTY4Y2EzY2M4MTljYzkzMzVkZTI5MzdhOGU5ODg2NTQ2YjRmYTUzYzhjNDRmYzhhZGQwZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTZhMTUyYWY1OGY5ZTczZDZkZjVkZTA0NjRlM2FjNTc5NDI4MGE0MGI3YjNiNTBlZmRiOTM3ZmQzNTU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MWU0YTZjN2M1MjRhZWEwODg4MGQwZDI2N2ViMGI2OGUxZmM5ZGMzNGZlNDAzNGJjYjA1ZjFhZjk3YzY4ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODY4OWZmNGRlZDRhMWRmZjE4M2FlOTdmYzYyNjQ2ODE0MTMzZmI5ZTFjZjQwMGVmMzZjMjhhZmEwZmQ1ZGIifQ"
+          "version": "repo-lines-v1:sha256:b0b9832fa243c741481d0d4fbb210cee4dd938ec75bedfd924bb4b6507a2c27d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMzg3ZTRjNDdkYTY4Y2EzY2M4MTljYzkzMzVkZTI5MzdhOGU5ODg2NTQ2YjRmYTUzYzhjNDRmYzhhZGQwZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTZhMTUyYWY1OGY5ZTczZDZkZjVkZTA0NjRlM2FjNTc5NDI4MGE0MGI3YjNiNTBlZmRiOTM3ZmQzNTU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkOTRjMmJhZGUwNGE5NTFhM2MyNTE1ZDM2MDAyZjU2OTBmNWY1NWY2YzI1MjgxNjJlMDU5MzgyMDdlZGQyOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODY4OWZmNGRlZDRhMWRmZjE4M2FlOTdmYzYyNjQ2ODE0MTMzZmI5ZTFjZjQwMGVmMzZjMjhhZmEwZmQ1ZGIifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/schools/new/page.tsx#L100-L118",
+          "version": "repo-lines-v1:sha256:65105e9e68b96a9e540d5678006704a2d790d1168607e63bccbf09452869bc2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZDNiZjMxNWQ1NmNiZWNhNGVhYTcyYjYzZDJjYzY5ZDE2YTA3MmM1OWVlMjc2ODM5MzBlM2U1MDY5NTA4NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTU5M2ViODNjNzlmZTljNmQyNjhkMWMxYjg3ODdhMDkyODEwODYyYjIxZmU4YTFkMTYyZjRmMWQxZjMxMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxOWYwM2UzYTc2YjIxYjQwZGJkZmI2MTdjZDcyNjAxNWY2NjRiM2EzZTBjOTUxNGU0NjdiNWI2NmQxZWEwYWYifQ"
         },
         {
           "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L48-L54",
@@ -263,6 +267,10 @@
         {
           "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L92-L125",
           "version": "repo-lines-v1:sha256:80933951b2f2772a2808215cd6487b1416b6129643d503ff60601546a54eb478:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NzVhYmEwZTU0MTEyODlhMjZmZmY3ZjJjYzIzMGMyYTE3NDVmY2ZkNzQ3OTE1YzYzOGJmYWQ3ZTRjYjEzNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0N2Q4NWU0MzE4MmU1MzNiZTgyMmY1YTc0OTVmMTVjMGE1NzhkMWMxOWJiNThjNGQ1ZmYyYmYyOTBiM2U2MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4Y2Y2YzY4YzA3ODVjMDZmNjkyZGE5MDk1NGExNjRlOTdiZjQyZTIyNTE2ZjNmYTE5ODYwNTk5OGUwMThiZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YmQ0N2I4M2Y5ODIxMTIwODAyNjU5OWVjNjk2NDAxOWI2MTJmZmYyYTk0Yjk2Y2MxZWY0ODQ1YmY2Y2UyZmYifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L105-L130",
+          "version": "repo-lines-v1:sha256:d5f8f2908a3672eed7f6426917190ce6796e5ad4272394f4a127d3b9f8e7a680:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMTE5ZjMzNDhmOGMzNzY1YmQwMWE0MGNmZTc0OTU1ZWYwNGM0MWFkMzY4NzZmYmMwMGM4YjkxMTZkYmU1NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNzNjYzIxNmYwZThiNmM1ZjI1YjRlOTYyYjEzN2Q1ZTY4MTQyYTAwMmU5OWIwM2U5N2U4NjA2MGQ1MTQ3NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNjUyNTRmZGFjZjg5NDg4YWQyZTAzNTA1NmZmYTc3NDczNTc2Zjg5MWY4YzU4NTRhYWI2YTU2NzZjZTQ2ZTAifQ"
         },
         {
           "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L196-L282",
@@ -314,7 +322,7 @@
       "evidence": [
         {
           "resource": "repo://modules/tenancy/domain/schoolDraft.ts#L139-L158",
-          "version": "repo-lines-v1:sha256:a016ce8f8655b97ce6d0e7083c478d3af0182344982d42aafb5697025ffbe787:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NTUzZTZlNTQ1ZTc3ODAxOGQ4M2ZhYzNhMDk3MGU2NzMzYjFmOTRkZDRlOWNmMDZmYzdkOWMxN2MwMjNlNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNzIzNzBmZjdmYmNiZDhlMTgwNDM2YjgwNjcyZGZiODRiY2ZjODgzZGJjYjc1ZTk0NzYxY2Q4YTc4OGMzZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjExNGM2ZjlhZmRlODM5OTIxMDNlYjIzYTM2OTAzNDI2NDJmZTYyM2U2NDFmMTJjNzBhNGMzMWQyZWJiMzcifQ"
+          "version": "repo-lines-v1:sha256:fa0e205132225382b18baa8bae4b0cc6ec722c03f6f6227265ede5a2bb6dc1e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NTUzZTZlNTQ1ZTc3ODAxOGQ4M2ZhYzNhMDk3MGU2NzMzYjFmOTRkZDRlOWNmMDZmYzdkOWMxN2MwMjNlNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNzIzNzBmZjdmYmNiZDhlMTgwNDM2YjgwNjcyZGZiODRiY2ZjODgzZGJjYjc1ZTk0NzYxY2Q4YTc4OGMzZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjExNGM2ZjlhZmRlODM5OTIxMDNlYjIzYTM2OTAzNDI2NDJmZTYyM2U2NDFmMTJjNzBhNGMzMWQyZWJiMzcifQ"
         },
         {
           "resource": "repo://tests/unit/school-draft.test.ts#L103-L109",
@@ -395,7 +403,7 @@
           "version": "repo-lines-v1:sha256:162750f7049178b0f82916b7936166759040a47f382b32cc2d6c22ac682714c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOTFhOTI0MTE4Yzc1Y2JkY2Y2NThjMDhkMWIzODMzZjU4ZjZhYzkyYmZkOWRjMTQ4ZjE1NzY4NzFiMmIwMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0MzI0NjYxN2I4YzIzY2MzM2VmZTE4YTA5NTcyZjAzOWNlNzhlYmIyNDMzNjRlMmUzN2M0MjMyNDRmNjdkYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODYzYjdiNjI0NWNjNTc5M2Q3ZjgwYWU5Y2IzMjY0MzBmYzIxODRkNGYxZmIwODc4MmM1ZWQyZjYwYjdjY2MifQ"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L111-L135",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L110-L134",
           "version": "repo-lines-v1:sha256:0a5dc8c60b2944bef465f5a38a6f420c46832e3d1f7b6805cb71ff329b7a0656:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZGUyNGQ5Njc4ZWM2OWM4ZWYxMGIxMTZkYzE0MzEwYWNjYjBlNGQ3OTc0YjMxYmQ0NzFhYjllNjRlNGQzNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZTQ4YjViZTk5YTdhYjhkMzMyN2YxNzA4ZjM2MTZhOTlhMWU2ODA3ZjA5MDRhM2YwMTczMmQ0MWM3YzAxZjQifQ"
         }
       ]
@@ -571,7 +579,7 @@
       "statement": "`hasTenantMembership` in `domain/profile.ts` and `isScopedSection` in `domain/scope.ts` are exported but called by nothing; membership is asked through `tenantAccessOf` and the scoped-section guarantee comes from the `ScopedSection` type at each call site.",
       "evidence": [
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L33-L45",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L32-L44",
           "version": "repo-lines-v1:sha256:520ca176c9f09c207354a48209e383ef1d747762d4bdde2b7778e3f0c44b9e00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YzVjMzZjOGY4ODYxMzRjZDYzZDQyMGY2MzVhMzE1ZmUwZTdkOTZmZjc1YzEwNjA2NTYyYTZkMGY4OWVlY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNTY5ZWFmYmM3MGNmOTg0ZGI1MjQ2YmIwZmUwZTUxMGYzMzZmZGY5YTVhY2U1N2ViYWM3NWU3NmJhMThiZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkZjM4MmIzYmMwMmQwMDZiM2Q1MzQwMjQ0YzNmOWNhOWM0ZDY2MDhjNzEyYjQ1MWE3Y2IyNGRlNzVlYzZkMDYifQ"
         },
         {
@@ -589,7 +597,7 @@
       "statement": "`parseScopedPath` is the read side of the scoped-URL rule and resolves school and section from the pathname in the Shell's `Sidebar` and `Topbar`, defaulting a bare `/t/<code>` to the `dashboard` section.",
       "evidence": [
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L54-L60",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L53-L59",
           "version": "repo-lines-v1:sha256:d7db4a89d5ad47cc2fbb2910bc8b82f8467e25d7cb505caa36b12e03dd3f536a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRiYmUzMGQxNGVjMDQzMmI1YzkxNmE5MGNlMDE5MWZiMmIwMzk5ZGFjZWU3MThmZWM4Nzg5NTNhNzAxNzU5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc3NGE5ZTRkYzY2YTA0MDUyMjUyOWIyMzYyYTExNGEzZTRiOGNmNGI0YjAzNGE3OTc5MDY0MTJhMWI1ZmZmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThmMTEyNGZmY2UxOTI1OGRiNWMyMjAyZWFkMDE3Y2Q0YWE2YWUxOWJiNWRkYmUxMDc2MDE3NDUyNDU1Y2VkMCJ9"
         },
         {
@@ -771,7 +779,7 @@
           "version": "repo-lines-v1:sha256:3a6d5071f07b378abddb5ead20a7b052ec44372fa7f3ffe74b23e7deba0d0d0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjY2JmNDU0NjcyZGMwOGE1MDM1OTNmNmRkMjkzZTExN2Q0MTQzMTUxMmRjNWNlMzI0MjEyNDc4NjVhNDIyYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwODEwZDRmN2U5Yzg2OWZlMTk1Y2YzMzY4YzIwYjY2OWYzMjdkYmM4M2QyMDM3MGViYzE2MTM3ZmY0OTU3MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZGJmNzI3NGRjZmE2MjhhNDBlMDVkNzFiNGZkN2Y0YTM2OTA1YWU4YjA5NDMxMDE3ZTZiYjg3NTBjZGYyNzUifQ"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L108-L127",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L107-L126",
           "version": "repo-lines-v1:sha256:3c2bd4917860839a06a5620faf3f0f9739044b9512ac00e804edf9fd101b031d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwODk5N2EyZWViNTEyMTJjZDlkNWFjYjMzODg1ZjNlODcyYzUzY2EwMzc1YmMwZGMzOTM1MjkxMzU0MTI1NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMjE1YjQ5Y2NhM2Q2NzEyYmRhYmQyZmE0ZjJhNDNhOTM1YzM5OWFlMjljOWMxZWJjYzQ4YzhkYzk4NTMxZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiODEzNTQ5ZTg2NGNlNDBjNjc3ZWZiZThlMjMyMDk0MDBhNjcxZDVkNWVhYmFlOTJjMDFlNWYzZTEzNGFiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYzRiYThjZjhiMzczODc3OGU5N2QyOTVhMjY0NThlYWRhMzhiODhiMDZiNzEwYzc3OGU5NDU5NzdlZGFlMTMifQ"
         }
       ]
@@ -900,7 +908,7 @@
       "evidence": [
         {
           "resource": "repo://modules/tenancy/domain/schoolDraft.ts#L150-L160",
-          "version": "repo-lines-v1:sha256:c7113b05d4b49cbd88b5f10234932e06bc42b6246caec38463ed1cc002f06234:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMDNkOTZkOTY2MTNjMDJhNzY5NjA1Y2JhMTdiN2Y3N2IzMDIxY2U0MGEzZDcyNjk2NzIyMDZiMjdiZDg5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMWEwMjUzMzAzNTk1MTliMTIyMjYyMjllNzdhODU2OTkwN2Q5N2RjNmVkNTBhMWIyYmRhNGIwMGJkZTcyMTIifQ"
+          "version": "repo-lines-v1:sha256:75769efbce455bb6fb7dcc8a19da26e48a9288415bb8ecaae7858a72bc1d84cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMDNkOTZkOTY2MTNjMDJhNzY5NjA1Y2JhMTdiN2Y3N2IzMDIxY2U0MGEzZDcyNjk2NzIyMDZiMjdiZDg5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMWEwMjUzMzAzNTk1MTliMTIyMjYyMjllNzdhODU2OTkwN2Q5N2RjNmVkNTBhMWIyYmRhNGIwMGJkZTcyMTIifQ"
         },
         {
           "resource": "repo://tests/unit/school-draft.test.ts#L185-L199",
@@ -1016,19 +1024,27 @@
     },
     {
       "id": "claim_4e65c5a9ce6a4a4ebd1479706b1d62c4",
-      "statement": "`app/(dashboard)/tenant-scope.ts` exports `getSignedInProfile`, which `/overview` reuses for its own profiles read; `requireScope` redirects a trainer to `/trainer` in the page path rather than the layout, because a layout does not re-run on navigation. The composition file has exactly two callers: the `/t/[tenantCode]` layout and `requireScope`.",
+      "statement": "`app/(dashboard)/tenant-scope.ts` exports `getSignedInProfile`, `cache()`-wrapped and reused by `/dashboard`'s role-based landing and by `/overview`; `requireScope` sends a trainer to `/trainer` in the page path rather than the layout, because a layout does not re-run on navigation. `resolveRouteScope` has three callers: the `/t/[tenantCode]` layout, that segment's `actions.ts`, and `requireScope`.",
       "evidence": [
         {
-          "resource": "repo://app/(dashboard)/overview/page.tsx#L15-L30",
-          "version": "repo-lines-v1:sha256:8668f285191108cec6a9ad497cab72b70ff27c51f50c84869916fa7fe4a22a99:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZWI4MmI5ODg1NTBlYTU0MTE0ZDNhNDY1Y2I0NmE2ZmNjZWYzN2UzNDE0NzNkMWY4NDdhMDk4YmM2Y2NiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiM2RmZjY4YzBhYTQyNzJiNTdlNzVjNDM5OTZhYjEzZWMxNzEyMmI0N2VkZWUyOWY3ZTIxODM5YTY5MjU0ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlM2E5MTI1MDZjNTQ1YjNkODYwMTY4MTY0ZDA0MzM5NDQ0M2Y1ZGQ3MTViMjY5NTEyYWQ3NDczZWE5ZjRlNzIifQ"
+          "resource": "repo://app/(dashboard)/dashboard/page.tsx#L11-L24",
+          "version": "repo-lines-v1:sha256:257a6524ea90333dedb3ea4da378e8eb0ff9d2fe673d8948c4a07a1d53e84bd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODE5NmQ3NTFjNGI3ZDFkNzJiM2YzYmMzNWMxOWNmZDJiNDJmMGJiZmNhMGNlYzQxMWFkZDUwMmY4YzE5YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYWUwYmNhMDBiMWFhMzY5MmFhYTRkMzhjMzgxMGEzMjhiYWI5NjViZDEzYjc2ZThkNDNkOGIwNmE1YmIxZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
-          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L15-L20",
-          "version": "repo-lines-v1:sha256:a84c0b85a764c5dbd3dd839b8da171c6e4c2ee994642e7d766ff4e26d614ddb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDczYWJlNDY3NTI1MjBkYmEwMDRjZGRkNDdmMmE0MjZjYmU2ZDU3N2Y0Zjg1NzI0MWViN2ZlMjk1ZDcyMmQ4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAxOWIxMWQyY2MyODkxYzg4ZjEzYjJhYTEyNWQyMmFjNjY1NjYyMzFiZWFhM2MwMmIyMjIwOTU1MGJlOGJhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRiNzA0MDA3YjRkYTFlMGQ3YjljZjA1YjU2MjRjZDc4YmE1MzA3NzVhMTRkYWEyYjAxMTA4ODc1ODQ5NTI4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNmN2RjMGJmYzQ5NWFmZjlmMjkwOTk4YjkzZjE1NGQ1NzkzMWU4MmI4YmUzNDAzYjcxMzY0NWM4YTMxYzllMiJ9"
+          "resource": "repo://app/(dashboard)/overview/page.tsx#L33-L35",
+          "version": "repo-lines-v1:sha256:40f7d47c4095f51955b0911cfa56006158cf37aad9d4d6f149136d993ded1b03:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2ZjVkNWRjYjhiYmM4NmEzY2E0MzU2ZGFmN2FmYjFlMzEyMmRjN2YzMGU0MjhhZjdmMTM0NzI2NDUxYWFlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEzMjlmODA4OGRmY2FmNjY1YWRiZWQ1MzhjMjE4YWEwZjA1YjY0NDg1NTFlOTIwODk2Mzk0YmU2NGI2ZWM2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTU3NWI0NDFmNzRhYzY0NDI1ZDkxNzVlY2MxM2U5NjMzZGZlMGU3YTljOTU1ZmFhZTg4MWZiZWMxNTQwMGFjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk1NGJhNjliNGNmYmI3MjViZDVmNWRjNDQ5OGMxYjhlOTdhYTI3NjNlZTVkZTYwMzU0YzBhMWI2ZDdiY2E1OSJ9"
         },
         {
-          "resource": "repo://app/(dashboard)/tenant-scope.ts#L33-L60",
-          "version": "repo-lines-v1:sha256:15169280e08036a4df371abe8f750452ee3235df9a13a57fca48d1e951917630:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiODQ3YjA3OGQxY2EzNzVmMGFjYTljYTc4OGRlZTdlYmQ0NzJhYWRmN2JjMWIzMDc3MTlkMmQwNTE0OWRkM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNGQwZTE2NmYzZmI2MTJkNTY0NDZhY2MxYjM2MmJiMGQ2NDE1N2VhZmRkNjc4MDc4MjViYjI4NjUyYzg5MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZjZmZjY1M2ZkZGEzOWY0NGVlZGRlMTZiYTEwZTc3YThjN2I5ZjVkNjFiZWRkZDBlNmZkOGRmMDM1MjgwN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzIwYmEwZTI1MzcwMjQxMmNiYzliOWIzYWNiNjU1N2JiM2EzZGE3YmViMjY0YmEwMmI2YjdhNTgxNWY4YWUifQ"
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts#L101-L101",
+          "version": "repo-lines-v1:sha256:5a3f752065d7f85235e0fbbf1fcc97773696703e7c0f20b794615d6387fa4af5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzZjc1MjA2NWQ3Zjg1MjM1ZTBmYmJmMWZjYzk3NzczNjk2NzAzZTdjMGYyMGI3OTQ2MTVkNjM4N2ZhNGFmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzZjc1MjA2NWQ3Zjg1MjM1ZTBmYmJmMWZjYzk3NzczNjk2NzAzZTdjMGYyMGI3OTQ2MTVkNjM4N2ZhNGFmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFjMzE0Yjc0Mjk3MjMxYTRhZGQxNmRhNjc1YThmNzhhZDliMDQwNDljYTNjMzU5MTNmZTJkOTVjNjczNTQzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNkY2U3OWFhZWFiYjZhZmY3NGY4ODdkZWY1OWFlMGVjMTMzNDVkMDU3ZTAxZDRmYTEyMjQ4N2UyZjczNWJlZSJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx#L26-L26",
+          "version": "repo-lines-v1:sha256:5a3f752065d7f85235e0fbbf1fcc97773696703e7c0f20b794615d6387fa4af5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzZjc1MjA2NWQ3Zjg1MjM1ZTBmYmJmMWZjYzk3NzczNjk2NzAzZTdjMGYyMGI3OTQ2MTVkNjM4N2ZhNGFmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzZjc1MjA2NWQ3Zjg1MjM1ZTBmYmJmMWZjYzk3NzczNjk2NzAzZTdjMGYyMGI3OTQ2MTVkNjM4N2ZhNGFmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmYTNkM2ZmNzk5YzQxYTkwNWNhYmI4ZmRiM2VlY2M3ZTQ5YzAyNDdjNTM0ZTQ0MjEwMTdkNjJmZDUyZDEwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJhNzBhZjQxMDlkMTgzZjkzM2ExN2E0MjhiN2ZlNDRlNGI0Zjg1ZmE0N2Q4MTU4MWJlNGNjODZmODJkNzM3MyJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/tenant-scope.ts#L31-L60",
+          "version": "repo-lines-v1:sha256:2ad69dd8a49fad885f199f81bf9b506e69d5de57fb71c6bca7cfe6120898c34c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWVjOWY1YzNmM2ViYTRjYzAwNjRlOTMxNDQwMTFhYjMzNDVkOTU4M2M2Y2ZkNTI0YzE2MzQ4OTg1MjRhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNGQwZTE2NmYzZmI2MTJkNTY0NDZhY2MxYjM2MmJiMGQ2NDE1N2VhZmRkNjc4MDc4MjViYjI4NjUyYzg5MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTdiNzU0OGY1NzhkYzU2M2VkMjY3ODVhMmI0MTQ2ZDRkNmUwNGM2NzJlNjEwOGZhOTI4YjQ0NzI3ZTk1YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzIwYmEwZTI1MzcwMjQxMmNiYzliOWIzYWNiNjU1N2JiM2EzZGE3YmViMjY0YmEwMmI2YjdhNTgxNWY4YWUifQ"
         }
       ]
     },
@@ -1037,7 +1053,7 @@
       "statement": "The parsed code is not normalized: `scopedPath` lowercases the code it writes, `parseScopedPath` returns it verbatim, and the Sidebar therefore compares `scoped.code.toLowerCase()` against each membership's code. A consumer comparing the parsed code directly would lose `/t/akb` for a stored `AKB`.",
       "evidence": [
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L55-L62",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L54-L61",
           "version": "repo-lines-v1:sha256:271a83a182bdef28fa7e3a879d1862daa9846cc2effb60f5215b05c9a1406cb3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlhNzQ3Mjg1MmUzNTcxNWQ1ODNlYmFkZDM5YWNjNGY5ZmQxNWNkMGFiMTk3OTc3ZGM5MzcyYzlmNWIxYzU5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5ZGI4ZGUzYWI3YjFiYmY4ZTJkZGYxZmJiN2FiMTY3ODJmNzUyZGFmYmY0MTViZGQxMDI4YjVlOTNhNGVkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg5YmFhMjM4NmU1Y2E3YjM5MGIyZTIwMTUwMWZiYzc4OWIyYTI3ZDY5Mzg2OWJiMTE3NTU5ODg3NDA0OTAxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjEzN2Q4NDVlMGFjY2M4MmNlMWE0ZmQzYTA0OThkN2NkYjhhMmU4N2U1NTc0YjVjYzU1Mzk5MGNiYThkZDcxMSJ9"
         },
         {
@@ -1048,11 +1064,15 @@
     },
     {
       "id": "claim_7feb593b8bc14faaa4681c5a94db05b7",
-      "statement": "`/overview` is deliberately excluded from `SCOPED_SECTIONS`: it is the one office screen that reads every school the caller belongs to and groups figures by school, so it stays unscoped.",
+      "statement": "`/overview` is deliberately excluded from `SCOPED_SECTIONS`: it is the one office screen that reads every school the caller belongs to and groups figures by school, which is also why the page requires `admin` on `profiles.role` and redirects anyone else to `/dashboard`.",
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/overview/page.tsx#L1-L10",
-          "version": "repo-lines-v1:sha256:f4b2e95d0688ef90dc93aeb37266b8cd7d1ef65b75e1b3db78dcf4269f81821f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0Mzk4Zjg3NzFhODI0ZWVkMDk4OTcwMjgxYThkN2FjYzIwNDhhZjM1ZWFkYjA1ZjhhNzUwZjYxNjI3NmEyNmQifQ"
+          "version": "repo-lines-v1:sha256:4f56154cd86cb46116c35a4eb1623f9c9f72629af7078285864969102b1f4aed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZDliZGJlMDNlN2I3ZTVjMzkxMmM4ZTQzZWM2NDM2YmJmMDQzYTBlODdjZmUzMmY0MTcxODIwOTNlZGI5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYmMyYWNlYTQ5ZmM0NzVhNzNhNjVhMzcxOGRiYzJhODk3OTk0NWIxMTQ0YTQ3OGI3YzljOTQyMTlhNWE5NDgifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/overview/page.tsx#L38-L40",
+          "version": "repo-lines-v1:sha256:5a21e053d584c0f248029fcff9ceae92d94847a1f4246f6be6f9e5cad997fc38:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg0MjhiODUxODdhMjQxMTI5YTg5MTljN2Y0ZTk3MDcwMGExNzNjYjVmY2M3MGJjMjMzNmViN2YwM2VlNmNkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQ3ZGM2ZGU3M2Y4MTg1ZDMzMzNhMjMwZjY1ODg1YjdkNDk2ZDI3NDRlODYxODEzMjQ3OWI0ZDQ1ZDJiMjI2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM2YWM3MTJhZTY3NDQzMzI0ZDU2YTgxZmZhYTQyYmU2YzZjYzcxZjcyMTRiYzEzYzk3MWY1MDRhMDc2MDM2NyJ9"
         },
         {
           "resource": "repo://modules/tenancy/domain/scope.ts#L24-L33",
@@ -1070,7 +1090,7 @@
         },
         {
           "resource": "repo://modules/tenancy/data/tenancy.ts#L117-L165",
-          "version": "repo-lines-v1:sha256:85d11508447e772547a56a9960d75bbfb671fcdfed8daf0e7bd28a2111ff254c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZTJkZjhjMjNmNTM3YTgwMTllMjEzZGEzZTgzMGIwYzYwNjJmMzZmMTdjZjVjY2I3ZDgzNDQ4ZjgzZGEzODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMGQ4MDk0NzRjN2E0YzBkYjgyNjMzOWQ4MDlhMTRhNDkyYmJiOWFjZTk2NzhiZWQzN2Y1MDg1ZDI1NzZkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MGI2MGMwNWFmM2U3OWIwZWZjNzAyM2RkNDg0ZTU4NjZmOWU5YzQyMTFiYjE2MjJiZWYxOTFmNTIzYTUzYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyY2ZjZjcyMTYzNWRmNTJkNTY5ZWNjN2U5ZmZiYzdlMDQ3MTBiNmY4NDZhMDkwNWZlOWM3ZjY2YThhMzAyMWEifQ"
+          "version": "repo-lines-v1:sha256:08aa02add47dece25f238e12f3e5ab47bf81ba4cc8f7ceb83aae5d2aeadd9c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZTJkZjhjMjNmNTM3YTgwMTllMjEzZGEzZTgzMGIwYzYwNjJmMzZmMTdjZjVjY2I3ZDgzNDQ4ZjgzZGEzODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMGQ4MDk0NzRjN2E0YzBkYjgyNjMzOWQ4MDlhMTRhNDkyYmJiOWFjZTk2NzhiZWQzN2Y1MDg1ZDI1NzZkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MGI2MGMwNWFmM2U3OWIwZWZjNzAyM2RkNDg0ZTU4NjZmOWU5YzQyMTFiYjE2MjJiZWYxOTFmNTIzYTUzYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyY2ZjZjcyMTYzNWRmNTJkNTY5ZWNjN2U5ZmZiYzdlMDQ3MTBiNmY4NDZhMDkwNWZlOWM3ZjY2YThhMzAyMWEifQ"
         }
       ]
     },
@@ -1269,10 +1289,28 @@
           "version": "repo-file-v1:sha256:5a56d8dabf5ace1d1f603525c2a1cb22a4d6c06ba37c710b300352852902e4a0"
         }
       ]
+    },
+    {
+      "id": "claim_6bf613b680104627ad8d1f416f5886b5",
+      "statement": "`deriveTenantAccess` lives in the module's `data/` layer, so it is callable only from `app/` and only with a snapshot, while `tenantAccessOf` is the pure rule for callers holding a bare `Profile`. Of the two snapshot-carrying pages, `/report` folds with `tenantAccessOf` and `/billing` derives, and neither fetches the profile twice.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L48-L74",
+          "version": "repo-lines-v1:sha256:211f65a263efd5bd2267e784a5aa65dd7b640323ab1b10d4526644b103795cb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NjA4ZjZjYzMzZjBhNmJjZjg5MjA4YWZiYmZmY2ZmNTY5OTE4MDljMDdlNTY2MDg2NzZmYWQzYzcwNTdmNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNmRiNDhiZDI4YWY3ZTRkZWQ0MTcwYTI4MTkzZjljNzUwZjk3YjY3MzllYjFhYmZkZDM4OWM4ZTYyZjMzYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OTliMWE2NGE3MjE3Nzk5MTAzNWIyZjc2YjA1NGY3ZmNhYWMwMjZlNTZmMzk0NGQ5MzgxYWZhOTc1ODljY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZWJiZjVhNjY3Mzk2YjA1NDBhMzM0NWI0ODhkM2MyMmJiZGY0MjhhZjFlZTE4N2MxZWU4YWMzNzBhMWNjNTkifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L62-L65",
+          "version": "repo-lines-v1:sha256:1d8064e98bd46217aee0f7f1051d78b58a2503ab5b087897f3c2cac31d6ec675:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1MmJmYzM4ZTNkNDNkZTEwMTI1MzgyNzRlMTMyNjMwMmZmOGY4Y2Y5MDUyYzFlZDdkYTZjODNlYWRmNzk2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZGI0OGJkMjhhZjdlNGRlZDQxNzBhMjgxOTNmOWM3NTBmOTdiNjczOWViMWFiZmRkMzg5YzhlNjJmMzNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzcwZTM5MjdlNjc0YTc4YmYxMjUyZjExOTYzNDQ1YWVjNzQ3MWM1NjZhZjgwYzc1NTAzYzdiMjQzNTk3ZTkzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA4YzVmZWFkOTc1MTkyMDI0ZTRkMjkxMTFkYzRlNmM1Yzc3ZTNmYmRjNTcyOTZhMjVhNWM2NjMxNGVkMTg4OSJ9"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/tenancy.ts#L160-L178",
+          "version": "repo-lines-v1:sha256:16726093a17b39e3d5b7d90a8ec4b75bcddd5c6aec819a05660eda5f3170ccda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNmM0ODEyYjRiMWE0YTVhOGUzNmE0NTE0MDhhZWI3ZWRmY2JmM2RhN2U1NzQ0M2NkMDgwNWJmOWViZTdmMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1M2FiNDgzZTNiYmVmYjI2NWEwYWY3MDllZjVkN2Q4Njk3ZDU3NDE1ZDJlN2Q4Y2RhOGNhOWQzNDhmYjNhN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T11:52:07.506Z"
+    "at": "2026-12-12T12:02:17.805Z"
   }
 }

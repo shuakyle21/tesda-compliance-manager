@@ -20,6 +20,10 @@ sources:
     resource: repo://docs/agents/issue-tracker.md
   - id: openwiki-source-0d40866d6dce044e0547eef9
     resource: repo://docs/DATA_MODEL.md
+  - id: openwiki-source-dc20addc30fb71fa529c13bd
+    resource: repo://docs/IMPLEMENTATION_PLAN.md
+  - id: openwiki-source-63337612428f912f93b7f94a
+    resource: repo://docs/RECOVERY_AUDIT_2026-10-24.md
   - id: openwiki-source-c506b3f2997129bfa803e55f
     resource: repo://docs/SESSION_HANDOFF_2026-10-24.md
   - id: openwiki-source-05f002e6c562443eaf0b089a
@@ -30,6 +34,8 @@ sources:
     resource: repo://lib/supabase/server.ts
   - id: openwiki-source-4afc6c67d0142492979e14f5
     resource: repo://lib/supabase/service.ts
+  - id: openwiki-source-2aff630ed0688d80b1b707c8
+    resource: repo://modules/auth/data/provisioning.ts
   - id: openwiki-source-fa1460427741e716baf8631a
     resource: repo://modules/batches/data/batches.ts
   - id: openwiki-source-ad910b8b276ad30bfcde3f16
@@ -54,16 +60,14 @@ sources:
     resource: repo://supabase/migrations/README.md
   - id: openwiki-source-4614a1f5d04b7b7127b1eefd
     resource: repo://supabase/seed.sql
+  - id: openwiki-source-ab3c62d5452f5df905bfc01d
+    resource: repo://supabase/seeds/dev_profile_memberships.sql
   - id: openwiki-source-a05cedbd998904c07b2c5395
     resource: repo://supabase/seeds/README.md
   - id: openwiki-source-ed8b9458b94ac5a0bce68fde
     resource: repo://supabase/seeds/verify_user_admin_setup.sql
-  - id: openwiki-source-74a53c2f6b1e33d5eb499ba3
-    resource: repo://supabase/seeds/dev_profile_memberships.sql
-  - id: openwiki-source-6a1dcd1e6e9b6a6a1a3d4a5b
+  - id: openwiki-source-763cabdcd60de0e5da8f9a60
     resource: repo://tests/unit/supabase-server.test.ts
-  - id: openwiki-source-5b8f5b8a9e1c1c6d1a2f3c4d
-    resource: repo://docs/IMPLEMENTATION_PLAN.md
 generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
 verified:
   - by: openwiki/0.9.0

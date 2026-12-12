@@ -6,8 +6,10 @@ description: Why tenancy's membership fact never reaches a screen directly but a
 tags: [tenancy, membership, tenant-scope, platform-admin, school-registry, rls, domain-layer, module-boundary]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
+    at: 2026-12-12T12:02:17.805Z
 sources:
+  - id: openwiki-source-d5b285e555b6625fe0efdaa2
+    resource: repo://app/(dashboard)/dashboard/page.tsx
   - id: openwiki-source-1f0a12ecb6e407c4e68e28d8
     resource: repo://app/(dashboard)/layout.tsx
   - id: openwiki-source-a8f82cfd8b3b550b92770944
@@ -28,6 +30,8 @@ sources:
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
+  - id: openwiki-source-ce194fb513f902915fafa99b
+    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
   - id: openwiki-source-fac1d0830b5bfbb903fdd40f
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
   - id: openwiki-source-7ded6d9e4b97a5fd4dd6e34e
@@ -98,7 +102,7 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
   - id: openwiki-source-fe5bad314b3fc436410eb4b1
     resource: repo://tests/unit/user-access.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Tenancy — Membership, Tenant Scope and the School Registry
@@ -124,14 +128,14 @@ Two exports are dead ends worth knowing before grepping for callers. `profile.ts
 
 `domain/access.ts` names the difference between "this table is empty" and "this caller is attached to no tenant". Every tenant-scoped table reports the second as a *successful empty read*, so without the verdict a fully-provisioned-looking "No batches — import one" is offered to someone who cannot perform it. `TenantAccess` is `granted` | `none` | `unknown`, documented in the module with the rule that `unknown` must never be rendered as `none`.
 
-The verdict has two derivation points, and only one of them can be used where a profile snapshot is already in hand:
+The verdict has two derivation points, and only one of them can be used where a bare `Profile` is already in hand:
 
 - `tenantAccessOf(profile)` is the pure `domain/` rule under `granted`/`none`; `deriveTenantAccess(snapshot)` in `data/tenancy.ts` is the wrapper that also maps `not-found` → `none` (a signed-in person with no profile row has no membership either way) and `sync-failed`/`unconfigured` → `unknown`.
-- Because `deriveTenantAccess` lives in `data/`, routes already holding a `Profile` cannot call it: they compose `tenantAccessOf` themselves. That shape is what rules 8 and 14 leave available, and it is deliberate.
+- `deriveTenantAccess` lives in `data/`, so it is reachable only from `app/` (rules 8 and 14) and only with a snapshot. Routes holding just a `Profile` call `tenantAccessOf`; `/billing` and `/report` hold the snapshot itself and call `deriveTenantAccess`.
 
 `withTenantAccess` then replaces **only** an `ok` snapshot. `sync-failed` and `unconfigured` pass through untouched and `unknown` changes nothing, because "you belong to no school" is a tidier story than "the fetch broke" and a fold that rewrote failures would bury a real error behind a plausible one. `tests/unit/tenant-access.test.ts` pins exactly those two decisions.
 
-Where the fold actually appears is worth stating plainly, because it is the opposite of most callers: the six pages under `/t/<code>` that render batch data — dashboard, batch-cards, table-view, documents, analytics and activity-log — reach `requireScope()`, get a non-null result (which already implies at least one membership), and fold with `tenantAccessOf`. On that path the verdict is therefore almost always `granted`, and the `no-tenant-access` branch is in practice the layout's job, not the fold's. `/billing` and `/report` are the exception, and the only two live users of `deriveTenantAccess` from a snapshot: they already hold a profile snapshot for their trainer redirect and derive from it rather than fetching twice.
+Where the fold actually appears is worth stating plainly, because it is the opposite of most callers: the seven pages under `/t/<code>` that render batch data — dashboard, batch-cards, table-view, documents, analytics, report and activity-log — reach `requireScope()`, get a non-null result (which already implies at least one membership), and fold before rendering. On that path the verdict is therefore almost always `granted`, and the `no-tenant-access` branch is in practice the layout's job, not the fold's. `/billing` and `/report` are the exception, and the only two live users of `deriveTenantAccess` from a snapshot: they already hold a profile snapshot for their trainer redirect, and `report` folds with `tenantAccessOf` while `billing` derives. Either way neither fetches the profile twice.
 
 `app/(dashboard)/tenant-access.ts` wraps `getAuthUserId` and `deriveTenantAccess` in the same shape, returning `unknown` when the Clerk id cannot be read rather than `none` — but **nothing currently renders through `resolveTenantAccess`**, so it is unused, and a route that wanted the verdict without a profile would have to fetch the snapshot itself. Nothing about the fold decides visibility; it only chooses which empty state to render.
 
@@ -143,19 +147,19 @@ Tenant context lives in the URL path segment (`/t/<code>/<section>`) — a locke
 
 `defaultScope` takes the `is_default` membership, falls back to the first, and returns `null` with none. ADR-005's one-membership-per-profile decision is what makes the fallback resolve to the single row (the request-time path is in [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md)); the fallback is also what lets a member-grant written with `is_default: false` still land a single-school person in their school.
 
-`SCOPED_SECTIONS` is the single list of code that lives under `/t/<code>`, and it is a compile-time anchor rather than a mirror of the directory tree: `ScopedSection` is derived from it, the Sidebar's workspace rows and `Topbar`'s activity-log link both go through `scopedPath` with a `ScopedSection` (Topbar falls back to the unscoped `/activity-log`, which redirects), and `legacyRoute(section)` types each old unscoped route's target. `/overview` is deliberately *not* in the list: it is the one office screen that reads every school the caller belongs to and groups figures by school. A section added outside the list is reachable but unscoped — it inherits no legacy redirect and appears in no nav row.
+`SCOPED_SECTIONS` is the single list of code that lives under `/t/<code>`, and it is a compile-time anchor rather than a mirror of the directory tree: `ScopedSection` is derived from it, the Sidebar's workspace rows and `Topbar`'s activity-log link both go through `scopedPath` with a `ScopedSection` (Topbar falls back to the unscoped `/activity-log`, which redirects), and `legacyRoute(section)` types each old unscoped route's target. `/overview` is deliberately *not* in the list: it is the one office screen that reads every school the caller belongs to and groups figures by school — that is why the page also carries `admin` on `profiles.role` and redirects anyone else to `/dashboard`. A section added outside the list is reachable but unscoped — it inherits no legacy redirect and appears in no nav row.
 
 Note the capitalization round trip that `SCOPED_SECTIONS`, `legacyRoute` and the shell share: `scopedPath` lowercases the code, `parseScopedPath` does not, so the Sidebar compares `scoped.code.toLowerCase()` against each membership's code. A consumer that compared the parsed code directly would miss `/t/akb` for a stored `AKB`, and both values agree only because the comparison normalizes one side.
 
 `parseScopedPath` is the read side of the same rule: the Sidebar resolves the active school from it and the Topbar the activity-log link. It accepts a bare `/t/<code>` and defaults the section to `dashboard`, which is what makes the segment root a valid landing.
 
-Composition stays in `app/(dashboard)/tenant-scope.ts` because it joins `modules/auth` identity to this module's profile read. Two callers, both `cache()`-wrapped so a request pays one profile read: the layout renders each non-`ok` state (the four arms and `requireScope()` are documented in [Next.js Routing and the Request Path](../architecture/nextjs-routing-and-request-path.md)), and `layout.tsx`'s "Go to <school>" link on the `not-a-member` arm is the *only* consumer of `fallback`. `redirectToDefaultScope` is the only thing that forwards to a default, and only for a legacy unscoped path. A foreign code therefore yields `not-a-member` with a `fallback` scope used for one link, **never an all-schools scope**.
+Composition stays in `app/(dashboard)/tenant-scope.ts` because it joins `modules/auth` identity to this module's profile read. `resolveRouteScope` is `cache()`-wrapped so a request pays one profile read, and it has three callers: the `/t/[tenantCode]` layout, which renders each non-`ok` state (the four arms and `requireScope()` are documented in [Next.js Routing and the Request Path](../architecture/nextjs-routing-and-request-path.md)), and `layout.tsx`'s "Go to <school>" link on the `not-a-member` arm — the *only* consumer of `fallback` — plus the segment's `actions.ts`. `redirectToDefaultScope` is the only thing that forwards to a default, and only for a legacy unscoped path. A foreign code therefore yields `not-a-member` with a `fallback` scope used for one link, **never an all-schools scope**.
 
-`tenant-scope.ts` also exports `getSignedInProfile`, which `/overview` reuses to make its own profiles-based decisions. `requireScope` additionally redirects a trainer to `/trainer` inside the page path rather than the layout, because a layout does not re-run on every navigation.
+`tenant-scope.ts` also exports `getSignedInProfile`, `cache()`-wrapped and reused wherever a route needs the signed-in profile: `/dashboard` (its role-based landing) and `/overview`. `requireScope` additionally sends a trainer to `/trainer` from inside the page path rather than the layout, because a layout does not re-run on navigation.
 
 ## The profile snapshot and its four states
 
-`getProfileSnapshot(clerkUserId)` takes the Clerk id as a parameter rather than resolving it, because the `profiles` SELECT policies admit "own or same-tenant" rows and so need an explicit filter — and the resolver lives in `modules/auth/data`, which this module may not import. The join to `profile_tenant_memberships(is_default, tenants(*))` is what makes one read serve both the review path and the scope; it is `cache()`-wrapped so a request pays one read however many callers ask.
+`getProfileSnapshot(clerkUserId)` takes the Clerk id as a parameter rather than resolving it, because the `profiles` SELECT policies admit "own or same-tenant" rows and so need an explicit filter — and the resolver lives in `modules/auth/data`, which this module may not import. Routes reach it directly (`layout.tsx`, `/profile`, `/users/new`, `/schools/new`'s neighbours, `/billing`, `/report`) or through `tenant-scope.ts`. The join to `profile_tenant_memberships(is_default, tenants(*))` is what makes one read serve both the review path and the scope; it is `cache()`-wrapped so a request pays one read however many callers ask.
 
 Its snapshot is the standard union plus one: `ok`, `not-found` (authenticated but not yet provisioned — the `user.created` webhook usually beats the request), `sync-failed`, `unconfigured`. `not-found` is kept distinct from `sync-failed` because both are "no access yet", not errors.
 
@@ -191,15 +195,15 @@ It is a separate table, `public.platform_admins`, never a fifth `profile_role` (
 
 The RPC exists because `public.platform_admins` is unreadable through the anon client: there is no SELECT the application could issue itself. So the app asks through `public.current_user_is_platform_admin()`, a `security definer` wrapper over the `app_private` helper that joins `platform_admins` to an **active** profile — deactivating a profile silently revokes the role. It returns only the caller's boolean, never the membership list, so asking leaks nothing; the helper itself is `stable`, which is what lets the registry policies call it from `using` clauses.
 
-That wrapper is not a gate on *other* people's rows, though. The hardening's own [`profile_is_platform_admin(target_profile_id)`](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L97-L107) is a second, separate helper that takes an id, and is [deliberately **not** filtered on `is_active`](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L95-L96): a deactivated platform admin must stay out of every school-admin path, so an inactive one is both invisible to admin lookups (it is excluded from the pool read policy) and unchangeable. Both INSERT policies also call it, so an operator cannot seat another platform admin into a school.
+That wrapper is not a gate on *other* people's rows, though. The hardening's own [`profile_is_platform_admin(target_profile_id)`](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L97-L107) is a second, separate helper that takes an id, and is [deliberately **not** filtered on `is_active`](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L95-L96): a deactivated platform admin must stay out of every school-admin path, so an inactive one is both excluded from the unassigned pool the admin read policy shows and left unchangeable. Both INSERT policies also call it, so an operator cannot seat another platform admin into a school.
 
-`getPlatformAdminSnapshot` wraps that RPC in `cache()` and reads `data === true` — a false on an unexpected shape shows the smaller surface. `isPlatformAdmin` collapses every failure to `false` for callers where a failed check should *hide* a link: the dashboard layout, which runs the check in `Promise.all` with the profile read and hands the boolean to the Sidebar's `PLATFORM_OPERATIONS` row, and the Sidebar default itself. The route and the action must use the snapshot, because they need `sync-failed` and `denied` told apart (rule 24's six states). Hiding the sidebar row is usability; the route and RLS are the control.
+`getPlatformAdminSnapshot` wraps that RPC in `cache()` and reads `data === true` — a false on an unexpected shape shows the smaller surface. `isPlatformAdmin` collapses every failure to `false` for callers where a failed check should *hide* a link: the dashboard layout, which runs the check in `Promise.all` with the profile read and hands the boolean to the Sidebar's `PLATFORM_OPERATIONS` row, and the Sidebar props' own default. The route (`/schools/new`'s page) and the action (`authorizePlatformAdmin`) must use the snapshot, because they need `sync-failed` and `denied` told apart (rule 24's six states). Hiding the sidebar row is usability; the route and RLS are the control.
 
 ## The reach boundary
 
 **The reach is the registry and nothing else** (P3, [rule 30](../../RULES.md#L102-L112)): `tenants` (SELECT/INSERT/UPDATE, no DELETE), `qualifications`, `tenant_qualifications`, unassigned `profiles`, all membership rows (SELECT), and seating a tenant's *first* member (INSERT). No policy grants `batches`, `learners`, `documents`, `lamr_*` or `activity_log`. Rule 30 states the boundary in exactly those terms and says the same about self-seating: granting `app_private.is_platform_admin()` access to a compliance table, or letting it seat itself into a tenant, is a boundary change needing its own ADR.
 
-The [grep check](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L307-L308) still reads the migration files, but its answer has stopped being "one file": the *actor* helper `is_platform_admin()` now appears in `20261117120000` as well, and every one of those hits is either a policy on the registry tables or a policy on `profiles`/`profile_tenant_memberships`, never a compliance table. So the check is "does the hit's `for …` clause name a compliance table", not "which file is it in". The second helper, `profile_is_platform_admin(target)`, is the hardening's and also only used against those two shared tables.
+The [grep check](../../supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L307-L308) still reads the migration files, but its answer has stopped being "one file": the *actor* helper `is_platform_admin()` now appears in `20261117120000` as well, and every one of those hits is either a policy on the registry tables or a policy on `profiles`/`profile_tenant_memberships`, never a compliance table. Where rule 30 names the reach, [`CLAUDE.md`](../../CLAUDE.md) does not mention the platform admin at all — it is a file about the auth chain and module layering — so the enumeration to check a grep hit against is rule 30's own. The second helper, `profile_is_platform_admin(target)`, is the hardening's and also only used against those two shared tables.
 
 `profile_tenant_memberships` carries no platform-admin DELETE policy either: revoking a membership stays the school admin's operation.
 
@@ -209,7 +213,7 @@ Four sharp edges sit on the seating INSERT.
 
 - **The policy carries two predicates of its own and neither may be removed:** `profile_id <> app_private.current_profile_id()` — the operator seats other people, never themselves — and "the target tenant has no members yet". Without the first, an operator could insert `(any tenant, own profile_id)` and gain everything `can_access_tenant` gates in one statement. Without the second it would be self-service into established schools. The seating INSERT is also the one non-`create_school` path where a membership row lands *without* the `serialize_first_membership` trigger (that trigger skips every role but `authenticated`, and the operator is `authenticated` — so it does fire for them; it is `ensure_profile_tenant_membership`'s service-role call that is exempt).
 - **Ordering note on the second guard:** its subquery reads `profile_tenant_memberships` and is therefore itself filtered by that table's SELECT policies. It is correct only while the companion SELECT policy shows the operator every membership row; narrowing that silently weakens the INSERT. Guard 2 is racy under concurrent inserts, tolerably: the worst outcome is two seated members, and guard 1 holds regardless.
-- **The hardening adds three more predicates** — the person is active, is not a platform admin, and has [no membership anywhere](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L302-L322). That is exactly the unassigned pool the operator's read policy shows, so no real flow is narrowed, but it stops the operator attaching someone who already works elsewhere (whose global role would then apply in the new school too).
+- **The hardening adds three more predicates** — the person is active, is not a platform admin, and has [no membership anywhere](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L305-L320). The first two are provided by fresh helpers (the hardening's `profile_is_active` / `profile_is_platform_admin`); the third reuses the `profile_has_any_membership` predicate the admin INSERT also carries. That "no membership anywhere" set is exactly the unassigned pool the operator's read policy shows, so no real flow is narrowed, but it stops the operator attaching someone who already works elsewhere (whose global role would then apply in the new school too).
 - **The hardening also moved the pool read onto the definer helper**, so ["may I see this unassigned profile" no longer depends on which sibling membership rows a policy happens to show](../../supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L325-L333).
 
 ## The school-provisioning path
@@ -252,7 +256,7 @@ What the success banner asks for next — "give someone at the school access" �
 
 - **Swapping the verdict helper.** Reaching for `tenantAccessOf` where the snapshot's own status was available discards the `not-found` → `none` mapping; reaching for `deriveTenantAccess` from `domain/` picks up a `data/` import.
 - **Folding too eagerly.** `withTenantAccess` must replace only `ok`, and `unknown` must never behave like `none`.
-- **A fold that assumes it will fire.** Under `/t/<code>` the verdict is nearly always `granted`, so a `no-tenant-access` branch added to a scoped page is close to dead code — the layout is what renders that state.
+- **A fold that assumes it will fire.** Under `/t/<code>` the verdict is nearly always `granted`, so a `no-tenant-access` branch added to a scoped page is close to dead code — the segment layout is what renders that state.
 - **A scope treated as authorization.** A scope that is `null` gives the page nothing to query with, but RLS still decides.
 - **An unescaped email lookup.** `_` in an address matches a stranger, and the stranger gets the role and the school.
 - **A second default membership.** Writing `is_default: true` from an RLS-scoped list produces a row-order-dependent wrong-school landing.
@@ -263,6 +267,7 @@ What the success banner asks for next — "give someone at the school access" �
 - **A new section outside `SCOPED_SECTIONS`.** Reachable, unlinked, and unscoped — it inherits no legacy redirect and appears in no nav row.
 - **A consumer that reads the parsed code without normalizing case.** `scopedPath` writes lowercase, `parseScopedPath` returns it verbatim; comparing it to a stored `AKB` without `toLowerCase()` silently loses the school.
 - **A new `is_platform_admin()` policy on a compliance table.** Silently makes ADR-006 P3 false and turns the page's "registry only" rule into a stale comment.
+- **Reaching for platform admin where a tenant role was meant (or the reverse).** Holding `admin` at a school grants nothing on `/schools/new` — it is a different table and a different axis — so gating a registry screen on `resolveTrustedRole`, or a tenant write on the operator flag, is wrong in both directions.
 
 ## Tests that pin it
 

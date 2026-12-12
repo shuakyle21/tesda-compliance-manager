@@ -1,15 +1,11 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:34663f4a2b21b2aa419c53cc4f6d611c2d61910dba948537d8a73b1a944fdd0b",
+  "pageVersion": "sha256:66cd12ef708693c32f3755e73e877647ef832356d6e83c9dd6cf5e12553fc3ca",
   "claims": [
     {
       "id": "claim_064644ff33bb49e58ae20d72de85efc0",
-      "statement": "`modules/attendance/` contains only a README that declares \"No code yet\" and lists `data/attendance.ts`, `domain/eligibility.ts` and `ui/` as planned; the trainer pages that would own the attendance workflow are self-contained placeholders that import no module.",
+      "statement": "`modules/attendance/` contains only a README that declares \"No code yet\" and lists `data/attendance.ts`, `domain/eligibility.ts` and `ui/` as planned, so the ADR-007 rule is stored in three columns and evaluated by nothing.",
       "evidence": [
-        {
-          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L1-L28",
-          "version": "repo-lines-v1:sha256:6a7cdedb4d7b4d7b07ea94a876b9e6b521fca8bfad368be55fc036d1b16f8a58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NWU0YjE4ZDVkODlhYjcyOTQyYTg3NGNkMmVkN2M5YjJmOTQ4ZTBiMmE2NDk3MTlkYWJkYjNjMDYwZmQzOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
         {
           "resource": "repo://modules/attendance/README.md#L1-L8",
           "version": "repo-lines-v1:sha256:2249b63a2fd7b919edd4defb8abc80ad7f275b5099015899bf24412bc0bd5e56:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3NzUxM2E2NTM4ZDUyYzI0M2Q1ZTYyMzlkNzdjNDZmYzc2OTViNjU3YWVmMWQ1NTM2MzU5NGI4ZTg0NDYwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhOGZhYzA0ZjkxMDAwODQ3NDU0NWQxMmIzMGZkY2RhYzZlMzdjMTZlYTIwNTBhNjM3NjYzNDBkMGViYzBkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
@@ -71,7 +67,7 @@
           "version": "repo-lines-v1:sha256:886c772279585cdecd06394fa0d34b03671b8622b3db946e1631ea66d9bc53ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MGE3NDQ2YWRkZTFmZDg0MjNhMWM1YWIyY2NiNWQ2ZGQ3MDYxNmMwM2ZlZjE3ODE1ODI0MDA1OGY3OWUxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTA0ZDUwN2Q2MmQ0OTE5ZDRhZDlmZjQ4NDY3MmU2MzE3MDQ1MGJmOTUzMDA0OWRkOWI5ZTBlYzhhMDlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://modules/batches/ui/BatchCard.tsx#L178-L184",
+          "resource": "repo://modules/batches/ui/BatchCard.tsx#L150-L156",
           "version": "repo-lines-v1:sha256:e417e05a1d7a613b197788d6dd69071c5fb96f3ffe0b6370ce21b71e748eb001:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiOTdjYTU0NDZkMzM1ZTYwYjk1OGVmMTAyMjU0MTgzMzg1YmFhOTFmMWQ3OTExOWUwZTM4NDJiNTYxYjY0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxNDJhYzU1NjIyZGM2OTlhODgxNGNhMGYzMjBiMzcwNTIzYTVjODE3M2JkNTNjMmE5MDdiMmNiMjdmOWUwYSJ9"
         }
       ]
@@ -103,7 +99,7 @@
           "version": "repo-lines-v1:sha256:b0780fcec77fe5f0921fa131351546502004f037cc5e6ed2100ed4ed3420fa60:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAxNzIxYmEwNzNiMjAzNThjOWRjNWEwMmY4MWI2MGIxMWQ2M2IzODEyYjZkMTk5NmEzMmVhZTY5MGEyYWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwNjA3ZmZmMjY1Y2IyMjhiZThjOGIzNGU3MDBjNTk4NmViZGMyNmNlN2MxMmQyNDNjOThiZTcyNzU5ZmI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIyNmE4NGE0NDM0ZmNmMGVkMTI4NjUwYjQxZWU2MGFhODIyZGI5ZGQwNzkzZTM4MGVlNTE4NzIyNmRmZmU2NSJ9"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L130-L135",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L133-L138",
           "version": "repo-lines-v1:sha256:70829a70e485206a0857f5e87b9f46e3f7f93c0cabcfacfba5bb1a9c243fb9f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYxOGVjY2QyODNjOTViMDFhMDlmMGVlZmRjYWQxYTNhNmE4MTg2ZDA4YmI1YjdjYzJmY2VjYjRjYTU4OTQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY5OGZkNjExM2E2ZTgzZWU1MDNhMjM5OThkNTIxOTk4ZGIyZWExMWFmOWQ2ZDg0ZmFiNDg1ZDkwNTE0YWJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJjNzM2OTBjNTU4ZWY5ZjBiMTYwNjA2OTMwNWU0OTZmN2Q4ZWRkYzc3ZjdjNmJlMWQyZWQ0Y2UzNjE2YWQwYiJ9"
         }
       ]
@@ -345,11 +341,11 @@
           "version": "repo-lines-v1:sha256:aa0b60e5ec4e8c61457794f3b93ed4c8b2583a6c941699d5764d5a81d30be546:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNzUwOTJmMDAxNDAzZmMwYzhkZGU5OWExN2QzNzU3NGRmOGU1MWUzOWUwNjY2YzVjZGYyM2E0NDFhNDU4ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYzVmNmI4ZTE2MzhiMzdjYWY1MjU5MjE1ZDA5MjViZDljYzhmMTdjODQ3NmRjY2M3ZDNkN2Y2NTI5ZWJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMTllNzk3OGQxZWU4MzdiMTQyZjJlZTVkY2Q1MWEwOTQ5YjA0Y2Y0YWUyMjMyYTI5MzJiMmQ4MmEyZDNmZjQifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L158",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L139-L161",
           "version": "repo-lines-v1:sha256:5041bda0e206d58c2d8b6e75edeae1a686744e30600115037b0d3760ab1ada1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWE2NGZkZTQxNzUyNWNiMWE2NmY2MTBjODg1MTlkYjU4ZTY3OGI1ZmU4ZDYzOGI1MTZiNmM2NDhhMjAwMzkifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L193-L201",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L196-L204",
           "version": "repo-lines-v1:sha256:b1870cfc2debd3105fc272e2f2e2d124deeb825ffff52d461cd2407558ed18a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwMjMzNzJmMjU2MjQ1Njg2ZDZiODFmNDM5NDUzNWM0ZDE3YzllZGYxYjA4MGM0MjE2ZThlYjBiNGMyOGIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmMDAwMGVkZjExOWM4MTEzY2NkNjhkZWNkNzA5MzQ0ODY5ZjZkMjA1MzJiN2E1ZjYyMTc2M2ZhNWJkNzcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYWU3OTRkMDE1NjQyMTgwMGY2MjdiYjkwMWM1ZGI4YTgxMmZmOTFjYWI4NGJiZjg5MTFiNDU0ZWI2ZmMwZiJ9"
         }
       ]
@@ -444,15 +440,23 @@
     },
     {
       "id": "claim_9e1b1354b30a4c7c9a9f48cecfc0608a",
-      "statement": "The attendance marking surface is a placeholder that only echoes `batchId` and states the later contract (verify the trainer is assigned before returning roster data or accepting writes), while the trainer dashboard is padding around a `MetricsRow` built from the batch snapshot with no attendance module import.",
+      "statement": "All four trainer surfaces are placeholders except `/trainer`: the attendance page, `/trainer/classes` and the `[batchId]` documents route are twelve-line `EmptyState` stubs that take no `params`, import no module, and so write down none of the later contract (verify the trainer is assigned before returning roster data or accepting writes); `/trainer` alone is wired, calling `getBatchesSnapshot()` and rendering `MetricsRow` -> `KpiSummary` from `deriveTrainerMetrics`.",
       "evidence": [
         {
-          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L7-L28",
-          "version": "repo-lines-v1:sha256:e018823e416faecbb3fe01623fb59916bec5268a73272c2ff031025cdfb00f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjZiYTE0ODAyNmQyODExYzVhNzBjNTY4NTU5Nzk5MDZhNjhmODY4ZmMzMmEyN2QyMDVmNzg1YjY4N2ZkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2FhNzllYjA3MjA1YTBmMTZmNzJkZGIxZGYwY2UwZjRjMjcwY2E4OWY2YjllZjZmYWY3MGE5NTc3MjE5YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L1-L12",
+          "version": "repo-lines-v1:sha256:72bfa65265e8dc463898aa314063faaca02aade9e89e0863d9e5c81ea3d50a01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MDA5YjBhZGVjNDdjYzE3ODhmMTQ4ODM3YzhiMmY2YjNlOWQwYzYyNzZiM2U0MDhkZTBjZGFhNDhiNGJhOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/trainer/classes/page.tsx#L1-L12",
+          "version": "repo-lines-v1:sha256:f802f703e2e0b6581cf3cccd7b50c8f9e1a085d384971ec7d9ebc073d6e70de7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MDA5YjBhZGVjNDdjYzE3ODhmMTQ4ODM3YzhiMmY2YjNlOWQwYzYyNzZiM2U0MDhkZTBjZGFhNDhiNGJhOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://app/(dashboard)/trainer/page.tsx#L16-L28",
           "version": "repo-lines-v1:sha256:17f5d33444a444a39785a2613a36ea6b3e65903ba6ad5046eeab318b9dd159b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMGU5Nzg1ZmJkMWE1YzgxODkxNjU3MGViNGQxMDNiOTU1ZjQ0OTk1Yjg0ZTRjMWI2MzUzZDkxYjc4ZGM3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDliY2U4N2IwZmI0N2Q5ZDhjMzc0YTIzYzU4YmQ3MjRkMWUxODBhZWQ3MjdkMWM1NmZiMGU5OGM2ZGU1MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/MetricsRow.tsx#L1-L22",
+          "version": "repo-lines-v1:sha256:8f0f5d84892c48c351793033637efa0e2ea72b91ab2cb5f62b4ce8e1b2cf9675:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OWFhYTg3ZDk4NTEzNzU2NzI5OTgxZTk0NjU4ZDBiYjk5NzdjNGQ4ZjFiOTVkM2FmNDRjMTAxNmYzY2Q4NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODY3YTYzODc0ZDM0YTJhMDAyNGMzYWRjYzdjNzExMmM2NjUyMzNiNzZhODQ1YTYxNmNmYjNmZmQzNDQ1OTUifQ"
         }
       ]
     },
@@ -605,7 +609,7 @@
           "version": "repo-lines-v1:sha256:b82d06f4bb08a56f5977fa05f93f79f5427e9e501479c284f972740a9d45c1b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMzRlNzRjNWJmZmY4YWE0YTVjZTRhODU2ZWE0MTI3YjNkZDYwMTg4ODc1Y2QxZjQ3ZTFmYjkyMDZiMTk3NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZWFhY2NlNjc5ZTA2MWU0NTRlNDE0MDQ1YmM3YTJiMThkZjIwY2E4Njg2MjZmOWUwY2ZiZmM5YTMzNjM1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNWQzNGZiYWMzNDEyMDNlNmU0ZjNjYTNiMDlhY2Y2MTIzMjQ0NDIzMWE0MWZkYjc1N2M3Njg3ZTAxZGEzMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZmNmZGUwODgzOTNmMmU3MDA3YTRjNGU2MGQxODgxNzljNmVjZDQ1ODNjNmVlZTQ1YmRhODdjNDI4ZjI2YzAifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L136-L201",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L139-L204",
           "version": "repo-lines-v1:sha256:2a92fa1dc0e45804376234df51496bc7d41e116a0ac12dd7938209d3dabd9452:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjY5Y2ExZTE0YjAzNGIwMzc3NzEzODk5YjgzMzAxNDRhODgxZmU3MzI1OTExMTNmZmRjODgwNDQ1NmRjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDIzMzcyZjI1NjI0NTY4NmQ2YjgxZjQzOTQ1MzVjNGQxN2M5ZWRmMWIwODBjNDIxNmU4ZWIwYjRjMjhiMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzY5OGI3ZDRhMTg1ODZjNzMzOGY4ZTBlNmUwZDIxY2E4OGEwNmNkYzNlYjU5NmI2ZDQwYTUxOWUzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MWFlNzk0ZDAxNTY0MjE4MDBmNjI3YmI5MDFjNWRiOGE4MTJmZjkxY2FiODRiYmY4OTExYjQ1NGViNmZjMGYifQ"
         }
       ]
@@ -639,7 +643,7 @@
           "version": "repo-lines-v1:sha256:ee88bf40222897d7c8177a8566411ed713d3c5468ce90f9711ffbec5c9510e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGJmNDAyMjI4OTdkN2M4MTc3YTg1NjY0MTFlZDcxM2QzYzU0NjhjZTkwZjk3MTFmZmJlYzVjOTUxMGU4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjYjk3NWI1ZGU5M2VjZjM3ZjA4MWI1MGJhMjVhMzI5MGI1ZmZjMDZjZWE4OGM3ZmQ5OGE0OGFlOWM3M2I3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhkN2I5NjgwZGY1NDNkMjEyNzQxYTM2Njc0MGQ0M2I5YWUwN2Y5MGMyYzUyOGU5NjZkZjQ5MzU2Y2FjNmQ4NiJ9"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L11",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L12-L14",
           "version": "repo-lines-v1:sha256:8708df063c7f62d12f081727e389ad87071dad93045316a5a7eabaaff22b0452:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM3ZDAyOTM2NzUzZWVlZjMwZDVhNzE1YjY3NjRhNTM3ZWYzNGFiYjJiNWJmZjY5NjZlYjQ5MmYzMTgyZWE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4ZmFlZmQzZmUyZjEzOTBhMDlkODE3NTRhOWU0MTE3N2M4MDRiNWZiNGNlZmYyZDJhNWY0MWVjOThlZTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZiNjc2ZDI2NGM0YTgwNWViYmQ1ZmU0MzhiMGE0MzAxMmJjYTdkMmJjMGJmY2JmMGI5MTY1ZWYxMWI4N2M4MyJ9"
         }
       ]
@@ -660,19 +664,23 @@
     },
     {
       "id": "claim_f27941008f3847c3a6065c4c1ff462a6",
-      "statement": "New attendance code belongs in `modules/attendance/` (rule 12) while `app/` may fetch from a module's `data/` and sibling modules may not, so reusing the batch mapper's attendance read from an eligibility surface runs against the import direction of rules 7–11.",
+      "statement": "`eslint.config.mjs` lists `attendance` in its `domains` array, so the generated zone already makes every other module's `data/` private against `modules/attendance/**` and `modules/batches/**` private against it (rules 7-8) while only `app/` may reach a module's `data/`; because the live attendance read (`completedSessions()` and the `getBatchesSnapshot()` fetch around it) is `modules/batches`'s private logic, an eligibility surface must either take `Batch` values an `app/` caller fetched, re-derive per learner, or fetch both in `app/` - a cross-module import is forbidden, while rule 12 sends new attendance code to `modules/attendance/`.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L39-L52",
           "version": "repo-lines-v1:sha256:553a11b87adf6b522d323d1e5e8669cb760f119443b4afd14c03cf29ba425e72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZWIyNDNmMDg3NTVmNzA1Y2ZlYTM3MjBhMjJiNzc3MDQyMzAyNmQzNWZhMzFiMmJmY2I0YWM2OGNhNWRjMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjFiYjBhZWQ0MDVhNDlkOTFkOTEwMTU2ZjA1MTIyOTFjOTUzZWYzODlmMzVhODlhMDU5MDVhNjdkNDY5YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmFkOTlkMjg3ZDk1MDMwNjBjNTczMWNkYzVjMWNiYTM5MTI4NTQzZGM3MmFkZGFmZTMwZjhjYjRmZWZmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTZlNjFiMTBmN2ZiYzcwODA4OTY3YzdiNGNhNDIzMTcyODg4MTFlYzY1YWU1OGUyMDBkYTQ3OTgxY2FmMzIifQ"
         },
         {
-          "resource": "repo://app/(dashboard)/trainer/classes/%5BbatchId%5D/attendance/page.tsx#L7-L28",
-          "version": "repo-lines-v1:sha256:e018823e416faecbb3fe01623fb59916bec5268a73272c2ff031025cdfb00f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjZiYTE0ODAyNmQyODExYzVhNzBjNTY4NTU5Nzk5MDZhNjhmODY4ZmMzMmEyN2QyMDVmNzg1YjY4N2ZkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2FhNzllYjA3MjA1YTBmMTZmNzJkZGIxZGYwY2UwZjRjMjcwY2E4OWY2YjllZjZmYWY3MGE5NTc3MjE5YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://eslint.config.mjs#L6-L47",
+          "version": "repo-lines-v1:sha256:29ffb55f0bdac33984a41c66b9f6ef07cf6c212924792b1d1e365b49a8a7fd83:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMDI0YTQwMThjY2ZmNzhhYWU0ZDQ3OTdhZTFiZmEwZjhhNDNmNmUyNTA1OGRhZWRmYTQ3ZTE1MTgyMzA0OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZDJkMjRmY2RjMzFhNzlmMmEzZTZiNjkzNTE5YTE5MjY0MTZlNjRhNmQwZTEzMzFiYzU4Yjg2ZDQ4OWJiOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMTBlYmUwZGE0Mjg2MDRhN2FhNTJmNzU5OWJiNjdlMTMwNDQ2YTJlZDNhNmJmMTQwNWNmMjk1OTBkOThmYmYifQ"
         },
         {
           "resource": "repo://modules/attendance/README.md#L3-L3",
           "version": "repo-lines-v1:sha256:e78eb0895d731a69a684ffd1bfea5fb8ec6748452625407cd56e3b046c3f9f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4ZWIwODk1ZDczMWE2OWE2ODRmZmQxYmZlYTVmYjhlYzY3NDg0NTI2MjU0MDdjZDU2ZTNiMDQ2YzNmOWYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNWI3NzNiOWJmY2Q3NDkxNTEwYzQ4NjAzN2ZjMzZmYTg0NzMwYTk2NGY4MTc0NDI0ZGIwOTdiNGYwYWVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViNDQ3MzAxMmQ0OWI0MWQwMDU1OWIzMDNjMmEzNzhlYmZjMDBmMGZiYjkyYzc0OGMxN2YwZWNlMTRhOGU3NyJ9"
+        },
+        {
+          "resource": "repo://modules/batches/data/batches.ts#L110-L123",
+          "version": "repo-lines-v1:sha256:e8478dccba67d9ff6721e628e25a4d1b41c9b3c68216d9cbc2b0a8290d075f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODQ3OTdkMTQ3MGE4YmZmN2JkNWE2YTAyMTRlOTViOWYzMzMwNzg4MWU2NmMzNWZmNzAwNTgxYzcyMDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYThlMTNjYjJmY2E0MGFlZjNiNTA0NzUxZmRhZDMyZGMyNWQ3Mzg5ZGZkZGYxZGM3NjI2OWMxNWY1Nzk3OTIifQ"
         }
       ]
     },
@@ -709,28 +717,6 @@
         {
           "resource": "repo://docs/TRD.md#L634-L641",
           "version": "repo-lines-v1:sha256:f3f20f536f2af2bb2463eaeaee934313eb00f1b06433362aafdeb6037b284a81:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE4OTkyNTg3NmVmNThjMDE4Y2MxN2I4ZWY5MzdiMDM1YTE0ZTIzYTNlNTI1NGY2ZDBlOGYyYmQxMzJjZDRlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmY2Q0YWRhMzQ3YzQ1Njg0Y2MxMTM1ODRlMzE5M2E5ZTYxZDhjYTBiMjEyN2Q3MmQzODRhNzI0ZDUzNWE5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZiMTU5YWNlODdkMjkzMTg1MmY0MDY0MGM4ZTkzYjMzZWQ0MDk4NzA0MWY4MmQ3ZTk0ZTIwZWE5MDhiM2ViMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIxMjdiYWRlZmYxN2MwNjgyNzIxNmU4NDE4YzExOTBkNjVjODZlNjZjNTM0OWZlYjBhMGViMTk4MjE1ZjUxYyJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_2d8ef2ae029b45dda35e5eb969df1007",
-      "statement": "As shipped, billing readiness reads the hand-typed progress rather than attendance: `mapBatchRow` fills `progressPct` from the `progress_percent` column with an `orZero` default, and both `isBillingReady`/`billingGate` and the packet final-tranche unlock (`PACKET_READY_THRESHOLD`) compare that number against 80 — a drift the KPI average avoids because `metrics.ts` takes the attendance-derived pair instead.",
-      "evidence": [
-        {
-          "resource": "repo://modules/batches/data/batches.ts#L245-L245",
-          "version": "repo-lines-v1:sha256:e945e7c19965fc502bc724cc3aa1faa39774d53666cbebd69bb44351f03fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0NWU3YzE5OTY1ZmM1MDJiYzcyNGNjM2FhMWZhYTM5Nzc0ZDUzNjY2Y2JlYmQ2OWJiNDQzNTFmMDNmYzRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRhNDJmYzdkODhmMGFlYWY0Mzc1YmM2YjRkN2VlMDFlYzFkYWIzZjdmNmY5ZWJiMTVlZjUxYTJiMDg2MTMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NGFjMmMwZjBlYTAwNDkwNmU2YWM3MDc4ODljMGQ0NjVmMGZlN2U5ZTc3YjIxNTQyYzM4YzM0OWRkNDhlNyJ9"
-        },
-        {
-          "resource": "repo://modules/batches/domain/metrics.ts#L9-L11",
-          "version": "repo-lines-v1:sha256:c2c7805bf4e6b85b1cc476a1f44cdff4ad071f8669ce618bdc078018dc601d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzY2E2YzUzMGViNTlkYzcxNDRkYjllZmU2NDM2YmM4ZGUwNGQ5NGY5ZWZmOGQ5MWNmNDhkNDg4NmYzN2MyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0MWExZjQ0ZjZjYmVhYWRkMWJhMzQyYTlmMjBjZmQ2ZjZkYzAyYTM5OGJiMmYyM2NlYmNiYzcyZGE5N2ViMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxYWM3ZDg5MWJlODExNTZlNzUyYWU2YzkxNTE2YTc2MjJiNTQ1NmY4MzU3OWMwZDM4MzI2YjAwZjNkZjAxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRlMjFlNWU4OTA2MmNkYzQzMWNjNDgzNmI1Yjg3YzJhZTAyYmU3YjRkNzA5NmFlYzMyMTdlM2I5MDYxOTgwMiJ9"
-        },
-        {
-          "resource": "repo://modules/billing/domain/packets.ts#L140-L152",
-          "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
-        },
-        {
-          "resource": "repo://modules/billing/domain/readiness.ts#L24-L25",
-          "version": "repo-lines-v1:sha256:6320f9740bda43defa0cfa82bcbd0bd99bb45a301c660252d927ca7b9bc8a50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU0YmM1MzIyNjQzOGU3ZGExM2FlZTdjMGFiYmJjM2VjOGM5ZmNkZTI1ZjRhY2VjNTI5MDQ3MDZhZTNiZDVmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5MDgyMmE0Nzc4OGU4MzI5OTk3Zjk1YmUyNDUwMTkyMWRmYjRiYmUyODlhODc2OGZhNWRhNWUyZjcxN2M2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmZTg1OTkzMmFkNGRhZDM5OTAzYWFiOTc2NmNlMjE3MDA4NWI2NjMyMGI2YmI2N2ZkNDQ5ZjIxMjZmNmM2NSJ9"
         }
       ]
     },
@@ -848,19 +834,19 @@
     },
     {
       "id": "claim_b21d0812e7f144be843cffc079634204",
-      "statement": "The UI repeats the unavailable-progress state as the literal copy \"Attendance not recorded yet\" in BatchCard, BatchModal and KpiSummary, so its text+icon convention (rule 23) is the precedent a dropout signal surface must follow.",
+      "statement": "The UI repeats the unavailable-progress state as the literal copy \"Attendance not recorded yet\" in `BatchCard`'s `SessionBar` fallback, `BatchModal`'s remaining-sessions slot and `KpiSummary`'s `ProgressCard` sub-line, so its text-plus-placeholder convention (rule 23) is the precedent a dropout signal surface must follow.",
       "evidence": [
         {
-          "resource": "repo://modules/batches/ui/BatchCard.tsx#L180-L184",
-          "version": "repo-lines-v1:sha256:c0cbed2fc1095c87f4a2d878c9af02bb8313b36a0027d455144e9317842e23d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMyNDlhMzk2ZDhmMjdkZGQ0NjViZjMzNjNjNmZkMzZkNWMwNjA0OGE0YWNjNzQwZmM0MGUwNjU5ZDM4ZDI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzllNjVlMjFjZDU3Y2ZhMjBkYzk5OWNkZjA0NTQzOGEwZTI3NjM5Njk1NDMzNTBmYThmNTUzNjZhNmQ5YzEwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxNDJhYzU1NjIyZGM2OTlhODgxNGNhMGYzMjBiMzcwNTIzYTVjODE3M2JkNTNjMmE5MDdiMmNiMjdmOWUwYSJ9"
+          "resource": "repo://modules/batches/ui/BatchCard.tsx#L151-L156",
+          "version": "repo-lines-v1:sha256:4cc3b3518e4048918c4e97c22d70ff548f791a915e96018de78002aea30be79e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JmNTdkMzJiNDU3ZDk5ZTYzZmNiNDNiN2RmNmFmMjA5MzdmY2JjZjRkZWI2ZTM1ODI5YWU5NWExM2UwY2ZiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdhYjY0NGNjNjhkM2E2ZDllNDVkZTZhMzU4OWMzYmJlZWJmOWJlYTc0NzU0ZTBjMjkxMGQ2YzdmY2EyNWU1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxNDJhYzU1NjIyZGM2OTlhODgxNGNhMGYzMjBiMzcwNTIzYTVjODE3M2JkNTNjMmE5MDdiMmNiMjdmOWUwYSJ9"
         },
         {
-          "resource": "repo://modules/batches/ui/BatchModal.tsx#L225-L225",
-          "version": "repo-lines-v1:sha256:e4899ed18b2a0bdc40c431fdfb9b68025dc108d649c342b97a155ee39d252aae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4OTllZDE4YjJhMGJkYzQwYzQzMWZkZmI5YjY4MDI1ZGMxMDhkNjQ5YzM0MmI5N2ExNTVlZTM5ZDI1MmFhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4OTllZDE4YjJhMGJkYzQwYzQzMWZkZmI5YjY4MDI1ZGMxMDhkNjQ5YzM0MmI5N2ExNTVlZTM5ZDI1MmFhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1NjI0NzZiMWQxNTY1YzRlN2Q4NGM3YzNkMzRiNjI4MmEzYTA1ZTE3NmMyNzA4MTJkZDFkNWQ1NzRiN2M0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIyMDJmZmJhZWM4NjkzYjU1N2Y4NzE1ZTUzZDNhOWMzMTg3NGY0YWViMzE0OGQ4ZjM1MDdhNWYwODAxYTI2NiJ9"
+          "resource": "repo://modules/batches/ui/BatchModal.tsx#L236-L240",
+          "version": "repo-lines-v1:sha256:e882a038c690f140ca87ae4e0eb3588b1dc0bc938b4370ff4b08d744ea674464:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBkYzJiZGE3MzgyZjBiZmJjYTgxZjZhM2MwMTdhMzM2Y2ZiZGU5MjM2MmU3YTQxZWJjY2YzZWNjNmFlMDQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAzZGZkNjE4NjQxOWY2NWM1N2EwY2I1ZTkwYmM4M2YwYmM4OTI5Y2NhZDdhYTBiN2I5NzIzNDA1MjU1NDlmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ5NGJmYzI2ZjQ5Mjk5MjViNjg4YTM3NTRhMGIyNTQzMTI4YmY1MmEzYWYzNDM3YzU2NWYwMzcyMjVmM2Q0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI4M2MxMzAyNTIwYjFlNWU5Njk3MzIzOGI4YjBkZTU5OTJhNzY2ZDY5Mzc2NzMzYmRkYTMxNDcxYjUwYzdkOCJ9"
         },
         {
-          "resource": "repo://modules/batches/ui/KpiSummary.tsx#L117-L120",
-          "version": "repo-lines-v1:sha256:4edc05c093590ac98acf5d9e341e61ff9fd43f91609197817321b1f13fb89174:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJmZGNmOTNhYjEzNTA0Y2RjMDUxMjk2NjY4YjcyODg1ZjhmYmM4NWVjMjY1ZjgyN2MwNjI2YjZmZDA1OTY2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhNTJhMTBkNzczMGJhODg4ZTUyNjQzYmI1YTk3NTFmNTg3YTIyMDFhZmE3ZjBlYjBlZGZkMWVkNWNiOTgwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1OTgyODI1MDNhNWZkODYyOTk1MjA3YTQyMTk1ZWY4NWFlNDI3ZGU3Y2M3NGRlMjY5ZDc1MzU0YjMxNDE3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJkMmY2NDJlZjhiMzc3ZTVkMDIxNDIyMjA3NTRkYjJhNmU3YmNhYzlkODkxNjM4MjYxYjJhZjM1YTZlYWRjNSJ9"
+          "resource": "repo://modules/batches/ui/KpiSummary.tsx#L124-L128",
+          "version": "repo-lines-v1:sha256:8cfba66b511e210e9dc56e813d29202aed631fbbd47d3f6206c5fc68aaf5ccdb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJmZGNmOTNhYjEzNTA0Y2RjMDUxMjk2NjY4YjcyODg1ZjhmYmM4NWVjMjY1ZjgyN2MwNjI2YjZmZDA1OTY2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcyMTZlOGU5YzBhMWE2OGQwNmMyZmJhYTVmZDIxMzk0ODJiOGVmZDBhMTkzMTViOTE1ZTZjY2U4NDlkODlkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDg1MThiYTIxMWJjODQ2M2ZiNjRiMTlhNjM5NzYwN2UxZDBiYjU5MTA0YmYzNmIwNWFjNDk2ZWVkNGU2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWE5N2NjY2RmYWUxOTZjNTU2NDMxYzhhMmY4ODYxNjc1M2FlM2RkMGE4ODkyOGE2Njc1Y2IzOTA1NjAzMWI4NyJ9"
         }
       ]
     },
@@ -908,25 +894,33 @@
     },
     {
       "id": "claim_975dc79d03164789b22ce68422998453",
-      "statement": "`modules/billing/domain/packets.ts` defines PACKET_READY_THRESHOLD = 80 and compares the hand-typed batch.progressPct against it, while modules/batches/domain/metrics.ts averages the attendance-derived pair — the drift the gate box caveat warns about.",
+      "statement": "No constant named `PACKET_READY_THRESHOLD` exists: `BILLING_READY_THRESHOLD = 80` in `modules/billing/domain/readiness.ts` backs both `isBillingReady`/`billingGate` and `buildPacket`'s final-tranche blocker, and both compare the hand-typed `progressPct` - the `progress_percent` column, `orZero`-ed in the mapper - rather than the attendance-derived pair `modules/batches/domain/metrics.ts` averages, so typed-versus-attendance drift reaches the gate and the packet queue.",
       "evidence": [
         {
-          "resource": "repo://modules/batches/domain/metrics.ts#L13-L30",
-          "version": "repo-lines-v1:sha256:51228d77f2efe33288d0827a1cf690e96455ebe8b8e2efb5d3053d1428c8901a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNWRiOGQ5NzRkOTUyZjZhYjY4ZmZkMzUyYmZjNWRhOTFhMmNmODdhMjg0ZjdhNWRiNzQ4NGM0YzM5ZWU5OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMGNiMjg0ZGRmYTQ3YzBiNmYzMWMxOTU1ZjRlNzJiODQ3OTAyMzI0YzMzZDkwMDBmN2E0NGVlOWM2MjkwMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMjcwYjVmNjY1ZDRlZmE5MGRlNzk4Y2FlOWViNzMyOWI0YjE0YTE0NDk5ZWU2ZWVmYTIwNTMzN2ZjZjNjNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNGE0ODNjMzU3ZTljYjI0MjgxN2ZkNGJlODJhNmJkZDgwMTM1ZTk5NWQ4MDVhOWMxM2M2NzhmNjFkZDAxNzgifQ"
+          "resource": "repo://modules/batches/data/batches.ts#L246-L246",
+          "version": "repo-lines-v1:sha256:81e5ff00530afbce24ee2853c37d51d9d5c4a622d62165008ad7ed80c25f024d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFlNWZmMDA1MzBhZmJjZTI0ZWUyODUzYzM3ZDUxZDlkNWM0YTYyMmQ2MjE2NTAwOGFkN2VkODBjMjVmMDI0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFlNWZmMDA1MzBhZmJjZTI0ZWUyODUzYzM3ZDUxZDlkNWM0YTYyMmQ2MjE2NTAwOGFkN2VkODBjMjVmMDI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMxODkwMzU4NmUzMDIzM2E2OWJkM2QyYWZjNmI4MDlmYjhhM2UwYTFhZWM1NTY3ZjA0OWY4MTFjYjFkODBkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQyZDBiOTk5ZmUwZjkxOGNlODg5Y2RjMGY5M2ZjYjAwYTZiN2ZkZmUwMTJhMjk0YzBmMDdiMzRiMTkzNGE5YyJ9"
+        },
+        {
+          "resource": "repo://modules/batches/domain/metrics.ts#L11-L12",
+          "version": "repo-lines-v1:sha256:75c156b2f585d18780252823ddf03d9d5bc56808989b716ee8dc2e057113e99b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0MWExZjQ0ZjZjYmVhYWRkMWJhMzQyYTlmMjBjZmQ2ZjZkYzAyYTM5OGJiMmYyM2NlYmNiYzcyZGE5N2ViMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdlMjRmZWMwNjc5Njg1OWY1Mjk2NTI2YTA4NGJlN2I2NGJiYjk0ZDJkMjJiMjcwYmJhYmIyNzZlZjBlZmE5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRlNWI3Y2U3NmM3MWVlZDkxYTQwNDVmNjIyNTJkMmY0YWRhODI1NjFmODVmNDFlYWVjOTUyNmY1M2RkNjk5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDc4MWNmM2Y5MjI1ODFkZTQ1MTNjYjM0NDhhMmU2MGVhODI1YzdhNGMyNTgwZmQyOTg1ZDc1YzAyZTNlNTU3MiJ9"
         },
         {
           "resource": "repo://modules/billing/domain/packets.ts#L140-L152",
-          "version": "repo-lines-v1:sha256:03842e3a7c93196bb5aeb51ab4d0bb8fc3948a9dbf859dd584636ac02d4048b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmRlYzM0MjY5MTY0NWVmYmJkZjFlOTJjMmNhYzQ3MGZiMzAwM2IwMzc0ZmU1ZDkyYzBkZmYzMzU0NDhmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNjFjZWMzM2IxMjVkNTI0YzdiYzY3NTVkN2EwYjM0MWEzNzg5ZTcyZjNkNjNmNWZmMjBlOTYwOTRlZmJmZTgifQ"
+          "version": "repo-lines-v1:sha256:dc6cfd48de88a7fb600c75510bf03427dc101cb333a809e0fb8b80aec711ca3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyODVmMjEzMTBlOWU5YjhkYTY5NjU0NmRmY2Q2N2Y3NDI2OWU0NGU1OTA4Mzk0OWMxMjVmYzYxNDc3NmM1NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYjA3N2YzYjk3Mjc3ZjY0OGEwMTVhZTQ3ZjQ4NjBiMzAzMWFiZGU4ZjkyYjU1Zjg3ODA3NTZlMTE0ZDNlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMzBjYjRkNmFmOGRjZGJhYWZjNmViNzQ1NTliMWJmNzM1NmNlYTBjMDYxZjE2YWY2MjViNjlhNTkzNjBiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YTA1NGJmMTI3ZTAzOWI2MTliZTg1ZjdiNjRhZDhlMThhNjlmNzAyMTZjOGYwNDcxY2RlYThmN2UxMTY1NDUifQ"
         },
         {
-          "resource": "repo://modules/billing/domain/packets.ts#L29-L29",
-          "version": "repo-lines-v1:sha256:bc30b6fb6880e813c3b7ce2b127dafe1549afc1c174deb803d55f2eb74fb76c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMzMGI2ZmI2ODgwZTgxM2MzYjdjZTJiMTI3ZGFmZTE1NDlhZmMxYzE3NGRlYjgwM2Q1NWYyZWI3NGZiNzZjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMzMGI2ZmI2ODgwZTgxM2MzYjdjZTJiMTI3ZGFmZTE1NDlhZmMxYzE3NGRlYjgwM2Q1NWYyZWI3NGZiNzZjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE4Y2Y5NDY3ZGFmOTc0MGY0NzIwZjFjZjBiNmVlZTQ2MjA3Nzc3NGM2NjVlOWUxMzE3NWJiOWRhZjQwYTgwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjNTY3MmMxZTc0NDE2ZmZkMjA3MDVjODkzMWEyMmRlOGEyODkyZmFlNDgyNjlmZWEwODdkYWU5MmNkZjg2YiJ9"
+          "resource": "repo://modules/billing/domain/packets.ts#L17-L17",
+          "version": "repo-lines-v1:sha256:6ffbbe47e180fa05fcfa767e5ac6ab1a038712ee8f79d97d411d5d18fe8af57b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmYmJlNDdlMTgwZmEwNWZjZmE3NjdlNWFjNmFiMWEwMzg3MTJlZThmNzlkOTdkNDExZDVkMThmZThhZjU3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmYmJlNDdlMTgwZmEwNWZjZmE3NjdlNWFjNmFiMWEwMzg3MTJlZThmNzlkOTdkNDExZDVkMThmZThhZjU3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJkODFhZmMyNWI5YmY4ZTA1NGNkNDBkMjIzOWI3NTBiMDY4NDIwMzgyYjYzZmFhZDQ4Y2E4YTljOGI0MzU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q2YWFiYzkzNTMxMTY0ZGFmZDZmM2JlNTU4ZjA5ZGM3Zjk1ZDE2ZjE1YTY2ZTNjOTZjNGVhZTYyN2RiMTQyNCJ9"
+        },
+        {
+          "resource": "repo://modules/billing/domain/readiness.ts#L12-L25",
+          "version": "repo-lines-v1:sha256:da65fd4db465705cd7a3a83b5a7f2e6db51451d92e9ad11fe9639b12da0948e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NzcxYWEwMmUzNDQ2ZDEwZGI0OGVlN2EyMmNmNzg5NGNlMzg2YThmZGUxZWQ1OWE5NjY3ZTIyZmMyYWYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTA0ZDUwN2Q2MmQ0OTE5ZDRhZDlmZjQ4NDY3MmU2MzE3MDQ1MGJmOTUzMDA0OWRkOWI5ZTBlYzhhMDlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZmU4NTk5MzJhZDRkYWQzOTkwM2FhYjk3NjZjZTIxNzAwODViNjYzMjBiNmJiNjdmZDQ0OWYyMTI2ZjZjNjUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T11:52:07.506Z"
+    "at": "2026-12-12T12:02:17.805Z"
   }
 }

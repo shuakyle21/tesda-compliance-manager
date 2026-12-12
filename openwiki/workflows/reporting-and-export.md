@@ -24,6 +24,8 @@ sources:
     resource: repo://modules/batches/data/learners.ts
   - id: openwiki-source-b465e228246df6e8641b81df
     resource: repo://modules/batches/domain/urgency.ts
+  - id: openwiki-source-7f5d1c7aa713da5b52aba116
+    resource: repo://modules/batches/ui/dashboard/BatchTimeline.tsx
   - id: openwiki-source-3b276b9b0a11fce35a33b32e
     resource: repo://modules/billing/ui/BillingStatementModal.tsx
   - id: openwiki-source-4bbff9da266e44025f34a633
@@ -50,8 +52,12 @@ sources:
     resource: repo://modules/tenancy/data/tenancy.ts
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
+  - id: openwiki-source-bde01a456257d0b7caf19920
+    resource: repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql
   - id: openwiki-source-10f9f8c998debff047489862
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
+  - id: openwiki-source-acb73c82b90d7c0325351e5f
+    resource: repo://supabase/migrations/README.md
   - id: openwiki-source-2020074c6fdeab02aae020b7
     resource: repo://tests/unit/batches.test.ts
   - id: openwiki-source-2f2a720146c933f535328706
@@ -64,8 +70,8 @@ sources:
     resource: repo://vitest.config.mts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
+    at: 2026-12-12T12:02:17.805Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
 ---
 
 # Workflow: Report Build, Terminal Rows and XLSX Export
@@ -246,24 +252,55 @@ responsibilities it fixes all sit on the dashboard side:
 | --- | --- | --- |
 | BD1 — nullable `batches.billing_deadline`, entered by a person | migration `20261024110000`, hand-written into `lib/supabase/database.types.ts` | carried on `Batch.billingDeadline` |
 | BD2 — null means "not recorded", never inferred from `end_date` | mapper reads `row.billing_deadline ?? null`; `null` is the type's own comment for "no deadline recorded" | blank cells are honest, but nothing labels them |
-| BD3 — urgency computed on read from the snapshot fetch time | `daysUntil` inside the mapper, `urgencyTier` in `domain/urgency.ts`, `attention.ts` / `alerts.ts` consumers | not surfaced |
+| BD3 — read-time urgency against the fetch time | `daysUntil` inside the mapper against `Date.now()`, `urgencyTier` in `domain/urgency.ts`, `attention.ts` / `alerts.ts` consumers | not surfaced |
 | BD4 — counts only while a billing obligation is open | `hasOpenBillingObligation` in `domain/urgency.ts` | not applied — the report lists completed cohorts on purpose |
 | BD5 — packet `due_date` still derived per tranche | packet code, untouched | no |
 
-Three consequences for anyone extending this page. First, `daysUntil` measures against `Date.now()`
-at *map* time, not against `snapshot.fetchedAt` — it is the one place in this flow where a clock
-enters a `domain/`-adjacent value, and the one that would move if the report ever prints
-`daysToBilling`. Second, BD2 says every surface renders a missing deadline as an explicit
-unavailable state; a countdown column added to the sheet must therefore dash a null rather than print
-a number derived from `end_date`, which is exactly the mapper bug ADR-008 was written to stop. Third,
-BD4's obligation gate is a dashboard convenience, not a report rule: the report's snapshot is
-deliberately unfiltered by status, so a completed batch must still show its recorded deadline.
+All three writes exist and are tested, but none of them reaches the screen or the file. Each is worth
+knowing before anyone adds a deadline column here.
 
-Operationally the column is not live everywhere. The ADR's file is "NOT APPLIED" and unrecorded, so
-`select('*')` on a database without it yields `undefined`; the mapper's `?? null` and
-`tests/unit/batches.test.ts` cover that, and pending migration means no batch has a real deadline
-yet. Nobody can enter one either — there is no import or edit path, so the column is a mapper with a
-type, a test, and no author.
+**`daysUntil` reads the wall clock at map time, not the fetch stamp.** It returns `Infinity` for a
+missing date and `Math.ceil((new Date(dateIso).getTime() - Date.now()) / 86_400_000)` otherwise, or
+`Infinity` again when the subtraction is `NaN` (`tests/unit/batches.test.ts` pins the unparseable
+case, since a `NaN` would corrupt sorting and every urgency comparison). So `daysToBilling` is
+already a day stale if the page is left open past midnight — it is fixed at map time and never
+re-derived. BD3 names the snapshot's fetch time as the intended reference, and `snapshot.fetchedAt`
+is taken in the same function immediately after mapping, but no assertion or fake clock ties the two
+together.
+
+**When the report does print a countdown it must pick its own clock, and the data half is already
+written.** The dashboard solves this by inverting the stored pair instead of trusting the wall clock:
+[`BatchTimeline`](../../modules/batches/ui/dashboard/BatchTimeline.tsx) recovers "today" as
+`billingDeadline − daysToBilling` and memoizes only *data*, never a `Date` instance, so a timeline
+drawn days after the snapshot still marks the day the snapshot was mapped. A report column would want
+the same anchor for its days figure and `urgencyTier` for its tone — `Infinity` and every other
+non-finite value read as `muted`, and `hasRecordedBillingDeadline` (billing deadline non-null *and*
+days finite) is the guard that refuses to count a deadline down. Neither helper needs a new clock:
+both are pure and take the mapper's pair as it stands.
+
+**Missing means dashed, never derived.** BD2 says every surface renders a missing deadline as an
+explicit unavailable state, and the header comment of `daysUntil` repeats it: an unparseable date is
+treated exactly like a missing one rather than falling back to `end_date` — the substitution ADR-008
+was written to stop. A countdown cell here would have to blank on a `Infinity` sentinel, not print a
+number. `fixtureRow` leaves the mapper's own fallback covered separately: deleting the key entirely
+(what `select('*')` yields on a database without the column) must still read `null` /
+`Infinity`, and the case is pinned as the pre-migration pin, not dead code.
+
+**BD4's obligation gate is a dashboard convenience, not a report rule.** The report's snapshot is
+deliberately unfiltered by status, so a completed batch still shows a recorded deadline; filtering on
+`hasOpenBillingObligation` in this flow would silently drop the historical cohorts the report exists
+to cover.
+
+Operationally the column is **not** absent, whatever the file's header says. `batches.billing_deadline`
+is live and read by shipped screens, while `20261024110000_add_dashboard_operational_fields.sql`
+remains **unrecorded drift** — its own header still reads "NOT APPLIED", the
+[migration ledger](../../supabase/migrations/README.md) marks the version ❌ and only "partly
+checked", so its column comment and the partial index `batches_tenant_billing_deadline_idx` were
+never verified, a `db push` would try to re-run the guarded file, and ADR-008 is still `Proposed`.
+`lib/supabase/database.types.ts` carries the column by hand. Nobody can enter a deadline either, and
+the list of write paths is short enough to check in full: the only `update` against `batches`
+anywhere in the codebase is `setBatchRqmCode`'s `{ rqm_code: args.next }`, so the column arrives with
+the row and never changes afterwards. It is a mapper with a type, a test, and no author.
 
 ## Hop 3 — EGACE and employment rollups before the sheet
 
@@ -436,10 +473,17 @@ the difference in the wrong place.
 Every helper here declares "pure, no I/O" (rule 14), but the material half is that purity is what
 makes "tested with a fixed as-of date" (rule 35) true at all: `ageOn` takes the as-of date,
 `mapLearnerRow` takes a whole batch context including `asOf`, `mapTenantRoster` takes it as a
-parameter, and the rollups take their vocabulary as an argument. A helper reading `Date.now()` or
-`Intl` inside itself passes review and quietly makes the fixed-date test a lie — `todayInManila` is
-called in the loader, never in the mapper, for exactly that reason, and the one `Intl` in the file is
-pinned to a timezone.
+parameter, and the rollups take their vocabulary as an argument. `todayInManila` is called in the
+loader, never in the mapper, and the one `Intl` in the file is pinned to a timezone.
+
+`mapBatchRow` is the exception that proves the rule, and it is not one of these helpers: its docblock
+claim "pure, no I/O" and "unit-test this against a fixture row", but `daysUntil` calls `Date.now()`
+two calls down. That is part of why `tests/unit/batches.test.ts` asserts that `daysToBilling` is
+`Infinity` rather than *which* finite number it holds — an exact day count would have to be
+recomputed tomorrow. The reader-facing consequence is the one in
+[the deadline section](#the-recorded-billing-deadline-is-carried-not-shown): any report surface that
+prints `daysToBilling` inherits an unstamped clock, and the fix is to invert the stored pair
+(`billingDeadline − daysToBilling`) rather than call the wall clock again in a component.
 
 The writer sits at the edge already: it builds a `Blob`, so it is pure only in touching no network,
 no clock and no DOM — everything arrives as arguments. The test environment is `node`
@@ -457,5 +501,8 @@ the split exists for.
 - Keep the roster paged and its ordering total; a single `select` re-introduces silent truncation.
 - Keep a roster or facts error `sync-failed`, and add the dash-plus-reason marker before adding any
   EGACE, employment-outcome or billing-deadline column to the sheet.
+- If a deadline column is ever added, anchor it as `billingDeadline − daysToBilling` (the way
+  `BatchTimeline` does) and blank it on a non-finite value — never re-derive from `end_date`, and
+  never read the wall clock a second time in the component.
 - Keep the guard order: combined `syncFailed`, callout above the empty branch and checked first.
 - Keep the copy conservative — rule 23 for dates and dashes, rule 27 for standing.

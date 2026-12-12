@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:07cb8a8aa606b4a05b528969f5bbcb65b75c9da99d9620f01e53d9dd93ecca67",
+  "pageVersion": "sha256:efcdd75db6c36c490b317274241fca3f29a41d9f174d8b4ef681d5acc01664c7",
   "claims": [
     {
       "id": "claim_3161f57f9e3044309c9b4373865a42e2",
@@ -111,7 +111,7 @@
           "version": "repo-lines-v1:sha256:159c138480fc933de5615d406096fe91ae670a4596a34a49456c96e376a7f3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Y1NjkyZDFlNDA2Nzc5MDEzM2Q5NjM3MjA3YmI4OTVmNjlhOWNhYTMyMTk2Y2I3OGM3ZjdkYjljMmI2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RmNjhlZDk2NjJlOTI0Y2RhOGZjNzIwNzY4N2FkOGQwZmFjZmNiODljZTk4N2JlOTg3MzljMTRiYzZjNzMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L43",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L12-L46",
           "version": "repo-lines-v1:sha256:827003718fe1c4d1dd4491ea747922864f4f5b8301dfc899561d5f1316b47fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2QwMjkzNjc1M2VlZWYzMGQ1YTcxNWI2NzY0YTUzN2VmMzRhYmIyYjViZmY2OTY2ZWI0OTJmMzE4MmVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OGZhZWZkM2ZlMmYxMzkwYTA5ZDgxNzU0YTllNDExNzdjODA0YjVmYjRjZWZmMmQyYTVmNDFlYzk4ZWU1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
         }
       ]
@@ -373,7 +373,7 @@
           "version": "repo-lines-v1:sha256:c03c8d9ef7921b9b1e7739d2e8e6b953e2b7dec36282486ac8b09952a85e6f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTc4MGFlOWVmMDQxNGQ3MzQ0YzI1YTQwMjlhYzlhMDQxMzkzNWUwYjViYzJmYjUwMDJjMTUxYWIwMDVmNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NmEzZDY4Y2E4MGEzMzJiODRlNWFhOWI4ZGFkMjk1MTI5NTgxN2M0MjBlZWZhYWQyYWVlOWYwODI1YjNmM2QifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L9-L43",
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L12-L46",
           "version": "repo-lines-v1:sha256:827003718fe1c4d1dd4491ea747922864f4f5b8301dfc899561d5f1316b47fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2QwMjkzNjc1M2VlZWYzMGQ1YTcxNWI2NzY0YTUzN2VmMzRhYmIyYjViZmY2OTY2ZWI0OTJmMzE4MmVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OGZhZWZkM2ZlMmYxMzkwYTA5ZDgxNzU0YTllNDExNzdjODA0YjVmYjRjZWZmMmQyYTVmNDFlYzk4ZWU1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
         }
       ]
@@ -866,7 +866,7 @@
         },
         {
           "resource": "repo://docs/IMPLEMENTATION_PLAN.md",
-          "version": "repo-file-v1:sha256:0d2019e00ad5bfa86db63f790ead17d093fb8656edfd191bf1ea212d2ddf1ab6"
+          "version": "repo-file-v1:sha256:b49343cc7e47aec7de574a68e553081189d7fb165334260852c506fa0bf5686f"
         },
         {
           "resource": "repo://tests/unit/tenant-scope.test.ts",
@@ -897,10 +897,64 @@
           "version": "repo-lines-v1:sha256:78da587237590156e6dd949f5f7cdc6b23920d731a0c38d7098f30ce87893ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmNTM1YWJiY2IyZjYzYjMxN2UxM2FiMDgxNWFiMDBjYTFiNDgyNzIyMDQyNWMxMTEyNjk3ZTkxNTNhYjA4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEyNGRhMTkzMWVkMGI4MzExODAyZjg2MDQzNTU1YTVmYmM1YWYxNGE0ZWUxNWQ4NWY1MGYzNGIzZjFlMjNmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJiZjA4YmI2ODE2ZmM1NjY3MjRiMWYzNGFkOGQ0YmFmYzIyYzNmMWViYmE3Njk3MWIwOWIxZGJkMzcxODJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYwNjEwNGEzNDg3MWNmNzZjYzMxZGQ3ODIwMjNiZGM3MTRlMjVkNzUxMDI1NTI2Mjk3ZWZlZDkwNjg5NDVlMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_7874a09049fd461fb11c8cd2949675da",
+      "statement": "The Vitest suite is configured (vitest.config.mts aliases '@' to the repo root and includes only tests/unit/**/*.test.ts), so package.json's pnpm test is a real runner rather than the placeholder RULES.md rule 34 still describes; the suite now holds 33 specs in tests/unit/.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L124-L129",
+          "version": "repo-lines-v1:sha256:3233d26819d274f70ff73a90b060e357b0954431b87d8fdb2992d4e4cb3dc450:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JiYzM0MDdiNzFmNWEwYWFkZTRkNzQwMDMxMDg2NDdkMDQ3MDFjMDc3NzZiM2Y2OWFlMDAzZDUwNTU1ZGZkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU1Y2YyMWE3ZDZhMDQzNmY1NDkzZWZhZjgxNjFhYzFlZjdhMDRlYWE5MDEyNzRjMTdhNmIzOTk4MmI0NDBkZCJ9"
+        },
+        {
+          "resource": "repo://package.json#L18-L20",
+          "version": "repo-lines-v1:sha256:e467a121f62cc2e297ca4c27ab872cd6190a92024f27fe0e7671f9a7a255ad21:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZGY4NzJmNWRjYWM3MWI0NDIzNmY0MDBhNzRmOGJiMTgyMDczY2FiNzA3YzY1Y2ZiMTk4ODI2ODY0NGQ2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI1NDc5ZjFiZjEzNmE5YmIyYmRlMzY1YzllMDk0YmEzZDA0NmM0YmQxNzMxNjgzODkyN2FiYjU2MTJlMmEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg3ZTk3NjU1MTNjMWU3YmJlNzc5MDExMTI3Yjg4ZDNmNjUyZWY0MWM1YmE1MWRiNDAxODA5YTc4Mjc0OGM5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU1NDViYzdlMTFjMmM3NWYzOWFhZWE1YTYzZGEyMTFjMzhmNjI1MzkwZTYzZWJhMWU5MDZiYmM2YzAzMDJjZCJ9"
+        },
+        {
+          "resource": "repo://vitest.config.mts#L5-L14",
+          "version": "repo-lines-v1:sha256:9e9b36f39ec3f79543d2cae498f92ee8ad8d319ce6fe0de35ff7c6bc61c171f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjdhMzgxYTkzMzhiNDIwODhkYjViZWEwMDY5N2I1Mzc3NTNhZTJjOWE2MGNkMDU4NDdkZmNjOTUwMzc5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MmViYTJjN2Q0NGJlZTg0NjY1MGJiM2E2ZDA3Nzc5OGM0MTY3MTk3OGFmYzRhNTA1ZmU5M2Q3ODhlNzZhNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4688d5e18ea42fd9dd91510810d59a6",
+      "statement": "Seven of the mocked unit specs fall into two groups: supabase-server, auth-provisioning, sign-in-verification, oauth-sign-in and sidebar mock their external collaborators, oauth-sign-in building a hand-written fake Clerk signIn that reproduces the stale-status window; rqm-action and tenant-scope mock the dependencies of a decision. A green mock spec proves the branch, never the chain.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/oauth-sign-in.test.ts#L9-L31",
+          "version": "repo-lines-v1:sha256:7013e518cd11fad2752561b8cf9d8c1e9e75da1200f8776418d0c548a573837b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZDkwNmZmNTNmZGU2YTg2Mjc4YTE5ZjJiYzJmNDk5NzZiNTEwYmE3YWMzNDEwYWY4OWVhYWY2OTMwNGM4MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmN2M2YmI4YzM1NjZjYmQ0ZGI3OTg3NmExNjc5NDVhNGE4NWRjNTc1ZTJkY2FkM2UzYzU1M2YyNjA3MjYyMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1YmU3YTlmZTc4Y2I1ZTUwZWRjZmNmOTlmMjkwMTk1ZTFiNzRiYjc1NmQ1NmUwZGJjNGJkODFhMTMwM2VjOGUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L4-L19",
+          "version": "repo-lines-v1:sha256:dae5066e91977fbe20a9edbe88338f86ba30bd174f14e2945094413a46b26a7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NmYzY2U2MDgyMzQ5NmJlNTgzNzQ4YTRmMDZlNjdiMGZhNGFiZjBmYTBmN2ZiMzk3ODliMjE2ZjA3M2Y2NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzQxZDJjMDhlNmY1MTBiN2U5YTI2NGYzNzhmOWNlMDA0OWE1MDRlMGU3ZWY1ZDY3Y2QzZWE4MTNmODU0NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZTViNDk0MDU2NGEzM2Y3ZTNiZDZhMDExY2UxZDUzM2E3YjUzZDYyZjllYjE4OGQyNjBlZTg4OWEwMmI1M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzliMmNjMzlmYjY5M2E5ZTE0NzNlZjQ5YmMyMjI2ZTAxMjI3OGI1YjFlYTkzMWQzMTY3MDFmNzhjYjc2NmMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/supabase-server.test.ts#L1-L16",
+          "version": "repo-lines-v1:sha256:32f639875dba4ab165179659e0a5928727e634581de63ea680da540b88f3df79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwM2U1MmVhMTAyNTg4Y2U2N2EyYmU4ZGM3ZmMzZGVhMTEyM2UwMWIwYjRiZmE2NWJlOTEyYWQzZjY5YTdkZTcifQ"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts",
+          "version": "repo-file-v1:sha256:3cf88dda2befa6d49f62bded10d6556f23a2aac317d0241807a39e81cb00d72b"
+        }
+      ]
+    },
+    {
+      "id": "claim_875b818ace5c4f0fabee5736573e2398",
+      "statement": "The rendered-output specs (status-render, overview-render) compose real components over fixed fixtures through renderToStaticMarkup and assert copy contracts — 'NOT RECORDED' in place of 'Infinity days', a stated population on every total, no fabricated zero from a no-source figure. They prove strings, not data.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/overview-render.test.ts#L12-L14",
+          "version": "repo-lines-v1:sha256:505044839c606c80aae1e52f9a203db740fe91a2f00a2dc156218f149b3005e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM5MTg2ZWZiNTczNTBlYjdjNWEwMGQzNTYxOTM0YTJiZWEzNGY2NjBlMDk2ZTA3ZjE0MDIzYjk1YzEwNzE4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjZWU2NWRkMjcxNGViM2RmZDQ0YTQ0NjJkZjIyMmQyYmU3MDgzZDlhYzdkOTZkYmFmNWJjNWRmNmViMTcwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE1YjNmMjExMGZiYzhlMThhNzNjYmJkNTdmOTRjMTE5ZTQwZjQ2M2ZhOTA1OTE1NmI1MTI3MTAxYTA0YmRmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA5MGEzZDkyMmE2NzgyYTNmMTBkYzhiMGQ3YjkzZjk5NmRkZjBmYjRiZmUwZjQ0MjRiNTdkMjliM2QzMjFkOSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/status-render.test.ts#L18-L26",
+          "version": "repo-lines-v1:sha256:4170de3cf4a6ee8a25a9c169d0d0a12a41974cce0f27c9eb5b32ec3028199475:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiYzA1M2UzMTEzZTgwMDZhYWY4NzFhNWM3MzM0NTYwMzU3NDhmNGZjMTM2MjFmN2I5YjYyM2YyMjBjYjM0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRjMDY0OTBjNzM1M2IxOWRiZjU2MDFiMDNmMmY4NDYzYmQwNmFkNzdlZjk2YjUyODQwOTNiYmM4ODFmZTYwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBkZDg4M2U4YjdkYzNiOTAxMDE3OTYwMjcxNDc2ZWMxMmE3ODNlZjZkMmNjYTVhOWU1OTYwNzgwN2ExODdkMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T11:52:07.506Z"
+    "at": "2026-12-12T12:02:17.805Z"
   }
 }
