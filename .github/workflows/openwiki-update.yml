@@ -68,6 +68,12 @@ jobs:
           # retried from scratch (up to 4 x 300s per call).
           OPENWIKI_OPENAI_COMPATIBLE_STREAMING: "true"
           OPENWIKI_MODEL_ID: "auto"
+          # Document 6 pages at once (default 1, max 8). With 3, the 2026-12-11
+          # run still timed out: single model calls stalled for up to an hour
+          # with no error, and each stall held a worker. More workers keep the
+          # run moving around a stall. OpenWiki lowers this by itself if the
+          # provider rate-limits.
+          OPENWIKI_PAGE_CONCURRENCY: "6"
           # Required for the LangSmith connector's code-mode pull to authenticate.
           # For extra workspaces, add OPENWIKI_LANGSMITH_API_KEY_2, _3, ... as repo
           # secrets and env entries here.

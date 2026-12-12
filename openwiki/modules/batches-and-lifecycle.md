@@ -1,11 +1,8 @@
 ---
 type: module
-title: Batches Module — Lifecycle, Urgency and Metrics
-description: The batches module — the reference fetch → map → derive contract, the batch snapshot and mapper, the RQM-code rule and its Server Action, the learner roster and T2MIS terminal fields, computed-on-read urgency tiers, the needs-attention queue, the canonical KPI derivation, the trainer trim and the cross-school overview.
-tags: [batches, lifecycle, urgency, alerts, rqm-code, snapshots, mapper, kpi, needs-attention, trainer-dto, learners, t2mis, fr-03, fr-04, fr-05]
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
+title: Batches Module — Data Contract, Lifecycle, Urgency and Metrics
+description: The batches module as the reference entity contract (FR-03/04/05) — its fetch → map → derive data layer and snapshot union, the batch lifecycle enum bridge, the recorded billing deadline and its Infinity sentinel, computed-on-read urgency, alert and attention derivations, the canonical KPI summary, the learner roster that feeds T2MIS, the trainer trim, and the cross-school overview.
+tags: [batches, lifecycle, urgency, alerts, attention, metrics, snapshot, mapper, rqm, uli, t2mis, trainer-dto, overview, adr-004, adr-007, adr-008, fr-03, fr-04, fr-05]
 sources:
   - id: openwiki-source-c6dae8084d42ad61957f6c24
     resource: repo://app/(dashboard)/overview/page.tsx
@@ -13,20 +10,24 @@ sources:
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/batch-cards/page.tsx
   - id: openwiki-source-79e2020a0930b43798845956
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx
-  - id: openwiki-source-377995b97e2edfb728fa1c9e
-    resource: repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/table-view/page.tsx
   - id: openwiki-source-ce194fb513f902915fafa99b
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/actions.ts
   - id: openwiki-source-fac1d0830b5bfbb903fdd40f
     resource: repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx
   - id: openwiki-source-f8cfb11c14504e1f5bffb66c
     resource: repo://app/(dashboard)/trainer/page.tsx
+  - id: openwiki-source-a2371d6362e5db4bc834ad03
+    resource: repo://CLAUDE.md
+  - id: openwiki-source-6c5e30490a0c4602d7931405
+    resource: repo://docs/adr/ADR-001-billing-and-domain-model.md
+  - id: openwiki-source-9c4f624af786337110d6df8a
+    resource: repo://docs/adr/ADR-004-untracked-document-semantics.md
   - id: openwiki-source-6274a82a4962ca0eff3e198d
     resource: repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
-  - id: openwiki-source-6787d888d949c1ba35fe2037
-    resource: repo://modules/analytics/ui/AnalyticsView.tsx
+  - id: openwiki-source-bac9ca9767a57004b7fbd175
+    resource: repo://lib/supabase/database.types.ts
   - id: openwiki-source-fa1460427741e716baf8631a
     resource: repo://modules/batches/data/batches.ts
   - id: openwiki-source-ad910b8b276ad30bfcde3f16
@@ -53,24 +54,32 @@ sources:
     resource: repo://modules/batches/ui/billTone.ts
   - id: openwiki-source-512d2efffc85412d8c1e789f
     resource: repo://modules/batches/ui/CardsView.tsx
-  - id: openwiki-source-ab14a188e44d057adc83db62
-    resource: repo://modules/batches/ui/dashboard/NeedsAttentionQueue.tsx
-  - id: openwiki-source-1113b25ba491c89ac348207e
-    resource: repo://modules/batches/ui/overview/SchoolsOverview.tsx
-  - id: openwiki-source-6d9a7943f1ca24910c3bbd3b
-    resource: repo://modules/batches/ui/RqmCodeEditor.tsx
-  - id: openwiki-source-7cb36b33e9628c982ac3ac0f
-    resource: repo://modules/batches/ui/TableView.tsx
+  - id: openwiki-source-2cad937ecfecf0d996572e65
+    resource: repo://modules/batches/ui/KpiSummary.tsx
+  - id: openwiki-source-764eda3eb972fdc48c5584a5
+    resource: repo://modules/documents/domain/compliance.ts
+  - id: openwiki-source-4a6c5a1d0a57f700524b0a69
+    resource: repo://modules/tenancy/domain/access.ts
   - id: openwiki-source-f7ae5e0747518115ed202c7e
     resource: repo://RULES.md
   - id: openwiki-source-d9a6154810528b0710445f92
     resource: repo://shared/types.ts
+  - id: openwiki-source-03656dd9cbbc89345a506c19
+    resource: repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql
+  - id: openwiki-source-fc8bca54fd802af39662de6c
+    resource: repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql
   - id: openwiki-source-9db8826ef803807be7854211
     resource: repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql
+  - id: openwiki-source-bde01a456257d0b7caf19920
+    resource: repo://supabase/migrations/20261024110000_add_dashboard_operational_fields.sql
   - id: openwiki-source-10f9f8c998debff047489862
     resource: repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql
+  - id: openwiki-source-5daac74a025cc0c7c162bd20
+    resource: repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql
   - id: openwiki-source-2020074c6fdeab02aae020b7
     resource: repo://tests/unit/batches.test.ts
+  - id: openwiki-source-27d287326651aceb4842dccd
+    resource: repo://tests/unit/bill-tone.test.ts
   - id: openwiki-source-4b1944144311805b722ef6ef
     resource: repo://tests/unit/dashboard-domain.test.ts
   - id: openwiki-source-e251531b107f39bce86744e7
@@ -81,82 +90,97 @@ sources:
     resource: repo://tests/unit/status-render.test.ts
   - id: openwiki-source-4a8c4e61ab290d00b22b6541
     resource: repo://tests/unit/urgency.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-11T11:52:07.506Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
-# Batches Module — Lifecycle, Urgency and Metrics
+# Batches Module — Data Contract, Lifecycle, Urgency and Metrics
 
-`batches` is the repository's reference module. `RULES.md` rule 17 names
-`modules/batches/data/batches.ts` as the implementation every other entity contract copies (the file
-labels itself "FOUNDATIONAL EXAMPLE"), so a change here propagates as a template whether or not you
-intended it. It also owns the dashboard's signature surface: the needs-attention queue, the KPI
-derivation, the learner roster that feeds T2MIS, and the RQM code that is a batch's official identity.
+`batches` is the module behind FR-03 (dashboard and batch overview), FR-04 (lifecycle tracking)
+and FR-05 (deadline, progress and urgency engine). `RULES.md` rule 17 names
+`modules/batches/data/batches.ts` as the reference implementation every other entity contract
+copies — the file labels itself "FOUNDATIONAL EXAMPLE" — so a change here propagates as a template
+whether or not you meant it. It also owns the dashboard's signature surface: the needs-attention
+queue, the KPI derivation, the learner roster that feeds T2MIS, and the RQM code that is a batch's
+official identity.
 
-The module supplies `data/`, pure `domain/`, and `ui/`. `eslint.config.mjs` builds a no-restricted-paths
-zone from a literal `domains` list that includes `batches`, so another module may reach only this
-module's `domain/` and `ui/` — importing `modules/batches/data/**` fails `pnpm lint` (rule 8), and only
-`app/` is exempt.
+The module supplies `data/`, pure `domain/` and `ui/`. `eslint.config.mjs` builds a
+no-restricted-paths zone from a literal `domains` list that includes `batches`, so another module
+may reach only this module's `domain/` and `ui/` — importing `modules/batches/data/**` fails
+`pnpm lint` (rule 8), and only `app/` is exempt.
 
 Almost everything time-sensitive is decided in `domain/` as a pure function of an already-mapped
-`Batch`; the single wall-clock read sits in the mapper, so every downstream tier, queue order and KPI
-is computed from precomputed day counts.
+`Batch`; the single wall-clock read sits in the mapper, so every downstream tier, queue order and
+KPI is computed from precomputed day counts.
 
 ```mermaid
 flowchart LR
-  subgraph data[batch data - only layer touching Supabase]
+  subgraph data[batch data - the only layer touching Supabase]
     Q[getBatchesSnapshot<br/>one typed query, cache-wrapped] --> M[mapBatchRow<br/>pure row to Batch]
+    W[setBatchRqmCode<br/>compare-and-set write] --> B[(batches)]
+    Q --> B
   end
   subgraph domain[pure domain - no I/O, no clock]
     U[urgencyTier / obligation predicates]
     A[attentionItems]
+    AL[batchAlerts / alertCategoryCounts]
     D[deriveDashboardMetrics]
     O[schoolSummaries]
   end
-  M --> U --> A --> Q
-  M --> D
+  M --> U
+  U --> A
+  U --> AL
+  U --> D
   A --> D
-  D --> O
   A --> O
+  D --> O
   M --> UI[BatchCard, BatchModal, TableView,<br/>NeedsAttentionQueue, KpiSummary]
+  AL --> AN[AnalyticsView]
   A --> UI
   D --> UI
 ```
 
-## Locked facts and where each one lives
+## The locked facts this module implements
 
-Four facts from `RULES.md` "Locked domain facts" are implemented here, and each has a concrete
-failure mode if a change forgets it:
+Four entries from `RULES.md` "Locked domain facts" land here, and each has a concrete failure mode
+if a change forgets it:
 
-- **One RQM code = one batch.** The NTP authorization lives on the batch, and a partial unique index
-  `batches_tenant_rqm_code_key` enforces it per tenant
+- **One RQM code = one batch.** The NTP authorization lives on the batch, and a partial unique
+  index `batches_tenant_rqm_code_key` enforces it per tenant
   (`supabase/migrations/20260910120000_add_adr001_billing_domain.sql`). A write that collides comes
-  back as `duplicate`, not as a raw Postgres error.
-- **Progress is `sessions_held / total_sessions`.** `total_sessions` is `integer check (> 0)` on the
-  batch and is meant to be the nominal-hours ÷ 8 snapshot. `domain/progress.ts` is the only reader of
-  the pair: it answers `null` unless *both* halves exist and caps the percentage at 100, because
-  "Day 0 of 0" is a claim nobody can vouch for. Hand-typed `progress_percent` is a separate, older
-  field the mapper still carries on `Batch.progressPct`; it feeds the billing-ready threshold and
-  packet math but is never the drawn progress figure (`tests/unit/status-render.test.ts` asserts a
-  `40%` `progressPct` is not drawn).
+  back as `duplicate`, not as a raw Postgres error. A whitespace-only value maps to `null`, so blank
+  strings never collide.
+- **Progress is `sessions_held / total_sessions`.** `total_sessions` is a nullable
+  `integer check (> 0)` meant to be the nominal-hours ÷ 8 snapshot (ADR-001 **E2**); nothing in
+  application source writes it today. `domain/progress.ts` is the only reader of the pair: it
+  answers `null` unless *both* halves exist and caps the percentage at 100, because "Day 0 of 0" is
+  a claim nobody can vouch for. Hand-typed `progress_percent` is a separate, older field the mapper
+  still carries on `Batch.progressPct`; it feeds the billing-ready threshold and packet math but is
+  never the drawn progress figure (`tests/unit/status-render.test.ts` asserts a `40%` `progressPct`
+  is not drawn).
 - **ULI is the permanent learner key.** `modules/batches/data/learners.ts` maps `uli` through
-  untouched, and `20261111120000` adds the partial unique index `learners_tenant_batch_uli_key`, so a
-  ULI cannot repeat inside one batch (the same learner legitimately appears in several). A `seq` per
-  batch is a display ordinal derived from the fetched order, not an identity.
+  untouched, and `20261111120000` adds the partial unique index `learners_tenant_batch_uli_key`, so
+  a ULI cannot repeat inside one batch (the same learner legitimately appears in several). A `seq`
+  per batch is a display ordinal derived from the fetched order, not an identity. Uniqueness is by
+  value, not by shared row — the same person at two schools is two tenant-scoped rows (ADR-001
+  **Q1**).
 - **Alerts are computed on read — no cron, no email.** There is no `alerts_log` table; the alert,
   attention and metrics functions are pure over the same snapshot.
 
 ## The reference fetch → map → derive contract
 
-`data/batches.ts` is three layers with an explicit boundary between them, and the split is the point:
-only step 1 touches Supabase, steps 2–3 are pure and therefore testable without a database.
+`data/batches.ts` is three layers with an explicit boundary between them, and the split is the
+point: only step 1 touches Supabase, steps 2–3 are pure and therefore testable without a database.
 
 1. **fetch** — `getBatchesSnapshot(tenantId?)` runs one typed query with embedded
    `scholarship_programs(...)`, `documents(*)` and `attendance_records(...)` selects, ordered by
-   `end_date`. A `tenant_id = …` filter from a validated scope only *selects* which school the screen
-   is about; RLS is the authorization boundary (rule 2). Omitting the filter is not a widening — it
-   means "every school RLS already allows", which only the admin overview and trainer routes ask for.
-   The function is `cache()`-wrapped because the site layout and the nested page each call it for the
-   same request.
+   `end_date`. A `tenant_id = …` filter from a validated scope only *selects* which school the
+   screen is about; RLS is the authorization boundary (rule 2). Omitting the filter is not a
+   widening — it means "every school RLS already allows", which only the admin overview and trainer
+   routes ask for. The function is `cache()`-wrapped because the site layout and the nested page
+   each call it for the same request.
 2. **map** — `mapBatchRow` is pure DB-row → `Batch`, and holds every string/number default, the enum
    bridge, and the derivation. It is exported specifically so it can be unit-tested against a
    fixture row.
@@ -164,32 +188,20 @@ only step 1 touches Supabase, steps 2–3 are pure and therefore testable withou
    computed from that single row; they are module-private, reached only through the mapper.
 
 The snapshot is a discriminated union: `ok` (carrying `dataAsOf` and `fetchedAt`), `sync-failed`,
-`unconfigured`, plus `no-tenant-access`, which no query produces. `selectBatchesForDisplay` then
-collapses every non-`ok` status to `[]`; neither `sync-failed` nor `unconfigured` may substitute mock
-data (rule 19). The union, the fold and the guard ordering are
+`unconfigured`, plus `no-tenant-access`, which no query produces — `withTenantAccess` folds it in
+from `modules/tenancy/domain/access`, because membership is `modules/tenancy`'s fact and that
+module's `data/` is private. `selectBatchesForDisplay` then collapses every non-`ok` status to `[]`;
+neither `sync-failed` nor `unconfigured` may substitute mock data (rule 19). The union, the fold and
+the guard ordering are
 [Module Boundaries and the Data Layer Pattern](../architecture/module-boundaries-and-data-pattern.md)'s
 subject; this page only notes that `batches` is the shape being copied.
 
 Two `ok` fields exist to answer different questions, and conflating them lies about freshness:
 `dataAsOf` is the newest `updated_at` across the rows — when a batch was last *edited* — while
 `fetchedAt` is when the snapshot was *read*. Every request is a live read, so only `fetchedAt` may
-become a "Data as of" stamp. `getBatches()` is the throwing convenience wrapper for the same
-snapshot, used where a caller wants `Batch[]` and an error rather than a status.
-
-Two mapper rules earn their own comments because both were bugs:
-
-- **A missing `billing_deadline` reads `null`, not `undefined`.** `row.billing_deadline ?? null` is
-  deliberate: on a database where the column is absent, `select('*')` yields `undefined`, which would
-  slip past every `!== null` "no deadline recorded" check downstream. ADR-008 records that the
-  deadline is an explicit operational commitment and null means "not recorded" (**BD2**), never
-  inferred from `end_date`. `20261024110000_add_dashboard_operational_fields.sql` is still marked NOT
-  APPLIED in its own header and ADR-008 is *Proposed*, so the absent-column path is the live one and
-  `tests/unit/batches.test.ts` pins it directly.
-- **`daysUntil` returns `Infinity`, not `NaN`, for an absent or unparseable date.** `Infinity` is the
-  established "no known deadline" sentinel; a `NaN` would silently corrupt sorting and every urgency
-  comparison. `urgencyTier` maps it to `muted`, `hasRecordedBillingDeadline` refuses to count it down,
-  and `shared/ui/UrgencyIndicator` prints "not recorded" instead of "Infinity days", so the sentinel
-  reaches no deadline-shaped surface.
+become a "Data as of" stamp (the dashboard and `/report` format exactly that field). `getBatches()`
+is the throwing convenience wrapper for the same snapshot, used where a caller wants `Batch[]` and
+an error rather than a status.
 
 `completedSessions` counts *distinct present `attendance_date`* values and reads "attendance
 unavailable" for *both* halves being absent — no `total_sessions`, or zero attendance rows — because
@@ -201,8 +213,39 @@ deprecated `currentDay` alias), so keep the two in sync if you change it. `Batch
 A third gap is closed by design rather than left bare: the embedded `documents(*)` select is
 backfilled against the batch's own program catalog (`mapDocumentsMap`) so "no row means missing" is
 this contract's decision, and a key still absent afterwards reads as *untracked*, never missing
-(ADR-004). `is_required` is what makes a catalog entry critical. Document measurement itself lives in
-`modules/documents/domain/compliance.ts`.
+(ADR-004 **D1**/**D2**). `is_required` is what makes a catalog entry critical. Document measurement
+itself lives in `modules/documents/domain/compliance.ts`, and callers must read through
+`docRecordFor`/`summarizeDocCompliance` rather than indexing the map (ADR-004 **D6**).
+
+### `billing_deadline`: recorded by a person, never derived
+
+ADR-008 (**BD1**) makes `billing_deadline` a nullable date recording the batch's billing submission
+deadline as an *explicit operational commitment entered by a person*. It is not the training end
+date and never inferred from `end_date`; ADR-003 **P5**'s "derived, not stored" still governs
+per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. `docs/adr/ADR-008`
+is *Proposed* and `20261024110000_add_dashboard_operational_fields.sql` is marked **NOT APPLIED** in
+its own header, so on the live project the column is absent and every batch correctly reads "not
+recorded". `lib/supabase/database.types.ts` nevertheless already carries the column (by hand, ahead
+of the migration): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update`
+declare it optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database
+that has not been migrated. Whoever applies it must follow rule 36 and regenerate types (rule 20).
+
+Two mapper rules exist because both were bugs, and both are load-bearing on an unmigrated database:
+
+- **A missing `billing_deadline` reads `null`, not `undefined`.** `row.billing_deadline ?? null` is
+  deliberate: `select('*')` on a table without the column yields `undefined`, which would slip past
+  every `!== null` "no deadline recorded" check downstream. `tests/unit/batches.test.ts` pins that
+  absent-column path directly (`delete row.billing_deadline`, expect `null` and `Infinity`) — the
+  with-a-value fixtures pass only because the fixture object carries the key, so the absent-key case
+  is the pre-migration pin to keep green when the migration lands, not dead code to tidy away.
+- **`daysUntil` returns `Infinity`, not `NaN`, for an absent or unparseable date.** `Infinity` is the
+  established "no known deadline" sentinel; a `NaN` would silently corrupt sorting and every urgency
+  comparison. `urgencyTier` maps it to `muted`, `hasRecordedBillingDeadline` refuses to count it
+  down, and `shared/ui/UrgencyIndicator` prints "NOT RECORDED" instead of a countdown, so the
+  sentinel reaches no deadline-shaped surface.
+
+There is no edit or import path for the column yet (ADR-008 consequence): it can only arrive with the
+row.
 
 ## Lifecycle derivation and the enum bridge
 
@@ -227,6 +270,10 @@ Two normalizations are lossy on purpose, and the mapper keeps the lost fact alon
 cluster, CTPR, delivery mode and training calendar code, reached through
 `batches.tenant_qualification_id` into the school's registry row. Nothing but the T2MIS export reads
 it ([Reports and the T2MIS Export](reports-and-t2mis-export.md)).
+
+Nobody writes `current_stage` from this module today — there is no stage-transition action, so FR-04's
+"move to Assessment and log activity" is not yet a code path here, and `LifecycleStage.date` is always
+`''` (the per-stage history would need `activity_log`/LAMR joins).
 
 ## The RQM code: domain rule, then Server Action
 
@@ -272,59 +319,34 @@ The tenant is resolved server-side from the URL code against the caller's member
 from `profiles.role` via `resolveTrustedRole`, never the `?role=` presentation override. To compare the
 provider number, validation re-reads the batch snapshot and looks the batch up by code, so a code that
 no longer exists returns `error` before any write. Those checks are defence in depth: the boundary is
-the `batches` UPDATE policy, so a policy matching zero rows becomes `conflict-or-denied` —
-deliberately indistinguishable from a concurrent edit, because PostgREST cannot tell them apart.
-Re-saving an identical value writes no activity row.
+the `batches` UPDATE policy (`"Admins and coordinators can update batches"`, `using` and `with check`
+both `app_private.can_manage_tenant(tenant_id)`), so a policy matching zero rows becomes
+`conflict-or-denied` — deliberately indistinguishable from a concurrent edit, because PostgREST cannot
+tell them apart. Neither `20261117120000_harden_profile_and_membership_policies.sql` nor
+`20260906114735_add_school_registry_and_platform_admin.sql` touches the `batches` policies, so the read
+side remains `app_private.can_read_batch(id)` and the write side stays admin/coordinator of the tenant;
+a platform admin still has no path into compliance tables (rule 30). Re-saving an identical value
+writes no activity row.
 
 The write itself (`setBatchRqmCode` in `data/batches.ts`) is a compare-and-set: it only lands if the
 stored code still equals `expectedPrevious` (`is('rqm_code', null)` for a null expectation). SQLSTATE
 `23505` becomes `duplicate`; every other error becomes `sync-failed` with the raw message kept in the
 server log. The action returns a discriminated `RqmFormState` and never throws. `RqmCodeEditor` lives
-in the batch modal behind a `rqmEdit` prop, and both `CardsView` and `TableView` derive `takenCodes`
+in the batch modal behind an `rqmEdit` prop, and both `CardsView` and `TableView` derive `takenCodes`
 with `takenRqmCodes` before handing it over; only `admin`/`coordinator` receive the prop at all, and
-that visibility is usability only (`rqmEdit` is passed from the resolved trusted role).
+that visibility is usability only (`rqmEdit` is passed from the resolved trusted role). The action
+additionally records whether a code came from the NTP PDF (`source: 'ntp-pdf'`) or was typed, and
+flags `logFailed` rather than failing a save whose activity entry could not be written.
 
-## The learner roster contract
-
-`data/learners.ts` reuses the same three-layer shape for `learners` (its own header calls it "same
-three layers") but has no derive layer — nothing on a roster row is time-based except `age`, and the
-mapper takes an `asOf` ISO date so it stays pure. `mapLearnerRow` is the identity-and-T2MIS mapper:
-`seq` comes from the row's position in the already-ordered result (last, first, id — with `id` last
-precisely because a surname tie would otherwise let `seq` reshuffle between identical queries), and
-`uli` passes through untouched. Assessment results go through a total enum map with `''` for
-"not yet assessed"; a missing details row and a null column both read `''`.
-
-Two fetches use it, and their difference is the interesting part:
-
-- `getBatchLearnersSnapshot(batchId)` selects `*` only, so a row carries no `learner_details` — the
-  personal and employment fields map to `''`. It returns every learner regardless of `is_active`,
-  because whether a dropped-out scholar belongs on a given screen is a caller policy, not a
-  fetch-time filter.
-- `getTenantRosterSnapshot(tenantId)` embeds `learner_details(*)` plus the batch row, then pages at
-  1000 rows — the API caps a response at 1000 and drops the rest *without an error*, which would
-  silently truncate a large school's export. It is the only learner path the T2MIS export consumes,
-  via `attachRoster`, and any error in either the roster or the batch-facts query fails the whole
-  snapshot because a blank qualification cell would be indistinguishable from "not recorded".
-  `age` is computed against `todayInManila()` rather than UTC, which would run a day behind until
-  08:00 there.
-
-`learner_details` exists as a separate one-to-one table rather than columns on `learners` for a
-row-level-RLS reason: RLS filters rows, not columns, so on the trainer-readable `learners` table the
-contact, address and employment data would be one API call away from any assigned trainer. Here only
-office roles can read it — the read policy lists `admin`/`coordinator`/`viewer` and deliberately omits
-trainers, while the write policy keys on `app_private.can_manage_tenant`; both are gated by
-`can_access_tenant` (rules 1 and 5). The composite `(learner_id, tenant_id)` foreign key stops a
-details row naming a different school than its learner. `employmentStatus` — the post-training
-outcome — has no column yet and maps to `''`.
-
-## Urgency, attention, metrics
+## Urgency, alerts, attention, metrics
 
 `domain/urgency.ts` is the single tiering rule: negative days `overdue`, ≤6 `critical`, ≤21
 `warning`, beyond `on-track`, and a non-finite value `muted` — the no-deadline sentinel must never be
 styled as a deadline. The boundaries are inclusive, so 6 and 21 stay in their inner tier and 7/22
-step out. `ui/billTone.ts` is an exhaustive `switch` with a `never` default, so a new `UrgencyTier`
-fails compilation until it gets a tone; `muted` deliberately takes the neutral icon-and-word treatment
-an unrecorded deadline needs.
+step out. `ui/billTone.ts` is a `switch` over every tier with an `unhandled: never` default, so a new
+`UrgencyTier` fails compilation until it gets a tone; `muted` and `critical`/`overdue` deliberately do
+not share a tone — an unrecorded deadline gets the neutral info treatment, not the red one an overdue
+batch gets.
 
 Separately, `hasOpenBillingObligation` is deadline-agnostic (not completed, BSRS not verified, billing
 stage not done) and `hasRecordedBillingDeadline` decides countability. This split is what lets a batch
@@ -357,7 +379,7 @@ recorded deadline among open obligations, the count of open obligations, how man
 deadline, `overdueBilling`, and the ADR-004 document-compliance figures whose percentage is `null` —
 unknown — when nothing is tracked. It reads no clock itself: every date figure is already a
 `daysToBilling` computed by the mapper, which is why the mapper is the one layer that needs a frozen
-clock.
+clock. `KpiSummary` renders "—" plus what is missing for a null figure rather than a zero (rule 23).
 
 `domain/alerts.ts` is the other reader of the same rows, used by the analytics alerts donut through
 `alertCategoryCounts` — one source of truth, so a count cannot drift from the batches driving it. Its
@@ -367,6 +389,42 @@ billing progress threshold" and must not claim the batch is ready to bill; that 
 `hasOpenBillingObligation` so a completed cohort's now-negative countdown does not fire, and
 `doc-missing` requires `tracked > 0` so an empty catalog cannot read as non-compliance. `ntp-lag` can
 never fire: `ntpLag` is hardcoded `null` by the mapper, and the gate requires `> 7`.
+
+## The learner roster contract
+
+`data/learners.ts` is the one place learner rows are read, in the same fetch → map shape but with no
+derive layer (nothing time-based is stored). Two callers exist: `getBatchLearnersSnapshot(batchId)`
+(per batch, ordered `last_name`, `first_name`, `id` so `seq` cannot reshuffle, exported but not yet
+wired into a route) and `getTenantRosterSnapshot(tenantId)` (one school, every batch), whose only
+caller is `/report`.
+
+`mapLearnerRow` maps identity fields from `learners` and the T2MIS terminal columns from the
+one-to-one `learner_details` row added by `20261111120000`: sex, date of birth and its `ageOn` result,
+civil status, education, nationality, client classification, contact, address parts,
+`employment_status_before`, employment dates, occupation, employer and salary range. A missing or
+unreadable details row maps every such field to `''` — "not recorded" — and `employmentStatus` (the
+post-training outcome) still has no column at all.
+
+Three properties keep the roster usable for an export:
+
+- **Paging at 1000 rows.** `fetchRosterRows` loops `.range(from, from + 999)` until a short page
+  arrives, because PostgREST caps a response at 1000 rows and drops the rest without an error — an
+  unpaged read would silently shorten a large school's report.
+- **Any failure fails the whole tenant snapshot.** The batch-facts query (calendar code plus the
+  `tenant_qualifications → qualifications` join that supplies sector, cluster, registration status,
+  CTPR and delivery mode) returning an error turns the snapshot into `sync-failed`, because blank
+  qualification cells would be indistinguishable from "not recorded".
+- **A Manila `asOf`.** `todayInManila()` formats the current date in `Asia/Manila` and is passed into
+  the pure mapper so ages are computed against the schools' date, not a UTC date that is a day behind
+  until 08:00 there.
+
+`attachRoster` hangs the scholars and `t2mis` facts onto batches by `batch_code` — the same value
+`mapBatchRow` puts in `Batch.id` — and returns batches with no roster unchanged. A batch with no
+learners is not a failure.
+
+The roster is also where the trainer trim leaks: `select('*')` plus the embedded `learner_details`
+means the mapper carries office-only fields on every row, so withholding them from a trainer is the
+caller's job, not the mapper's (see below).
 
 ## The trainer trim
 
@@ -389,12 +447,10 @@ financial fields **server-side** — not hidden with CSS. The trim happens in th
 Because a `Batch` mapper is role-blind, RLS does the rest: which rows and which embedded document rows
 a trainer receives is decided in Postgres, and the mapper stays unaware of the caller's role. The
 roster contract inherits the same limitation *without* inheriting the duty: `mapLearnerRow` maps the
-contact and employment fields onto every row, so the trim for a trainer requires callers to withhold
-`learner_details` rather than the mapper to omit keys. The batch-level fetch does that by selecting
-`*`; the tenant roster does not, and the `learner_details` read policy grants office roles only and
-never denies a trainer — so a trainer reaching that route through any path other than the one guarded
-caller would receive them. Today the `/report` route redirects a trusted-role trainer, which is the
-load-bearing guard.
+contact and employment fields onto every row, the `learner_details` read policy grants office roles
+only (and never denies anyone else), so a trainer reaching the roster is trimmed by a guard rather than
+by the mapper. Today the `/report` route redirects a trusted-role trainer before fetching, and that
+redirect is the load-bearing guard — not the sidebar.
 
 ## Cross-school overview
 
@@ -410,49 +466,57 @@ billing stage done closes its obligation and removes it from both.
 ## Where the routes fold in
 
 The dashboard is the guard-ordering reference. `app/(dashboard)/t/[tenantCode]/dashboard/page.tsx`
-builds an explicit ladder in `guardState` — forced `denied`, then `sync-failed` **with zero rows**,
-then no-tenant-access, then empty — and renders the KPI row and the queue only when it falls through.
-The `syncFailed && batchCount === 0` conjunction before the empty branch is the whole of rule 19's
-guard ordering: a "no batches yet" panel over a zero-row failure reads as an empty school and swallows
-the problem, so the failure must be tested first and only the empty *count* may be tested alongside
-it. A `sync-failed` with rows still renders the data plus `DashboardCallouts` and a `sync-failed` row
-at the head of the queue. `/overview` does not keep the two apart — any non-`ok` snapshot becomes one
-"Unable to load data" state — and `/trainer` collapses everything non-`ok` to "no metrics row", so the
-trainer never sees a banner at all. The dashboard also feeds `attention` counts to `KpiSummary`, where
-an urgent count alone makes the card critical.
+folds `no-tenant-access` into the snapshot with `withTenantAccess` (which rewrites only an `ok`
+result), then builds an explicit ladder in `guardState` — forced `denied`, then `sync-failed` **with
+zero rows**, then no-tenant-access, then empty — and renders the KPI row, the queue and the panels
+only when it falls through. The `syncFailed && batchCount === 0` conjunction before the empty branch
+is the whole of rule 19's guard ordering: a "no batches yet" panel over a zero-row failure reads as
+an empty school and swallows the problem, so the failure must be tested first and only the empty
+*count* may be tested alongside it. A `sync-failed` with rows still renders the data plus
+`DashboardCallouts` and a `sync-failed` row at the head of the queue, and the stamp prints only
+`snapshot.fetchedAt`. The dashboard also feeds `attention` counts to `KpiSummary`, where an urgent
+count alone makes the card critical. `/overview` does not keep the two apart — any non-`ok` snapshot
+becomes one "Unable to load data" state — and `/trainer` renders `null` metrics and so collapses every
+non-`ok` status to "no KPI row", with no banner at all.
 
-The batch-cards route resolves the trusted role and passes the `rqmEdit` prop only for
-`admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a
-save shows in the open modal without a stored copy. The overview page composes `schoolSummaries` and
-`crossSchoolExceptions` the same way.
+The batch-cards and table-view routes resolve the trusted role and pass `rqmEdit` only for
+`admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a save
+shows in the open modal without a stored copy. `/report` gates on `resolveTrustedRole` alone (never the
+`?role=` override) and redirects a trainer before it reads batches or the roster. The overview page
+composes `schoolSummaries` and `crossSchoolExceptions` the same way.
 
-Two edges worth knowing before touching this area: `rqm_code` is editable from `CardsView` and
-`TableView` for admin/coordinator, while `billing_deadline` has no edit or import path at all
-(ADR-008 consequence) and can only arrive with the row. `Batch.ntpLag` likewise has no source, so a
-lag alert cannot fire; `tests/unit/batches.test.ts` pins that it never claims one, and
-`BatchCard`/`BatchModal` print "Not recorded" rather than a green "Same-day", rather than letting the
-field quietly become a guess.
+One edge worth knowing before touching this area: `Batch.ntpLag` has no source, so a lag alert cannot
+fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard`/`BatchModal` print
+"Not recorded" rather than a green "Same-day", rather than letting the field quietly become a guess.
 
 ## Tests that pin this
 
 - `tests/unit/batches.test.ts` calls `vi.setSystemTime('2026-06-01T00:00:00Z')` in a `beforeEach`
-  around the days-to-billing block, because that is the one mapper branch that calls `Date.now()`.
-  It pins the whole-days result from that fixed date, `Infinity` for null *and* for `not-a-date`, the
-  canonical deadline surviving beside a different `end_date`, distinct-dates session counting, and —
-  in a separate block — that an *absent* column reads as not recorded. It also pins the lifecycle
-  bridge per enum, the blocked-fact retention, document backfill, `ntpLag` staying null, and every
-  non-`ok` snapshot rendering empty.
+  around the days-to-billing block, because that is the one mapper branch that calls `Date.now()`. It
+  pins the whole-days result from that fixed date, `Infinity` for null *and* for `not-a-date`, the
+  canonical deadline surviving beside a different `end_date`, distinct-dates session counting, and — in
+  a separate block — that an *absent* column reads as not recorded. It also pins the lifecycle bridge
+  per enum, the blocked-fact retention, document backfill, `ntpLag` staying null, every non-`ok`
+  snapshot rendering empty, the null-stays-null/blank-becomes-null RQM normalization, `displayBatchId`
+  fallback, and search matching either the RQM or the internal code.
 - `tests/unit/dashboard-domain.test.ts` reads no clock: `daysToBilling` is precomputed, so every case
   is fixed-as-of by construction. It pins the tier sentinel, obligation closing, the due window, the
   single aggregate data-gap row, RQM-code labelling, per-catalog document measurement, the trim's
-  runtime absence, and the overview's per-school grouping and urgent-only exceptions.
-- `tests/unit/urgency.test.ts` and `tests/unit/rqm.test.ts` pin the boundaries: tier edges at 6/7 and
-  21/22, dash folding, the request-number rejection, provider zero-stripping, PDF rejoin, and
-  `setBatchRqmCode`'s `23505` → `duplicate` and zero-rows → `conflict-or-denied` mapping.
+  runtime absence, the null progress percentage with its tracked denominator, and the overview's
+  per-school grouping and urgent-only exceptions.
+- `tests/unit/urgency.test.ts`, `tests/unit/bill-tone.test.ts` and `tests/unit/rqm.test.ts` pin the
+  boundaries: tier edges at 6/7 and 21/22, the neutral `muted` tone, dash folding, the request-number
+  rejection, provider zero-stripping, PDF rejoin, and `setBatchRqmCode`'s `23505` → `duplicate` and
+  zero-rows → `conflict-or-denied` mapping.
+- `tests/unit/status-render.test.ts` renders the components: `UrgencyIndicator` prints "NOT RECORDED"
+  (never "Infinity") and the table prints "Not recorded" for progress and billing.
 - `tests/unit/rqm-action.test.ts` pins the action ladder: non-member → `denied`, unreadable profile →
   `error` (a failed check, not a refusal), viewer → `denied` without a write, empty field over a
   recorded code clearing it, and `logFailed: true` when activity cannot be written.
 
-Changing a tier boundary or a denominator here means touching these tests, which is the intended
-friction: `daysUntil` is the only place in this topic that reads a wall clock, and everything
-downstream consumes its output as precomputed data.
+Changing a tier boundary, a population or a denominator here means touching these tests, which is the
+intended friction: `daysUntil` is the only place in this topic that reads a wall clock, and everything
+downstream consumes its output as precomputed data. ADR-007 changed what progress is *for* (the
+dropout rule) without changing the progress math — see
+[Attendance and Dropout Eligibility](../workflows/attendance-and-dropout-eligibility.md); the roster's
+T2MIS consumption is [Reports and the T2MIS Export](reports-and-t2mis-export.md).

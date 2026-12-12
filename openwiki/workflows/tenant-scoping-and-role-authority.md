@@ -66,8 +66,8 @@ sources:
     resource: repo://tests/unit/tenant-scope.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T03:53:19.438Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T03:53:19.438Z" }
+    at: 2026-12-11T11:52:07.506Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
 # Tenant Scoping and Role Authority
@@ -81,8 +81,11 @@ Neither answer is the security boundary. Postgres RLS sits under every step, swi
 `profiles.role` column and the same membership rows
 ([RLS model](../architecture/tenant-isolation-and-rls.md)). A mistake in this workflow therefore
 **misleads rather than leaks** ([rule 1](repo://RULES.md#L20-L21)): a caller can be shown a write
-control the policy will deny, or another role's copy, but not another school's rows. That is why the
-widening points at the end are worth knowing — they are accurate-looking wrong answers.
+control the policy will deny, or another role's copy, but not another school's rows. Two of the
+guarantees here are human-review invariants with no automated check — viewer denial
+([rule 4](repo://RULES.md#L30-L31)) and server-side omission of trainer-facing billing fields
+([rule 5](repo://RULES.md#L33-L35)) — so the widening points at the end are accurate-looking wrong
+answers, not build breaks.
 
 The route tree hosting these calls — the `(dashboard)` authentication gate, the segment layout, the
 legacy `?batch=` redirect stubs — belongs to
@@ -197,7 +200,12 @@ A `TenantScope` is only ever built from `profile.tenants`, itself an RLS-scoped 
 `requireScope` returns `null` rather than calling `notFound()` because layouts and pages render in
 parallel and a thrown 404 could beat the layout's explanation of *which* state applies; security does
 not rest on the choice, since with no scope there is no tenant id to query with.
-`redirectToDefaultScope` in the same file is what legacy unscoped paths use instead of a section layout.
+`redirectToDefaultScope` in the same file is what legacy unscoped paths use instead of a section layout:
+it forwards the path to the caller's default school with the search params appended, and returns without
+redirecting only when there is no school, so [`legacy-redirect.tsx`](repo://app/(dashboard)/legacy-redirect.tsx)
+can render `NoTenantAccessState` or the `unknown` retry state. `/dashboard` itself dispatches on
+`profile.role` first — trainers to `/trainer`, admins to `/overview` — before falling through to that
+legacy redirect for everyone else.
 
 ## Step 3b: the trainer refusal, and why it precedes every fetch
 
@@ -206,19 +214,26 @@ validated school and the trusted role — so it refuses a trainer immediately af
 `redirect('/trainer')`. Two placements matter:
 
 - **In the page path, not the layout.** A layout does not re-run on client-side navigation; a page does,
-  so a trainer entering the office tree is sent out on the request that carries them in.
+  so a trainer entering the office tree is sent out on the request that carries them in. The segment
+  layout does not consult a role at all — `tenant-scope.ts`'s header and `requireScope`'s own comment
+  say why.
 - **After the `ok` narrowing.** Only a scope-carrying request reaches the redirect; a trainer on a
   foreign code gets the layout's "School not available" instead of a bounce that hides the typo.
 
 Because the refusal sits in `requireScope`, no office page starts its fetch for a trainer and rule 5's
 server-side omission holds structurally rather than route by route. The sibling guards inside `billing`
-and `report` are not what performs it — `requireScope` has already redirected — but they are not
-redundant filler either: each of those pages fetches its own profile snapshot and derives the
-**membership** verdict from it, so the trainer check rides on a snapshot it holds anyway
+and `report` are dead code on the request path — `requireScope` has already redirected — but they are
+not inert either: each of those pages fetches its own profile snapshot afterwards and derives the
+**membership** verdict from it, so the role is read again for the snapshot they hold anyway
 ([billing](repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L44-L56),
 [report](repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L47-L56)). The school
 dashboard's own `profile.role === 'trainer'` line beside `toOfficeRole(profile.role)` is the only piece
 that is pure redundancy.
+
+`billing` and `report` are also the two pages that reach past `requireScope`'s returned profile to the
+raw snapshot, so their guards are the pair that *looks* load-bearing. A later change that removed the
+redirect from `requireScope` would leave the two pages working — and silently strand the other six,
+which never re-check the role.
 
 ## Step 4: six states stand in for the missing trainer variant
 
@@ -294,6 +309,13 @@ with `withTenantAccess(snapshot, tenantAccess)`, which rewrites **only** an `ok`
 question rather than the tenancy one: a wrong fold turns "you belong to no school" into "no batches yet"
 and offers an import the caller cannot perform.
 
+The verdict arrives by two routes, and only one of them is cheap. A page holding `requireScope`'s
+profile folds `tenantAccessOf(profile)` — a pure membership count, no extra read. `billing` and `report`
+instead call `deriveTenantAccess` on the raw `ProfileSnapshot` they fetched for the trainer guard, which
+is what keeps their snapshot shaped like every other consumer's. `app/(dashboard)/tenant-access.ts` is
+the third door — a `cache()`d `resolveTenantAccess()` — and it currently has **no importer at all**;
+`billing`/`report` reach past it precisely because they already hold a snapshot.
+
 Discarding the trainer's *page* is not the same as trimming the *payload*. `deriveTrainerMetrics`
 destructures the four billing keys out of the shared summary so they are absent from the object rather
 than merely unrendered; `/trainer` calls unscoped `getBatchesSnapshot()` and lets `can_read_batch` limit
@@ -329,6 +351,9 @@ column only show up in markup.
 
 - **A redirect gated on `resolveRouteRole`.** The URL then picks the role and the trainer refusal
   collapses; `resolveTrustedRole`'s doc comment names the failure.
+- **Removing the redirect from `requireScope` because `billing` and `report` still guard.** Those two
+  re-read the role for their own snapshot; the other six pages inherit the refusal only through
+  `requireScope`.
 - **A screen reading `resolveDisplayRole` and assuming something is defended.** It is pure and
   callerless today, so adopting it protects no redirect.
 - **A role check reading anything but `profiles.role`.** Clerk metadata is the historic offender; a
@@ -338,6 +363,8 @@ column only show up in markup.
   message about a concurrent edit that never happened.
 - **`unknown` collapsed into `none`.** Both `resolveRouteScope`'s ordering and `deriveTenantAccess`'s
   switch carry it; a "simplification" tells a provisioned coordinator they were never assigned.
+  `/overview` carries the same split on the unscoped side: `unknown` renders a retry state and never
+  falls through to `none`'s redirect ([`overview/page.tsx`](repo://app/(dashboard)/overview/page.tsx#L24-L31)).
 - **`empty` checked before `error`.** A broken fetch reads as a tidy empty screen and the retry banner
   disappears (rule 19).
 - **A dead `cache()`.** Two profile reads per request is a cost until the page consumes a snapshot the
@@ -356,4 +383,5 @@ bug even when it returns the right answer, because it signals the query was writ
 redirect still fires and viewer writes still fail at the policy. The subtle version is a build that gates
 a redirect on the preview — correct for every office role, broken for exactly the one role a URL can
 claim. Per-table policy detail, including why `batches` admits only `admin`/`coordinator` on UPDATE, is
-on [Supabase Data Model and RLS](../architecture/data-model-and-rls.md).
+on [Supabase Data Model and RLS](../architecture/data-model-and-rls.md). UI-side state and control rules
+are in `RULES.md` §4.

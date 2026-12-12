@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6172ccf88f5e8618bdba87e8061f212f162c30af2a1038c367727aaadbe6bb32",
+  "claims": [
+    {
+      "id": "claim_45b656611f094028ba8795125385cb16",
+      "statement": "The audit's acceptance rule closes a finding only when its regression test passes and an independent agent has checked the diff; F-01/F-02 then close locally only, because applying to the hosted project is the owner's manual step gated by RULES.md rule 36.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L130-L145",
+          "version": "repo-lines-v1:sha256:c94c37f480b8c027d97541cb4289032f225d8e2735d5ad28de8a1b54c4882ddd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZjRkMTQzNGM1MTU0OGYzZDMwNWE2ZWU5NjQ1M2MxODlmYTNlMjMwYTU4YThhNjgyYjBkMzVmYTU4YWNlNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxYzcwODczM2NmNDM0MGZiYmZhMTI2YzRhNjJjYThlYzIxNmEwNWI5NTAzMjEzZTZjY2M5N2RiZTNiNGQ0NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1NTAzODI0NTgxNDgzMjU2MDc0MzA5NjgzNDQwZDAxY2JkMTk2MGE3YThkYWU0MTE3YjJiNTk5MmFiOTc4OTgifQ"
+        },
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md",
+          "version": "repo-file-v1:sha256:7338a7527b630bacaffa5f5cb3af817190c46ee50ae0f765c0bf39b2c0a47b0c"
+        }
+      ]
+    },
+    {
+      "id": "claim_e37100b6b509496dbe99f215e57aba5c",
+      "statement": "The register holds 1 Critical, 6 High, 1 conditional High, 15 Medium and 6 Low findings; F-01 is the only Critical and F-02 is High and must ship in the same migration, because F-02 re-opens F-01.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L31-L66",
+          "version": "repo-lines-v1:sha256:7f2b6256d276544b511f2123216c8039b4562a39e8349f32e121fcb30608803b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MTViMmRiNGVmM2FlZWRiNDNhMGViZmQyNTYzMDEyMmNlNjM3YzcwMmQwZWRlMjliNjY2ODU5ZjNhYjMwMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyOWFhZjkzNmE1ODc3ZjFlYjQ4YzFlN2Y2NTMxMTYyMjFhMWMwZTNkZjJlNDA1MGE2OTVjM2Y5MDM2YzU3NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZmVlNDNlNWEwYzkzZDQ3MTY0M2NjZmQyYzEzZjdhOGM2ZWRmZDkzMzE2Y2I3ZDFkYzQzNWYxYWViYWFlMGEifQ"
+        },
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L5-L8",
+          "version": "repo-lines-v1:sha256:5457033a26fa9d4deb39b4be69883061ab4af8e7fb60dea5b953d5ff29e8c9a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczMjUwYjRjMDI1YTE5NDIyNDhhMTg0MmYxNjMyZTI0NmI3YjM2NWUxMzE0NmIyNzc2NzcwZDA2YjMxY2QwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMzZDg5YTVkYTE2OTdmMjBjNWEyNDQxMWI2OTRlYTYyMzZhNzQzNmFkZjYxOTZiZThmZTMyMjQ4N2Y3ZTViZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYxZGFjMzQ4OTJlOWJhMzNlMjJhZmRjYzM5NjYwNDgwOGZkZWQ5NTRmMjBmYzE4YTUwNzIyY2IxZTJhMzkwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY2MjkwYzIxYjVmODI2MDBkYzZmMzhiM2FkOWI5NTc1YTBmNWZlMjkzOTUyMDY3MDg5ZWNkYWVmMmVlYWE0NiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L1-L20",
+          "version": "repo-lines-v1:sha256:a098fadc4a261b8a3b8cc0afc182dfc47ef6690d30f8aebffc8d6ff446f66abf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlODhkZDM5ZGU4MmI5ZmU3NzdlY2UzYjRiOWVmNzNlN2JjNGJmYjIzNGVjMTM2NTRiMDU3NzFmMGQyZGFkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZDg3YTIzNTM4NDE2MjkxYWYzYTRlMzUwZTE5ZWEwMjRhNWM2NGViZTE3NDQ0YzA5M2EyNzFmYjQ3ZTFhOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NjBmZTBhMzI0MmNkMGZmNmEwYzc1ZTRkN2RhMTg2MzQwNzc1ZTVhZDJiNzE1MTZiMTI1NWVhZjAwYmZlMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c323931c34df401388eea19767a484c3",
+      "statement": "F-03 (a global role) is a design decision awaiting an ADR rather than a patch: item 1.1 works around it by letting an admin change a role only when they belong to every school that person belongs to, and per-school roles mean moving role onto the membership row.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L140-L156",
+          "version": "repo-lines-v1:sha256:5dccfb76faade48c8272054aff234e5a7f209d1aabb74763c74da13b76d7a76f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjFhNGVkYTI5NzA2N2M5ZTBiYmRiMjg3NjllZjc2NWIxZDJkOTJmYzdjOWEyZWI5ODczYjJlNGQ3ZmJkZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZTVkMjMxMTViYTRlMWE5Nzk2ZjYyZGMxYzhmOTc5MzkzZGU3YjdhNDEzYTIyNDJkYTcyMWJhMDI4YzY1NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZTkwMjc0NGRhYTIyNmMyZTQ1ZjZkZWY2MWFlYjVjYjM4OWVmMmM1NDQyZTljYWZmZWEwNDZiYzBjNTM2OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYTM4OWQxOTE3MmRkOTJhODI2MDFlMTViODE4Mjc3NmZiOGU3NWM0YmRiMDFjOTI3MmUwZDY1YmI4MTY1MGIifQ"
+        },
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L40-L43",
+          "version": "repo-lines-v1:sha256:f57f908326594f5ddac34e929417036fe7ceab5a56758baed1a6c57593e65f35:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFkNDBhOGE1NDliNDA2OTRkY2MyMjcxNTg0ZjliMjQ2NTcyZDFmM2NjNjNkZjA1Njk4ZDI3ODBlN2FmZWJmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRlZjAwY2Y3YTQyZmVkNDBkNDA0MDA0OTFkM2VlM2MxNDE0OWViYzNjOGNiMWM0ZDQ1ZjY5NmQyYmIzZWRjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJjN2QwYWJhYzUxNGU4YWJiNDMyZDQxNWY1ZGE5MWU4ODM3ZjA2NjZiNzRhMGMxMTA3Y2ZhZWMyZTZmNjhkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzExMjc0MWNkODBmMzdkZDUxOTRjOTQ2MzZkMGIzZGI2ZTU2Y2VjYTkzNzJhOThmMDRlYWFmOWIzZGQ2Y2NhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d164b55c23094104b62c2238d8d4451b",
+      "statement": "RULES.md rule 30 fixes the platform admin's reach to the school registry only, so extending it to a compliance table or letting it seat itself needs its own ADR.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L100-L113",
+          "version": "repo-lines-v1:sha256:b0b9832fa243c741481d0d4fbb210cee4dd938ec75bedfd924bb4b6507a2c27d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMzg3ZTRjNDdkYTY4Y2EzY2M4MTljYzkzMzVkZTI5MzdhOGU5ODg2NTQ2YjRmYTUzYzhjNDRmYzhhZGQwZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTZhMTUyYWY1OGY5ZTczZDZkZjVkZTA0NjRlM2FjNTc5NDI4MGE0MGI3YjNiNTBlZmRiOTM3ZmQzNTU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MWU0YTZjN2M1MjRhZWEwODg4MGQwZDI2N2ViMGI2OGUxZmM5ZGMzNGZlNDAzNGJjYjA1ZjFhZjk3YzY4ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODY4OWZmNGRlZDRhMWRmZjE4M2FlOTdmYzYyNjQ2ODE0MTMzZmI5ZTFjZjQwMGVmMzZjMjhhZmEwZmQ1ZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b744c66d0c844534a3089aaef7d91ea6",
+      "statement": "Remediation is staged in waves 0-4 with two independent approval gates — owner approval of a plan item, then the owner applying it by hand — and Wave 0's read-only catalog and data queries must come first because the live policies may not match the migration's drop-policy names.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md",
+          "version": "repo-file-v1:sha256:7338a7527b630bacaffa5f5cb3af817190c46ee50ae0f765c0bf39b2c0a47b0c"
+        }
+      ]
+    },
+    {
+      "id": "claim_6af71f67367748a594c695712e659c05",
+      "statement": "The audit's premise is RULES.md rule 1: the Supabase URL and anon key are public and every signed-in user holds their own token, so any user can call PostgREST directly and only RLS decides.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L13-L16",
+          "version": "repo-lines-v1:sha256:acfb802148d3ebd5844bab8a495de36a4919b3f4957c9b70e8108c51dad5328a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyYzM0MzZlMTZlNGM2YzJiNzRmYWMwYTgyYTI5Y2YyNzE1YTI0NWY4MjAzYWMyNmQzMWJiNzdmNGY2Y2Q3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk1NWFhM2ZkNWUyMTFkMWI2OTQ2NWI2NDg0YWE4MzBjMzNjZmI3ZjkwZWQzNWNjYjI2NzEwNjQwMzMzOWUxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZlYjBhMTAwYTgwNDE2MTMxOTUxNGVkMzFmNjhiMzI5YWI2ZjllOWQ4MzZhNGUzNDA4OTBkNTkzNGZjNjM5YiJ9"
+        },
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L24-L30",
+          "version": "repo-lines-v1:sha256:3caff018944beb40d92eaa255862f2ff2b944834e8581d714bdaa23dd92f7b1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhkZGIzYzg3NTQzM2VmYmU0ZjE3ZTUwODJjYWY4OGRmYWJlYmM5ZDhkYjUzOGViZGRhMjA2NTcwMzAxMTJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ3NGM3ODhjMGU2NTA5NTA0MDAxZWJlZmEzOTI0NmY5MWRlZTViNmM0YWE1ZjVjMmM4ZDg4YWZhOTFiYTZiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ0M2Q1NDgwMWRhYzJmOWVlMjVjZDUwZmJlNzA2ZWZjMzAxNDkzOTE4NDY5NjkxZTdkMDQ0MzFhYmI1MTlhZiJ9"
+        },
+        {
+          "resource": "repo://docs/security/SECURITY_SCOPE.md#L14-L26",
+          "version": "repo-lines-v1:sha256:b49ba4846f3100c2f1515b4cd936e570820eebd7d0001afeb693e534187cde1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MzNlNjU3ODQwNTBhMDllN2RhMjlhMTU3OWFhY2IxZjhhN2U0MTZkN2NjYmY1ZWJhMzlkYjhkNmNiZmE4ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MmE4N2ZmNTc1NGQzYjE2NDRkZjU0ZTIzOWQzODY2MjE1NDg5OTM2ZWNjMGNhOTRjNmI5ZTI4Y2Q4ZDc4MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19b346a0c91349c1abc92ffc46e780ba",
+      "statement": "The hardening migration fixes the root cause of F-01 with four tools — security definer boolean helpers in app_private, a grant update (role, is_active, full_name) column privilege with the table-wide grant removed, rewritten policies repeating the predicate in WITH CHECK, and an identity guard trigger plus a first-membership serialization trigger.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L24-L40",
+          "version": "repo-lines-v1:sha256:9acbcde3bc107f9f0b83dfebbefc102aadd83267c0e07f43cc2d6e374c7b2f37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5M2U4NTYxY2YxZDdiMzUwODhjMjI4ZjI2OTQxOGNkMGVmMGRkYWQzMzI3OTI5Y2QwN2M5MmI1YWY1NmU2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDQwYThhNTQ5YjQwNjk0ZGNjMjI3MTU4NGY5YjI0NjU3MmQxZjNjYzYzZGYwNTY5OGQyNzgwZTdhZmViZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NjBmZTBhMzI0MmNkMGZmNmEwYzc1ZTRkN2RhMTg2MzQwNzc1ZTVhZDJiNzE1MTZiMTI1NWVhZjAwYmZlMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YWIyOWZkMDlmNTMxNWZmNjZmZDY0MDkxNDg2YmVmMGQ2NDRmN2NlY2Y3MjJlZmY3ZGRjYzBmZTQ4NWZhNTIifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L427-L477",
+          "version": "repo-lines-v1:sha256:0adbbe75b1df86cb2574d01b26a622e860e48bd6e9a2b721761795381e9c9364:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWM4NWU5MTAxNjlkZTQxOGZiOTI5ZWE1MDIyMzIxNzA2NzliZjdmMGJkMDVlY2E2MDQzYjc5M2I0NzQxOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM5OTNhM2IyY2VhMDNkNDNiMDVjZjcwMjBiNTBjMzk1MmFmNThkY2MwMDRiZTUwMWNhMjVmY2M4NWUxMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YTcxZTk1NTkyYTUyYjEwYjkzMjFmZmY2M2E2YWY2NTU5NzU3ZjFlZTYzN2NhZWYzM2RlYjU3MmZiYzA2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d66fbce948e040b19a30be4e336061b4",
+      "statement": "The one-default-per-profile partial unique index lands inside a do-block that raises a NOTICE and skips the index if a profile already holds two defaults, so a skip leaves the security fix intact; the pre-check query is in the file header.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L46-L59",
+          "version": "repo-lines-v1:sha256:9980a273ab8649a57c038502f7d6579f7ff082c9f3ea1224afc1c5724e964ce8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNzFhMWM1ODEwZDVhNDMxOTY0ZmMxN2QxYjM2Yjc0MzkxMzRjN2VjZmJiNDAxNjJiZDIwNDMzN2E0NTY4YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZGEzZWI5ODIyYzZiODA1ZDk5NmQ1M2U2NDliNzhiYjM1YTdhYzg3M2YxNDU2ZGU2MGQ2Y2MzZWI4M2ZlYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MTEwYjhkNzkwNGQ2NGY0NTUyZDc5NTRiNGNiZThhOTZhYjVjNjFjYTY3ZGI4MzZkMDgwZjE2YzI1M2ExOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYzc5NzQ0M2JkMGU2Mzg0MTg4NTEyYTFjNjI1MmQxMDU4ODU4M2E5NTRmMDI1ZDIxNjk3ODAwMGMwYzhmYmYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L136-L146",
+          "version": "repo-lines-v1:sha256:1c029957c20d72a791494b65e822eeb06c081a0bba95dce4c64d6d542e2c77f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZjVjZTEzODk0YjY2NzY2NDliOGMzZmMzZWY1MDQ2MDJjZTVmMzZiNWYyYjczN2NhOWM0OTEwZmYyMDYwMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMzEyOGJhNDlkM2JiZmE3ZGE2ZjllZDQ4MDNmMDJmYTM1MzczMjBkZjBjMjRkZjhmYjNlMTUxNGUzY2MyZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMGUyZjlkNTJmMjZjZjZiNzc5ZjU5NWQ5NWExMDljNzYxODU1NDM0ODFjYjE3NDAzMGY0ZDRiN2ZjODcxNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2967241bc00a467aa429875682dfe2f7",
+      "statement": "modules/tenancy/data/users.ts is written to work both before and after the migration: it writes only role and full_name to profiles, keeps findUserByEmail's not-registered result ambiguous so a lookup leaks no other tenant's membership, and still writes is_default: false on membership insert.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L142-L190",
+          "version": "repo-lines-v1:sha256:86e6c1faf917d0a8eef0fb0496866b811700c5372220e3abc74a019a6dd4e7d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYmVkZjRiNzdhZDA0YzRlNGEyMGE4ZjkwZGI2NjkzYTRjZmYzOTI4OWZkYmU3NDUzY2Y2NzA4ZGZhMzMwM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZjIxZmUxNTU4NGUwNDJlOWQ0MTg2YmM1MDc5YmZkZjk1NjU1N2IxNWZmMjhiM2VhZDc5NjdmY2M1ZmQ2ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYjVhZTkzZTIwYTg3Mzg0ZTlhZWU0MmM4YWEyZTMzY2U2YWM4NzczMmRmNGFiMDRkYmM4YjNkNDk2ODM3YzgifQ"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L288-L330",
+          "version": "repo-lines-v1:sha256:539e6617a1afd7999a703c7ea7961dc4af6d497c5880ed27cca2c09fc267db30:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZmYxZTFmODdmNTIzOTM4ODVjODlmYmUxNWVjNTdkZjI4NGNhNmZmNTRiYTFmMjYyNWNkMWY5N2Q0NGU3NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OGJjMDg2NDQ4NGE5YWE0NWM3YzU3NzI5NjA5NDE2YmIyMTEzOGQ1ZWMwYzk1OWQ3NmRkZjBiMDNjMDcyNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_71d27c5228b54e53819aabb55b8917a5",
+      "statement": "Because PostgREST offers no multi-statement transaction, assignUserAccess writes the role before the membership and compensates with restorePriorRole on insert failure; real atomicity is deferred to a single assign-user function.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L336-L367",
+          "version": "repo-lines-v1:sha256:177f335073d7d9bf171c990e8a8defb143af16d61561d956044a2c8311332b02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YTY2M2E2MDljNzliZTQ2ZTgzM2RjNThjMjRjOWQ5ZDM2MjliODI0MDlkN2JkMTBjOGFiNjhkZjliYjY3NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzOTdlMmY3ZTQzMDExYzU3OGE2ZDc3ZjEwM2YzN2EzNjk1N2I3ZTNhNGEzMmYyOWZjNGNmODk5MmNlOWE3NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNmI2YTc5OTdlYjRhMGRjZWQwZjJlZWZhNTY0ZjY4OWVkNTEzNDNkNzk2YWVjYTUzYmI0ODdlOWU4NjFmN2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b8d1683c79249eeb78b016d25c46ed2",
+      "statement": "Item 1.1 was verified by profile_membership_hardening.test.sql with 91 of 91 cases passing with the migration and 43 failing without it, and by a concurrency script that shows session B blocking on A's lock then failing with 42501 while the trigger is present and both sessions committing with it dropped.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md",
+          "version": "repo-file-v1:sha256:7338a7527b630bacaffa5f5cb3af817190c46ee50ae0f765c0bf39b2c0a47b0c"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh",
+          "version": "repo-file-v1:sha256:c1da92b369493be4d5f475cd3932b9b1d8ed5286151db2ca3abd677bec41ce7a"
+        },
+        {
+          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql",
+          "version": "repo-file-v1:sha256:5a56d8dabf5ace1d1f603525c2a1cb22a4d6c06ba37c710b300352852902e4a0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b083e4bccb834482980cafaf1ea4db32",
+      "statement": "The verification evidence has stated limits: tests ran on plain Postgres 16 with stand-ins for the auth and storage schemas, a real local stack reset is still outstanding, and tsc reports one pre-existing error in the documents page unrelated to the change.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md",
+          "version": "repo-file-v1:sha256:7338a7527b630bacaffa5f5cb3af817190c46ee50ae0f765c0bf39b2c0a47b0c"
+        },
+        {
+          "resource": "repo://supabase/tests/README.md#L1-L16",
+          "version": "repo-lines-v1:sha256:1fed7d9d14632a02f97a8ea9e431cc878161afe871f19888c508f8abf5c92bf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NDE3MTMwZGU5ZmRkMjQ4YmVhZWJlM2Q4YWNkNTEzZWQ4YmI4NmJiYmI0MDg5OWU2ZWI2OWU4ZTA3M2IwMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NzlhOTg3MWYyODIwZDNmODM3ZGEzZjYwZDFiODkwMzc2Y2Y4NGMxZWIyMDhjNDgwZDc2OGZjZTQ1MDI0YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MTljOGM5M2ExMDcxZDQwZTgxYWQ4ZWJlNDAzYjVlMGU4NzdiOGU1Mzc4ZDRhZjI4ODRjNWNiNDFmNzdhMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0bcc0556f194ca0a80cfe0f79390ef9",
+      "statement": "Rolling back 20261117120000 re-opens F-01 as Critical and F-02 with it, so the rollback is meant only for a broken assign-user flow and the Add user screen must be switched off at the same time; no other finding changes state because no other finding has a fix.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql#L1-L12",
+          "version": "repo-lines-v1:sha256:1c66f5fbb425ae28754b25e9f62eafe350239b6df299f124c48a529bbceec775:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMmJiMDMwODUzNzY1Zjk1YzEwMGQwMWJjM2EwNWU2NDBjNDRlZGE3ZDFhMzExMzk4ZjlkZGUxOThjMmU2MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZmVjZjc2OGZlYmNhZTVhNWU3YzhhN2FlMzk0OTEwZTliMTliZGY5MGIyYzRjMGJlMjAzODAzOTBkNGU2M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNTQxNmZlNTZhMjE4MDQ1NWRlZDkzMTJlYWJkYjA2N2NlMmU2ZDI0MmE5ZTVkOTM2NWY1OWMyMDNjNTg1M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81510f03a7234687982f197f2cca6e70",
+      "statement": "The rollback restores the old policies from 20260904120000 and 20260906114735 and the table-wide grants, but deliberately does not re-grant anon on profiles because RLS already denied it.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql#L109-L113",
+          "version": "repo-lines-v1:sha256:c9845078e6d57d8b3f423524e25f2df36942820715ad00d3e58259780066a737:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBmMTkyYjI1M2YzMjQ2NzU2MDY4Y2Y5MGI0NmExNTMxMGRmYzE3MjIzYTYxNDJiY2QwOWNiYjE4YzlmZDdiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExMmJhZWMwYjI4NzFmNDY0NTkzMDI0ZWE5MTM5MjY2ZTNkMWU1MzlmYTk1MjE1YThhZTZkMzNmZWZmMDdiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ3YTI2ZTc1MmMyZjFmMTkyN2NjMmVkOTE3NzNjNjkzMjFiYzJkOTY1ODIwYWMyZTk3ODFhNmE5MDljZjkxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJkZTEzZjAxNGU3MWJiOWI2Y2VjNzRkYWIzMDgzMjAwNDAyMWU0NmQ1YTRjN2M4ZjA0YjFmMmVkMDI0OWQ0NiJ9"
+        },
+        {
+          "resource": "repo://supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql#L9-L18",
+          "version": "repo-lines-v1:sha256:9b1c24af9fd6989df36593c437f8457d59df625a8696eb0337f8be4847d2f24d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmFhYWVhZGE3MWVhZDRiMGZjZjlkZDhkYTAxMzk1ZjAxYjcyYzkxMDdkNzc3ZTk3ZGY4NDc3NTNlNTAyNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MWFmZWMyZTBhY2EzNGQ3Y2VhYjU1NzEwYWY4ZTQ3MDc2MmZlZWJmNzU2MWI3NGQ4NGY3Mzg5NmQ0YWRmNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZTY3ZTZmZGNlMTc3OGZmN2IzOTJkZTYwNTk0ZmQxNmZiZmNlY2NjZTNkMDc4N2MyYjI5MzU3ODllNGY0ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNDc4ZDA5MWYzMmRhNWU5YjVmMmYxMDc4ZTMwZmU4Mzk3OTQ4YWMwN2Q1MzcyNDkzNzUyMDNjMzkwOThlYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10ae050fdf3b4e329290418c0e961f9b",
+      "statement": "While the migration is unapplied, three markers must stay in step: the header's STATUS: NOT APPLIED line, the ledger's 2026-11-17 block (file and objects both not applied), and the is_default: false comment in users.ts; the ledger, not a file header, is the authority on applied state.",
+      "evidence": [
+        {
+          "resource": "repo://modules/tenancy/data/users.ts#L299-L308",
+          "version": "repo-lines-v1:sha256:77b14eda47758265463aafa6318481e1017bbd854c8806ab904ea932ca7b4d10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MTI3ZjdjODExYmRiNGE5ODNiYjJkZjRjNzM3MzU1Y2NmOTNjNTc5M2ZkZDcxOTEyZjc2ZGM0M2JhMWM4MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmIzMjRmNjNlNjdiM2Q3YWY1YzY3N2RjZTgxMmIxYzg0ZGRkNDFiM2U2Mjk0YWIwOWQ0OWU2NGQ3OWZjNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYjllMDZmZTE4OGEzMjMxZDUwN2RkMDQ3NDcxOTlmMzM2ODRmNDMyZWM5NzE5MzdiNjY0NTI4MjkxYzVhMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YjdjZmFkMTNlMmM1MmMwMTFhYzdjMTgyNzdjOWM2MTdiMWQwN2RjYzcwYTIyZGJlNWEyOTI0ODRmMDA3OGUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L11-L13",
+          "version": "repo-lines-v1:sha256:1f040bd7456bdfafda620cf0a5ae631fc9be045ae4a7636605e8fc26a53ab0a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMzZWFiZGJmZjNmMGNjZWRmZmZkNTg3OGQxOGRkOGYzYmRlZmZjNTAzZjMyYjIzZDY5MTlkZGIyNzk1NjhiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzNGY0YjA3YTZmZjdkMmFhNWQwMDY0ZjQ5MGUyZDAzNWJjMTgzMmZjZGNiNDIxNDMwMzMwMDVmM2RiZTk5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWYxZWE1ZGNmN2U1ODI1NjYyMzA4NGRmM2Q2ZjM0ODFlNGJhYzJmYWE1MjA3M2UyOTk0MTk1NWE1NDU2N2ExOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhmMjZjNzg4NzVmMWVlZmYwNWMyY2UwOGMwMmFiMDc5YjAzN2UzY2FlZWNiODMxZWExNTYwNDIxODI4NzMxYiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L128-L135",
+          "version": "repo-lines-v1:sha256:b106af48a8036f95096956b797bd2c144df1ccb609c3b2c0f8b5fb4dc3f1a7ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE2NDM1YTI2N2U2NTZkNjg1YTE3YzAzYjRiY2RiZWE0YjdmNTNjMDI0NGQ4ZjQ3NGViZDcxYTI4MTNlMTI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjliZDFhZjBkZTdkNzNkMGFkZmU5NTBhNzNiZGRhMGI0OTM5NzY5ZGQxNWNkNTEyMTE5NTM3ZDE1YjE0ZDcyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI2MThmNDVhZDExOWNjNTYzNDBlZDlhYjU3MWRhMTkwMGU1NDQ1MTY2ODc2MTQ1NWNmNjk0YmEyYzlkOWJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg2OTM4OGE1MDg5MmE0ZTY3ZWIxYzI3N2FlZGQwNzVkY2JkODU3NWU0Nzc2YmE2M2VhM2JkYjVlNTM2NTIyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e9fead8afee404ea053ee7648daa252",
+      "statement": "A change to a policy, trigger or column privilege owes a case in profile_membership_hardening.test.sql, plus a concurrency run if it touches the first-membership path, with both the with-migration and without-migration results pasted into the PR.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md",
+          "version": "repo-file-v1:sha256:cc48b0028ca5a3d1557fd9ec2589636d23f4b3b0816397dd231d6b18ccc10868"
+        },
+        {
+          "resource": "repo://supabase/tests/README.md#L1-L16",
+          "version": "repo-lines-v1:sha256:1fed7d9d14632a02f97a8ea9e431cc878161afe871f19888c508f8abf5c92bf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NDE3MTMwZGU5ZmRkMjQ4YmVhZWJlM2Q4YWNkNTEzZWQ4YmI4NmJiYmI0MDg5OWU2ZWI2OWU4ZTA3M2IwMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NzlhOTg3MWYyODIwZDNmODM3ZGEzZjYwZDFiODkwMzc2Y2Y4NGMxZWIyMDhjNDgwZDc2OGZjZTQ1MDI0YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MTljOGM5M2ExMDcxZDQwZTgxYWQ4ZWJlNDAzYjVlMGU4NzdiOGU1Mzc4ZDRhZjI4ODRjNWNiNDFmNzdhMTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-11T11:52:07.506Z"
+  }
+}
