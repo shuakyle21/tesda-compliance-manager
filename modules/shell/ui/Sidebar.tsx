@@ -285,8 +285,8 @@ export function Sidebar({
 
         {/* User card — links to My Account (/profile) */}
         <div className="sb-user-wrap">
-          <Link href="/profile" className="sb-user" aria-label="My account" onClick={closeDrawer}>
-            <span className="user-avatar" style={{ background: 'var(--color-teal)' }}>{initialsOf(fullName)}</span>
+          <Link href="/profile" className="sb-user" onClick={closeDrawer}>
+            <span className="user-avatar" aria-hidden="true" style={{ background: 'var(--color-teal)' }}>{initialsOf(fullName)}</span>
             <span className="sb-user-text">
               <span className="sb-user-name">{fullName?.trim() || NO_NAME_LABEL}</span>
               {role && <span className={`role-tag ${role}`}>{role}</span>}
@@ -438,7 +438,7 @@ function NavRow({ item, active, onNavigate, onOp }: { item: NavItem; active: boo
   }
 
   return (
-    <Link href={item.href} className={`sb-nav-item${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined} onClick={onNavigate}>
+    <Link href={item.href} className={`sb-nav-item${active ? ' active' : ''}${item.label === 'All schools' ? ' plain' : ''}`} aria-current={active ? 'page' : undefined} onClick={onNavigate}>
       {inner}
     </Link>
   );

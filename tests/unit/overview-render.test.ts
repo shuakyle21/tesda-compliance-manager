@@ -77,8 +77,9 @@ describe('SchoolsOverview', () => {
     expect(out).toContain('3 schools you manage');
     expect(out).toContain('Data as of');
     // 3 ongoing batches (the blocked one is not active), 25 + 20 + 22 scholars.
-    expect(html).toContain('aria-label="Active batches: 3. 67 scholars enrolled · across 3 schools."');
-    expect(html).toContain('aria-label="Managed schools: 3. 2 with active batches."');
+    // The KPI links carry no aria-label: their visible text is the accessible name.
+    expect(out).toContain('67 scholars enrolled · across 3 schools');
+    expect(out).toContain('2 with active batches');
     expect(out).not.toContain('Next billing due: ');
     expect(out).toContain('Urgent · AKB Technical School');
     expect(out).toContain('Urgent · Nenita Farm School');

@@ -93,7 +93,8 @@ export function MetricCard({ label, value, sub, variant = 'neutral', iconName, h
   } as const;
 
   return href ? (
-    <Link href={href} className="metric-card-link" style={style} aria-label={ariaLabel}>{body}</Link>
+    // No aria-label on the link: its visible text is its accessible name (WCAG 2.5.3).
+    <Link href={href} className="metric-card-link" style={style}>{body}</Link>
   ) : (
     <div role="group" style={style} aria-label={ariaLabel}>{body}</div>
   );
