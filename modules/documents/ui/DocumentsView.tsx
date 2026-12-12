@@ -74,6 +74,8 @@ function completenessPctLabel(pct: number | null): string {
   return pct === null ? '—' : `${pct}%`;
 }
 
+// "Critical" is the domain's word for a document billing depends on. On screen it
+// reads as a severity ("8/8 critical" beside 100%), so the UI says "required".
 function completenessSubLabel(c: CompletenessSummary): string {
   return c.pct === null ? 'No required documents tracked' : `${c.ok} of ${c.total} required verified`;
 }
@@ -300,7 +302,7 @@ function Header() {
   return (
     <div className="page-head">
       <h1>Documents</h1>
-      <span className="subline">Critical documents must be verified before billing.</span>
+      <span className="subline">Required documents must be verified before billing.</span>
     </div>
   );
 }
