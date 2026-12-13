@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: Architecture Overview — Stack, Auth Chain and Module Catalog
-description: The map of TVI-CAMS — what the system is and is not, the locked-down stack, the Clerk → proxy.ts → requireAuthenticatedUser() → anon-key client → RLS auth chain with its two by-design exceptions, the ESLint-enforced app → modules → shared → lib/supabase import model, a one-line-per-module catalog including the three README-only stubs, and the ADR-first docs precedence chain.
+description: The map of TVI-CAMS — what the system is and is not, the locked-down stack, the Clerk → proxy.ts → requireAuthenticatedUser() → anon-key client → RLS auth chain with its two sanctioned exceptions, the ESLint-enforced app → modules → shared → lib/supabase import model, a one-line-per-module catalog including the three README-only stubs, the four-way scope verdict, and the ADR-first docs precedence chain.
 tags: [architecture, overview, nextjs, supabase, clerk, rls, module-boundaries, adr]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T12:02:17.805Z
+    at: 2026-12-13T09:51:35.844Z
 sources:
   - id: openwiki-source-10906e03e3f3530d2d51e5ab
     resource: repo://.claude/hooks/protect-static-dirs.sh
@@ -163,14 +163,14 @@ sources:
     resource: repo://tests/unit/supabase-server.test.ts
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T09:51:35.844Z" }
 ---
 
 # Architecture Overview
 
-TVI-CAMS is an internal multi-tenant compliance working layer for TVI schools running TESDA scholarship batches (TWSP/CFSP): batch lifecycle, documents, LAMR evidence, attendance, and TESDA billing documents generated from populated `.docx` templates. **TESDA SIS/T2MIS/BSRS remain authoritative and this tool never holds official standing**; no UI copy may imply official approval or submission ([`RULES.md`](../../RULES.md) rule 27, locked by [ADR-001](../../docs/adr/ADR-001-billing-and-domain-model.md)).
+TVI-CAMS is an internal multi-tenant compliance working layer for TVI schools running TESDA scholarship batches (TWSP/CFSP): batch lifecycle, documents, LAMR evidence, attendance, and TESDA billing documents generated from populated `.docx` templates. **TESDA SIS/T2MIS/BSRS remain authoritative and this tool never holds official standing**; no UI copy may imply official approval or submission ([`RULES.md`](../../RULES.md) rule 27, locked by [`ADR-001`](../../docs/adr/ADR-001-billing-and-domain-model.md)).
 
-This page is the map. Each section names the neighbour that owns its depth; none of them is re-explained here.
+This page is the map. Each section names the neighbour that owns its depth; none of that depth is repeated here.
 
 ## What the system is, and is not
 
@@ -178,21 +178,21 @@ This page is the map. Each section names the neighbour that owns its depth; none
 - **Not a TESDA portal.** Nothing here submits or approves; the copy boundary is rule 27.
 - **Not an Express app.** A Node/TypeScript backend is documented as future-only in [`CLAUDE.md`](../../CLAUDE.md); do not build it or treat it as present.
 - **Not a place for business logic in `app/`.** Routes fetch through a module's `data/` and compose module `ui/` (rule 11); other code goes inside its owning module (rule 12) — [Module Boundaries and the Data Layer Pattern](module-boundaries-and-data-pattern.md).
-- **No design-system page.** UI constraints are [`RULES.md` §4](../../RULES.md), rules 21–26 — six mandatory states on every data screen, status by text + icon, semantic tokens only. A `design-system.md` page was deliberately retired, so do not go looking for one.
+- **No separate design-system page.** UI constraints are [`RULES.md` §4](../../RULES.md), rules 21–26: no emoji, IBM Plex, semantic tokens only, status by text + icon, six mandatory states on every data screen, Server Components by default. Look in `RULES.md`, not in a wiki page.
 
 ## Stack
 
 | Concern | Choice | Why it matters here |
 | --- | --- | --- |
-| Framework | Next.js 16 App Router (`next ^16.4.6`) | Server Components by default (rule 26) — and the layout gate only works because RSC renders per request |
-| Dev / build | `next dev --webpack`; `next build` | Dev pins webpack while [`next.config.ts`](../../next.config.ts) sets a Turbopack `root`; the config also sets `experimental.agentUpgrade: "security"`, so a Next upgrade is a security-relevant change |
-| UI / language | React `19.2.4`, TypeScript `strict` (`tsconfig.json`) | checked by `pnpm exec tsc --noEmit`, which has no npm script |
+| Framework | Next.js 16 App Router (`next ^16.4.6`) | Server Components by default (rule 26) — and the layout gate only works because a layout is an RSC that renders per request |
+| Dev / build | `next dev --webpack`; `next build` | Dev pins webpack while [`next.config.ts`](../../next.config.ts) sets a Turbopack `root` and `experimental.agentUpgrade: "security"`, so a Next upgrade is a security-relevant change |
+| UI / language | React `19.2.4`, TypeScript `strict` | checked by `pnpm exec tsc --noEmit`, which has no npm script |
 | Identity | Clerk `@clerk/nextjs ^7.4.1` | `ClerkProvider` sits in the root [`app/layout.tsx`](../../app/layout.tsx); Clerk is identity only, never role authority |
 | Data | hosted Supabase (Postgres + Storage) | RLS on that database is the security boundary (rule 1) |
-| Tests | Vitest 4 (`tests/unit/`) and Playwright (`e2e/`) | two harnesses — [`vitest.config.mts`](../../vitest.config.mts) and [`playwright.config.ts`](../../playwright.config.ts), the latter booting its own dev server |
+| Tests | Vitest 4 (`tests/unit/`) and Playwright (`e2e/`) | two harnesses — [`vitest.config.mts`](../../vitest.config.mts), [`playwright.config.ts`](../../playwright.config.ts), the latter booting its own dev server |
 | Runtime | pnpm `9.15.4`, Node ≥ 22 | hard-required: Vitest 4's rolldown throws `ERR_INVALID_ARG_VALUE` on Node 21 before any test loads |
 
-**Environment.** Supabase is configured by `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; [`lib/supabase/server.ts`](../../lib/supabase/server.ts) checks them through `isSupabaseConfigured()` and every data function turns their absence into an `unconfigured` snapshot before it ever builds a client. [`.env.example`](../../.env.example) is narrower — it ships only the Clerk E2E pair (`CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, which must be `pk_test_*`/`sk_test_*`) and the `E2E_CLERK_USER_*` credentials Playwright signs in with — so a fresh clone gets its local values from [Quickstart](../quickstart.md), not from the example file.
+**Environment.** Supabase is configured by `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; [`lib/supabase/server.ts`](../../lib/supabase/server.ts) checks them through `isSupabaseConfigured()` and every data function turns their absence into an `unconfigured` snapshot before it ever builds a client. [`.env.example`](../../.env.example) is narrower — it ships only the Clerk E2E pair (`CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, which must be `pk_test_*`/`sk_test_*`) and the `E2E_CLERK_USER_*` credentials Playwright signs in with — so a fresh clone takes its local values from [Quickstart](../quickstart.md), not from the example file.
 
 Feature work is organised as one module per PRD FR inside `modules/`, not by file type (DDD-influenced, TES-68).
 
@@ -209,20 +209,20 @@ sequenceDiagram
     participant C as lib/supabase/server.ts
     participant DB as Postgres + RLS
     B->>P: GET /t/akb/billing
-    P->>P: stamp x-pathname (no gate, no redirect)
+    P->>P: stamp x-pathname, no gate and no redirect
     P->>L: forward
-    L->>L: requireAuthenticatedUser() → redirect('/sign-in') if no userId
-    L->>C: Promise.all([getProfileSnapshot, resolveIsPlatformAdmin])
-    C->>C: accessToken callback → throw NO_CLERK_TOKEN_MESSAGE if no token
-    C->>DB: query with the Clerk session token (anon key + sub claim)
+    L->>L: requireAuthenticatedUser redirects to /sign-in if no userId
+    L->>C: Promise.all of getProfileSnapshot and resolveIsPlatformAdmin
+    C->>C: accessToken callback throws NO_CLERK_TOKEN_MESSAGE if no token
+    C->>DB: query with the Clerk session token (anon key plus sub claim)
     DB-->>C: RLS decides every row
-    L-->>B: shell + children
+    L-->>B: shell and children
 ```
 
-Routing depth — the tree, the scope arms, the `/trainer` exception, the legacy-redirect factory — is on [Routing, Layout Gates and the Request Path](nextjs-routing-and-request-path.md). Three facts a reader must not invert:
+Routing depth — the tree, the scope arms, the trainer refusal, the legacy-redirect factory — is on [Routing, Layout Gates and the Request Path](nextjs-routing-and-request-path.md). Three facts a reader must not invert:
 
-1. **`proxy.ts` is context injection, not a gate.** It is `clerkMiddleware` whose only work is copying the pathname into an `x-pathname` header; its matcher excludes static assets and *re-adds* `__clerk` and `api`/`trpc` so the Clerk webhook is not short-circuited. No session check, no redirect. Commenting out `requireAuthenticatedUser()` would leave the whole `(dashboard)` group open — that is exactly what [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) tests.
-2. **`app/(dashboard)/layout.tsx` is the only authentication gate.** Its first statement is `requireAuthenticatedUser()` — the four-line function in [`modules/auth/data/auth.ts`](../../modules/auth/data/auth.ts) that redirects to `/sign-in` when the Clerk `userId` is missing. Clerk deprecated `createRouteMatcher` in favour of exactly this. **A route outside `(dashboard)` is unguarded until it calls the gate itself**: [`app/api-docs/page.tsx`](../../app/api-docs/page.tsx) does, and `GET /api/health` returns a bare `{status: "ok"}` with no check at all.
+1. **`proxy.ts` is context injection, not a gate.** It is `clerkMiddleware` whose only work is copying the pathname into an `x-pathname` header; its matcher excludes static assets and *re-adds* `__clerk` and `api`/`trpc` so the Clerk webhook is not short-circuited. No session check, no redirect.
+2. **`app/(dashboard)/layout.tsx` is the only authentication gate.** Its first statement is `requireAuthenticatedUser()` — the four-line function in [`modules/auth/data/auth.ts`](../../modules/auth/data/auth.ts) that redirects to `/sign-in` when the Clerk `userId` is missing. Clerk deprecated `createRouteMatcher` in favour of exactly this. **A route outside `(dashboard)` is unguarded until it calls the gate itself**: [`app/api-docs/page.tsx`](../../app/api-docs/page.tsx) does; `GET /api/health` returns a bare `{status: "ok"}` with no check at all. [`e2e/auth.spec.ts`](../../e2e/auth.spec.ts) is the standing proof — an anonymous `/dashboard` lands on `/sign-in` because of the layout, not the proxy.
 3. **One identity read feeds the shell.** The layout runs `Promise.all([getProfileSnapshot, resolveIsPlatformAdmin])` and derives the admin-only nav row, name, tenant list and default school from that one snapshot, passing `isPlatformAdmin` as a *separate* boolean. A failed read yields `null` role and no tenants, so the shell renders a smaller, honest menu — hiding, not denying, which is why the route and the Server Action re-check.
 
 **Failure modes.** [`lib/supabase/server.ts`](../../lib/supabase/server.ts) builds an **anon-key** client (Clerk's native third-party auth, not a JWT template — the schema needs no claim beyond `sub`) whose `accessToken` callback returns the session token. A missing token **throws `NO_CLERK_TOKEN_MESSAGE` rather than degrading to an `anon` client**: anon answers zero rows with no error, indistinguishable from "this user has no batches", and for a compliance tool the silent outcome is the dangerous one. The throw is lazy — it fires inside the callback when the query runs — so each caller's `catch` maps it to `sync-failed`. Separately, `isSupabaseConfigured()` yields `unconfigured` when env vars are absent, and neither state may substitute mock data; `sync-failed` must keep its banner (rule 19). [`/api/debug/auth-check`](../../app/api/debug/auth-check/route.ts) tells the two token verdicts apart in dev (404 in production, rule 6). The browser mirror in [`lib/supabase/client.ts`](../../lib/supabase/client.ts) has no callers — reads go through module `data/`.
@@ -232,18 +232,18 @@ Routing depth — the tree, the scope arms, the `/trainer` exception, the legacy
 
 **RLS makes every authorization decision** from that identity. Policy-map and helper-chain mechanics are on [Supabase Data Model and RLS Policies](data-model-and-rls.md); the runtime boundary is on [Tenant Isolation and RLS](tenant-isolation-and-rls.md).
 
-Two routes sit outside the gate by design: `GET /api/openapi.json` checks `getAuthUserId()` itself and answers `401`, and `POST /api/webhooks/clerk` is unauthenticated because it verifies Clerk's body signature with `verifyWebhook`. That webhook is the only `service_role` path — route → [`modules/auth/data/provisioning.ts`](../../modules/auth/data/provisioning.ts), which creates profiles as `viewer` and flips `is_active = false` on delete. **The service role is confined there because it bypasses RLS entirely**; no other path lacks a `sub` to scope by (rule 3). `SUPABASE_SERVICE_ROLE_KEY` is never `NEXT_PUBLIC_`-prefixed and never read outside [`lib/supabase/service.ts`](../../lib/supabase/service.ts) — see [Auth and Provisioning](../modules/auth-and-provisioning.md).
+**Two sanctioned exceptions** sit outside the gate. `GET /api/openapi.json` checks `getAuthUserId()` itself and answers `401` — it serves an OpenAPI document, so it has no layout to inherit. `POST /api/webhooks/clerk` is unauthenticated because it verifies Clerk's body signature with `verifyWebhook`; there is no session to scope by. That webhook is the **only `service_role` path** — route → [`modules/auth/data/provisioning.ts`](../../modules/auth/data/provisioning.ts), which creates profiles as `viewer` and flips `is_active = false` on delete. **The service role is confined there because it bypasses RLS entirely**; no other path lacks a `sub` to scope by (rule 3). `SUPABASE_SERVICE_ROLE_KEY` is never `NEXT_PUBLIC_`-prefixed and never read outside [`lib/supabase/service.ts`](../../lib/supabase/service.ts) — see [Auth and Provisioning](../modules/auth-and-provisioning.md).
 
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
 <!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-**Scoped routing.** Tenant context lives in the URL path segment; `/t/<school>/<section>` is a **selection, not an authorization** (rule 2). `scopeForCode` builds a scope only from `profile.tenants`, and queries then add `tenant_id = scope.tenantId` on top of RLS. [`resolveRouteScope`](../../app/(dashboard)/tenant-scope.ts) is `cache()`-wrapped and four-way (`ok`, `no-tenant-access`, `unknown`, `not-a-member` with fallback); [`t/[tenantCode]/layout.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/layout.tsx) renders every non-`ok` arm. `requireScope()` returns `{scope, profile}` or `null` — deliberately not `notFound()`, because layout and page render in parallel and a thrown 404 could race the layout's friendlier arm — and past that a trainer is redirected to `/trainer`, inside the page path so every office screen inherits the refusal even though the layout does not re-run on client-side navigation. Legacy unscoped paths (`/batch-cards`, `/documents` …) are built by [`legacyRoute()`](../../app/(dashboard)/legacy-redirect.tsx) and land on the caller's default school with search params intact. The registry write path, `/schools/new`, is unscoped because a school with no members cannot satisfy a membership-scoped `tenants` policy; it gates on platform admin only, which is a separate axis from `profile_role` (ADR-006, rule 30).
+**Scoped routing.** Tenant context lives in the URL path segment; `/t/<school>/<section>` is a **selection, not an authorization** (rule 2). [`resolveRouteScope`](../../app/(dashboard)/tenant-scope.ts) is `cache()`-wrapped and four-way — `ok`, `no-tenant-access`, `unknown`, and `not-a-member` with a fallback scope — and [`t/[tenantCode]/layout.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/layout.tsx) renders every non-`ok` arm. `requireScope()` returns `{scope, profile}` or `null`, and past that a trainer is redirected to `/trainer` inside the page path, so every office screen inherits the refusal even though the layout does not re-run on client-side navigation. Legacy unscoped paths (`/batch-cards`, `/documents` …) are built by [`legacyRoute()`](../../app/(dashboard)/legacy-redirect.tsx) and land on the caller's default school with search params intact. The registry write path, `/schools/new`, is unscoped because a school with no members cannot satisfy a membership-scoped `tenants` policy; it gates on platform admin only, which is a separate axis from `profiles.role` (ADR-006, rule 30). The arms, the `null` contract and the trainer refusal are on [Routing, Layout Gates and the Request Path](nextjs-routing-and-request-path.md).
 
 ## Role: authority vs. presentation
 
 Authority is `profiles.role` — the column RLS reads — through `resolveTrustedRole` in [`modules/auth/data/role.ts`](../../modules/auth/data/role.ts). Clerk's `publicMetadata` was a fallback that once showed one admin as ADMIN and VIEWER on the same screen, so authority no longer consults it; a user with no profile row resolves `null` and callers narrow to read-only `viewer`. **Every redirect and write decision goes through it**, including the two role-gated screens (`/users/new` refuses non-admins; billing and report redirect trainers), so a `?role=` override can only ever choose a presentation variant. Platform admin is a **second, independent authority axis** (ADR-006): holding `admin` at a school grants nothing on `/schools/new`, and being the operator makes you an admin nowhere.
 
-`resolveDisplayRole(queryRole, trustedRole)` is pure and synchronous, and **nothing in `app/` calls it** — its only consumer is `tests/unit/display-role.test.ts`, so treat it as an available helper, not part of a live request path. `resolveRouteRole` has one live caller, the billing page, and its result goes through `toOfficeRole`; the trainer redirect on that page is decided earlier, on `resolveTrustedRole`, precisely so a real trainer cannot request `?role=admin` and skip it.
+`resolveDisplayRole(queryRole, trustedRole)` is pure and synchronous, and **nothing in `app/` calls it** — its only consumer is [`tests/unit/display-role.test.ts`](../../tests/unit/display-role.test.ts), so treat it as an available helper, not part of a live request path. `resolveRouteRole` has one live caller, the billing page, and its result goes through `toOfficeRole`; the trainer redirect on that page is decided earlier, on `resolveTrustedRole`, precisely so a real trainer cannot request `?role=admin` and skip it.
 
 Admin and coordinator are paired by every policy, so the difference records who someone is, not what they may do. Trimming is server-side, never CSS (rule 5), Server Actions re-derive the role so a rendered form is never the authority, and viewer writes are server-denied (rule 4). End to end on [Tenant Scoping and Role Authority](../workflows/tenant-scoping-and-role-authority.md).
 
@@ -278,12 +278,12 @@ One module per PRD FR plus `shell` — 14 modules, the same set as the ESLint `d
 | `import-export` | FR-10 | RFC 4180 parser and ULI reconciliation plus the T2MIS layout the export builds from — the CSV write path is typechecked but unexecuted, and the modal is not wired; ADR-010 changes the pipeline's shape (batch chosen up front, one transaction) — [page](../modules/import-export.md) |
 | `analytics` | FR-11 | `ui/AnalyticsView.tsx` only — Tremor composition fed by the page's own batches fetch — [page](../modules/analytics-activity-settings-and-shell.md) |
 | `activity` | FR-12 | `data/activity.ts` snapshot feeding the dashboard panel and log feed — same page as `analytics` |
-| `notifications` | FR-13 | README only |
+| `notifications` | FR-13 | README only — alerts are derived on read from the batches a page already loaded |
 | `settings` | FR-14 | `ui/SettingsModal.tsx` only — design-sync overlay; toggles are session-local — same page as `analytics` |
 | `reports` | FR-15 | EGACE/employment domain helpers and the XLSX export, `{domain,ui}` only — [page](../modules/reports-and-t2mis-export.md) |
 | `shell` | (none) | app chrome — a module, not `shared/`, because it carries tenant and data context |
 
-`modules/reports` having no `data/` layer is deliberate, not drift: the report page borrows `modules/batches/data/*` (batches **and** roster) rather than duplicating a fetch. **`reports` is also where a new export unit goes** — `ui/exportXlsx.ts` is the first real-tooling export.
+`modules/reports` having no `data/` layer is deliberate, not drift: the report page borrows `modules/batches/data/*` (batches **and** roster) rather than duplicating a fetch, which is why `reports/ui/exportXlsx.ts` is where a new export unit belongs.
 
 **Three modules carry a `README.md` and nothing else**: `attendance`, `lamr` and `notifications`. Glob `modules/<name>/*` before trusting any "planned" claim about a fourth. Their feature pages sit elsewhere until they are built — attendance eligibility on [Attendance and Dropout Eligibility](../workflows/attendance-and-dropout-eligibility.md). Nothing in `notifications` runs: alerts are derived on read from the batches a page already loaded, inside `modules/batches/domain/attention.ts` and rendered by `modules/batches/ui/dashboard/NeedsAttentionQueue.tsx`, with no cron and no email.
 
@@ -299,7 +299,7 @@ Below the rules the order is fixed and each layer outranks the one beneath. **Th
 docs/adr/  >  docs/MASTER_PRD_SRS.md  >  docs/TRD.md  >  docs/IMPLEMENTATION_PLAN.md
 ```
 
-Read the ADR files directly — each carries its own status line:
+The binding set is **ADR-001, ADR-003, ADR-006, ADR-007 and ADR-008** — read them directly and trust each file's own status line:
 
 - [ADR-001](../../docs/adr/ADR-001-billing-and-domain-model.md) — supersedes *any* conflicting "billing = preparation signal only" wording; billing is a document-generating engine.
 - [ADR-002](../../docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md) — the ported prototype is not the target; ADR-001 is.
@@ -308,7 +308,7 @@ Read the ADR files directly — each carries its own status line:
 - [ADR-005](../../docs/adr/ADR-005-demo-account-tenant-scoping.md) — demo-account scoping; an `ok` snapshot stays authoritative even when empty.
 - [ADR-006](../../docs/adr/ADR-006-platform-admin-and-school-registry.md) — supersedes FR-02's "Super Admin is not implemented". Its boundary is load-bearing: the platform admin's reach is the school registry only, and granting it a compliance table — or letting it seat itself into a tenant — is a boundary change needing its own ADR.
 - [ADR-007](../../docs/adr/ADR-007-attendance-based-dropout-rule.md) — **Accepted**; replaced the fixed ≥5-absence rule with the 20%-or-3-consecutive drop rule.
-- [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) — still `Proposed`; do not code against it as settled.
+- [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) — **Accepted**. It adds a nullable, recorded `batches.billing_deadline` so urgency stops counting down from `end_date`; null means *not recorded*, never *no deadline*, and packet `due_date` stays derived. The column is live and already hand-carried in `database.types.ts`, but the migration that added it is missing from the ledger — the ADR's Applying section says do not `db push`.
 - [ADR-010](../../docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md) — **Accepted**; the roster import attaches to a batch the coordinator chose, all-or-nothing, existing ULIs skipped. The code has not caught up.
 
 `CONTEXT.md` holds the vocabulary the ADRs and code agree on, and `docs/security/` holds the audit record. Rule 30's list is not complete: ADR-009 (NTP batch creation) is cited by ADR-010 and is not in the repository. Never quote the superseded PRD wording for eligibility or billing.

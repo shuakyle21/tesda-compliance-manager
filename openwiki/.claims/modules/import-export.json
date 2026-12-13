@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:393e108613fe30e4008d8bd6f189829a50436fd532f0d0fc7d57efcd6d7059f3",
+  "pageVersion": "sha256:f9e406587d020b64174b0b4ed0297c3dcfd1fccd3cb71b34a0478b4e6458f8f2",
   "claims": [
     {
       "id": "claim_6f9fd758088a42308e57f2fd9d391bc6",
@@ -17,30 +17,34 @@
       "statement": "`ImportCsvModal` is reachable in the app shell not from `app/` but from `modules/shell/ui/Sidebar.tsx`, which maps the Operations item `{ label: 'Import records', op: 'import' }` onto `NavRow`'s `onOp`, closes the drawer, sets `activeOp`, and lets `SidebarOverlays` render the modal; `resolveOperations` filters the row out on trainer routes, so only office users can open it.",
       "evidence": [
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L130-L135",
-          "version": "repo-lines-v1:sha256:45d82244df9806b77d01b0edf1bd36cf2b2093450f9770b36f6e4c3d9411d32b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZjNGFiZWQwZjEyYWM0MjNlMTU0MDU1MTk5MmU3ZjAxYzRjMWUwMDg5ODRmOWQzMDM3ZjdlMmVkYzQ2OWUxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgxZTBlYTM3NzUyMzI5NGZjZGQ5Yzc4M2I3ZmY4NDJmYzdkZTY4NWQ5ZjU5ZDQ4YmJmNmRkYzg0NTY0NTU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlNDhiNWJlOTlhN2FiOGQzMzI3ZjE3MDhmMzYxNmE5OWExZTY4MDdmMDkwNGEzZjAxNzMyZDQxYzdjMDFmNCJ9"
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L129-L136",
+          "version": "repo-lines-v1:sha256:2787f9f163b6cb2893bd2c2fee4b0dd5e82d20dcfd5f85d3152ebf485dc8ff2d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZjNGFiZWQwZjEyYWM0MjNlMTU0MDU1MTk5MmU3ZjAxYzRjMWUwMDg5ODRmOWQzMDM3ZjdlMmVkYzQ2OWUxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkzNzExOTY2MTRlMGJhMGJhMmU3MTYwYTllMDQ2ZmFiMjRkMDU2ZjQzYzg1NGY1NGU5MDU0NWU2YTMxY2MyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgxZTBlYTM3NzUyMzI5NGZjZGQ5Yzc4M2I3ZmY4NDJmYzdkZTY4NWQ5ZjU5ZDQ4YmJmNmRkYzg0NTY0NTU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdlMmVlNTYwMzU4ZTZmM2NiNjM0NzQ5NDBmMDgxNGIyNTcxYWYxZGE4ZTI3OGU5ZDliMmU2ZjA1MzVmNzMwMiJ9"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L270-L279",
-          "version": "repo-lines-v1:sha256:2d05faa67d6721e5c69d857e4c6612d83acf726dcc7e8ac4cf448bc9b23ccca4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYzUxN2MzN2M5NDkyMTExYmRmNTZkY2MyODViNGUzMWRhZjVhNTgzMzE4MGY5ZWNlOWRkYTk1MmZjZWIzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWRjZjE5MTUzZGU2OTI1YTY4NGI3MWVhMDQ0MDFhNjA5MDhkYWMzOTVhYjNhZDE2Y2Q0MjZmY2ZmNjgwNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1Mjc3YjE4ZGQ0NjdhMTRhNDZiMjEyYzQ0NjAzYWQwNGMyOTVkZjhkYmFiZDAwY2VkMmFmYmRkZDRjYWQ4MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2YjY3YmFmOWIxYzk2ZWIwNGZhYjY5NzMyZTA1MTQ1OGIyMmYyNDEwZDljYzA3NjIyMmI0OWYyYTYyOTJhNmEifQ"
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L270-L280",
+          "version": "repo-lines-v1:sha256:25a071ac4a7c9b2da741322789d4db0a5e879e2786fd9a06cc38d76dcf06ecf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjJjMzI0MDZjYTQ2NTU0NDBmYmZjOGE3MGQ4MWQ0Nzk0YTMyNTAxODM3NTAxMWEwNGVlOThkNzlhYjA5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5OGIwNTdiYTczMWQ2ZDVlM2ViMzc4MWNjOTRkNGFmODNjNjEzNDZiMWQ1ZGMxZTE5MDE4MTU0YWIzMjc1MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZjYwODA0NjgyN2I0ODU0YzgzM2M4ZTE0NGM1M2UzMjEyMmVkODY2NmJhNDAxNzI0YWJmNDYwMjc0MWQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmOTZiNWExMGZkMGY5NWRiZjE5ZDBjMjMwMzY0ZGQ0M2YzZDU0N2EwNjU5NGQ2NmY2ZGYxYjM3ZDFjZTc4MmIifQ"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L393-L405",
-          "version": "repo-lines-v1:sha256:e25d7b2cdf3631efde168815e39cc06d1e9d7ee7404792d034c06a263022e1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NzcxNDFkMTkyMzAxM2VhZTZmYzM5YTE0NGZhNDI2NDNjOWZlYjVlMzQ3NmFkOTc5MjAyOGMxYzEzYTcyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OTJhMTVjODJhNTcxYTZkZDEyYTUwNTIwOGQ3MTczMGNlNDg2N2M2M2MwNGRjMjRlNjU2OWUyMDkzZjhkODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMTNiM2FjYzM2OTEyZjg1NWZlMDk2ODA0M2M4MTExYjZhODE3NzYyYzU4NTY2NWU5NjM4ZmJjYWNiNjNjZGMifQ"
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L391-L411",
+          "version": "repo-lines-v1:sha256:ac288093572810c73fa7eb9f350aaa7ee27f401c8a76d6cea166212d35deb888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODY3YTYzODc0ZDM0YTJhMDAyNGMzYWRjYzdjNzExMmM2NjUyMzNiNzZhODQ1YTYxNmNmYjNmZmQzNDQ1OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzI5Njc4NjBhYjgyMjdkZWQzNjk4Yjk2ODMxZDJiNTIzZjgwODMzMmExOTIxYTExYzdiNjcyZDBmODgyNmIifQ"
         },
         {
           "resource": "repo://modules/shell/ui/Sidebar.tsx#L92-L95",
-          "version": "repo-lines-v1:sha256:633c7b834aa31fa427054d553c0afc76673a728914786e408c70604a791f2177:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MWY4NmIwNzE5MDEyOTg3MmVkNzA4ZGNiMjQ4ODMxZGVlY2I3YzMwNzU1ZjgwODBlYTYxOTAzMWViMWQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0ZjQ5OWRkYzQ1OTljNTRhYWI1MGViNjRmZGFmZGI2MzE5YzVhNDk2Y2MxNTU1OTk0YmExNDdmYTY0OTQ0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZhMWM4NmJkYzIzOGE3ZTVkY2UwMTI3ZmVhYmJhZjQzZjU3YjI0ZTllODEyOGUxZGEzMGM0YjU3NzI1OTY0MSJ9"
+          "version": "repo-lines-v1:sha256:6154efcded604bb35641479a2775b1b223f3636ef624ef5312379e2500a12f51:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk2YzdhYjlhMzY4NTVhYTA2ZmE2NjM4ZTU0ZmM4ZjcyMTU2ZmMyZjBmZGQ5ZTUzNDdkZDAwODI3NWU0Njk5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNlNDIxZTliYzdkNDA1OTY4ZDk0ZGVkMjk3NTY5YmFkYzk1ZDljOTUyYmFkMTk5NTlkODdhZWM4M2JhYmFmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZkN2VkZjgyZjc5ZThiOWNkNGMyZmZmYjllNzAzMWExOGY5NDM3ODQ0N2ZmYjU1OWYyNGU5ZTBiNmVkNDI1MiJ9"
         }
       ]
     },
     {
       "id": "claim_cccf7681495144128bae1759c673bc73",
-      "statement": "`tests/unit/sidebar.test.ts` pins the modal's prop surface: the import overlay receives only `onClose` and raises no toast, unlike `SettingsModal` which does get props and an `onSaved` toast.",
+      "statement": "`tests/unit/sidebar.test.ts` pins the modal's prop surface: the import overlay receives exactly `{ onClose }` via `expect(modal.props).toEqual({ onClose })`, unlike `SettingsModal` which does get props and has no `onSaved`.",
       "evidence": [
         {
-          "resource": "repo://tests/unit/sidebar.test.ts#L335-L375",
-          "version": "repo-lines-v1:sha256:7b43cbd0a8bb47667601f9d3a3059ba79151e3693dea7aa84ef506386c215a69:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMjEzNjIwZWExOGMyNTQ5ODFiMTM3ZjQ1NDk1ZGQ1MmViZDc5ODUzMzFjMmI0YmMzZjEyMGVkNzViM2MzMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTFhYjFjNjc3NWRjMTY2OWZlMmJiYTk5NzgwNzk4MzFhY2U0YTZjZDE4YjE3MWJjZTU2ZmMxMGYzOTk0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YjcwZGQxM2Q4MjdkMTU1ZTQ5ZjRhNzQxYjVkOGZkNGU4YTVmMWQ5ZjhhM2ZkYzc4YTQ2YTEzZjgyOTA3NWUifQ"
+          "resource": "repo://tests/unit/sidebar.test.ts#L335-L346",
+          "version": "repo-lines-v1:sha256:0627f29a6b317e50e890a2e2ac2a389cc70409fafb6548154ed01c82ea92c722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYTA1ZTFlNjJjMTgxYWY1NDVlMGVjZjk2MjVmNGVjZWQ1N2JlNjhmNjM4M2Q5YWY2ZmE0ZWQ1OTA5NzdkNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZjEzMTBlMWI2MzliYjVlYmEzOWQzZGE3ZDU5ZTQyODJjMzI0NDc1NmQwNGYzNDI5MTI4MjZmZTcyODY3NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNzIyYTc0MDQ1NjY0ODQyMGM1MzYwMTBmZjQyMWY2M2E2ZGM5Zjk4NDg2YjIyNDJkMjdkNDM2Mjc0OTdlODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNTM3YjYxYTJkZmM1M2RkMzZiYzQ3MmMyYWU5YTA1N2ExZGRhYTg5ODc5MWFiNTllNzhlN2ExZjlhMmRjMjUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/sidebar.test.ts#L351-L366",
+          "version": "repo-lines-v1:sha256:3c2c21dffccabf1113991e643b21250b134544f919a8232b1a93ff9a6851aecc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZTE3YzViOTdhMWUyNzdhMjZlMDI4Zjk1M2E2NmQ5YWU2ZDVkZjM1ZjQ0M2Y2NDIwNjM1NTRjYTFlMzJhMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MmRiOGI3YWY1ZDU3MDlkZGZkOTNjNDU1MjY4YzZkNjAwMWUwNTRkNjAxNWFmZGZhYThmNDk5OTIxZDA4NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2OGUzZWZhNmUwMmFmNWRkYzJlZjU3NmQ0Zjk5MDA1ZmJhOGMxZDZjZTgyNmVkZmZjYzk5NTBlNjRiOGQ5NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNjliNDU1MTg0NGUzMWNkNWZiZjk5ZjI1MzI2M2VlYzZhZDUzMWFkZTA2OGZmNjQ0MjJjZGVjYmI5ZmVkZWIifQ"
         }
       ]
     },
@@ -349,7 +353,7 @@
           "version": "repo-lines-v1:sha256:ddd060be01798fd6fa2a797b088ddb200b2d3718efcea2f4ce320a11daf23376:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZjdkYzk0MWE5NzBjMWQ5ZmIyMzU0YzZjYjg2YmE3OWNhOTZjOTE4ZDBkN2ZhODE3MzQ4NjE2MDU5YzFhMzMifQ"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L92-L95",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L91-L94",
           "version": "repo-lines-v1:sha256:633c7b834aa31fa427054d553c0afc76673a728914786e408c70604a791f2177:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MWY4NmIwNzE5MDEyOTg3MmVkNzA4ZGNiMjQ4ODMxZGVlY2I3YzMwNzU1ZjgwODBlYTYxOTAzMWViMWQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0ZjQ5OWRkYzQ1OTljNTRhYWI1MGViNjRmZGFmZGI2MzE5YzVhNDk2Y2MxNTU1OTk0YmExNDdmYTY0OTQ0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZhMWM4NmJkYzIzOGE3ZTVkY2UwMTI3ZmVhYmJhZjQzZjU3YjI0ZTllODEyOGUxZGEzMGM0YjU3NzI1OTY0MSJ9"
         }
       ]
@@ -553,16 +557,16 @@
       "statement": "The batch a row set is filed under is the single unresolved piece of the wiring: `importLearnersCsv` takes `batchId` as an argument, the modal is opened from a global sidebar with no batch context, and `SidebarOverlays` passes only `onClose` — it has the resolved `tenant` in scope but forwards neither batch nor tenant to `ImportCsvModal`.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/data/learnerImport.ts#L170-L175",
-          "version": "repo-lines-v1:sha256:69ea8543caa83b56a7974f5251ba3507e6f6b3882c326bda1311816423b1fb1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MjYzY2U0ODRlNzA2YzAyODc2MmZjNTA0Nzc1YjIxYTc2NGFlM2U5NTU0MzVkMWI4NWVjZTdjODc2NGM2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM2MTVjNjkzYWFmNTYyZTM5ZTI4N2ZkMGEwMjY1OTE2MjAwMGQ4MDcwMTc3MTVjYjBjM2E0YmUzOGY0YmQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIxNTE5Y2I0ODI4Yzk0NzVmZTMxY2U1NTQ2YzY2ZmU4MWJkNDU2NDhjNjNiMjIzNzQzYTE2MzAzMmFlYTM4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y0ZDE5ZDlhYzNlMTEwZGI5MDg4YWE1NDZmMWMzYTM0ZjEwMWM3ZmVlNzhkN2NmMWY3YjkyZjg0OWU5NzY0MCJ9"
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L170-L178",
+          "version": "repo-lines-v1:sha256:d8e47cd39f1f9d3d8f5909e0285ebaf080a21c82e4bd3a1b18d2e57497ee900d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MjYzY2U0ODRlNzA2YzAyODc2MmZjNTA0Nzc1YjIxYTc2NGFlM2U5NTU0MzVkMWI4NWVjZTdjODc2NGM2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU0YzFkMWM3YTRiYWM1ZWVmZmQ2OTU2ZDg5ZmYyNzhlNjBkYjVhNGZmM2Q2ZTQ3OTRjOGM3YWRjZDQ3YjZkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIxNTE5Y2I0ODI4Yzk0NzVmZTMxY2U1NTQ2YzY2ZmU4MWJkNDU2NDhjNjNiMjIzNzQzYTE2MzAzMmFlYTM4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJkOGFiMWQ0NjUzYjk2NzI1NjcyMjMxMjY0YzExMTY4MTVkZTRlNjkzNGU5NDM1NmY1YmY1YWVkZGJhMTczYiJ9"
         },
         {
-          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L1-L18",
-          "version": "repo-lines-v1:sha256:ddd060be01798fd6fa2a797b088ddb200b2d3718efcea2f4ce320a11daf23376:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZjdkYzk0MWE5NzBjMWQ5ZmIyMzU0YzZjYjg2YmE3OWNhOTZjOTE4ZDBkN2ZhODE3MzQ4NjE2MDU5YzFhMzMifQ"
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L14-L22",
+          "version": "repo-lines-v1:sha256:79a09d9b72a75bf7ea250553e788f4766cae57a88aee3a0743503215df719f24:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwMDliMGFkZWM0N2NjMTc4OGYxNDg4MzdjOGIyZjZiM2U5ZDBjNjI3NmIzZTQwOGRlMGNkYWE0OGI0YmE5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0YzQ0YmI0YWM2OGU3OGI1ZWVkNzMyNzBmZTk0YWFjN2ZjNWJkYzRhZDViMzMxNDA4OWJiNWI4MGZhYjcwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUyN2ZjZGU4MGMxZmIxYzJhMDljMzFiM2Y5MWEzYWMwM2Q0YTA0N2JlMzJmYWI2YWQyMGFmOGMxZjk2MTA1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkwMDZiMDg2ZjI4MTU4YmYzODFkODc2ZDJmZTUxZmRmMmQyNjZhZDIxNzEyNTkwYTFhZDRhYTA5ZDMxYzFiNCJ9"
         },
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L393-L404",
-          "version": "repo-lines-v1:sha256:a67a1fcc031ff16776ea7a4853580e09bb5c18d6c43751109058ed5d1747d331:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NzcxNDFkMTkyMzAxM2VhZTZmYzM5YTE0NGZhNDI2NDNjOWZlYjVlMzQ3NmFkOTc5MjAyOGMxYzEzYTcyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTY4NDc2OWE4MWMzMzU0Y2U1YzFkMDgzYTExMzQ0Zjk2ZjE4M2Q4NzE5ZTAxN2ZiNDVkYzdlYjRkMTBkMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNmEyZDE0N2M4MTJmOTk2ZmU2NDQ2Y2YyNDE5NWM5YjhjMDZjNTNkYWE2ODc4YzE3NTFkMjg0NGUyMTQyMGEifQ"
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L391-L411",
+          "version": "repo-lines-v1:sha256:ac288093572810c73fa7eb9f350aaa7ee27f401c8a76d6cea166212d35deb888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODY3YTYzODc0ZDM0YTJhMDAyNGMzYWRjYzdjNzExMmM2NjUyMzNiNzZhODQ1YTYxNmNmYjNmZmQzNDQ1OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzI5Njc4NjBhYjgyMjdkZWQzNjk4Yjk2ODMxZDJiNTIzZjgwODMzMmExOTIxYTExYzdiNjcyZDBmODgyNmIifQ"
         }
       ]
     },
@@ -731,12 +735,12 @@
       "statement": "`Sidebar` ignores Escape while `activeOp` is set (the trigger is `if (e.key !== 'Escape' || activeOp) return;`) precisely because the op modal is expected to own Escape, so a rewired modal that stops handling it leaves the key dead across the shell.",
       "evidence": [
         {
-          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L18-L22",
-          "version": "repo-lines-v1:sha256:f0fef3d66bef9304dbe0b97f0d2bbd19d5ad7c8be03272ce3b3fbafe4792ae75:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0YzQ0YmI0YWM2OGU3OGI1ZWVkNzMyNzBmZTk0YWFjN2ZjNWJkYzRhZDViMzMxNDA4OWJiNWI4MGZhYjcwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY1OTNkNTUzZGYzNTIxMTdiNjQzZTU4MjJmOWY0ZDM5MWMwYmY3MjBiODJlYzE4ZWE1MTczNjRiNzU4ZGNhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkwMDZiMDg2ZjI4MTU4YmYzODFkODc2ZDJmZTUxZmRmMmQyNjZhZDIxNzEyNTkwYTFhZDRhYTA5ZDMxYzFiNCJ9"
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L20-L24",
+          "version": "repo-lines-v1:sha256:04ed15bfe55daa96b1247b6cbd09f056196dd1bdb4d7a19401dd86f150aa2f39:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzZDkzZWFmZmQ0ZTNjZDQ1NWE2MzU1ZTYzZGY3NTA4MzE4YTVhNzEyZjQ3YWQ3NjQzMzMyMTljODNkMWM1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlYjE2ZjA2N2Q4M2IwMjRhNTQ4NWVkNjUxZTkwZTlmODAwYWRjNTZjZTYyNTY5NzY0YmExOTExN2UxNjU3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhY2ZjMjU3M2UwOTlhOTNkYjllMWM5NjcwYWU2NzUwYmExYzgzZjEzZGIwY2U0OTFiMmI4Y2M3ZjRiOWVlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMwMzZjZDJhMDkyNjU5YzgwNmIwYzg5Y2VhNDVmNzUwMzI0NzU3YTRmZDI4MWRiMmVmMGE2MTBmZjgxMmI2YyJ9"
         },
         {
           "resource": "repo://modules/shell/ui/Sidebar.tsx#L209-L222",
-          "version": "repo-lines-v1:sha256:9ef2aaf5fe4a277254ed1ed9831aa425130d851210fcc3a103aaf8074fbe2746:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjg2ZGRjZGIxNmU0ZDdjODhhZGY1OTA0Yzc5ZmFiYTIwNGI2MDQ5OTllMjgwNzZmNWExNWYxNTRjNjUwNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZTRkMzkyMzJjM2Q3NzVhN2JhZDNhZGZlMDg3MTllNWZhMjQxYzU0NDYyNWU3OWZlNTdlOTA5ODkxNzEwNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYTA4MzVhMWExYmU2MmQzMzFiOWMzOWE4NjY2NjM3MWY4MTRlZWI2NTgyZDE4N2Q1ODg3NTNmZjM0MTc0YjUifQ"
+          "version": "repo-lines-v1:sha256:dd26a6b4dcd46819581e5976a92ec3c606f7108cdeba86e7c18e00f721090c4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YTBlYzQ2MzY1NGJlY2FhM2JjOWFkODYzYzg0Y2YxZjdlZGYxYzJmYzI3NGEyMWQ5YzBlYmY0ZDI2ZDJhNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMWEyODFhYzEwNDk2MTI5MTI1ZTE3MmY1ZmMxYWY4YTdhMWVkNTM3MDgzODg3ZTkwMDUxMjE3MmMxNThhYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlOTFkNmZlZDY4N2QwOTlhMDc3YjM2YTY0ZWUyOWYzMmFhNDdkMzA3YzE2NGM1MWIyZTE1ZmU2ZjViNWY0NGEifQ"
         }
       ]
     },
@@ -955,7 +959,7 @@
       "statement": "The import nav entry uses the `download` icon although it imports.",
       "evidence": [
         {
-          "resource": "repo://modules/shell/ui/Sidebar.tsx#L93-L96",
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L92-L95",
           "version": "repo-lines-v1:sha256:6154efcded604bb35641479a2775b1b223f3636ef624ef5312379e2500a12f51:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk2YzdhYjlhMzY4NTVhYTA2ZmE2NjM4ZTU0ZmM4ZjcyMTU2ZmMyZjBmZGQ5ZTUzNDdkZDAwODI3NWU0Njk5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNlNDIxZTliYzdkNDA1OTY4ZDk0ZGVkMjk3NTY5YmFkYzk1ZDljOTUyYmFkMTk5NTlkODdhZWM4M2JhYmFmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZkN2VkZjgyZjc5ZThiOWNkNGMyZmZmYjllNzAzMWExOGY5NDM3ODQ0N2ZmYjU1OWYyNGU5ZTBiNmVkNDI1MiJ9"
         }
       ]
@@ -1133,10 +1137,170 @@
           "version": "repo-lines-v1:sha256:5791dc9545e37d0a64dcffe21f3999db361002f224949ed56ca68201679a2699:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MWRmZWU5MWMxNGI4NTk0MWE0NDM3YjQxNmZkNGE4YTMyMTg5YzAyNTE4MGM1MGJlZGY4NzZmZjFmM2VmOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYjZhNmM5NzE4MDM2ZjBhMWE4YjQxNzM0M2JkZTRlMWQ2YTExMzNjN2IwMWM0NmEyZjk3YTcxODFhOGU2YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyODg4MWVmN2E2MjEwM2EwOTU0MzNhNDU4MGRkZWZhMGM2NmI4NDIwMTg4NGM0MDk5NTdmYjI5MzY3YzExOGEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b4e2980048b54f7c8ebaa6ff070920f9",
+      "statement": "The import module has no route and no standalone screen: its whole application mount point is one conditional render inside `modules/shell/ui/Sidebar.tsx`, so `app/` never names the component, the module, or `importLearnersCsv`, and the importer's only human entry is a sidebar overlay reachable from every office screen.",
+      "evidence": [
+        {
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L1-L10",
+          "version": "repo-lines-v1:sha256:9209b1438ffd7c249f4329cdbb517a222879434af3809d3de40756bfd265f211:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMjdmY2RlODBjMWZiMWMyYTA5YzMxYjNmOTFhM2FjMDNkNGEwNDdiZTMyZmFiNmFkMjBhZjhjMWY5NjEwNWUifQ"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L20-L20",
+          "version": "repo-lines-v1:sha256:12a902a98b81386cb7eb8fd356d50e8825f275ba161fcfe8144af93c64bc5f57:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJhOTAyYTk4YjgxMzg2Y2I3ZWI4ZmQzNTZkNTBlODgyNWYyNzViYTE2MWZjZmU4MTQ0YWY5M2M2NGJjNWY1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJhOTAyYTk4YjgxMzg2Y2I3ZWI4ZmQzNTZkNTBlODgyNWYyNzViYTE2MWZjZmU4MTQ0YWY5M2M2NGJjNWY1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDIzM2U4Mzk3OGJlNjA2OWY0N2U4MTNmYjQzOWMxMTZkNjU5NjVmNTUyMmZjNTM2NDFjNWMxNzliMzczNWU0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkyOGNjYjA3ZDg2NTliMWY5NTA2YmFmZWY0MDdiNzE3ZWY4YmYyMDgyNzA2ZDlhMmUyMmRiMjU5MTU5OGQ1MiJ9"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L391-L411",
+          "version": "repo-lines-v1:sha256:ac288093572810c73fa7eb9f350aaa7ee27f401c8a76d6cea166212d35deb888:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODY3YTYzODc0ZDM0YTJhMDAyNGMzYWRjYzdjNzExMmM2NjUyMzNiNzZhODQ1YTYxNmNmYjNmZmQzNDQ1OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzI5Njc4NjBhYjgyMjdkZWQzNjk4Yjk2ODMxZDJiNTIzZjgwODMzMmExOTIxYTExYzdiNjcyZDBmODgyNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58334f82540a4e5baf0d34fc474e090f",
+      "statement": "ADR-010 is the accepted decision the roster import is built toward and supersedes ADR-001 R2, S1 and T2, but only one of its five decisions (the coordinator chooses the batch, checked through RLS) matches the shipped code: an all-or-nothing save in one database function, an over-slot warning in a preview, and skipping existing ULIs instead of updating them all post-date the code, and its 'how an assessment result is edited after import' item is still Open.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L1-L6",
+          "version": "repo-lines-v1:sha256:5859e3ab22140a9d898cdb003d279c2e6c06f3e297d8ee01f231482a86ebf983:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3Y2UyY2JlNGVhYTVkNjc5ZTlkNWQyNmQzMGY4M2JmNjAxOTA3NWRmNzU0ZmUzYjI1ZDM2Zjc0MDMxNWY1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFjYjk2ODVjMDhmMWJlNGY5OGZjNDcwZjdmYWY4NzE0MDgzZDQ5NjQ1YzMxNmE0ZmU1YzViNGYzZTUwZWRiNiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L17-L55",
+          "version": "repo-lines-v1:sha256:e13c2df9ed2648a8c1eddb30cf206135fbd6cb1b5d80faacb2491722f49a2592:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YzZmMmU0NzZiNmU1ODdhNmU0ZjUwYjA4ODU3ZDhmNjQ0MTkyMTU1M2Y2NTQxNDFhMGUwZmJmNGQ3NGVlYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MjJhNGY5MjIxYWRiZDQ5ZDViOTEwZDI4ODQwODA0NThkZTg5YjFlMTU0OWUxOGUzNTU0MDM2N2IyNmYyN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNWRiYzc5M2FjYWEyNzdkZTExODhiNzllNDBhOTJlYzU2MTkxYmU5YmQ1MjFmZjQzNzAzOWE5YjQ2NTI2MDYifQ"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L74-L86",
+          "version": "repo-lines-v1:sha256:b6099789fc2254991471dbc3b32b4384ee4d21832ac58892fa7115f8eadd89f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NzUwYjk4NTczNzQyNmE5NjI2ZjJjNDEzN2NkYTIzOWJlNTgyNTM0MmZmZjlhNWNjMmU1NGEyMTNiZDc5ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMTYwYTlmMTQyZDQxM2RlMzQ2NGNlMGRiMDBjNWZhODc1NGViZGFmY2IwYTFiNzcwZWMyNzc5YjYxODQxOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OWU0MGI0YzQzM2NjNGNlOTg0MWVhZWY4ZTM1OWJhYjJjYzdlYmNhYWJlN2RjODZmM2Y2MzNkNzI2YzA3ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L120-L158",
+          "version": "repo-lines-v1:sha256:ecbcf1655b32aa85d9aebd3df71a02c7cd67de4ed861d002260e8f205feb4246:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjMwMTgxY2M3YjQ3ZjRlMmY0N2FlOTMxMGE4Nzc1NTE3NDM5MmEyZGZiMGM5M2ZlYzU1YjdkMWQzNjNlMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjhhNzcwYTVhZGMxMzY0ZWNjOTZjMGRlY2NlYWJlZWEwMTU4YjJhOWVkZjAxZmZjYTQyYjk4NWVkNGM5M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzN2JkYmVkY2IzN2MwZWE0YmNmMDAyMDMxYjYxZDJhZjZmYjdjNGI3OTJkZjY0YmNmYjA5NDJkZTdhNjcyOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc0ec37a6849423f92cc90e61eb518f8",
+      "statement": "ADR-010 decision 3 makes the missing transaction an explicit gap: it requires one database function for the save, in the `create_batches_from_ntp` pattern, because writing `learners` and `learner_details` in separate requests is not enough and is what leaves the persistent `partial` state the code has today.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L36-L46",
+          "version": "repo-lines-v1:sha256:5fbc690c8d71403f4a4e6ca4e008226a738d6d3faf300dd837edc08e022f000a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDZmZDcwNmRmY2ZjZWQyYjNhZTMyNmIwMTFkNGM4ZmY2MTJmMGVkMDZlOTczMzkzNGQ5ZTE3MjZjZmMwYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzN2NiMjY5ZjVhYWQwODJlOGExMjRkYWU4YzU4YjJmZWUzNmNkNjJkZmVmMTA0OWI5OTQyNTkzM2EwMzY1MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOTlkYTU4OTliYTY3ZDkzYTI1MzA2OWNjOTE5ZmQxNDI2Y2E1NmRjZTQ5OTY5N2RkNWQxMTY0NDQ3NDliYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMjA2MzZjZTI1ZDhkN2Q2YzQ2ZmI3MzM1NzI4YzViMDhmNjRmOWE1OTdjMDExM2NmMTA4MmY5Mjg2OWU3MzQifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L160-L218",
+          "version": "repo-lines-v1:sha256:45e30d1e2fc57bc621ad1bddab7d49cc7ba66cb7af9cb33103e0bdd0df9b3add:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMGE3YjVhMjcyMDM1ZTNiNGM4ZWNjZDA3OGU5MWNiMGVjMGE2NzUyZmVmN2FkNmUwYjlmNzNkNzQ1ZjA4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NmFjMzQ0Mzk2NjE4MGI1N2Y1NjhjMTQyODY1OGU3YjAyZGU1ZDA2MGZlZjRiYjVhOThiYjJjNjdmY2QwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9be44525457d481880c92691c04bf402",
+      "statement": "ADR-010 decision 1 puts the batch choice on the coordinator and rules out a file-picked batch because the T2MIS sheet has no reliable batch key: a wrong guess lands scholars under the wrong RQM and changes billing pax and attendance, which is why the soundest fix is moving the importer onto a batch surface rather than importing from the global overlay.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L19-L31",
+          "version": "repo-lines-v1:sha256:55fb061181df41ac5bb59a64cba5c44bb0915e13368dc5a1f870cd01f2ea6af8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyN2I3OTU4ZTM5YjY4MzA1M2ZjODE4Mzc5OWZmYzk1MWM0ZmFiY2U3ZGYzNDBlYjI0ZDBmYjcxODEwZDg2OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTZjOTgxODQ2NGFjMTYyZWMxZThhZDkxYmFkYzk3ZjcwOWUzNjNlZTNmZDMzY2JkZjMyY2QyOWZlNTg0N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMzVkZDE5NWUyZGZlZGMzNDQ3YTU0MjMzZGJkN2JmZWUxOWNhMjM0MmUzYmU5NmE4YzEyZjI3YzA4NDI3MWQifQ"
+        },
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L446-L460",
+          "version": "repo-lines-v1:sha256:65a4ac453a22f127d8f3b9429f1789ec3a3f065d2ab77998dc71c1c5b8b80acf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMjIzNjA4YzFhNjNkZTRkNjc4NjIyZDdmOWFjNjU2ZGRhOTI4ZmQ3MGYxNTc4MGUzNjhjYTc1ZDQ2ZmY2ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmOGU3YWIyYjQ1Zjg5N2IxZTZlZmI4ZmUwYzRkMWQ3Nzc1ODc4NzYzNDY5MzYyYmMzYTQwNTRmMjdjMGYyZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NjcxNzYxNTM5NGFkZGI5NGMxZWYwOWMxYzM4Njg0ZmI2MjE1NTc2MTYyNGQxYTY2YTQ0YjZiNGY2MzBkOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e954f2f807954b79af1ecf728a3b2bc4",
+      "statement": "Even where the batch check exists, a cross-school hole remains in the code: ADR-010 intends the coordinator to pick the batch and the server to check it through RLS, which is the per-batch read `fetchBatchTenant` already performs, but nothing verifies the batch belongs to the tenant the caller is browsing, so a readable `batchId` from another school imports into that school.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L19-L31",
+          "version": "repo-lines-v1:sha256:55fb061181df41ac5bb59a64cba5c44bb0915e13368dc5a1f870cd01f2ea6af8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyN2I3OTU4ZTM5YjY4MzA1M2ZjODE4Mzc5OWZmYzk1MWM0ZmFiY2U3ZGYzNDBlYjI0ZDBmYjcxODEwZDg2OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTZjOTgxODQ2NGFjMTYyZWMxZThhZDkxYmFkYzk3ZjcwOWUzNjNlZTNmZDMzY2JkZjMyY2QyOWZlNTg0N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMzVkZDE5NWUyZGZlZGMzNDQ3YTU0MjMzZGJkN2JmZWUxOWNhMjM0MmUzYmU5NmE4YzEyZjI3YzA4NDI3MWQifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L54-L65",
+          "version": "repo-lines-v1:sha256:d51cc87b362a8191053c2a5080c404ba4a6b94f5244031bb59a2a84ec90ab5c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4YTI5MzgzZDFlMmJlZDM4YjkxZGEyZWMyYjk4ZmE3YzU0MTA2Njk5MjRlNzZiYjkyY2U0YTJkNmZlMjBmOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzZmE2MTU2ZDYzMTkxMTkwZWQ5MmZjMmQ5MWU3NWI3YmYzODk5Mjg5YWI3NTZjMDQ4NWYwZTA1ODEyOTY4MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljZjhkMjczZWFhNTY3NzJjNmYzN2E2MmY3ZDdmNzkyOWY4NjA1NGU4ZTY5YTYyYzcwODM0NmFlYzFlNjE1YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48eb47e53d3a40f7a9b4ac0d3843f763",
+      "statement": "The importer's latent defects are already recorded as one audit finding (F-27): the CSV has no size or row limit and raw database error text reaches the caller, which breaks rule 6, so the finding's verification condition is that unit tests cover each limit before the import is switched on.",
+      "evidence": [
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L446-L460",
+          "version": "repo-lines-v1:sha256:65a4ac453a22f127d8f3b9429f1789ec3a3f065d2ab77998dc71c1c5b8b80acf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMjIzNjA4YzFhNjNkZTRkNjc4NjIyZDdmOWFjNjU2ZGRhOTI4ZmQ3MGYxNTc4MGUzNjhjYTc1ZDQ2ZmY2ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmOGU3YWIyYjQ1Zjg5N2IxZTZlZmI4ZmUwYzRkMWQ3Nzc1ODc4NzYzNDY5MzYyYmMzYTQwNTRmMjdjMGYyZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NjcxNzYxNTM5NGFkZGI5NGMxZWYwOWMxYzM4Njg0ZmI2MjE1NTc2MTYyNGQxYTY2YTQ0YjZiNGY2MzBkOTEifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L1-L21",
+          "version": "repo-lines-v1:sha256:3a298a99320d0fa4cc552a45b3ac3e9b64f5f8c8a6de14f5f5c9dce98b932b35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZWQ3NTZmMGNlZWE2YTZkOWYxOTBhOTQ5Y2ZjMTI1NjYzMGI0YWQ3NTgyN2Q1YWUzN2ZiYzNmOWMyMzgzOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_367f784dadcd4458ad552e4ff5b71188",
+      "statement": "The two enforcement levels are what separate the module's boundaries: the `domains` entry's `import/no-restricted-paths` is `[lint]` so `pnpm lint` fails on a cross-module `data/` import, while keeping the scanner and validator in `domain/` is only rule 14 `[review]`, so nothing stops the parser drifting back into `data/` or gaining an `await`.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L52-L53",
+          "version": "repo-lines-v1:sha256:5319255322194d0738834ad5997cf251ab31ed7b67c07a5bf7683e11d20957bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI2MWJiMGFlZDQwNWE0OWQ5MWQ5MTAxNTZmMDUxMjI5MWM5NTNlZjM4OWYzNWE4OWEwNTkwNWE2N2Q0NjljNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEwYzFjMTExNTExZDliZjY4MzEwOTM5OGM5MjkyMmRlMzUxYTE1YzQxZTQxMWNmNjM4NTVlODEwNDQ0YTU3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM0ZmRlY2U2MDg3MmZjNWI3YTcxNGYwM2MxMGIwZmQ5MTA4MjAwYjg1NzIyNzllOTE1MTBlNDVlZDkyMDljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTk5ZDFiNmMwY2ZmODc1N2E5YzE5YTczYTgyYWQwMGQxZDIzN2MwZTMyZDY5ZTliMTZhZGFjMzIyZTYzYTk4ZCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L38-L46",
+          "version": "repo-lines-v1:sha256:e2765bbbccf49767cf0014eb8ec3a3b173b3cd6b0f1d05b4ef45e4f4638890f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY4ZTE1NWFhNjIzNWI0Zjg4ZWQ1MjYwYjVhZjI0MDZlMTZlMTI4Y2E4NTk0NjhjMDQwZDcxYjk3NTRmYzZkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUyNWU1ZTM4MDY3ZDg5MmIyNWFiOWY1ZWQ5M2UzZWJkMjBjMGQxZjg1MWVkZDRmMTNlMzRhODAyMmQyNzFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYwODU1NTU1YjM3ODBiYzMzOTA4NWZmOWQ3NDI2MzAwNDFmNDJhOGVjZjc1MWI4M2IzNDg4M2YwNGFkNWIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRlMzhhZTkxZWM3M2NmNDEyMGRkODZiZDViNjRhYTA1NjkzNTJhMzg4OTgxZThmNWM5NGJlZThjY2Y2N2M4OCJ9"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L4-L12",
+          "version": "repo-lines-v1:sha256:d3d0099b30ad2c7e808c68a6e06cead233e394b0666da64f14ff33de75ca9903:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ExYzY4NTJkMDI2ZWM5MGY0YWE0MjBjODliM2YyMDM1ZTA2NmI1NWUwYzkxMTczNWNkZmY2ZTQ1M2VjYzgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFlYzg3YTQzODQ1MzM4N2YwNTU0ZGI3OTcyNTQ3YjQ2N2Y0Yjc2YWFmYWJkNzMwYThhMTg5NGE5Nzc5MDg5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_df729008a1b64af59fbb26e96828b118",
+      "statement": "ADR-010 decision 4 supersedes the shipped reconcile-to-update behaviour: existing ULIs are to be skipped and listed, which means a later ADR-010 build stops refreshing even the identity and assessment columns on a re-import and needs its own path for post-import assessment-result edits.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L48-L58",
+          "version": "repo-lines-v1:sha256:c71fd6790d48284959743eee013608d2310db65fbf59699d0e9615cdbd5c2096:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNDNkZDg0NWE5YTAxN2IzZTA0YzA2YmRhOTYxNGFmMGRlMDNmNmE3NWJmOGE4MGI4YTUzYmUxNDg2NzNjNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZmI5ZDVlN2NhMmU5OWEzMzZkMjJlMTIzNzg0MGNiN2UwNmYxODQ4YzYzODM5ZmVhNzA0NjVmN2UwYzlmYWIifQ"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L81-L85",
+          "version": "repo-lines-v1:sha256:78ea61bc2215d2d925079748dbb9b0cca7abf973c7e8a1ea969106842c2af50b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM0Nzc2M2Q1NTM4YmY0MjAxYTVlMzI5ZDE0NGJiYzYxNWUxYzQ1ODJmOTg4ZGVjNzU4NWRiMzAzZjIyNTk2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFhYzdjYWYwOWI1ZTg0OGE2ZGY3Zjg1NTI2M2VkM2U2ODk3MDdlZDJmODkwNDY3M2Y2YjVlMzRhNzhkMGUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRhOWRjZmI3MDdhY2JiNzYzYTU5NWM3ZWFlZDE4NDQyOGFmNGFlMjU4NDJjZWEzNDM0NDIyNjg2ZjEzOTMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQxNjBhOWYxNDJkNDEzZGUzNDY0Y2UwZGIwMGM1ZmE4NzU0ZWJkYWZjYjBhMWI3NzBlYzI3NzliNjE4NDE4YSJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L136-L158",
+          "version": "repo-lines-v1:sha256:10eb63e2f1dd17b43676374a24822d207087d87e724bee2a0318a36d0bfef8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2M2NlYWJhN2RkNjljZTI3M2E5NGUwN2MxYzM4YmExNWFkYWVkZTVhMWFjOTUwNTY1MWMyODA1YmU1Mzg1NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NmFjMzQ0Mzk2NjE4MGI1N2Y1NjhjMTQyODY1OGU3YjAyZGU1ZDA2MGZlZjRiYjVhOThiYjJjNjdmY2QwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzN2JkYmVkY2IzN2MwZWE0YmNmMDAyMDMxYjYxZDJhZjZmYjdjNGI3OTJkZjY0YmNmYjA5NDJkZTdhNjcyOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c53cd1b8bfb4bacb51ec8c4f14ecc10",
+      "statement": "ADR-010 decision 5 keeps batch facts out of the roster file: the file has no column that lands on the batch, schedule and nominal hours (which set `total_sessions`) stay on the batch edit screen, and the write half touches only `learners` and `learner_details`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L60-L67",
+          "version": "repo-lines-v1:sha256:2f4acaae5866759be3db1833c55d3095d05967525b3fd69c093b9fc831d0aec4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M5MjIxYzg5Yzk3NzE2Zjg3ZjBkOGUyYjgwZGY2OTE2ZGVhMGQyN2I3NmZiZTRmMzJjNWExZmY0MDdiMmY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZjZjlhOWEyMmVjMDJmY2I0ZmQyODU1ZDgzMDE1YjAwOTQ2MjQ1MTFhMGViNTc2YjMzZGY4NjYyMjFkNzQyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODIwMzdmMzc0MzI5ZWE1NTE5NGJhODIzNzRiODU1NDQyNWFmOTJjNmIzODcxMDNjMzIwYWUxMGQ3YTdkOWNkYiJ9"
+        },
+        {
+          "resource": "repo://modules/import-export/data/learnerImport.ts#L101-L158",
+          "version": "repo-lines-v1:sha256:5e538ca7e715af4eaad2796b5cbfe10c371044e45346b3178e833b2213d42175:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZjI3ZGM0NzQ3YmI5ZGMzOWJlNDgwNGEwMjBiNmJlNWJiYTE4MGZlNWJjODk2Yjk2ZjlkODRhZDU5ZjMyZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNGU5NWEwNTg0MWE0MGYzOWVmNDVhODIyNTcyNWViZmQ5ODhiMzU3YTgwYzg5MzE2MGFmYWRhOTMwMzBmYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzN2JkYmVkY2IzN2MwZWE0YmNmMDAyMDMxYjYxZDJhZjZmYjdjNGI3OTJkZjY0YmNmYjA5NDJkZTdhNjcyOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a28ecc705b24ab99c90b9143ea4c4d4",
+      "statement": "ADR-010 decision 2 makes an over-slot roster a warning rather than a block, because `approved_slots` is the billing cap that billing already enforces and a coordinator may need to review the excess first — so the import must not refuse the rows, which the code cannot do at all yet because it has no preview step.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L33-L38",
+          "version": "repo-lines-v1:sha256:18c8127933a858082b22bbc854a2791e1d185932f7dbee7012bf5d2d65a8e551:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhMTA3YWM2NjcwMDI4NjIxMmYzMTdjMGMwM2E2NDUxNzgwN2ZiYjE1NTNkM2NiMmU3NDc3YTU4M2ZjZWViMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0YWM1MjBmOWQ3NDA4NzA3MjY0OGNlM2Y3NWFjYTlhNTcwYmE0YTExOWUyOTRkNDc0ZTA5ODE0Y2ZkZTExNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVlNjk5ZGMxNzQ1YTI3YTg1ZDRhYTg5YmZjOWM5OTA5NjQ3NTg2OGI2M2ZhNWUzMzQzZDVhZTkxZTI0NTk3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVjZDQ1ZGEyYjdmODZlNGM0YTAzMTZjNDI4NGVlNGRmZjA1MWNhZjA1NjlkN2I5NjI2MTQwMWVhMDhjZDdlYSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L291-L291",
+          "version": "repo-lines-v1:sha256:58fe67bbd393397a8f2b2533e2d9405e50a85496e9e0eed1dc5afba1bf6be75b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThmZTY3YmJkMzkzMzk3YThmMmIyNTMzZTJkOTQwNWU1MGE4NTQ5NmU5ZTBlZWQxZGM1YWZiYTFiZjZiZTc1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThmZTY3YmJkMzkzMzk3YThmMmIyNTMzZTJkOTQwNWU1MGE4NTQ5NmU5ZTBlZWQxZGM1YWZiYTFiZjZiZTc1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYyMzk0YjkzOTk0Y2RhMjQ4ZWU0ZTg1ZWQyNGM3NWFhZGFkMTcyNDNkZTdkNDhiZTQ5N2RkNmYzYmE5MWEwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU5YzcxNTJlYmY1MDRkMzAzOGFjNDcwNmFhMTViMzk1ZTQ5ZjE3Y2FmNTU5YWEyY2RlNzNhMjI1YTcwZWFkYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T11:52:07.506Z"
+    "at": "2026-12-13T09:51:35.844Z"
   }
 }

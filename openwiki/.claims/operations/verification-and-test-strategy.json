@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:efcdd75db6c36c490b317274241fca3f29a41d9f174d8b4ef681d5acc01664c7",
+  "pageVersion": "sha256:a8150e23f04ea6d0fe88968671d92cecb54102d3d9fddf0b05d49c9f037f62e9",
   "claims": [
     {
       "id": "claim_3161f57f9e3044309c9b4373865a42e2",
@@ -118,11 +118,11 @@
     },
     {
       "id": "claim_53725d3b776e45bdae57a905b9d66cb8",
-      "statement": "The one test that does read the clock, through the mapper's `daysUntil`, freezes it with `vi.setSystemTime` in `beforeEach` and restores with `vi.useRealTimers` in `afterEach`, asserting a day count derived from two fixed calendar dates.",
+      "statement": "The one test that exercises a real clock, through the mapper's `daysUntil`, freezes it with `vi.setSystemTime` on `2026-06-01T00:00:00.000Z` in `beforeEach` and restores with `vi.useRealTimers` in `afterEach`, asserting a day count (19) derived from two fixed calendar dates, and pinning the `Infinity`-never-`NaN` sentinel for a null or unparseable deadline in the same block.",
       "evidence": [
         {
-          "resource": "repo://tests/unit/batches.test.ts#L145-L159",
-          "version": "repo-lines-v1:sha256:c03c8d9ef7921b9b1e7739d2e8e6b953e2b7dec36282486ac8b09952a85e6f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTc4MGFlOWVmMDQxNGQ3MzQ0YzI1YTQwMjlhYzlhMDQxMzkzNWUwYjViYzJmYjUwMDJjMTUxYWIwMDVmNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NmEzZDY4Y2E4MGEzMzJiODRlNWFhOWI4ZGFkMjk1MTI5NTgxN2M0MjBlZWZhYWQyYWVlOWYwODI1YjNmM2QifQ"
+          "resource": "repo://tests/unit/batches.test.ts#L142-L175",
+          "version": "repo-lines-v1:sha256:b4cbf7fafb54ef1270d61dcb60ba64eb99ada17d225c3af5f08c91a716e52723:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmM1NDQyY2VmNmEyM2I2YjRmYzk0YWVmMzBmYmVlNmE3NzE0MzAyNTc4NzQ3NWY0ZmE1MzFmNzY4YjBlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzNWQzNGZiYWMzNDEyMDNlNmU0ZjNjYTNiMDlhY2Y2MTIzMjQ0NDIzMWE0MWZkYjc1N2M3Njg3ZTAxZGEzMzUifQ"
         }
       ]
     },
@@ -192,7 +192,7 @@
         },
         {
           "resource": "repo://docs/adr/ADR-005-demo-account-tenant-scoping.md",
-          "version": "repo-file-v1:sha256:e35d38d9905dc29e0c6889bf26b0be55190623b0d8a955c25584d6ec1e93bbbd"
+          "version": "repo-file-v1:sha256:30085dff09c0cea96c22779ef44f080d4517739fbb64ee91de9aaaf8f51d47bc"
         },
         {
           "resource": "repo://supabase/seeds/dev_profile_memberships.sql#L1-L10",
@@ -366,15 +366,15 @@
     },
     {
       "id": "claim_9cd59478cee844428e479b604210256d",
-      "statement": "`vi.setSystemTime` is called exactly once in the entire suite — in `batches.test.ts`'s days-to-billing block, hooked in `beforeEach` with `vi.useRealTimers()` in `afterEach` — because the production mapper is the only place a real clock is read; the rest of the suite takes its as-of date as input, which is the preferred shape.",
+      "statement": "`vi.setSystemTime` is called exactly once in the entire suite — in `batches.test.ts`'s days-to-billing block, hooked in `beforeEach` with `vi.useRealTimers()` in `afterEach`, and `vi.useFakeTimers` appears nowhere — because the production mapper is the only place a real clock is read; the rest of the suite takes its as-of date as input, which is the preferred shape.",
       "evidence": [
         {
-          "resource": "repo://tests/unit/batches.test.ts#L145-L159",
-          "version": "repo-lines-v1:sha256:c03c8d9ef7921b9b1e7739d2e8e6b953e2b7dec36282486ac8b09952a85e6f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTc4MGFlOWVmMDQxNGQ3MzQ0YzI1YTQwMjlhYzlhMDQxMzkzNWUwYjViYzJmYjUwMDJjMTUxYWIwMDVmNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NmEzZDY4Y2E4MGEzMzJiODRlNWFhOWI4ZGFkMjk1MTI5NTgxN2M0MjBlZWZhYWQyYWVlOWYwODI1YjNmM2QifQ"
+          "resource": "repo://tests/unit/batches.test.ts#L142-L160",
+          "version": "repo-lines-v1:sha256:80060ede77d6dd10fdf7cb76b078e336ae408bc4b7d59d5fdfa5151b03a93c86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmM1NDQyY2VmNmEyM2I2YjRmYzk0YWVmMzBmYmVlNmE3NzE0MzAyNTc4NzQ3NWY0ZmE1MzFmNzY4YjBlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMjM1MzdiNWQ5MDg2ZDRkNDQyNjM4ODZlNDJiYjJmNTc0NDQzOWI4YmM5ODYyOWNjOWJjMDgwNzRiMTUwMGEifQ"
         },
         {
-          "resource": "repo://tests/unit/dashboard-domain.test.ts#L12-L46",
-          "version": "repo-lines-v1:sha256:827003718fe1c4d1dd4491ea747922864f4f5b8301dfc899561d5f1316b47fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2QwMjkzNjc1M2VlZWYzMGQ1YTcxNWI2NzY0YTUzN2VmMzRhYmIyYjViZmY2OTY2ZWI0OTJmMzE4MmVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OGZhZWZkM2ZlMmYxMzkwYTA5ZDgxNzU0YTllNDExNzdjODA0YjVmYjRjZWZmMmQyYTVmNDFlYzk4ZWU1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
+          "resource": "repo://tests/unit/dashboard-domain.test.ts#L13-L46",
+          "version": "repo-lines-v1:sha256:f8afe7d3f3ddf7eb29938be7bee205dc2214e47725ba3b0b2bf039c7d9e27195:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Y2QxZmNlNmUyZTY4NzFjYmQxMTBjYjlkMGU1Zjg1MzVjNDMxZTU3NjdkZDM5M2I2MjZmN2RlNzM0NjE2ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YzY0NzlhYWFlNzJiYmVmMGRkZDhhODk2MGI1MDhiZjc0MzY3ZTNiY2Y3ZGQ0NWZhOThjYjkzYzE1MDljYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjZkMjQ3NTFhZDcwZDFhZTkxY2U2NmEyNGQwMWRmNmJkYmRkMWQ3ZWRlNGQ1NDJhNzg4ZWM0NTNjN2Q2NGUifQ"
         }
       ]
     },
@@ -426,11 +426,11 @@
     },
     {
       "id": "claim_55fd458cef9d4ab6b7e9076cf8fd4f6f",
-      "statement": "A spec that has to exercise a real clock calls `vi.setSystemTime` on a fixed as-of date (`2026-06-01T00:00:00.000Z`) in `beforeEach` and restores with `vi.useRealTimers()` in `afterEach`; `vi.setSystemTime` works without a preceding `vi.useFakeTimers()`, and this is the only such call in the suite.",
+      "statement": "A spec that has to exercise a real clock calls `vi.setSystemTime` on a fixed as-of date (`2026-06-01T00:00:00.000Z`) in `beforeEach` and restores with `vi.useRealTimers()` in `afterEach`; `vi.setSystemTime` works without a preceding `vi.useFakeTimers()`, and `batches.test.ts` holds the suite's only such call.",
       "evidence": [
         {
           "resource": "repo://tests/unit/batches.test.ts#L142-L160",
-          "version": "repo-lines-v1:sha256:fb776c8b63e67916c9f0ebf979346ef4880b828b1b89fcb5157c935f76832a3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmM1NDQyY2VmNmEyM2I2YjRmYzk0YWVmMzBmYmVlNmE3NzE0MzAyNTc4NzQ3NWY0ZmE1MzFmNzY4YjBlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMjM1MzdiNWQ5MDg2ZDRkNDQyNjM4ODZlNDJiYjJmNTc0NDQzOWI4YmM5ODYyOWNjOWJjMDgwNzRiMTUwMGEifQ"
+          "version": "repo-lines-v1:sha256:80060ede77d6dd10fdf7cb76b078e336ae408bc4b7d59d5fdfa5151b03a93c86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmM1NDQyY2VmNmEyM2I2YjRmYzk0YWVmMzBmYmVlNmE3NzE0MzAyNTc4NzQ3NWY0ZmE1MzFmNzY4YjBlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMjM1MzdiNWQ5MDg2ZDRkNDQyNjM4ODZlNDJiYjJmNTc0NDQzOWI4YmM5ODYyOWNjOWJjMDgwNzRiMTUwMGEifQ"
         }
       ]
     },
@@ -625,16 +625,6 @@
         {
           "resource": "repo://package.json#L6-L8",
           "version": "repo-lines-v1:sha256:fd2a79bc07e1e35bca5acbc961c392fe885612061f9a3c026112b1b0e8b471a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIzNWJmZjBkYTdiNTY1MTY3NGQ3YjE5YjNhY2M1ZTljYmE4MjZiOTE3YmQ3NTk3OWRlMWFkOGRjZjM0ZWU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM2MzhjNzdkZjk2NzQ3MGQwOTY3M2QzNGVhNDg2OWZjZGUzOWEwZjU3NzQ3OTIyZmMyOTg4MTBmMmQ2YjJlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY1MDVjNjEyY2I0NjgyMzlhMmUyZWM1ZjdiYTUwNDg1Yjg2NTc0YzYxNWJjMDcxOWJmN2YwYTc3OTgzMzgyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4NDA4MzllMzVkYWMwZTk5YmU0MmUyNTkxYjRjODY4YzkwNjFmM2QwM2QwMmI0NWUwNTZhMjMzMmQ3NDM4NiJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_23b7890042ad4bfd9ad832ae45a7a40e",
-      "statement": "`tests/unit/batches.test.ts` is the only `setSystemTime` call in the suite: it freezes `2026-06-01T00:00:00.000Z` in `beforeEach` (no `vi.useFakeTimers()`, which would throw) and restores with `vi.useRealTimers()` in `afterEach`, asserting a day count derived from two fixed calendar dates for the mapper's internal `Date.now()`.",
-      "evidence": [
-        {
-          "resource": "repo://tests/unit/batches.test.ts#L144-L166",
-          "version": "repo-lines-v1:sha256:7debb6ebd3556ce7c80f0924614cf52cc4d2bfc0d6081edd77bed1476212bdb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU0YmI0ZGFiMGEwMzNmZTI5YTQzYTUxOWRlYTEyMWU0M2IyNDE2NjViZjAyZTEzZmRiNDAyNWQyZGMwNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MTBiNjczZDA0MjVjMTlhZWQyYTA5ZTQyOTc0YTc2NzRhMDQ5MjM3OTRlZmRjOWVmMTljNGRkZGFjMGNmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3YTZlOTI4ZDhmZGQ3NjBmY2FmNzEzN2UzZTdjMGU4ZGEzNThjZjg4ZTNmOGEwZGU4MzBjYmQxMmFiYzJiMGEifQ"
         }
       ]
     },
@@ -866,11 +856,11 @@
         },
         {
           "resource": "repo://docs/IMPLEMENTATION_PLAN.md",
-          "version": "repo-file-v1:sha256:b49343cc7e47aec7de574a68e553081189d7fb165334260852c506fa0bf5686f"
+          "version": "repo-file-v1:sha256:2c2ed1d7c7de853314c39ab0430339114efefc706040dd0a17445db36d0ee66e"
         },
         {
           "resource": "repo://tests/unit/tenant-scope.test.ts",
-          "version": "repo-file-v1:sha256:3cf88dda2befa6d49f62bded10d6556f23a2aac317d0241807a39e81cb00d72b"
+          "version": "repo-file-v1:sha256:8678fba8b27c6b8e6475e22df8887539bcfaeae2a2fe594e76ed96ed5c7db098"
         }
       ]
     },
@@ -934,7 +924,7 @@
         },
         {
           "resource": "repo://tests/unit/tenant-scope.test.ts",
-          "version": "repo-file-v1:sha256:3cf88dda2befa6d49f62bded10d6556f23a2aac317d0241807a39e81cb00d72b"
+          "version": "repo-file-v1:sha256:8678fba8b27c6b8e6475e22df8887539bcfaeae2a2fe594e76ed96ed5c7db098"
         }
       ]
     },
@@ -951,10 +941,32 @@
           "version": "repo-lines-v1:sha256:4170de3cf4a6ee8a25a9c169d0d0a12a41974cce0f27c9eb5b32ec3028199475:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiYzA1M2UzMTEzZTgwMDZhYWY4NzFhNWM3MzM0NTYwMzU3NDhmNGZjMTM2MjFmN2I5YjYyM2YyMjBjYjM0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRjMDY0OTBjNzM1M2IxOWRiZjU2MDFiMDNmMmY4NDYzYmQwNmFkNzdlZjk2YjUyODQwOTNiYmM4ODFmZTYwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBkZDg4M2U4YjdkYzNiOTAxMDE3OTYwMjcxNDc2ZWMxMmE3ODNlZjZkMmNjYTVhOWU1OTYwNzgwN2ExODdkMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_02a573c3fe7f47d7bfda855801dd4c36",
+      "statement": "`tests/unit` holds 33 specs; exactly seven of them mock something — `supabase-server` and `auth-provisioning` mock a client, `sign-in-verification`, `sidebar` and `oauth-sign-in` mock the surrounding runtime (the last through a hand-written fake Clerk `signIn` whose delayed `reset()` reproduces the stale-status window), and `rqm-action`/`tenant-scope` mock the dependencies of a decision.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/oauth-sign-in.test.ts#L9-L31",
+          "version": "repo-lines-v1:sha256:7013e518cd11fad2752561b8cf9d8c1e9e75da1200f8776418d0c548a573837b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZDkwNmZmNTNmZGU2YTg2Mjc4YTE5ZjJiYzJmNDk5NzZiNTEwYmE3YWMzNDEwYWY4OWVhYWY2OTMwNGM4MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmN2M2YmI4YzM1NjZjYmQ0ZGI3OTg3NmExNjc5NDVhNGE4NWRjNTc1ZTJkY2FkM2UzYzU1M2YyNjA3MjYyMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1YmU3YTlmZTc4Y2I1ZTUwZWRjZmNmOTlmMjkwMTk1ZTFiNzRiYjc1NmQ1NmUwZGJjNGJkODFhMTMwM2VjOGUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/rqm-action.test.ts#L4-L19",
+          "version": "repo-lines-v1:sha256:dae5066e91977fbe20a9edbe88338f86ba30bd174f14e2945094413a46b26a7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NmYzY2U2MDgyMzQ5NmJlNTgzNzQ4YTRmMDZlNjdiMGZhNGFiZjBmYTBmN2ZiMzk3ODliMjE2ZjA3M2Y2NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzQxZDJjMDhlNmY1MTBiN2U5YTI2NGYzNzhmOWNlMDA0OWE1MDRlMGU3ZWY1ZDY3Y2QzZWE4MTNmODU0NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZTViNDk0MDU2NGEzM2Y3ZTNiZDZhMDExY2UxZDUzM2E3YjUzZDYyZjllYjE4OGQyNjBlZTg4OWEwMmI1M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzliMmNjMzlmYjY5M2E5ZTE0NzNlZjQ5YmMyMjI2ZTAxMjI3OGI1YjFlYTkzMWQzMTY3MDFmNzhjYjc2NmMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/supabase-server.test.ts#L17-L30",
+          "version": "repo-lines-v1:sha256:c1cbf047dc659b91a793eda29e0131218a547e2f171dbe89643a7bcdec52a665:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYTAzNjY4M2JjODRjYjExZDk4YmFiN2RmZDEyOGI4ZTFiMDU1ZDcyNjkzZjljNGJkZDNkN2JmNzU2ZjhhMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjOGQ4MjBlNWVlNTk2YjNiZjUyOTE1NWU5NWY2MTVmYzAyNzdmMmU5YjYyNDg4NGVkNzM1YWM5MTMyMzQ0ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxODM2ODY2YTdiMDczNTFiNTRlNTcwZjZmMDE1OWU2YmJkODQzYzhhYmE0ZDNjNDFhNjMxM2FlNjk3ZDUwZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NGQ0MDQ0MjBjZWIzM2NmMTE3MjI3YmVhZDM1ZTQxM2U3MGQwNzkwYjg3ZWU0MDljY2IzODJlZGNjYzdjZWEifQ"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L7-L14",
+          "version": "repo-lines-v1:sha256:fdbf4aad6327ea51ccf6b1d983712659293545071ee4acf1ee6288b30a6dbff1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVlYjRkMzFhNTQ3YTZiN2I3Yjg4Y2JjN2I0ODllOTEwZGFhYzE4M2FhNmNlZThhZmRjY2Q2YjI1MDAzOWRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyMjhhMjU4MDkzODNiNDJiNjVjMWM4NjM3YWVjOGQ3MmQyZTU5MTZjMDg4YTc5Y2FlZGM2NDkyMjk2MzRmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMwNzQ1ZjRiNTlkNzgwOTc2YTFkZmE0ZGJhNDIzMzlkOGY3NjI3MzkxY2JiOGNjODkwYjIzYWRmNmZiMDM0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYyODFjYmNiMGQ3MWYxODg0YmZlZWIyZGIxZGIxYTI4MzJjOGMyZjY2ODFmZmU5YmVkNGMwNDg5NzBhMjcxNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T12:02:17.805Z"
+    "at": "2026-12-13T09:51:35.844Z"
   }
 }
