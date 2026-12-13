@@ -50,6 +50,7 @@ export function SignInCard() {
   const [code, setCode] = useState('');
   const [useBackup, setUseBackup] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [resent, setResent] = useState(false);
   const [error, setError] = useState<string | null>(
     params.get("reason") === "auth-required"
       ? "Please sign in to continue."
@@ -177,6 +178,23 @@ export function SignInCard() {
         return;
       }
       setError('Could not verify this device. Please try again.');
+    } catch (err) {
+      setError(clerkError(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Resend the device-trust code. Source: signIn.mfa.sendEmailCode() in
+  // @clerk/shared signInFuture.d.ts (same call the first send uses).
+  async function resendTrustCode() {
+    if (!isLoaded || busy) return;
+    setError(null);
+    setBusy(true);
+    try {
+      const { error: sendError } = await signIn.mfa.sendEmailCode();
+      if (sendError) setError(clerkError(sendError));
+      else setResent(true);
     } catch (err) {
       setError(clerkError(err));
     } finally {
@@ -337,7 +355,10 @@ export function SignInCard() {
           busy={busy}
           disabled={disabled}
           onSubmit={confirmTrust}
+          onResend={resendTrustCode}
+          resent={resent}
           onBack={() => {
+            setResent(false);
             setError(null);
             setCode('');
             signIn.reset();
@@ -593,6 +614,8 @@ interface TrustViewProps {
   busy: boolean;
   disabled: boolean;
   onSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+  onResend: () => void;
+  resent: boolean;
   onBack: () => void;
 }
 
@@ -603,6 +626,8 @@ function TrustView({
   busy,
   disabled,
   onSubmit,
+  onResend,
+  resent,
   onBack,
 }: TrustViewProps) {
   return (
@@ -637,6 +662,11 @@ function TrustView({
           {busy ? 'Verifying…' : 'Verify'}
         </button>
       </form>
+
+      <button type="button" className={styles.forgot} onClick={onResend} disabled={disabled}>
+        Resend code
+      </button>
+      {resent && <p role="status">A new code was sent.</p>}
 
       <button type="button" className={styles.back} onClick={onBack}>
         ‹ Back to sign in
