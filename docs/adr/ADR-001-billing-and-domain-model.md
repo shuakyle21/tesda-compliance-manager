@@ -75,7 +75,7 @@ PRD, TRD, and Implementation Plan can cite them without restating them.
 | Book / Learning Materials | — (PESFA only — out of scope) | — |
 
 Worked example (CFSP, Agricultural Crops Production NC II, `AFFACP213`): 360 hrs
-→ 45 days; TSF = 45 × ₱160 = **₱7,200**; New Normal ₱1,000; Insurance ₱100.80;
+gives 45 days; TSF = 45 × ₱160 = **₱7,200**; New Normal ₱1,000; Insurance ₱100.80;
 Entrepreneurship ₱800. All values appear verbatim in Circular 015 s.2026.
 
 ## 4. Billing — General Model
@@ -222,15 +222,15 @@ modules with no matching report; named exactly by module.
 
 The following `docs/MVP_PRD.md` non-goals are **revised**:
 
-1. *"No advanced TESDA-format report generation beyond basic CSV exports"* →
+1. *"No advanced TESDA-format report generation beyond basic CSV exports"* is
    **superseded** for billing: the app generates the official TSF/Allowance,
    Training Cost, and Entrepreneurship billing documents (V2/W1/AA2). It does
    **not** generate Assessment billing (TVI-scope) and does **not** implement an
    official submission workflow.
-2. *"No OCR or document intelligence layer"* → **OCR is deferred, not excluded**
+2. *"No OCR or document intelligence layer"* becomes **OCR is deferred, not excluded**
    (PathA). The attendance schema is designed so OCR can later populate it.
-3. ULI cross-school identity → a **future seam only** (Q1); not built in MVP.
-4. *"No advanced analytics charts" / "no email / no cron"* → **unchanged.**
+3. ULI cross-school identity is a **future seam only** (Q1); not built in MVP.
+4. *"No advanced analytics charts" / "no email / no cron"* stays **unchanged.**
    Alerts are computed on read (JJ1); reconciliation is the TESDA PO's job
    (NoLedger).
 

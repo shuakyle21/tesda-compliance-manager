@@ -1,6 +1,6 @@
 # ADR-008 — Recorded Batch Billing Deadline (dashboard operational signal)
 
-Status: Proposed — awaiting product sign-off and the migration's application
+Status: Accepted. The column is live, but the migration is not recorded in the ledger (see Applying).
 Date: 2026-10-24
 Owner: Product + System Architecture
 Amends: [[ADR-003-billing-packet-queue]] **P5** — for the **batch-level** billing
@@ -37,17 +37,23 @@ canonical, recorded `billing_deadline` on the batch.
 
 ## Consequences
 
-- Until the migration is applied, the column is absent; the mapper reads
-  `row.billing_deadline ?? null`, so every batch shows "not recorded" — honest,
-  and the reason the dashboard shows no countdown yet.
+- The column exists in the live database. The mapper still reads
+  `row.billing_deadline ?? null`, so a batch with no entered deadline shows
+  "not recorded" instead of a guessed countdown.
 - Someone must enter deadlines. There is no import or edit path for this
   column yet; adding one is follow-up work.
-- `lib/supabase/database.types.ts` carries the column by hand ahead of the
-  migration; regenerate after applying it (RULES.md rule 20).
+- `lib/supabase/database.types.ts` carries the column. It was added by hand, so
+  regenerate the file once the ledger is repaired (RULES.md rule 20).
 
 ## Applying
 
-Not applied. RULES.md rule 36: no statement runs against the live project
-without explicit permission. Apply with `apply_migration` only on a yes, then
-rename the file to the version Supabase records (see ADR-007's note on
-recorded versions).
+As of 2026-12-13, `supabase/migrations/README.md` records `batches.billing_deadline`
+as live, but the version `20261024110000` is missing from the migration ledger
+(`list_migrations` does not return it). The other objects in that file are not
+yet checked.
+
+Do not run `db push`, because it would try to apply the file again. Check the
+remaining objects in the SQL editor first, then insert the version into
+`supabase_migrations.schema_migrations`, as was done for the T2MIS migration.
+RULES.md rule 36 still applies: no statement runs against the live project
+without explicit permission.

@@ -327,7 +327,7 @@ Its entire use in this codebase is **one file**: `app/api-docs/SwaggerUIViewer.t
 `dynamic(..., { ssr: false })`, behind `requireAuthenticatedUser()`. An internal,
 auth-gated, client-only developer page — not a product feature any TVI coordinator touches.
 
-So the highest-leverage security action here is not a version bump but a **scope decision**:
+So the most useful security action here is not a version bump but a **scope decision**:
 dropping `swagger-ui-react` retires roughly 14 runtime alerts at once. Note `sprintf-js`
 `CVE-2026-97058` reports **no patched version at all**, so removal is the only route that
 closes it.
@@ -381,7 +381,7 @@ cleanly.
 | **0** | **Correct PR #278's handoff doc, then merge it** | It carries the 4 cast fixes everything else measures against. Its own doc says "Not pushed, no PR" while sitting inside PR #278 — fix that first (J4) | none | **XS** |
 | **1** | **Fix the enum casing** — `'AOU'→'aou'`, `'NTP'→'ntp'` in `database.types.ts:34`, keeping the comments | Takes the build from failing to passing. Nothing else is safe to verify while it is red | **Task 0** | **XS** — 2 literals |
 | **2** | **Fix the sidebar JSX** — restore `<span className="sb-user-name">{fullName?.trim() \|\| NO_NAME_LABEL}</span>` | Visible defect on `main`; two tests already assert the right behaviour, so they verify the fix for you | none (can ride with 1) | **XS** |
-| **3** | **Add a CI job running `tsc`, `vitest`, `lint`, `build` on every PR** | Without it, 1 and 2 recur. The single highest-leverage change here | 1, 2 green first | **S** — one workflow file |
+| **3** | **Add a CI job running `tsc`, `vitest`, `lint`, `build` on every PR** | Without it, 1 and 2 recur. The single most useful change here | 1, 2 green first | **S** — one workflow file |
 | **4** | **Resume Supabase, then re-verify the migration table** | Gates every live claim, and settles #243 (G4) | dashboard access | **S**, then **M** |
 | **5** | **Build `modules/attendance/domain/eligibility.ts`** (after re-cutting ADR-007 as a *new* additive migration) | Where you were actually heading. Pure domain logic, unit-testable, unblocks billing tranches | 4, #243 | **M** |
 

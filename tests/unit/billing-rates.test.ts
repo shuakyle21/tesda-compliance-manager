@@ -33,9 +33,9 @@ describe('billing text is built from the rate constants', () => {
     const tsf = buildStatement(fixtureBatch(), 'tsf_allowance', tenant);
     expect(tsf.columns.find((c) => c.key === 'tsf')?.label).toBe('TSF (45×₱160)');
     expect(tsf.summary.map((l) => l.label)).toEqual([
-      'TSF — 45 days × ₱160 × 2',
-      'New Normal Assistance — ₱1,000 × 2',
-      'Accident Insurance — ₱100.80 × 2',
+      'TSF: 45 days at ₱160 a day, for 2 scholars',
+      'New Normal Assistance: ₱1,000, for 2 scholars',
+      'Accident Insurance: ₱100.80, for 2 scholars',
     ]);
     const ent = buildStatement(fixtureBatch(), 'entrepreneurship', tenant);
     expect(ent.summary[0].label).toBe('₱800 × 2 scholars');
@@ -60,7 +60,7 @@ describe('unmapped qualification', () => {
     expect(tsfDaysFor('Not In The Table')).toBeNull();
   });
 
-  it('statement shows "—" and says the rate is unavailable', () => {
+  it('statement shows the missing-value placeholder and says the rate is unavailable', () => {
     const s = buildStatement(unmapped, 'training_cost', tenant);
     expect(s.grandTotal).toBeNull();
     expect(s.grandTotalLabel).toBe('—');
@@ -75,9 +75,9 @@ describe('unmapped qualification', () => {
     expect(s.grandWords).toBe('—');
     expect(s.unavailableReason).toBe('Rate unavailable for this qualification');
     expect(s.summary.map((l) => l.label)).toEqual([
-      'TSF — Rate unavailable for this qualification',
-      'New Normal Assistance — ₱1,000 × 2',
-      'Accident Insurance — ₱100.80 × 2',
+      'TSF: Rate unavailable for this qualification',
+      'New Normal Assistance: ₱1,000, for 2 scholars',
+      'Accident Insurance: ₱100.80, for 2 scholars',
     ]);
     expect(s.summary[1].amount).toBe('₱2,000.00');
   });

@@ -97,7 +97,7 @@ describe('attentionItems', () => {
     expect(docs).toEqual([{ kind: 'documents-missing', severity: 'due', batchId: 'BAT-1', batchLabel: RQM, documents: ['Notice to Proceed'] }]);
   });
 
-  it('names required documents recorded as missing — not untracked or optional ones', () => {
+  it('names required documents recorded as missing, not untracked or optional ones', () => {
     const items = attentionItems([dated(60, {
       documentRequirements: REQS,
       documents: { ntp: doc('missing'), photos: doc('missing') }, // tip untracked
@@ -133,7 +133,7 @@ describe('deriveTrainerMetrics', () => {
 });
 
 describe('deriveDashboardMetrics', () => {
-  it('describes one population — active batches — across counts and roster', () => {
+  it('describes one population, active batches, across counts and roster', () => {
     const metrics = deriveDashboardMetrics([
       batch({ id: 'A', scholars: 15 }),
       batch({ id: 'B', scholars: 20 }),

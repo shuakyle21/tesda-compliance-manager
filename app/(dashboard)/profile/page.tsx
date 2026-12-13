@@ -31,7 +31,7 @@ const ROLE_COLOR: Record<UserRole, string> = {
 
 const ROLE_BLURB: Record<UserRole, string> = {
   owner: 'Platform owner. Super-admin access across all tenants and system configuration.',
-  admin: 'School proprietor. Full control of one school — members, documents, lifecycle and billing.',
+  admin: 'School proprietor. Full control of one school, including members, documents, lifecycle and billing.',
   coordinator: 'Read/write access to batches, documents, and billing across the schools you are a member of.',
   trainer: 'Trainer. Manages attendance and documents for an assigned class only.',
   viewer: 'Auditor. View-only access for compliance review across schools.',

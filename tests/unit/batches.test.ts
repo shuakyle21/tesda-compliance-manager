@@ -142,7 +142,7 @@ describe('mapBatchRow', () => {
   });
 });
 
-describe('mapBatchRow — days-to-billing (as-of date sensitive)', () => {
+describe('mapBatchRow, days-to-billing (as-of date sensitive)', () => {
   beforeEach(() => {
     // Fixed as-of date per PRD T-010/T-011: freeze the clock so daysUntil()'s
     // internal Date.now() call is deterministic, not the runner's real clock.
@@ -199,7 +199,7 @@ describe('mapBatchRow — days-to-billing (as-of date sensitive)', () => {
 // (RULES.md rule 19) — both render empty instead.
 // ---------------------------------------------------------------------------
 describe('selectBatchesForDisplay', () => {
-  it('returns an empty list — not a substitute — when ok carries zero rows', () => {
+  it('returns an empty list, not a substitute, when ok carries zero rows', () => {
     const result = selectBatchesForDisplay({ status: 'ok', batches: [], dataAsOf: null, fetchedAt: '2026-10-24T00:00:00.000Z' });
     expect(result).toEqual([]);
   });
@@ -210,18 +210,18 @@ describe('selectBatchesForDisplay', () => {
     expect(result.map((b) => b.id)).toEqual(['LIVE-1']);
   });
 
-  it('renders empty — never mock data — when the snapshot is unconfigured', () => {
+  it('renders empty, never mock data, when the snapshot is unconfigured', () => {
     const result = selectBatchesForDisplay({ status: 'unconfigured' });
     expect(result).toEqual([]);
   });
 
-  it('renders empty — never mock data — when the snapshot is sync-failed', () => {
+  it('renders empty, never mock data, when the snapshot is sync-failed', () => {
     const result = selectBatchesForDisplay({ status: 'sync-failed', error: 'boom' });
     expect(result).toEqual([]);
   });
 });
 
-describe('mapBatchRow — dashboard contract (unavailable is null, never zero)', () => {
+describe('mapBatchRow, dashboard contract (unavailable is null, never zero)', () => {
   it('reads an absent billing_deadline column (migration not applied) as not recorded', () => {
     const row = fixtureRow();
     delete (row as Partial<BatchRowWithProgram>).billing_deadline;
@@ -295,7 +295,7 @@ describe('RQM code', () => {
     expect(displayBatchId({ id: 'BAT-2', rqmCode: null })).toBe('BAT-2');
   });
 
-  it('statement shows the real RQM code, or null — never an invented one', () => {
+  it('statement shows the real RQM code, or null, never an invented one', () => {
     const withCode = buildStatement(mapBatchRow(fixtureRow({ rqm_code: RQM })), 'training_cost', tenant);
     expect(withCode.rqm).toBe(RQM);
     const without = buildStatement(mapBatchRow(fixtureRow({ rqm_code: null })), 'training_cost', tenant);

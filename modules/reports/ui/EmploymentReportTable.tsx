@@ -20,13 +20,13 @@ export function EmploymentReportTable({ empScholars, isMulti, tenantOf, empTone 
     <div className="egace-table-card surface">
       <div className="egace-table-head">
         <div>
-          <h2 className="egace-table-title">Employment Report — post-training follow-up</h2>
+          <h2 className="egace-table-title">Employment report, post-training follow-up</h2>
           <span className="egace-table-sub">{empScholars.length} certified graduates · official TESDA employment status</span>
         </div>
       </div>
       {empScholars.length === 0 ? (
         <div style={{ padding: '40px 24px', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: 13 }}>
-          No cohorts are due for employment follow-up yet — graduates appear here once certified.
+          No cohorts are due for employment follow-up yet. Graduates appear here once certified.
         </div>
       ) : (
         <div style={{ overflowX: 'auto' }}>
@@ -97,7 +97,7 @@ export function EmploymentReportTable({ empScholars, isMulti, tenantOf, empTone 
       <div className="egace-footnote">
         <Icon name="info-circle" size={12} />
         <span>
-          Schools must file each certified graduate&apos;s current employment status with TESDA — mandatory by the 6-month mark, though it may be reported earlier.
+          Schools must file each certified graduate&apos;s current employment status with TESDA. This is mandatory by the 6-month mark, though it may be reported earlier.
         </span>
       </div>
     </div>

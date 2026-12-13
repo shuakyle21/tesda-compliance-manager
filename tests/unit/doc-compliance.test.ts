@@ -83,7 +83,7 @@ describe('untracked lookups', () => {
   });
 });
 
-describe('gating — isDocOnFile', () => {
+describe('gating, isDocOnFile', () => {
   it.each<[DocStatus, boolean]>([
     ['verified', true],
     ['submitted', true],
@@ -101,7 +101,7 @@ describe('gating — isDocOnFile', () => {
 });
 
 describe('summarizeBatchDocCompliance', () => {
-  it('returns null percentages when nothing is tracked — unknown, not 0% or 100%', () => {
+  it('returns null percentages when nothing is tracked, unknown, not 0% or 100%', () => {
     const summary = summarizeBatchDocCompliance(fixtureBatch(), REQS);
     expect(summary.tracked).toBe(0);
     expect(summary.untracked).toBe(REQS.length);
@@ -162,7 +162,7 @@ describe('summarizeDocCompliance across batches', () => {
   });
 });
 
-describe('deriveDashboardMetrics — document fields', () => {
+describe('deriveDashboardMetrics, document fields', () => {
   it('reports unknown compliance when no batch tracks a critical document', () => {
     const metrics = deriveDashboardMetrics([fixtureBatch()]);
     expect(metrics.docCompliancePct).toBeNull();
@@ -195,7 +195,7 @@ describe('requirementCatalogOf', () => {
   });
 });
 
-describe('alertCategoryCounts — per-batch catalogs', () => {
+describe('alertCategoryCounts, per-batch catalogs', () => {
   it("flags missing critical documents from each batch's own catalog", () => {
     const a = fixtureBatch({ id: 'A', documentRequirements: [req('aou')], documents: { aou: doc('missing') } });
     const b = fixtureBatch({ id: 'B', documentRequirements: [req('ntp')], documents: { ntp: doc('verified') } });

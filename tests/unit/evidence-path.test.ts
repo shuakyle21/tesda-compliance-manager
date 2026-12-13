@@ -30,7 +30,7 @@ function reasonOf(result: { ok: boolean; reason?: EvidenceRejection }): Evidence
   return result.reason as EvidenceRejection;
 }
 
-describe('buildEvidencePath — happy path', () => {
+describe('buildEvidencePath, happy path', () => {
   it('produces exactly {tenant_id}/{batch_id}/{document_key}/{filename}', () => {
     const result = buildEvidencePath(TENANT, BATCH, KEY, FILE);
     expect(result).toEqual({ ok: true, path: `${TENANT}/${BATCH}/${KEY}/${FILE}` });
@@ -54,7 +54,7 @@ describe('buildEvidencePath — happy path', () => {
   });
 });
 
-describe('buildEvidencePath — tenant-escape surface', () => {
+describe('buildEvidencePath, tenant-escape surface', () => {
   it('rejects a filename containing a forward slash (the actual escape)', () => {
     // Without this check the object key gains a fifth segment; a crafted name
     // like `../<other-tenant>/x.pdf` is how segment 1 stops being the tenant.

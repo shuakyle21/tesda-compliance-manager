@@ -159,7 +159,7 @@ function FPSubmittedBanner({ canVerify, verifyUnavailable }: { canVerify?: boole
       <Icon name="clock" size={14} style={{ flexShrink: 0 }} />
       <span style={{ fontSize: 12, lineHeight: 1.4, flex: 1 }}>
         {!canVerify
-          ? 'Submitted — pending acceptance by the school admin. Only the school admin can verify this document.'
+          ? 'Submitted, pending acceptance by the school admin. Only the school admin can verify this document.'
           : verifyUnavailable
             ? 'Submitted for verification.'
             : 'Submitted for verification. Review the document above, then accept it or send it back for correction.'}

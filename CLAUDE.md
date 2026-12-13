@@ -55,7 +55,7 @@ Single **Next.js 16 App Router** app (React 19, TS strict, Tailwind v4) talking 
 **Data layer — the fetch → map → derive pattern.** `modules/batches/data/batches.ts` is the reference implementation every entity contract must follow:
 
 1. **fetch** — typed Supabase query; RLS scopes rows (never manually filter by tenant in JS)
-2. **map** — pure DB-row → domain translation (`mapBatchRow`), unit-testable, no I/O
+2. **map** — a pure translation from a database row to a domain object (`mapBatchRow`), unit-testable, no I/O
 3. **derive** — lifecycle/date helpers computed from the row
 
 Two type families stay deliberately separate: `lib/supabase/database.types.ts` (generated raw rows — regenerate after every migration) and `shared/types.ts` (UI domain types). **Only module `data/` layers may import `database.types`; components import domain types only** (lint-enforced, see above).

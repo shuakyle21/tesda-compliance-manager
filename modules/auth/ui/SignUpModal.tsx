@@ -342,7 +342,7 @@ function SignUpVerifyStep({
 
         {codeError && (
           <p className={styles.codeError} role="alert">
-            Incorrect code — check the email and try again.
+            Incorrect code. Check the email and try again.
           </p>
         )}
 

@@ -262,16 +262,16 @@ function buildTsfAllowance(batch: Batch, roster: ScholarRow[], n: number | null,
   }));
 
   const grandTotal = perScholar !== null && n !== null ? perScholar * n : null;
-  const times = n === null ? ' per scholar' : ` × ${n}`;
+  const times = n === null ? ' per scholar' : `, for ${n} ${n === 1 ? 'scholar' : 'scholars'}`;
   const amount = (unit: number) => (n === null ? '—' : formatPeso(unit * n));
   const summary: StatementSummaryLine[] = [
     tsf === null
-      ? { label: `TSF — ${RATE_UNAVAILABLE}`, amount: '—' }
-      : { label: `TSF — ${days} days × ${pesoLabel(TSF_DAY_RATE)}${times}`, amount: amount(tsf) },
+      ? { label: `TSF: ${RATE_UNAVAILABLE}`, amount: '—' }
+      : { label: `TSF: ${days} days at ${pesoLabel(TSF_DAY_RATE)} a day${times}`, amount: amount(tsf) },
     ...(cfsp
       ? [
-          { label: `New Normal Assistance — ${pesoLabel(NEW_NORMAL_ASSISTANCE)}${times}`, amount: amount(NEW_NORMAL_ASSISTANCE) },
-          { label: `Accident Insurance — ${pesoLabel(ACCIDENT_INSURANCE)}${times}`, amount: amount(ACCIDENT_INSURANCE) },
+          { label: `New Normal Assistance: ${pesoLabel(NEW_NORMAL_ASSISTANCE)}${times}`, amount: amount(NEW_NORMAL_ASSISTANCE) },
+          { label: `Accident Insurance: ${pesoLabel(ACCIDENT_INSURANCE)}${times}`, amount: amount(ACCIDENT_INSURANCE) },
         ]
       : []),
   ];
