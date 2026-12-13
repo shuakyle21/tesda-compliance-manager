@@ -785,7 +785,7 @@ closing looks exactly like a batch that is genuinely not ready.
 **Fix before Phase 3, not during it.** Three options:
 
 1. **Extend the DB catalog** (additive migration): add `master_list`, and rename or alias
-   `training_schedule` → `training_sched`. Keeps the mock catalog as the vocabulary of record.
+   `training_schedule` becomes `training_sched`. Keeps the mock catalog as the vocabulary of record.
 2. **Retire the mock catalog** as the default argument: `deriveDocReadiness` and
    `getDashboardMetrics` take the live requirement list, fetched via
    `getDocumentRequirementsSnapshot`. Cleaner, and it removes a `shared/mocks` import from a
@@ -798,7 +798,7 @@ closing looks exactly like a batch that is genuinely not ready.
 `app/(dashboard)/billing/page.tsx:62-63` is necessary but not sufficient: on the `ok` branch,
 `modules/billing/data/billing.ts:12` still imports mock `DOCUMENT_REQUIREMENTS` and `TENANTS`.
 And `resolveTenant(batch.tenantId)` (`billing.ts:65`) looks a **live tenant UUID** up in an array
-keyed `tnt_akb` / `tnt_j3ed` / `tnt_nenita` → no match → the fallback `t?.name ?? tenantId`
+keyed `tnt_akb` / `tnt_j3ed` / `tnt_nenita`, finds no match, and falls back to `t?.name ?? tenantId`, which
 **prints the raw UUID as the school name in the billing statement header.** That is RULES.md rule
 6 (never leak internal IDs to the UI), reached on the live path. Give `tenancy` a real fetch layer
 in the same change.
@@ -955,7 +955,7 @@ carries a unique constraint and is referenced by `Batch.id` everywhere.
 bucket exists and is private, and its RLS policies key on
 `(storage.foldername(name))[1]::uuid` — **the first path segment must be the tenant UUID.** So a
 seeded document row either:
-- sets `storage_path = null` and `external_url = null` → `mapDocumentRow` yields
+- sets `storage_path = null` and `external_url = null`, so `mapDocumentRow` yields
   `url: null, source: null`, which is honest; or
 - gets a real uploaded object at `<tenant_uuid>/<batch_id>/<document_key>.pdf`.
 

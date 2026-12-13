@@ -565,7 +565,7 @@ Business rules:
 - **Readiness (trigger):** computed per billing type at TESDA thresholds —
   TSF 20/50/80% (rules 7.2.2/7.2.3), Training Cost 50%/end (rules 5.1.x, 60-
   *training*-day boundary); partial-billing toggle + thresholds configurable
-  (tenant override → program default). Readiness fires only when the threshold is
+  (tenant override, falling back to program default). Readiness fires only when the threshold is
   reached **and** the tranche's supporting documents are verified.
 - **Eligibility:** a scholar with **≥ 5 absences** is excluded from TSF billing.
 - **Generation (V2):** populate the school's `.docx` template (per-school header,

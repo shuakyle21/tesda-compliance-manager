@@ -42,7 +42,7 @@ describe('tenant scope', () => {
   });
 });
 
-describe('resolveTrustedRole — profiles.role is the only authority', () => {
+describe('resolveTrustedRole treats profiles.role as the only authority', () => {
   it('uses the database role even when Clerk metadata says otherwise', async () => {
     expect(await resolveTrustedRole('viewer')).toBe('viewer');
   });

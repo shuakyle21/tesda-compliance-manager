@@ -66,7 +66,7 @@ export function BillingStatementModal({ card, initialTrackId, onClose }: Billing
               <Icon name="file-invoice" size={16} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <h3 style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Billing statement — {statement.trackLabel}</h3>
+              <h3 style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Billing statement for {statement.trackLabel}</h3>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--color-text-muted)', marginTop: 1 }}>
                 <BatchIdLabel batch={card.batch} /> · internal working copy
               </div>

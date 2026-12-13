@@ -185,7 +185,7 @@ function motionDuration(baseMs: number, reduceMotion: boolean): number {
 }
 
 function phaseTitleText(p: Phase, dateRange: string): string {
-  return `${p.label}: ${dateRange}${p.detail ? ` — ${p.detail}` : ''}`;
+  return `${p.label}: ${dateRange}${p.detail ? `, ${p.detail}` : ''}`;
 }
 
 function phaseBarLabel(p: Phase): string {
@@ -324,7 +324,7 @@ export function BatchTimeline({ batches }: { batches: Batch[] }) {
             const mg = g.append('g').attr('transform', `translate(${mx},${mY})`)
               .on('mousemove', (ev) => show(ev, `<b>${escapeHtml(m.label)}</b><br>${escapeHtml(dateLabel)}`))
               .on('mouseleave', hide);
-            mg.append('title').text(`${m.label}: ${dateLabel} — ${tone.word}`);
+            mg.append('title').text(`${m.label}: ${dateLabel}, ${tone.word}`);
             mg.append('rect').attr('x', -4.5).attr('y', -4.5).attr('width', 9).attr('height', 9).attr('transform', 'rotate(45)')
               .attr('fill', cssVar(host, tone.fillVar))
               .attr('stroke', cssVar(host, tone.strokeVar))

@@ -31,7 +31,7 @@ export function DashboardCallouts({ syncFailed, isShowingCachedFallback, retryHr
   return (
     <div role="status">
       <InfoCallout variant="warning">
-        Batch data couldn&apos;t be loaded{isShowingCachedFallback ? '' : ' — the figures below may be out of date'}.
+        Batch data couldn&apos;t be loaded{isShowingCachedFallback ? '' : ', so the figures below may be out of date'}.
         <Link href={retryHref} className="dash-link" style={{ marginLeft: 8 }}>Try again</Link>
       </InfoCallout>
     </div>

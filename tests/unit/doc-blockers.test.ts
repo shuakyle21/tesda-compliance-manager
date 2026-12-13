@@ -42,7 +42,7 @@ const CATALOG: DocumentRequirement[] = [
   req('training_schedule', 'Training Schedule', false),
 ];
 
-describe('blockingDocuments — what blocks', () => {
+describe('blockingDocuments, what blocks', () => {
   it('treats missing and pending as blocking, verified and submitted as clear', () => {
     const batch = batchWith({
       ntp: doc('verified'),
@@ -59,7 +59,7 @@ describe('blockingDocuments — what blocks', () => {
     expect(result.blockers.find((b) => b.key === 'tip_report')?.reason).toBe('missing');
   });
 
-  it('treats an untracked requirement as blocking (ADR-004 D4 — gates fail closed)', () => {
+  it('treats an untracked requirement as blocking (ADR-004 D4, gates fail closed)', () => {
     // `aou` has no record at all. A gate must not open on evidence nobody recorded.
     const batch = batchWith({ ntp: doc('verified') });
     const result = blockingDocuments(batch, [req('ntp', 'Notice to Proceed'), req('aou', 'AOU')]);
@@ -96,7 +96,7 @@ describe('blockingDocuments — what blocks', () => {
   });
 });
 
-describe('blockingDocuments — ordering and counts', () => {
+describe('blockingDocuments, ordering and counts', () => {
   it('puts critical blockers first, preserving catalog order within each group', () => {
     const batch = batchWith({});
     const result = blockingDocuments(batch, CATALOG);
@@ -142,7 +142,7 @@ describe('blockerCount', () => {
   });
 });
 
-describe('blockingDocumentNames — FR-06 AC-1', () => {
+describe('blockingDocumentNames, FR-06 AC-1', () => {
   it('returns display names, never raw document keys', () => {
     const batch = batchWith({ ntp: doc('missing') });
     const names = blockingDocumentNames(batch, [req('ntp', 'Notice to Proceed')]);

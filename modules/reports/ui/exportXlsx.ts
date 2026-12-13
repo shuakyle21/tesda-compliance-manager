@@ -34,7 +34,7 @@ export function exportXlsx(rows: Batch[], tenantOf: (id: string) => Tenant, onRe
     setTimeout(() => URL.revokeObjectURL(url), 40_000);
     onResult({
       title: 'Excel export ready',
-      message: `TESDA-T2MIS-EGACE-Employment-Report.xlsx downloaded — ${data.length} scholar ${pluralize(data.length, 'record', 'records')} across ${rows.length} ${pluralize(rows.length)}.`,
+      message: `TESDA-T2MIS-EGACE-Employment-Report.xlsx downloaded. ${data.length} scholar ${pluralize(data.length, 'record', 'records')} across ${rows.length} ${pluralize(rows.length)}.`,
     });
   } catch {
     onResult({ title: 'Export failed', message: 'Could not build the workbook in this browser.' });

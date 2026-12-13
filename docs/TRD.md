@@ -268,7 +268,7 @@ driver. Each follows the same RLS/tenant-scoping discipline as existing tables.
 components, `entrepreneurship_delivered`.
 **Learner new columns:** `uli` (permanent key, indexed),
 `entrepreneurship_completed`.
-**`lamr_reports`:** add `module_id` FK → `program_modules`; unique
+**`lamr_reports`:** add `module_id` FK referencing `program_modules`; unique
 `(tenant_id, batch_id, module_id)` (one LAMR per module per batch).
 
 Note: `attendance_records` here replaces the generic version in §4.3 above with
@@ -309,7 +309,7 @@ intentionally separated layers:
 1. **fetch** — `getBatches()`: a typed `supabase.from('batches').select(...)`
    query. RLS scopes rows to the caller; "assigned batches" filtering happens in
    the database, not in JS.
-2. **map** — `mapBatchRow()`: a pure, I/O-free DB-row → domain translation.
+2. **map** — `mapBatchRow()`: a pure, I/O-free translation from DB row to domain object.
    Unit-testable against fixtures.
 3. **derive** — lifecycle/days helpers computed from `current_stage` and dates.
 
@@ -640,7 +640,7 @@ calls, deterministic, unit-testable. It lives in `modules/billing/domain/*`
   from the program/circular). Attendance is the only live input.
 - **Eligibility & tranche math** (rules 5.1.x / 7.2.x) are TESDA-fixed constants
   encoded in domain logic; settings only toggle partial billing and override
-  thresholds (COALESCE tenant → program). See ADR-001 §4.
+  thresholds (COALESCE of tenant, then program). See ADR-001 §4.
 - **Document generation (V2/W1):** populate the school-provided `.docx` template
   with merge tokens server-side (signatories/header/addressee from
   `tenant_settings`; amounts from the batch snapshot; scholar list alphabetized +

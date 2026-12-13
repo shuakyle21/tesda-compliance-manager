@@ -106,7 +106,7 @@ trustworthy until this is done.
   - Each contract returns domain types from `shared/types.ts`, never raw rows.
   - Mappers are pure and unit-tested (0.4).
   - Trainer-facing contracts omit billing/financial/NTP-lag/BSRS fields.
-  - DB `blocked`→UI `pending` and `entre` UI-only mapping preserved in mappers.
+  - DB `blocked` maps to UI `pending`, and the UI-only `entre` mapping is preserved in mappers.
 - **Effort:** L
 
 ### 0.4 Stand up the test harness (unit + real-Supabase integration)
@@ -119,7 +119,7 @@ trustworthy until this is done.
   script, `tests/unit/*`, `tests/integration/*`, seed/fixtures.
 - **Depends on:** 0.3.
 - **Acceptance:**
-  - Unit: urgency tiers (6d→Critical, 7–21d→Warning, >21d→On Track) pass with a
+  - Unit: urgency tiers (6d is Critical, 7–21d is Warning, >21d is On Track) pass with a
     fixed as-of date (PRD T-010/T-011).
   - Integration: cross-tenant read denied (T-003); trainer unassigned-batch
     denied (T-005); viewer write denied (T-004) — all against real Supabase.
@@ -137,7 +137,7 @@ trustworthy until this is done.
 - **Acceptance:**
   - A signed-in user with a profile resolves role + tenant **without** a `?role=`
     query param.
-  - Unresolved profile → least-privilege `viewer` and a setup/permission state
+  - An unresolved profile falls back to least-privilege `viewer` and a setup/permission state
     (PRD FR-01).
   - Path builder always prefixes the tenant UUID; cross-tenant signed-URL access
     is rejected (security test).
@@ -173,7 +173,7 @@ variants are the open half.
   - Dashboard renders only the caller's tenant-scoped batches (RLS-verified).
   - `Data as of` reflects a real timestamp; relative labels are computed (PRD
     FR-03/FR-05, success metric "zero hand-typed relative deadlines").
-  - Supabase error → sync-failed banner with retry; empty set → empty state with
+  - A Supabase error shows the sync-failed banner with retry; an empty set shows the empty state with
     next action (T-006); no batches leak across tenants.
 - **Effort:** L
 
@@ -218,7 +218,7 @@ variants are the open half.
   - Tenant isolation: 100% scoped reads in tests (PRD metric).
   - Missing-document visibility within 30 s: critical-missing banner + counts
     render from real data.
-  - Unauthenticated → `/sign-in` redirect (T-001).
+  - An unauthenticated request redirects to `/sign-in` (T-001).
 - **Effort:** M
 
 **Phase 1 exit gate:** `/dashboard` serves real, role-correct, tenant-scoped data
@@ -255,8 +255,8 @@ documents, attach/verify evidence, move status.
   `app/(dashboard)/documents/page.tsx`, `modules/documents/data/documents.ts`,
   `modules/documents/data/storage.ts`, `shared/ui/FilePreviewModal.tsx`.
 - **Depends on:** 0.5, 2.1.
-- **Acceptance:** Missing docs named (T-013); valid upload → `submitted` +
-  `activity_log` event (T-014); oversized/invalid upload blocked inline (T-015);
+- **Acceptance:** Missing docs named (T-013); a valid upload becomes `submitted` and
+  writes an `activity_log` event (T-014); oversized/invalid upload blocked inline (T-015);
   verify requires Admin/Coordinator; Viewer controls hidden + server-denied.
 - **Effort:** L
 
@@ -315,7 +315,7 @@ exposure.
 - **Files:** `app/(dashboard)/trainer/classes/[batchId]/attendance/page.tsx`,
   `modules/attendance/data/attendance.ts`, roster components.
 - **Depends on:** 0.1, 3.1.
-- **Acceptance:** Valid attendance saved + logged; duplicate date → warning/merge
+- **Acceptance:** Valid attendance saved + logged; a duplicate date shows a warning or merge prompt
   (T-017); progress ≤100%; trainer-write RLS enforced; live save status (a11y).
 - **Effort:** L
 
@@ -327,7 +327,7 @@ exposure.
   `modules/documents/data/documents.ts`, `modules/documents/data/storage.ts`.
 - **Depends on:** 0.5, 2.2, 3.1.
 - **Acceptance:** Upload restricted to assigned batch + trainer audience; success
-  → `submitted` + activity event; type/size validated; mobile 44px targets +
+  sets the status to `submitted` and records an activity event; type/size validated; mobile 44px targets +
   keyboard file picker.
 - **Effort:** M
 
@@ -348,7 +348,7 @@ evidence) in under 2 minutes (PRD metric), seeing no billing/financial data.
   `app/api/import/batches/route.ts` (Route Handler), `app/api/export/batches/route.ts`,
   `modules/import-export/data/import.ts`, `modules/import-export/data/export.ts`.
 - **Depends on:** Phase 2.
-- **Acceptance:** Wrong type → inline error (T-022); duplicate batch IDs blocked
+- **Acceptance:** A wrong file type shows an inline error (T-022); duplicate batch IDs blocked
   until resolved (T-023); confirmed import scoped to selected tenant + activity
   logged (T-024); export respects role/tenant filters.
 - **Effort:** L
@@ -401,7 +401,7 @@ attendance (Phase 3.2) and the document checklist (Phase 2.2). Full rules:
 
 ### 4B.1 Billing domain logic (pure, unit-tested)
 
-- **Build:** `modules/billing/domain/*` — eligibility (`absences ≥ 5` → ineligible),
+- **Build:** `modules/billing/domain/*` — eligibility (`absences ≥ 5` makes a scholar ineligible),
   TSF tranche schedules (7.2.2 <2mo 50/50; 7.2.3 ≥2mo 20/40/40; absence deduction
   `absences × ₱160` on the final tranche, both schedules), Training Cost schedule
   (5.1.x, 60-training-day boundary), entrepreneurship (₱800 × non-flagged

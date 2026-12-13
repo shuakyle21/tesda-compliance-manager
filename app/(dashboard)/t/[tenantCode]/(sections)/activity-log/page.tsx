@@ -83,7 +83,7 @@ export default async function ActivityLogPage({ params: routeParams, searchParam
                     <span style={{ marginLeft: 6, fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
                       · {a.role}
                     </span>
-                    <span style={{ color: 'var(--color-text-secondary)' }}> — {a.text}</span>
+                    <span style={{ marginLeft: 6, color: 'var(--color-text-secondary)' }}>{a.text}</span>
                   </div>
                   <div className="meta">{a.when}</div>
                 </div>

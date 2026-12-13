@@ -64,7 +64,7 @@ for why that boundary is load-bearing rather than cautious.
 **4. Human accounts keep `admin`, defined as the school's proprietor.**
 `admin` and `coordinator` are indistinguishable in every current policy, so
 least privilege does not discriminate between them; the role therefore encodes
-who the person *is*. `klynejoshua13` → AKB, `nenitarmo` → NEN.
+who the person *is*. `klynejoshua13` maps to AKB, `nenitarmo` maps to NEN.
 
 **5. `app/(dashboard)/billing/page.tsx` must stop falling back to mock data on
 an empty result.** It reads:

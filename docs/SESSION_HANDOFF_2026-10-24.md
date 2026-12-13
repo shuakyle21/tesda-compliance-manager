@@ -67,8 +67,8 @@ The full pre-revert diff is preserved at
 
 Measured both ways with `tsc --noEmit`:
 
-- **with** `as unknown as` → 8 errors, none in `activity.ts`
-- **without** it → 9 errors, the extra one being `activity.ts(127,72): error TS2352`
+- **with** `as unknown as`: 8 errors, none in `activity.ts`
+- **without** it: 9 errors, the extra one being `activity.ts(127,72): error TS2352`
 
 TypeScript's own message prescribes the fix: *"If this was intentional, convert the
 expression to 'unknown' first."* So the edit is correct.
@@ -131,7 +131,7 @@ pre-existing by stashing the three kept files and re-running.
 moved on to PR #276, including `8aae61a refactor(tenancy)`. So the counts below were
 measured on local HEAD, not on `main`. They transfer because every file involved is
 byte-identical between local HEAD and `origin/main` (`git diff HEAD origin/main -- <file>`
-→ no change for `database.types.ts`, `batches.ts`, `tenancy.ts`, `documents.ts`,
+shows no change for `database.types.ts`, `batches.ts`, `tenancy.ts`, `documents.ts`,
 `activity.ts`, `Sidebar.tsx`, `sidebar.test.ts`). Only `users.ts` differs, and
 `origin/main`'s copy carries the same cast at the same line with the same declared shape,
 so its TS2352 was present there too.

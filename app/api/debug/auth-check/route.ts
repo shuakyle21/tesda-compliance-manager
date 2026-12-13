@@ -69,7 +69,7 @@ export async function GET() {
     return NextResponse.json({
       verdict: 'authenticated-but-no-profile',
       meaning:
-        'The token validated and RLS ran — this is a WORKING auth chain. RLS simply ' +
+        'The token validated and RLS ran, so this is a WORKING auth chain. RLS simply ' +
         'matched no profile row for your Clerk user id. Not an auth failure.',
       nextStep:
         'A profile row plus a profile_tenant_memberships row is needed. Nothing in the ' +

@@ -59,7 +59,7 @@ filename order. RULES.md rule 3.
 0.20⌋**; the (n+1)th absence beyond that is what disqualifies — the same
 `actual > allowed` shape ADR-001 used for the old fixed count, just with
 `allowed` now derived per batch instead of hardcoded. Example: 45 sessions
-(360 hrs, E2) → allowed = 9 → the 10th absence drops the scholar, absent the
+(360 hrs, E2) gives allowed = 9, so the 10th absence drops the scholar, absent the
 3-consecutive-unexcused trigger firing first.
 
 ## Non-goals

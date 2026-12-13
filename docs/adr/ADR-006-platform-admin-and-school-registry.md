@@ -175,10 +175,10 @@ remain hardcoded there because they are facts about *the qualification at that s
 **Open.** Whether school admins should maintain their own program list (P7) — one additional
 policy if so.
 
-## Amendment — batch → qualification link (TES-49, 2026-11-11)
+## Amendment — batch-to-qualification link (TES-49, 2026-11-11)
 
 Migration `20261111120000_add_t2mis_terminal_report_fields.sql` adds a nullable
-`batches.tenant_qualification_id` → `tenant_qualifications`. It closes the gap named under
+`batches.tenant_qualification_id`, a foreign key to `tenant_qualifications`. It closes the gap named under
 "Unblocked" above: the T2MIS export now reads industry sector, registration status, CTPR
 (`copr_number`), delivery mode and cluster through that link instead of hardcoding them, and
 writes a blank cell where a batch is not linked. `batches.qualification_title` is unchanged and

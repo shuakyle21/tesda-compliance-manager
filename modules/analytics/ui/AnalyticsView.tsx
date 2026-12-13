@@ -130,7 +130,7 @@ export function AnalyticsView({ batches }: { batches: Batch[] }) {
               className="mt-4"
             />
           ) : (
-            <Text className="mt-4">No alerts — every batch is within its compliance windows.</Text>
+            <Text className="mt-4">No alerts. Every batch is within its compliance windows.</Text>
           )}
         </Card>
       </Col>

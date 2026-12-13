@@ -426,7 +426,7 @@ export function BillingQueueView({
     setPreview(null);
     setToast({
       title: 'Preview closed',
-      message: 'Preview only — nothing was saved. Nothing was submitted to TESDA.',
+      message: 'Preview only. Nothing was saved. Nothing was submitted to TESDA.',
     });
   };
 
@@ -472,7 +472,7 @@ export function BillingQueueView({
       <InfoCallout variant="info">
         <strong>Billing rule:</strong> a packet can be generated only once its supporting
         documents are on file and the scholar count matches the batch record. Generating
-        appends a new snapshot — it never overwrites an earlier one, so a corrected
+        appends a new snapshot. It never overwrites an earlier one, so a corrected
         attendance figure produces a new packet rather than editing history.
       </InfoCallout>
 

@@ -103,7 +103,7 @@ export default async function ReportPage({ params }: { params: Promise<{ tenantC
 function SyncFailedCallout({ retryHref }: { retryHref: string }) {
   return (
     <InfoCallout variant="warning">
-      Batch data couldn&apos;t be loaded — this report may be incomplete.
+      Batch data couldn&apos;t be loaded. This report may be incomplete.
       <Link href={retryHref} className="dash-link" style={{ marginLeft: 10 }}>Retry</Link>
     </InfoCallout>
   );

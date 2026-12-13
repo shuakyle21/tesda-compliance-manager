@@ -146,11 +146,11 @@ export function buildPacket(
   const blockers: string[] = [];
   if (belowThreshold) {
     blockers.push(
-      `Training progress is ${batch.progressPct}% — the final tranche unlocks at ${BILLING_READY_THRESHOLD}%.`,
+      `Training progress is ${batch.progressPct}%. The final tranche unlocks at ${BILLING_READY_THRESHOLD}%.`,
     );
   }
   if (requirementsUnavailable) {
-    blockers.push('Document requirement catalog unavailable — supporting documents could not be verified.');
+    blockers.push('Document requirement catalog unavailable. Supporting documents could not be verified.');
   } else if (unsatisfied.length > 0) {
     blockers.push(
       `${unsatisfied.length} supporting ${unsatisfied.length === 1 ? 'document is' : 'documents are'} not yet on file: ${unsatisfied
