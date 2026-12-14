@@ -87,6 +87,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: rm -f -- openwiki/.run.json
 
+      - name: Restore claims files of skipped pages
+        if: ${{ !cancelled() }}
+        run: node .github/scripts/restore-skipped-claims.mjs
+
       - name: Create OpenWiki update pull request
         if: ${{ !cancelled() }}
         uses: peter-evans/create-pull-request@v7 # v7
