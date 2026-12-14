@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6172ccf88f5e8618bdba87e8061f212f162c30af2a1038c367727aaadbe6bb32",
+  "pageVersion": "sha256:4accb14382aad080128eeaffb0fb9411410dd013d106a187311eb43b88caaaba",
   "claims": [
     {
       "id": "claim_45b656611f094028ba8795125385cb16",
@@ -103,12 +103,20 @@
       "statement": "The hardening migration fixes the root cause of F-01 with four tools — security definer boolean helpers in app_private, a grant update (role, is_active, full_name) column privilege with the table-wide grant removed, rewritten policies repeating the predicate in WITH CHECK, and an identity guard trigger plus a first-membership serialization trigger.",
       "evidence": [
         {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L164-L188",
+          "version": "repo-lines-v1:sha256:1370601301a6105dd34d32cd28daf8e7b8cc26634fce114fab3dfc303657fa49:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzM0YTM5ODRkNjdkNWQ1NmYxNjA1ZDg3YWY0NjRlZDFmM2UzNDYxM2I4NWY2NmViODk0MzJkYjM4OWU0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYjI4NTVhNWEyYTZmNWVkZTZiMzZmZTAyYjEzYzdmZDY5ZjJhMDIxNDg0NWU4YjNhMTY2N2JmYmVjN2RlYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2MjIyYmFmNDZkZTAyMmI2ZTIzYWMzNTBiNDBiMTUxODlhYjViZmFlM2MwMGMzYzFkNzg5NTI3ZTQ5ZWU2MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NjcyYzc0NjU1ZGJhZTA4YjU3YTNjYTZjODg3NmZjZmYxNDZjYjA4ZjBhZDBlZGNiMjM4M2E3ZmU0YzBiMDAifQ"
+        },
+        {
           "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L24-L40",
           "version": "repo-lines-v1:sha256:9acbcde3bc107f9f0b83dfebbefc102aadd83267c0e07f43cc2d6e374c7b2f37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5M2U4NTYxY2YxZDdiMzUwODhjMjI4ZjI2OTQxOGNkMGVmMGRkYWQzMzI3OTI5Y2QwN2M5MmI1YWY1NmU2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDQwYThhNTQ5YjQwNjk0ZGNjMjI3MTU4NGY5YjI0NjU3MmQxZjNjYzYzZGYwNTY5OGQyNzgwZTdhZmViZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NjBmZTBhMzI0MmNkMGZmNmEwYzc1ZTRkN2RhMTg2MzQwNzc1ZTVhZDJiNzE1MTZiMTI1NWVhZjAwYmZlMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YWIyOWZkMDlmNTMxNWZmNjZmZDY0MDkxNDg2YmVmMGQ2NDRmN2NlY2Y3MjJlZmY3ZGRjYzBmZTQ4NWZhNTIifQ"
         },
         {
-          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L427-L477",
-          "version": "repo-lines-v1:sha256:0adbbe75b1df86cb2574d01b26a622e860e48bd6e9a2b721761795381e9c9364:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWM4NWU5MTAxNjlkZTQxOGZiOTI5ZWE1MDIyMzIxNzA2NzliZjdmMGJkMDVlY2E2MDQzYjc5M2I0NzQxOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM5OTNhM2IyY2VhMDNkNDNiMDVjZjcwMjBiNTBjMzk1MmFmNThkY2MwMDRiZTUwMWNhMjVmY2M4NWUxMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YTcxZTk1NTkyYTUyYjEwYjkzMjFmZmY2M2E2YWY2NTU5NzU3ZjFlZTYzN2NhZWYzM2RlYjU3MmZiYzA2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L331-L369",
+          "version": "repo-lines-v1:sha256:a60bbad4417092497d3105d19fda94040ae248c08a7fa702d67b4bf66686e314:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYWQ2NDlmNWQzZTU3YTMzMjA5NmRmNTk0MjYwZDQ5YTZiMjg0MDc4OTAxZWMwNzI3YzA4ZDU2MWE0MmY2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZDllZjc2YjM3ZmJmODViOTkzMzRiMDBhOGY4NGE2YzQ1NDdmNDU5ZmU0Njg0YWQ1NDBhYzViNTBlYTYzMzYifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L449-L477",
+          "version": "repo-lines-v1:sha256:89ef0210c347f23adac7425def034d185ba9a0d7decc44d222f66d63dff946b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNGI1M2ZlMDQzNzk5YTE5NzA4YWJlNmNkNzIyMjI1ZWU1YThiYmM3OWNhNzMxNGE2MGRjOTY3YWIwMTU0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM5OTNhM2IyY2VhMDNkNDNiMDVjZjcwMjBiNTBjMzk1MmFmNThkY2MwMDRiZTUwMWNhMjVmY2M4NWUxMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTdjMmVhZDU4NTBiYTQ5YTUzMWMzYzg5NWMyYjQ4MWZmOTA3ZTQ5YmM2NTU0MWYwNTc4OTY4ZWU1Yzg0NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -159,16 +167,16 @@
       "statement": "Item 1.1 was verified by profile_membership_hardening.test.sql with 91 of 91 cases passing with the migration and 43 failing without it, and by a concurrency script that shows session B blocking on A's lock then failing with 42501 while the trigger is present and both sessions committing with it dropped.",
       "evidence": [
         {
-          "resource": "repo://docs/security/VERIFICATION_REPORT.md",
-          "version": "repo-file-v1:sha256:7338a7527b630bacaffa5f5cb3af817190c46ee50ae0f765c0bf39b2c0a47b0c"
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L100-L112",
+          "version": "repo-lines-v1:sha256:1657d06ff8f9932b300028428812387b915c597c0007b0b53df81a9f74026342:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMjMzMjQ1YWE5ZDg1OTE0NjFlNzUxZTMzOTRkY2M2YzU2NjliYTM1MWMyNmZkNjk5MzVkOTJhMjAyYzlmMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNmUyNjRlYjhlNTY5MDMwMmJmY2JmZDgyYjcwN2JlNjJmYjk5YTM2ZGRjYWY2MWQ3OTYyNjdhNDc5ZGEwOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZjE0NzkxZjNlMTE3YTE5ZTNjOTQ3Y2RiNDcxNDUxOTkxYmYxNjQ5NzFmNDMxNDkxY2Q5ZTg1OGIxMTliN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNDU0YTkxOGNmNWU0MDZkNTVlY2FhOTM3MzA5ZGE0OWIyOTAyMDZjYjc0ZjYwYzNlMDE4YzU0ZjEwYzc1ZDUifQ"
+        },
+        {
+          "resource": "repo://docs/security/VERIFICATION_REPORT.md#L130-L148",
+          "version": "repo-lines-v1:sha256:5422b73c038aae17e80bebaafd8565ce85875c2db9ad1a923d36a2ddb7dd8e55:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjOTJkMWIwOTFiMjVhZmNlZDQyNjVhYjhjYzJmNDBhZjBhZDhmZmExM2QzYmE1NjA3MTBhMWNhYTE0YmZhMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzJiNDQxZTc0OWQyMTVjZWE5NWM1YTU5MzJjNTM4MDM3ODcwNWI5ZDFiYzZkYzE1YWUxYjFmNzkzNjQ0ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2OTUxY2M3YTRhN2FiYmJjNTlmNDFjMzg3M2YzYmU5YWVkNDJkMjQxYzMzYjIwNTcyYWZjMGM4NGI0ZDZmODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://supabase/tests/profile_membership_concurrency.test.sh",
           "version": "repo-file-v1:sha256:c1da92b369493be4d5f475cd3932b9b1d8ed5286151db2ca3abd677bec41ce7a"
-        },
-        {
-          "resource": "repo://supabase/tests/profile_membership_hardening.test.sql",
-          "version": "repo-file-v1:sha256:5a56d8dabf5ace1d1f603525c2a1cb22a4d6c06ba37c710b300352852902e4a0"
         }
       ]
     },
@@ -245,10 +253,54 @@
           "version": "repo-lines-v1:sha256:1fed7d9d14632a02f97a8ea9e431cc878161afe871f19888c508f8abf5c92bf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NDE3MTMwZGU5ZmRkMjQ4YmVhZWJlM2Q4YWNkNTEzZWQ4YmI4NmJiYmI0MDg5OWU2ZWI2OWU4ZTA3M2IwMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NzlhOTg3MWYyODIwZDNmODM3ZGEzZjYwZDFiODkwMzc2Y2Y4NGMxZWIyMDhjNDgwZDc2OGZjZTQ1MDI0YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MTljOGM5M2ExMDcxZDQwZTgxYWQ4ZWJlNDAzYjVlMGU4NzdiOGU1Mzc4ZDRhZjI4ODRjNWNiNDFmNzdhMTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b61ab691b66c4e44805acaf87904d6e6",
+      "statement": "F-08 is now High by owner decision of 2026-11-21 (rule 5 treated as a hard requirement), and its app half, remediation item 1.11, is still not started: the billing, report and school-dashboard routes redirect a trusted trainer, but table-view has no trainer refusal, documents and batch-cards only use the trusted role for write affordances, and an unknown role falls back to readable viewer via toOfficeRole.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx#L57-L59",
+          "version": "repo-lines-v1:sha256:226376e3d379e32fba927e1e2a735f6a97ee35891141e6fc2e61f623c31cff72:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY2ZWRhMzAxNzJhZjUwMzdlOWZmYTRlMmJiOTQwM2M4YzQ5ZDI5MzA0NzU2ZjYwNjJkZTRjYjA3ZmVlNDBjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA0Y2NmNWNhMjExN2NmNDE3OGExOTkxYWU3YzUwOTk5NGM5OGVhNjMyYmI2ODU1NjU3NjE4MmQyZDI4NjJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQyMmFlMWM2YzAxZTZiNWM5MzY1N2NmZjgxMzAxZTcxYmJlODc2NTljZTVkNTAzYmY2NjU5ZmRlOTA3NDVkNyJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/documents/page.tsx#L44-L53",
+          "version": "repo-lines-v1:sha256:1e5ad2a68535e33dd67e564e7a7ee7e2e936db407bc3e0c3f4b82134d39a6f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmZkY2M0MTE4YTk3ZDMwM2E1N2YzODUyZGIxZmY1MWM2MThmMzhmYTU0ZThmMDcwODY3ZmRjZDFlNjBkNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MDkwMTc3ZDgyYTFiYWI1NGYzZmRiMmVkYWNkMWE5N2Y1NWU0ZDgxNDA2Yzk4NzhkZGFkNzM1MGQ4MDI3NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx#L55-L58",
+          "version": "repo-lines-v1:sha256:01a139b94c806338f684674b9883bb52a3053f35acb0983650c16b72b9db0c15:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI0YWQ0ZjE1ZGIyMjIyMThjZjhhY2VhODY4OWZlYjk5Mzk2YWI1MjI4MGYzZmI3YTllOWQ3NTI2YjQxZWMzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJmZTc5M2M4MDk1ZWFhMmNiMzAzYjE2ZjYyODZjOTFkNDRhYTdiY2FmMWZhMjg5ODNmODU3OTRiNzBjMDZiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzcwZTM5MjdlNjc0YTc4YmYxMjUyZjExOTYzNDQ1YWVjNzQ3MWM1NjZhZjgwYzc1NTAzYzdiMjQzNTk3ZTkzOCJ9"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/dashboard/page.tsx#L77-L77",
+          "version": "repo-lines-v1:sha256:bef1ad488d807ac08e309e54095409ea24b4778587a76c8a5b4721f30062f0a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVmMWFkNDg4ZDgwN2FjMDhlMzA5ZTU0MDk1NDA5ZWEyNGI0Nzc4NTg3YTc2YzhhNWI0NzIxZjMwMDYyZjBhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVmMWFkNDg4ZDgwN2FjMDhlMzA5ZTU0MDk1NDA5ZWEyNGI0Nzc4NTg3YTc2YzhhNWI0NzIxZjMwMDYyZjBhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFhMWQ2NzY3ZThkMTU2NDAwNjdiZmNhMDUxMTg0MTZkODEyZjg5OWM4ZTgxYTBjY2M4NjU4OWVhZDEwMmFmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ4MzQzMDM1NTUzM2RhMjFmMTYxZjE2MWE5ZTExNTBhYTM1YzllZGI2MDQ1YTFjYmIwZTZjMWViNTI2M2NkYiJ9"
+        },
+        {
+          "resource": "repo://docs/security/FINDINGS.md#L264-L284",
+          "version": "repo-lines-v1:sha256:b995407101149d5fab90e5d21c7c7c3e718dbbc8a51a221898eef47747cb40c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYzVkZTU2ODE1YWZhMThkMmE1NjY5NDliMzkxZTc1YjEwMDQyNTc1MThiMDFiYzQwZGQ3MDhlMjk1NDY3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOTM5NjA2ZGNjYWVhNWI4ZjdkMGMxZGFmMzEwOTliYTRiYjg5NDg4ZmUxNDRhZDE4YWI5ZDZhMDJmMWE4NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMGMyMDhhN2Y1M2Q4MTkyMWMzYWI4ODhjMzIxMzM3ZTgxMGE5ZWJmYzNmYjNkMjE0OWUyMjJmZDE4MzE5M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NDY0ZDk0NDNkNjk2ZTdhNmI4NDc5NWQzMzQ1ZTg4YzhhOTNlOGE5OTBkYTJmODAyNDUxNDI5ZmYxYzY0ODkifQ"
+        },
+        {
+          "resource": "repo://docs/security/REMEDIATION_PLAN.md#L207-L216",
+          "version": "repo-lines-v1:sha256:5bde1f59ed46e81d2de45966cf544ac17cb646f01d5e0a049e4c8dd6779e403d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiYjJhMjM4NTQ1N2M0MWQ1NjcyNGQ1Y2Q5ZWM2OTc4MDdjOGUwNTU5NWJmMzM3MmU3OWJiYjM0ZDk3ZDY3MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MWVhNWMwMzBkNDllNWY3N2Y3YmM0YzE4M2RiZGZlMWIzOWYzYmQzY2Q5YjcwN2ZhYzFkZmY0OTk0NmFmM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjOTY4ZTRmZTllODAxN2E3NTRhNDFkNzQ5MDc0YmM0OWYyY2E3MGExZjRjNjBhY2IwNDhlYWM5ZjZmYTYyYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MzZhMmFjYjYxZDQ1M2U0MTdmYjhmMzk0YTVlZjhhODgzOWI1ODQxM2NlODhjNDdhNmMzZWE0ZTk0OTM2ODQifQ"
+        },
+        {
+          "resource": "repo://modules/auth/data/role.ts#L97-L99",
+          "version": "repo-lines-v1:sha256:e870c1496d9fbcaab54c6fb759040f4e9b4b0113b1db453c922d9553d2b53a5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY2OTI5NGM5YTcwMmQ3ODRjYjZhMDcxZGQ1MzVlNzgyNWEwZTc5ZjNmMmM1MjFkNWIwZGRlNjMyNWFjZjY3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJkYzViZDM3ZDdkODVjYTMyZmQ0NjZmZTE0YWEyY2NmZDRkMmYzNTAwMjI3ZTZkOWNlYzg1MGVhYjhmNTYyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk0NmQ4MTQwMjhmN2RkZjI1YTdkOGMyNzMyMTIyOGM3OTJhMTgwMTczMTcyY2FhN2ZkYjQ5ZmFkN2QxYzIwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0a0ec3207e543c588d77f068660398e",
+      "statement": "caller_is_admin_over_all_schools_of is the mechanism that makes item 1.1's workaround for the global role (F-03) work: it passes only when the caller is an admin and no school of the target lies outside the caller's own memberships, so an admin can change a role only when they belong to every school that person belongs to.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L127-L147",
+          "version": "repo-lines-v1:sha256:813a17bc58dbd8b09ba0e806eedae0e2225d6e5d97e7befb21234a60dc9fd1f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMDRiMmQ4MzNkNDQwYWVjMTk3MjdmNWZkZTM3OTBkMmJkYTMwNjlkMzA0ZjhmYTU4ZGMxZmMxODQ2YzI2N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MWU3YWI3MjEyZDg5YjRhOGNlOGU3NDAyMTM1MGM4NTU2ZWIxNjhlMGUxN2QzYWJjZDI3YjM1YThhNDg0ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzU2Mjc0ZGRkZjc3ZGNlNzlmMjA0NWZhYTQ5ODUxZjBlMDNiMjNhNDRjYzNhOTU3Mjk0YzMxZGI1YTYyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NWUzOWI0YTMwYTllZTI4ZDZjYjNiY2YxMWUzN2VhZTlmYTM0NmZhN2Q0NDJiNDhkNzMwMWIxYmRlNjAwNTcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-11T11:52:07.506Z"
+    "at": "2026-12-13T09:51:35.844Z"
   }
 }

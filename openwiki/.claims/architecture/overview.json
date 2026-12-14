@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3b0be436bf111809c324059984820276f6fda1c932e2f99c3d0e8047e44df562",
+  "pageVersion": "sha256:0ad7e4631dc0f6c058ef7ab0c3d4e06cf668e616fb32d25960016757bc90c0f6",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -550,15 +550,19 @@
     },
     {
       "id": "claim_d1cfbda4aaf949c6b8febf9c2a4c3a97",
-      "statement": "ADR-008 is proposed and unapplied: it adds a nullable, recorded batches.billing_deadline (already carried by hand in database.types.ts ahead of the migration) so urgency stops counting down from end_date; null means not recorded, never no deadline, and packet due_date stays derived.",
+      "statement": "ADR-008 is Accepted: it adds a nullable, recorded batches.billing_deadline (already carried by hand in database.types.ts, with the migration missing from the ledger so db push must not run) so urgency stops counting down from end_date; null means not recorded, never no deadline, and packet due_date stays derived.",
       "evidence": [
         {
-          "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L28-L50",
-          "version": "repo-lines-v1:sha256:b54dc8e80d1895fd695826506a560a9eae8963ac0a27d6363be7bf53fd9db9bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkM2RiYzRlN2U3Y2JlNWRkYzg5MWIwODA3MTJmNjM1MWM5NGI3MjhlYzhiZDg1NTZmNDYxMmIwNzBkMjdiNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNTNmOTk3NzE4MDNhOGIyOTNiNjkwOWFjN2M1ZTg4ZmZlZThkZDU5YjE1NjAwOTRmNWRlODM2MjVmMGFlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMTMwOTMwOWU3NTRlYmZiZmY1OGZiZmZmZmMyZjc0YzU0ODM1YTA0ZmJkYmNjNTRiZTlmZmRjYTBkMDg1ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyODNhNzlkNmU0M2I1YjVhNDNkYzAzOWUxMmExODg4MTI3YjQyZjhiZjQwMjdlMWZlOWIzZmM4ZDg3ODIwYTEifQ"
+          "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L2-L50",
+          "version": "repo-lines-v1:sha256:9e0ba731bfb344159db6e4e6804c67b4afd00eabd1d56e230aad7f0a1cc8dd61:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZWJjZjJjZTY4YmMzMjNjMGU2M2E0ZDkzNDYxMWE2OWFiNDIyYWVhYjBkYTgwYTFjNDJiNjFhMzJlZTEzMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZWI3NmIwODRhN2I2MWUwZTNjODM4MDcwZTY3ZGZiNjEyNDJiZTk2YzY0OTUyNDgzOGE0ZDYxNjg2MDQ4ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyM2NkYzIzMmM0M2QzNjhlMTc3MzgzOTA3NjY3ZmU5MDU3OWE1NWJjY2E0OTNhYmQ2YzEzN2IwM2JkZmY2ODUifQ"
         },
         {
           "resource": "repo://lib/supabase/database.types.ts#L310-L310",
-          "version": "repo-lines-v1:sha256:e81ac40506ba43668631ede53d8c125fd08f9677c6549b05721d26f4f70b3469:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxYWM0MDUwNmJhNDM2Njg2MzFlZGU1M2Q4YzEyNWZkMDhmOTY3N2M2NTQ5YjA1NzIxZDI2ZjRmNzBiMzQ2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxYWM0MDUwNmJhNDM2Njg2MzFlZGU1M2Q4YzEyNWZkMDhmOTY3N2M2NTQ5YjA1NzIxZDI2ZjRmNzBiMzQ2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFmNGE5YWZlMjcwMjk4MDQ1NmQ5MjM1YmQ0MWI5OTVjODU1N2M1MjE2N2Y4OWM1OTM3MTAyNjY4NWE1ZmI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWViNjM2ZjU3ODc0ODc0YjllMjkyOTEwODZiMGM0NzM2YWE1NTEwOGQ0ZmM1ZWVhYjAyMDJiZDkzMDJiMDc1YyJ9"
+          "version": "repo-lines-v1:sha256:e81ac40506ba43668631ede53d8c125fd08f9677c6549b05721d26f4f70b3469:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxYWM0MDUwNmJhNDM2Njg2MzFlZGU1M2Q4YzEyNWZkMDhmOTY3N2M2NTQ5YjA1NzIxZDI2ZjRmNzBiMzQ2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxYWM0MDUwNmJhNDM2Njg2MzFlZGU1M2Q4YzEyNWZkMDhmOTY3N2M2NTQ5YjA1NzIxZDI2ZjRmNzBiMzQ2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFmNGE5YWZlMjcwMjk4MDQ1NmQ5MjM1YmQ0MWI5OTVjODU1N2M1MjE2N2Y4OWM1OTM3MTAyNjY4NWE1ZmI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM2ZTA5MjcwNmU4Nzc3Mzc0NDE2NjI0YjgwMjZkMGE3Y2NmZjQ3MDNjODAzYjdkMmMwNGFkY2IxZjI5Y2FiYyJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L124-L124",
+          "version": "repo-lines-v1:sha256:aabe4c9d27a88ffdf8f6b51a8ea3fbbe1c15ad04c2e548cd423b2ef67bbd169d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiZTRjOWQyN2E4OGZmZGY4ZjZiNTFhOGVhM2ZiYmUxYzE1YWQwNGMyZTU0OGNkNDIzYjJlZjY3YmJkMTY5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiZTRjOWQyN2E4OGZmZGY4ZjZiNTFhOGVhM2ZiYmUxYzE1YWQwNGMyZTU0OGNkNDIzYjJlZjY3YmJkMTY5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5YmQ4NmIxODA3YmVlNjIzN2IwNTYyOTg2MWQyNGZmMWY1MDE3YzUyYzE1M2FkYTgwZDJhNzBlMWNlMWMyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI2MThmNDVhZDExOWNjNTYzNDBlZDlhYjU3MWRhMTkwMGU1NDQ1MTY2ODc2MTQ1NWNmNjk0YmEyYzlkOWJjZiJ9"
         }
       ]
     },
@@ -604,7 +608,7 @@
     },
     {
       "id": "claim_8dada03122e34cbb93d2b384f5c9b50e",
-      "statement": "docs/adr/ holds nine ADRs that override or amend docs/MASTER_PRD_SRS.md and docs/TRD.md (RULES rules 30-31): ADR-001 through ADR-006, ADR-007 (which replaced the retired ≥5-absence rule), ADR-008 (still proposed) and ADR-010 (accepted; roster import attaches to an already-chosen batch, all-or-nothing). Rule 30's enumeration is incomplete — ADR-009 (NTP batch creation) is cited by ADR-010 and absent from the repo. ADR-006's boundary is load-bearing: the platform admin's reach is the school registry only, and any widening needs its own ADR.",
+      "statement": "docs/adr/ holds nine ADRs that override or amend docs/MASTER_PRD_SRS.md and docs/TRD.md (RULES rules 30-31): ADR-001 through ADR-006, ADR-007 (which replaced the retired ≥5-absence rule), ADR-008 (accepted, migration unrecorded) and ADR-010 (accepted; roster import attaches to an already-chosen batch, all-or-nothing). Rule 30's enumeration is incomplete — ADR-009 (NTP batch creation) is cited by ADR-010 and absent from the repo. ADR-006's boundary is load-bearing: the platform admin's reach is the school registry only, and any widening needs its own ADR.",
       "evidence": [
         {
           "resource": "repo://CONTEXT.md#L1-L3",
@@ -620,7 +624,7 @@
         },
         {
           "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L8",
-          "version": "repo-lines-v1:sha256:d5936ce85da1cc2a5e79ba75a039289d1fc18cfc055f35ff6c2baf6c26e2ffb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RkNjRiMzJkZjhiNjEyNmEwYjY5MjhkYzdiZDhlYzA2ZjUxN2I2Mjc0YzVlMWUyZWQ1ZGU4ZGU4ODhmZmEwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
+          "version": "repo-lines-v1:sha256:dbe1017e5fd80eb92d7dc9bd899d41dcef661ae9c2e30fadd32a81633bc9b4ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RkNjRiMzJkZjhiNjEyNmEwYjY5MjhkYzdiZDhlYzA2ZjUxN2I2Mjc0YzVlMWUyZWQ1ZGU4ZGU4ODhmZmEwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiJ9"
         },
         {
           "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L1-L86",
@@ -940,7 +944,7 @@
     },
     {
       "id": "claim_ed22479d93ee45b79cfdb987eeeb89bd",
-      "statement": "Every ADR file under docs/adr/ carries an explicit status line: ADR-001, 002, 003, 004, 005, 006 and 007 are Accepted, while ADR-008 is Proposed and must not be coded against as settled.",
+      "statement": "Every ADR file under docs/adr/ carries an explicit status line, and all nine are Accepted (ADR-001 through ADR-008 and ADR-010); ADR-008 in particular is Accepted, with only its migration unrecorded in the ledger.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L1-L4",
@@ -952,7 +956,11 @@
         },
         {
           "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L4",
-          "version": "repo-lines-v1:sha256:8f969aa792e5189c6d4e9833e0b24951c5bc085f6b5d5ce38a8d1ca45eddde60:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjNDA3YjY3NjgxYTUzNDU2ZWVlMGU1ZTIzOWQ0OTVlNWIzZTAwNGM0ODNlNWEwZDc5YzYzOTc3NGZiMTc3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU4NjgxMDdmMDVjOTk5NDVhYzNhM2ViNGJhZmVhYzI1NzgzMzEwMTA4YWJmYzFkN2MyM2FjZDVjZGZjY2NiMyJ9"
+          "version": "repo-lines-v1:sha256:25c7336347fa0d014a7c561099f1b013286bc106bc6a07ada08aea1b111edfab:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjNDA3YjY3NjgxYTUzNDU2ZWVlMGU1ZTIzOWQ0OTVlNWIzZTAwNGM0ODNlNWEwZDc5YzYzOTc3NGZiMTc3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU4NjgxMDdmMDVjOTk5NDVhYzNhM2ViNGJhZmVhYzI1NzgzMzEwMTA4YWJmYzFkN2MyM2FjZDVjZGZjY2NiMyJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L1-L3",
+          "version": "repo-lines-v1:sha256:e640777eba08ba31b7085f48d81f4da90fc11b4fb19eaa9c831e05ae28b1e24e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3Y2UyY2JlNGVhYTVkNjc5ZTlkNWQyNmQzMGY4M2JmNjAxOTA3NWRmNzU0ZmUzYjI1ZDM2Zjc0MDMxNWY1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg1ZGE2MWM2ZDYzZDYzYmU0ZjFlZmEzMDgwNTljODQ0YWIyNTA5MDRlNGE2N2MxYjJhOTk0NzlmNTM3NTgzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc3MzQ1Y2EyYTRlYWFlNjRjZTM4MWI1ZDIxYjQ2NTRjNzFjNzdiYzFmOTI5N2U1YTA4NDk5NjBmMmZlNTY0YiJ9"
         }
       ]
     },
@@ -1230,11 +1238,19 @@
     },
     {
       "id": "claim_acf78dd0645e4c0c802be90c16f02cb5",
-      "statement": "The ADR set is ADR-001 through ADR-008; ADR-008 still carries Status: Proposed and must not be coded against as settled.",
+      "statement": "The ADR set is ADR-001 through ADR-008 plus ADR-010 (ADR-009 is cited by ADR-010 but absent); ADR-008 carries Status: Accepted, so its billing_deadline column is settlement-backed, but its migration version is missing from the ledger and must not be replayed with db push.",
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L5",
-          "version": "repo-lines-v1:sha256:0d2e105eb88448914aaba3f1a0ccbf53039191a7ad7ad8823c1645b3d373b050:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4ZDk0OWM3ZTllYjBjZGJkNDIzZjUwMmZkN2ExZjEyMmU5NGQ4NDk1YjllYTE1MTQwMTVkN2IyYjdjMmUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVmMmE4MjM1Nzg4YjA2ZGEyZTkxZGE0MDFlZDJjNjliNzc2N2UyNGU0NTkzZDdmODFhOWNlZTE2MWJjNzc4YiJ9"
+          "version": "repo-lines-v1:sha256:b98ab696a72159e5d80e5eb9f01a50da7ebc7fccd76cd93a6d6b7e42dc94735a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlYjc2YjA4NGE3YjYxZTBlM2M4MzgwNzBlNjdkZmI2MTI0MmJlOTZjNjQ5NTI0ODM4YTRkNjE2ODYwNDhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4ZDk0OWM3ZTllYjBjZGJkNDIzZjUwMmZkN2ExZjEyMmU5NGQ4NDk1YjllYTE1MTQwMTVkN2IyYjdjMmUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVmMmE4MjM1Nzg4YjA2ZGEyZTkxZGE0MDFlZDJjNjliNzc2N2UyNGU0NTkzZDdmODFhOWNlZTE2MWJjNzc4YiJ9"
+        },
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L1-L6",
+          "version": "repo-lines-v1:sha256:5859e3ab22140a9d898cdb003d279c2e6c06f3e297d8ee01f231482a86ebf983:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3Y2UyY2JlNGVhYTVkNjc5ZTlkNWQyNmQzMGY4M2JmNjAxOTA3NWRmNzU0ZmUzYjI1ZDM2Zjc0MDMxNWY1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFjYjk2ODVjMDhmMWJlNGY5OGZjNDcwZjdmYWY4NzE0MDgzZDQ5NjQ1YzMxNmE0ZmU1YzViNGYzZTUwZWRiNiJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L124-L124",
+          "version": "repo-lines-v1:sha256:aabe4c9d27a88ffdf8f6b51a8ea3fbbe1c15ad04c2e548cd423b2ef67bbd169d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiZTRjOWQyN2E4OGZmZGY4ZjZiNTFhOGVhM2ZiYmUxYzE1YWQwNGMyZTU0OGNkNDIzYjJlZjY3YmJkMTY5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiZTRjOWQyN2E4OGZmZGY4ZjZiNTFhOGVhM2ZiYmUxYzE1YWQwNGMyZTU0OGNkNDIzYjJlZjY3YmJkMTY5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5YmQ4NmIxODA3YmVlNjIzN2IwNTYyOTg2MWQyNGZmMWY1MDE3YzUyYzE1M2FkYTgwZDJhNzBlMWNlMWMyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI2MThmNDVhZDExOWNjNTYzNDBlZDlhYjU3MWRhMTkwMGU1NDQ1MTY2ODc2MTQ1NWNmNjk0YmEyYzlkOWJjZiJ9"
         }
       ]
     },
@@ -1470,11 +1486,11 @@
       "evidence": [
         {
           "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx",
-          "version": "repo-file-v1:sha256:50430534023910901f95d60fb00104c20745e6c1318646072bf6b82df0757b44"
+          "version": "repo-file-v1:sha256:51aa1499ed04d841b9b0f9ff3274b925bf3f77de85045a9b438af3bd6315a7b5"
         },
         {
           "resource": "repo://modules/reports/ui/exportXlsx.ts",
-          "version": "repo-file-v1:sha256:afc3cc4f9078aeff72357f06e014e97ef9e3a40ece5f8991073a9bf6d4654492"
+          "version": "repo-file-v1:sha256:30ae0afa23e849f123716943a788fb4fb6aabdc8d3eaa121cc3547c9ff21acba"
         }
       ]
     },
@@ -1530,11 +1546,11 @@
     },
     {
       "id": "claim_1dc9a98d33cf4d189ac80e0cfe4bbbd7",
-      "statement": "ADR-007 is Accepted and replaced the fixed >=5-absence rule with the 20%-of-total_sessions-or-3-consecutive-unexcused-absences dropout rule, while ADR-008 remains Proposed so code must not treat it as settled.",
+      "statement": "ADR-007 is Accepted and replaced the fixed >=5-absence rule with the 20%-of-total_sessions-or-3-consecutive-unexcused-absences dropout rule, and ADR-008 is likewise Accepted (adding the recorded batch billing deadline) rather than still proposed.",
       "evidence": [
         {
-          "resource": "repo://RULES.md#L140-L146",
-          "version": "repo-lines-v1:sha256:8983db91be9c0d3f8b19c635f433bbdddbb6ead84ec039ac383b0cbd73651b84:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI1ZmM0NjBiYWVkMzU5MjEyODQ1YzFmZDgwNzA3ZTMyYzRmZWYyYjNjNzVlYmQwZDAyNWFiYTc3ZmNhZjA3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVkYzEwNGE0YTQ4YzMzZDkzZDhhOTA2MjNmYmE4NzY0MDA2NDNkMzJmNWU5YWIyYzFhYWY4NWEyMDc3ZGI1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMyZTRiM2FiMWY4MDRmM2U5MjQxOTFhNWIxZGFiNzc5M2E1ZGZmZGUyMjYxOTRmNmM5NTBhYmJhZmM1NTZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMyZDViZTZjNDg1OTZiOTcwNDk2MjU4NzQwYTFmN2RlNjFhNzI2NzdhYjE2ODllNWJiMjkzY2UzMGNlY2YxMSJ9"
+          "resource": "repo://RULES.md#L163-L164",
+          "version": "repo-lines-v1:sha256:054e2261450053692831e49f8d7b1f0db94afdf753f51f86415b49943465cab7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNmYjI3ZWVkNDU3YzdlMTVkNjk4ZjcwYjRlMzNiY2QwN2I5MTE5NGE5YzAxOGQ5ODRiMWViOWNjM2E3ZWQzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQwODYyNWE2ZDdkOGVkMjQ0ZGRmNWY1M2EwNWFjY2RlODRkN2IwNDRlMjJmZTM4OTZmMGFkN2QyNGI2MDY0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBmNjI4ZDllODFhNmZmODhiMDEyMTViYjU2MDkzMWQ0MWI0MTIwYWVhM2ZhNmI0ZWU2MDIzNjgwMjdiNWRmZiJ9"
         },
         {
           "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md#L1-L20",
@@ -1542,7 +1558,7 @@
         },
         {
           "resource": "repo://docs/adr/ADR-008-recorded-batch-billing-deadline.md#L1-L10",
-          "version": "repo-lines-v1:sha256:f64a8eb70712d3b7b21a0ca9c497983fd3ddaad83594f4c2935066d645715a5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWI3NmIwODRhN2I2MWUwZTNjODM4MDcwZTY3ZGZiNjEyNDJiZTk2YzY0OTUyNDgzOGE0ZDYxNjg2MDQ4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMzYzNGRiYjgwMWE3M2I3MGU4OWVkNzc1NDZjNzdiMTA5M2JiODhjOWU0NzkxOGU5NjY1OTRkYTQ5OTRhZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDYxNmQzYmFiMDg3NWY3ZDEzYzJhZDQ1ZWI2ODZmZTE3N2MxZWM5MDhkYjJlYjQ1NDczYWVhYjlhZDI5NDEifQ"
+          "version": "repo-lines-v1:sha256:793b9d8be473ed4c529845d13545a51fc0f3cff89e39d45184ca2eff41c883d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWI3NmIwODRhN2I2MWUwZTNjODM4MDcwZTY3ZGZiNjEyNDJiZTk2YzY0OTUyNDgzOGE0ZDYxNjg2MDQ4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMzYzNGRiYjgwMWE3M2I3MGU4OWVkNzc1NDZjNzdiMTA5M2JiODhjOWU0NzkxOGU5NjY1OTRkYTQ5OTRhZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDYxNmQzYmFiMDg3NWY3ZDEzYzJhZDQ1ZWI2ODZmZTE3N2MxZWM5MDhkYjJlYjQ1NDczYWVhYjlhZDI5NDEifQ"
         }
       ]
     },
@@ -1619,10 +1635,28 @@
           "version": "repo-lines-v1:sha256:35cc2b73f7d6979325c4deb1f9e8cb6057e08dc9edfe05deba198d7abd64caef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NjE5MTY3NWYwNmE2NWQ0YzliOTdjODY3ZmQ5YWRmNzhhZDJlZWVhZTQ1ZjkxY2U1Y2Y2OGQ0NmJiZmU2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1MjA5MjQ5ZjkwZjY1ODMwY2Y5OGRjNTlmYThmMTI3NmRjYWUzZmU0ZTI5ODFkNDc2MmFlMzZiMTgxZWJhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f8a444fed46347a78e7213bfb10eea26",
+      "statement": "The architecture overview hosts no per-route absolute anchors: it links repository files by relative href from app/(dashboard)/... (with the dynamic segment percent-encoded) and delegates route depth to the routing host page rather than restating it.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/layout.tsx",
+          "version": "repo-file-v1:sha256:bf569a02d138a7144e83863026a89caf8309eaf989d7b84bb6f2175c21406067"
+        },
+        {
+          "resource": "repo://app/(dashboard)/legacy-redirect.tsx",
+          "version": "repo-file-v1:sha256:875cd79e0c7e1c989b3f433de4c6f9b7b7ff9dfaaa2e9efe74634ed1c4004364"
+        },
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/layout.tsx",
+          "version": "repo-file-v1:sha256:82980a8addc46db7c544769fb26d96695a912361cf42355923f46e94cca21b0d"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T12:02:17.805Z"
+    "at": "2026-12-13T09:51:35.844Z"
   }
 }

@@ -1,8 +1,11 @@
 ---
 type: workflow
 title: "Workflow: Report Build, Terminal Rows and XLSX Export"
-description: "How the report screen is fetched and mapped server-side, where the recorded batch billing deadline stops, how the T2MIS terminal rows and EGACE/employment figures are shaped, how the XLSX writer packages them, and the honest-dash and copy-boundary invariants a new export unit has to honour."
-tags: ["reports", "export", "t2mis", "xlsx", "roster", "missing-source", "date-formatting", "copy-boundary", "rule-14", "rule-23", "rule-27", "adr-008"]
+description: "How the report screen is fetched and mapped server-side, where the recorded batch billing deadline stops and packet due dates take over, how the T2MIS terminal rows and the EGACE/employment figures are shaped, how the XLSX writer packages them, and the honest-dash, date-year and copy-boundary gates a new export unit must honour."
+tags: ["reports", "export", "t2mis", "xlsx", "roster", "missing-source", "date-formatting", "copy-boundary", "rule-14", "rule-19", "rule-23", "rule-27", "adr-008"]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-13T09:51:35.844Z
 sources:
   - id: openwiki-source-e054b37cac907dbf9b531bbf
     resource: repo://app/(dashboard)/report/page.tsx
@@ -68,25 +71,22 @@ sources:
     resource: repo://tests/unit/t2mis.test.ts
   - id: openwiki-source-b58f839a189d87a7e1f37d39
     resource: repo://vitest.config.mts
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-12T12:02:17.805Z
-generated: { by: "openwiki/0.9.0", at: "2026-12-12T12:02:17.805Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T09:51:35.844Z" }
 ---
 
 # Workflow: Report Build, Terminal Rows and XLSX Export
 
-The report is the one screen whose output leaves the browser as a file. The pipeline is therefore
-drawn twice in the code and once end to end: two server loaders run in the route, the map step
-freezes every value into strings, and an anchor click turns bytes into a download. This page follows
-that single direction and marks, hop by hop, where a snapshot fails, what the person at the screen
-sees instead, and which cell degrades to a dash rather than a fabricated zero.
+The report is the one screen whose output leaves the browser as a file. The pipeline is drawn twice
+in the code and once end to end: two server loaders run in the route, the map step freezes every
+value into strings, and an anchor click turns bytes into a download. This page follows that single
+direction and marks, hop by hop, where a snapshot fails, what the person at the screen sees instead,
+and which cell degrades to a dash rather than a fabricated zero.
 
-The module and its writer on [Reports, EGACE and the T2MIS export](../modules/reports-and-t2mis-export.md),
-the 48-column layout and the reverse import direction on
-[Import, export and the T2MIS layout](../modules/import-export.md), and the roster contract on
-[Batches and lifecycle](../modules/batches-and-lifecycle.md) are the neighbours; this page is the
-composition and stops at their edges. Nothing here renders a design-system element of its own —
+The module and its writer live on
+[Reports, EGACE and the T2MIS export](../modules/reports-and-t2mis-export.md), the 48-column layout
+and the reverse import direction on [Import, export and the T2MIS layout](../modules/import-export.md),
+and the roster contract on [Batches and lifecycle](../modules/batches-and-lifecycle.md); this page is
+the composition and stops at their edges. Nothing here renders a design-system element of its own —
 component and token rules live in `RULES.md` §4.
 
 Three framings hold everything below together:
@@ -98,13 +98,16 @@ Three framings hold everything below together:
   qualification read, keeping `''` separable from "not recorded", and grading the zero-row toast all
   exist because truncation and blank filler fail silently, while an error fails loudly.
 - **Nothing reachable from this flow writes.** The screen reads the recorded billing deadline into
-  the `Batch` tree but displays none of it (see [the deadline](#the-recorded-billing-deadline-is-carried-not-shown)),
-  and the only side effect of the click is a file on disk.
+  the `Batch` tree but displays none of it (see
+  [the deadline](#the-recorded-deadline-drives-the-dashboard-the-packets-keep-their-own)), and the
+  only side effect of the click is a file on disk.
 
 ## One direction: read → map → serialize → download
 
 Nothing here writes, refetches or reconciles. Both loaders run before first paint; the click on the
-export button re-derives rows from the props the server already handed down.
+export button re-derives rows from the props the server already handed down. The legacy unscoped
+`/report` route survives only as a four-line forwarder to `/t/<school>/report`, so the assembly
+below is always tenant-scoped.
 
 ```mermaid
 sequenceDiagram
@@ -180,6 +183,14 @@ Ordering is load-bearing, not stylistic: the callout is built from `snapshot.sta
 checked before it — the guard order rule 19 warns about, since a failure that also yields zero rows
 would otherwise swallow its own banner.
 
+**Where an empty or unconfigured snapshot must not become zero rows.** A non-`ok` batch snapshot
+yields `[]` from `selectBatchesForDisplay`, so it can never become a header-only sheet: the route
+returns an empty state before `ReportView` mounts and the export button does not exist. A non-`ok`
+*roster*, however, still leaves an `ok` batch set standing, so `attachRoster` is handed `{}` and every
+batch keeps its bare shape — that is the one path where a header-only workbook could exist, and
+`exportXlsx` rescues it. A school with batches and genuinely no scholars is the third case, distinct
+from both, and gets its own copy.
+
 ## Hop 1 — the scope and trainer gates come first
 
 `requireScope()` (`app/(dashboard)/tenant-scope.ts`) is `cache()`d over the same profile read the
@@ -236,7 +247,7 @@ one. That toleration is what let migration `20261111120000_add_t2mis_terminal_re
 purely additive and needed no version detect: no `code === '42703'`-style carve-out survives in
 `modules/` or `app/`.
 
-## The recorded billing deadline is carried, not shown
+## The recorded deadline drives the dashboard; the packets keep their own
 
 `getBatchesSnapshot` maps `billing_deadline` into `Batch.billingDeadline` (and its derived
 `daysToBilling`) for every batch, so the report's `rows` already carry the field. Nothing in
@@ -245,28 +256,35 @@ purely additive and needed no version detect: no `code === '42703'`-style carve-
 therefore a *reader* of [ADR-008](../../docs/adr/ADR-008-recorded-batch-billing-deadline.md) without
 being a *surface* for it.
 
-The ADR is `Proposed` and amends only ADR-003's P5, and only for the batch-level deadline; the
-responsibilities it fixes all sit on the dashboard side:
+**ADR-008 stops exactly there.** The ADR is now `Accepted`, and its opening amendment is narrow: it
+amends ADR-003's P5 **for the batch-level deadline only**, and BD5 restates the other half — packet
+`due_date` (per `(batch, billing_type, tranche)`) stays derived, never stored, and a packet's derived
+due date is *authoritative for that packet*. The batch deadline is the coordinator's single "when is
+this batch's billing due" commitment. If the two must ever reconcile, that is a future ADR, not a
+decision already taken here. Nothing in the report flow computes, compares or exports either date.
 
 | ADR-008 term | Where it lands | In this flow? |
 | --- | --- | --- |
 | BD1 — nullable `batches.billing_deadline`, entered by a person | migration `20261024110000`, hand-written into `lib/supabase/database.types.ts` | carried on `Batch.billingDeadline` |
 | BD2 — null means "not recorded", never inferred from `end_date` | mapper reads `row.billing_deadline ?? null`; `null` is the type's own comment for "no deadline recorded" | blank cells are honest, but nothing labels them |
-| BD3 — read-time urgency against the fetch time | `daysUntil` inside the mapper against `Date.now()`, `urgencyTier` in `domain/urgency.ts`, `attention.ts` / `alerts.ts` consumers | not surfaced |
+| BD3 — read-time urgency against the fetch time | `daysUntil` inside the mapper against `Date.now()`, `urgencyTier` in `domain/urgency.ts`, `attention.ts` / `alerts.ts` / `metrics.ts` consumers | not surfaced |
 | BD4 — counts only while a billing obligation is open | `hasOpenBillingObligation` in `domain/urgency.ts` | not applied — the report lists completed cohorts on purpose |
-| BD5 — packet `due_date` still derived per tranche | packet code, untouched | no |
+| BD5 — packet `due_date` still derived per tranche | packet domain, untouched | no |
 
-All three writes exist and are tested, but none of them reaches the screen or the file. Each is worth
-knowing before anyone adds a deadline column here.
+**The packet side of that boundary is worth stating precisely, because it is the half a report
+reader is most likely to break.** A packet's due date is computed from its tranche, not read from
+`batches`; the batch deadline is a separate recorded column. Making a report column out of either
+therefore means saying which one it is, and never letting one stand in for the other. BD2 forbids the
+`end_date` substitution that ADR-008 was written to stop — an unparseable deadline is treated
+exactly like a missing one rather than falling back to `end_date`, and the mode stays `Infinity`.
 
 **`daysUntil` reads the wall clock at map time, not the fetch stamp.** It returns `Infinity` for a
 missing date and `Math.ceil((new Date(dateIso).getTime() - Date.now()) / 86_400_000)` otherwise, or
 `Infinity` again when the subtraction is `NaN` (`tests/unit/batches.test.ts` pins the unparseable
 case, since a `NaN` would corrupt sorting and every urgency comparison). So `daysToBilling` is
 already a day stale if the page is left open past midnight — it is fixed at map time and never
-re-derived. BD3 names the snapshot's fetch time as the intended reference, and `snapshot.fetchedAt`
-is taken in the same function immediately after mapping, but no assertion or fake clock ties the two
-together.
+re-derived. BD3 names the snapshot's fetch time as the intended reference, and `fetchedAt` is taken
+in the same function immediately after mapping, but no assertion or fake clock ties the two together.
 
 **When the report does print a countdown it must pick its own clock, and the data half is already
 written.** The dashboard solves this by inverting the stored pair instead of trusting the wall clock:
@@ -278,29 +296,25 @@ non-finite value read as `muted`, and `hasRecordedBillingDeadline` (billing dead
 days finite) is the guard that refuses to count a deadline down. Neither helper needs a new clock:
 both are pure and take the mapper's pair as it stands.
 
-**Missing means dashed, never derived.** BD2 says every surface renders a missing deadline as an
-explicit unavailable state, and the header comment of `daysUntil` repeats it: an unparseable date is
-treated exactly like a missing one rather than falling back to `end_date` — the substitution ADR-008
-was written to stop. A countdown cell here would have to blank on a `Infinity` sentinel, not print a
-number. `fixtureRow` leaves the mapper's own fallback covered separately: deleting the key entirely
-(what `select('*')` yields on a database without the column) must still read `null` /
-`Infinity`, and the case is pinned as the pre-migration pin, not dead code.
-
 **BD4's obligation gate is a dashboard convenience, not a report rule.** The report's snapshot is
 deliberately unfiltered by status, so a completed batch still shows a recorded deadline; filtering on
 `hasOpenBillingObligation` in this flow would silently drop the historical cohorts the report exists
 to cover.
 
-Operationally the column is **not** absent, whatever the file's header says. `batches.billing_deadline`
-is live and read by shipped screens, while `20261024110000_add_dashboard_operational_fields.sql`
-remains **unrecorded drift** — its own header still reads "NOT APPLIED", the
-[migration ledger](../../supabase/migrations/README.md) marks the version ❌ and only "partly
-checked", so its column comment and the partial index `batches_tenant_billing_deadline_idx` were
-never verified, a `db push` would try to re-run the guarded file, and ADR-008 is still `Proposed`.
-`lib/supabase/database.types.ts` carries the column by hand. Nobody can enter a deadline either, and
-the list of write paths is short enough to check in full: the only `update` against `batches`
-anywhere in the codebase is `setBatchRqmCode`'s `{ rqm_code: args.next }`, so the column arrives with
-the row and never changes afterwards. It is a mapper with a type, a test, and no author.
+Operationally the column is **live but the migration that defines it is not recorded**.
+`batches.billing_deadline` is read by shipped screens, while
+`20261024110000_add_dashboard_operational_fields.sql` remains drift: its own header still reads "NOT
+APPLIED", the [migration ledger](../../supabase/migrations/README.md) marks the version ❌ and only
+"partly checked", so its column comment and the partial index `batches_tenant_billing_deadline_idx`
+were never verified and a `db push` would try to re-run the guarded file. The ADR's own *Applying*
+section says to check the remaining objects and insert the version by hand rather than push.
+`database.types.ts` carries the column by hand, and the entry sits inside the hand-maintained
+`batches` block, which still needs a deliberate read (and a regenerate, per rule 20) before anyone
+leans on the type. Nobody can enter a deadline either: the only `update` against `batches` anywhere
+in the codebase is `setBatchRqmCode`'s `{ rqm_code: args.next }`, so the column arrives with the row
+and never changes afterwards. It is a mapper with a type, a test, and no author. The mapper's
+`?? null` is also the pre-migration pin, not dead code: `select('*')` yields `undefined` on a
+database without the column, which must still read `null` / `Infinity`.
 
 ## Hop 3 — EGACE and employment rollups before the sheet
 
@@ -324,9 +338,9 @@ non-summing buckets.
 
 ## Hop 4 — the missing-source rule, and where the screen and the sheet part
 
-Rule 23 carries two clauses that a reader will meet in this file's neighbourhood: *dates always print
-the year*, and **a metric with no source renders `—` plus what is missing, never `0`**. The second is
-the harder one, and it is where the screen and the sheet diverge farthest.
+Rule 23 carries two clauses a reader will meet in this file's neighbourhood — each a gate on any new
+cell: *dates always print the year*, and **a metric with no source renders `—` plus what is missing,
+never `0`**. The second is the harder one, and it is where the screen and the sheet diverge farthest.
 
 On screen the rule is applied three ways, none of which the sheet inherits:
 
@@ -392,6 +406,13 @@ family, `congressional_district` is fetched by `getProfileSnapshot`'s `select('*
 tenant surface renders or sets it, so its column has a mapper and no author. Both are blanks from
 the data, not from the query, and both need a reader-side expectation before anyone fills them.
 
+**No gradient of `''` is distinguishable inside the sheet.** A batch from an unresolvable school, a
+batch with no qualification link, a learner with no `learner_details` row and a field nobody ever
+entered all land in the same empty `<t>` element. The one project-wide mitigation is the decision to
+fail the whole roster snapshot on the facts query rather than blank six cells — see
+[the failure this flow is most exposed to](#the-failure-this-flow-is-most-exposed-to) — and even
+that does not reach the learner columns.
+
 ## The year-carrying date format
 
 The sheet writes `MM/DD/YYYY` through `isoToT2misDate`, whose regex `/^(\d{4})-(\d{2})-(\d{2})/`
@@ -429,6 +450,15 @@ called `TESDA-T2MIS-EGACE-Employment-Report.xlsx`, clicks and removes it, and re
 `PK\x05\x06` EOCD, all five part paths, header on row 1 and data from row 2, entity escaping, `AA1`
 at column 27, and the truncated sheet name. The declared MIME type is the `…spreadsheetml.sheet` form
 in the same file.
+
+**The stated gap: the bytes are never opened by a real consumer.** The suite is pure string and byte
+inspection in a Node environment, so nothing here proves Excel (or LibreOffice, or Google Sheets)
+accepts the archive — a malformed relationship, a missing content type or a bad CRC would fail
+`report-xlsx.test.ts` only if the expectation happened to name it. Equally, `exportXlsx` itself has
+no unit test at all: it needs `document`, `URL` and `setTimeout`, and the runner is `node`, so the
+toast grades, the file name, the 40-second revoke and the catch are covered by reading, not by
+running. There is no end-to-end download test either. Treat "the workbook opens" as verified by hand,
+not by CI.
 
 **The copy boundary.** Rule 27, locked by `docs/adr/ADR-001-billing-and-domain-model.md` and stated
 as the running decision in `docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md` — which
@@ -468,41 +498,21 @@ partial roster below it does not. Swallowing the error into blanks hides "the re
 failing on a merely unrecorded detail makes the whole report vanish — the current position splits
 the difference in the wrong place.
 
-## Where `domain/` purity stops being cosmetic
-
-Every helper here declares "pure, no I/O" (rule 14), but the material half is that purity is what
-makes "tested with a fixed as-of date" (rule 35) true at all: `ageOn` takes the as-of date,
-`mapLearnerRow` takes a whole batch context including `asOf`, `mapTenantRoster` takes it as a
-parameter, and the rollups take their vocabulary as an argument. `todayInManila` is called in the
-loader, never in the mapper, and the one `Intl` in the file is pinned to a timezone.
-
-`mapBatchRow` is the exception that proves the rule, and it is not one of these helpers: its docblock
-claim "pure, no I/O" and "unit-test this against a fixture row", but `daysUntil` calls `Date.now()`
-two calls down. That is part of why `tests/unit/batches.test.ts` asserts that `daysToBilling` is
-`Infinity` rather than *which* finite number it holds — an exact day count would have to be
-recomputed tomorrow. The reader-facing consequence is the one in
-[the deadline section](#the-recorded-billing-deadline-is-carried-not-shown): any report surface that
-prints `daysToBilling` inherits an unstamped clock, and the fix is to invert the stored pair
-(`billingDeadline − daysToBilling`) rather than call the wall clock again in a component.
-
-The writer sits at the edge already: it builds a `Blob`, so it is pure only in touching no network,
-no clock and no DOM — everything arrives as arguments. The test environment is `node`
-(`vitest.config.mts`), so the `Blob` and `TextEncoder` the writer and its test lean on are Node
-globals, and anything reaching for `document` would have to move to `ui/`. The first
-`URL.createObjectURL` or `document.*` moved into `xlsx.ts` collapses the `ui/`/`domain/` distinction
-the split exists for.
-
 ## Changing this flow
 
 - Move the layout only in `import-export/domain/t2mis.ts` and only against the header test; move
-  writer behaviour only against `report-xlsx.test.ts`.
+  writer behaviour only against `report-xlsx.test.ts`. Neither pins Excel's own acceptance — check a
+  built file by hand whenever the writer changes.
 - Keep the trainer redirect on `resolveTrustedRole` and keep it before both loaders; keep
   `requireScope`'s own redirect, since the page-level check can be skipped on a non-`ok` profile.
 - Keep the roster paged and its ordering total; a single `select` re-introduces silent truncation.
-- Keep a roster or facts error `sync-failed`, and add the dash-plus-reason marker before adding any
-  EGACE, employment-outcome or billing-deadline column to the sheet.
-- If a deadline column is ever added, anchor it as `billingDeadline − daysToBilling` (the way
-  `BatchTimeline` does) and blank it on a non-finite value — never re-derive from `end_date`, and
-  never read the wall clock a second time in the component.
+- Keep a roster or facts error `sync-failed`, and add the dash-plus-reason marker (rule 23, and the
+  year on every date) before adding any EGACE, employment-outcome or billing-deadline column to the
+  sheet.
+- If a deadline column is ever added, say which deadline it is: a recorded batch deadline anchored as
+  `billingDeadline − daysToBilling` (the way `BatchTimeline` does) and blanked on a non-finite value,
+  never re-derived from `end_date`, never a stand-in for a packet's derived `due_date`, and never the
+  wall clock read a second time in the component.
 - Keep the guard order: combined `syncFailed`, callout above the empty branch and checked first.
-- Keep the copy conservative — rule 23 for dates and dashes, rule 27 for standing.
+- Keep the copy conservative — rule 23 for dates and dashes, rule 27 for standing, "T2MIS-compatible"
+  over "Export to TESDA".
