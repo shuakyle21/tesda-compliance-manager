@@ -90,9 +90,6 @@ sources:
     resource: repo://tests/unit/status-render.test.ts
   - id: openwiki-source-4a8c4e61ab290d00b22b6541
     resource: repo://tests/unit/urgency.test.ts
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
 generated: { by: "openwiki/0.9.0", at: "2026-12-11T11:52:07.506Z" }
 ---
 
