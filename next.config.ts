@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentUpgrade: "security",
+    serverActions: {
+      // Qualification header images: 5 MB bucket limit plus multipart overhead.
+      bodySizeLimit: '6mb',
+    },
   },
 };
 
