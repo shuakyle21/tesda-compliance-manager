@@ -163,31 +163,26 @@ zero" rule, are what keep `AnalyticsView` in the chart layer instead of deciding
 *is* the analytics source. The unscoped `/analytics` route is only a `legacyRoute` forwarder.
 
 The consequence worth knowing is that counts cannot drift. The alerts donut is built from
-`alertCategoryCounts(batches)`, the alert engine's own category roll-up (`modules/batches/domain/alerts.ts`
-counts `batchAlerts` rows per category), and there is no stored alert-count table (alerts are
-computed on read, a locked domain fact — ADR-001 JJ1). A second, persisted alert count would be the
-way this breaks; the comment in `AnalyticsView` that still names `AlertsPanel` is legacy, since
-the dashboard's alerts surface today is the Needs-attention queue (`attentionItems`), and the
-shared truth is the domain function rather than any widget. The same holds for document
-compliance: `AnalyticsView` scores each batch against *its* *own* program catalog through
-`criticalRequirements`, and ADR-004's untracked rule means a batch tracking no critical requirement
-is filtered out of the ranking rather than plotted at 0% — unknown is not zero. When nothing at all
-is scored the card says which of the two causes applies: "No required document checklist defined."
-when no batch in view has a critical requirement, and "No batch tracks a required document yet, so
-compliance cannot be scored." when the catalog exists but nothing is tracked. The first is a
-routine screen for a school whose program catalog is still unseeded — a reachable state, not an
-edge case.
+`alertCategoryCounts(batches)`, the alert engine's category roll-up over the same class of rows
+the dashboard's Needs-attention queue consumes, and there is no stored alert-count table (alerts
+are computed on read, a locked domain fact). A second, persisted alert count would be the way this
+breaks. The same holds for document compliance: `AnalyticsView` scores each batch against *its*
+*own* program catalog through `criticalRequirements`, and ADR-004's untracked rule means a batch
+tracking no critical requirement is filtered out of the ranking rather than plotted at 0% —
+unknown is not zero. When nothing at all is scored the card says which of the two causes applies
+(no requirements defined at all, or no batch tracking one) instead of leaving an empty titled
+frame. "No critical document requirements defined" is the state a school sees on a freshly seeded
+program catalog, so it is a reachable, routine screen — not an edge case.
 
 Analytics is the deliberate exception to the app's hand-rolled chart primitives: Tremor renders
 through Recharts, so `AnalyticsView` is a `'use client'` island while the route stays a Server
 Component (rule 26 — client islands only for interactivity, and Recharts needs the browser).
 Tremor's own styling is left alone rather than mapped onto the semantic color tokens of
-`app/globals.css` (rule 22); it is scoped to this module by `tremor.config.mjs`'s `content` globs.
-`AnalyticsView` is props-only: each figure comes from the page's snapshot or a module's `domain/`,
-so nothing here is a client-side aggregation over untrimmed rows and the module invents no rule.
-Rule 5 shaping is not this component's concern either — the analytics route is an office screen
-(`requireScope` bounces a trainer to `/trainer` before the fetch), so the rows handed in are office
-rows; the chart layer simply plots what it is given.
+`app/globals.css` (rule 22); it is scoped to this module by Tremor's own config globs. `AnalyticsView`
+is props-only: each figure comes from the page's snapshot or a module's `domain/`, so nothing
+here is a client-side aggregation over untrimmed rows and the module adds no rule 5 exposure of
+its own — the fields it plots (progress, NTP lag, scholars) are fields the trainer is allowed to
+see.
 
 Its guard ladder follows rule 19's ordering rather than a tidy `status !== 'ok'`: `sync-failed`
 renders the banner, `no-tenant-access` renders `NoTenantAccessState` — six "cannot be scored"
@@ -330,39 +325,38 @@ The Topbar's bell links here and stays inside the current school's scope; there 
 column, so it carries no unread badge rather than a fabricated number, and it is hidden on
 `/trainer/*`, which has no activity-log nav row.
 
-## Settings: a modal that admits it has nothing to configure
+## Settings: a toast, not a write
 
 `SettingsModal` is not a route; it is an overlay the Sidebar's Operations group opens, mounted
-inside `SidebarOverlays`. It is `workspaceName`/`workspaceMeta`/`userName`/`userLabel`/`onClose` and
-nothing else — the Workspace section renders one row for the active school (always labelled
-`active`) and one "Signed in as" row, and below them a `EmptyState` headed "No settings are
-available yet." There is no `useState`, no `onSaved` prop and no save button: the footer holds only
-a `Close` button, so a caller cannot mistake the overlay for a form.
+inside `SidebarOverlays`. It shows the real signed-in name, role, school name and code passed down
+from the layout, so the Workspace section is truthful. Nothing else persists:
 
 - `tenant_settings` *has* been migrated (ADR-001 §11: signatories, letterhead,
   `partial_billing_enabled`, a `max_absences` override, `progress_threshold_percent`, and — since
   ADR-007 — a nullable `max_absence_percent` override) with a `can_access_tenant` read policy and a
-  `can_manage_tenant` `for all` write policy — but it has no data layer and no UI here, so nothing
-  reads it. Columns that moved live on the `batches` table beside it (`rqm_code`, `ntp_*`,
-  `total_amount`, `approved_slots`), which is why RQM curation is not a settings surface. Only the
-  ADR-001 and ADR-007 migrations reference the table. Both the modal's docblock and the module
-  README still describe it as "not yet migrated" and still promise session-local Preferences
-  toggles, so those comments and the README are the stale part, not the behaviour.
-- The `compact density` / `Save changes` controls and the session-local `useState` flag the older
-  copy describes are gone — the modal's own header records the reason, that they persisted nothing
-  and were removed so the surface stops pretending.
+  `can_manage_tenant` `for all` write policy — but it has no data layer and no UI here, so the
+  modal still has nothing to write. Columns that moved live on the `batches` table beside it
+  (`rqm_code`, `ntp_*`, `total_amount`, `approved_slots`), which is why RQM curation is not a
+  settings surface. Only the ADR-001 and ADR-007 migrations reference the table; no
+  `modules/*/data/` file does. The modal's own docblock still says the table is "not yet migrated",
+  so the comment is the stale part, not the behavior.
+- "Save changes" calls `onSaved`, which closes the modal and shows a `Settings saved` toast.
+- The one Preferences row, compact density, is local `useState` — a reload resets it; the `Switch`
+  is wired to the flag and the `.density-compact` class its docblock reserves is applied nowhere,
+  because applying it would mean lifting the flag above the Server Component layout.
 - The design's "Email notifications" and "Weekly digest" toggles are deliberately dropped: alerts
   are computed on read with no cron and no email, so the rows would promise a delivery mechanism
   that does not exist. That is also why the `notifications` stub stays empty.
-- There is no program or RQM configuration here despite the module README naming it (FR-14) — RQM
-  codes are set per batch through `setBatchRqmCodeAction` instead.
+- The two control groups and the Save path are the whole surface: there is no program or RQM
+  configuration here despite the module README naming it (FR-14) — RQM codes are set per batch
+  through `setBatchRqmCodeAction` instead.
 
 Anyone changing this surface should assume no configuration is stored: a new setting is a data
-layer over `tenant_settings` plus a form, not a new row in this component. `sidebar.test.ts` pins
-the props reaching the modal — including that `onSaved` is *not* among them — and the honest
-placeholders when nothing resolves. Its Escape listener is the other half of the Escape ladder:
-while an operation modal is open the Sidebar's listener stands down and the modal owns Esc, closing
-itself rather than also dropping the drawer underneath.
+layer over `tenant_settings` plus a lifted flag, not a new row in this component.
+`sidebar.test.ts` pins the props reaching the modal, the honest placeholders when nothing
+resolves, and that the toast is set only after a save. Its Escape listener is the other half of the
+Escape ladder: while an operation modal is open the Sidebar's listener stands down and the modal
+owns Esc, closing itself rather than also dropping the drawer underneath.
 
 ## Shell: chrome with no FR
 
@@ -424,9 +418,9 @@ it. Hrefs keep the current section, so switching school keeps the reader on the 
 
 The Escape ladder is held by `Sidebar`'s own listener and spans two layers, the school dropdown
 first and then the drawer, with nothing while an operations modal is open (the modal owns it).
-`SidebarOverlays` is where both operation modals render, handed the resolved tenant and identity so
-each modal is a props-only leaf; it holds no toast any more — with `SettingsModal` reduced to a
-close button, nothing sets one.
+The op overlays and their completion toast live in `SidebarOverlays`, inside the same subtree,
+because the toast has to outlive the modal that set it — and because `onSaved` closes the modal and
+sets the toast in one callback, so neither can be stranded by a failed close.
 
 `Topbar` keeps only what the Sidebar cannot own — the sidebar-expand button and the bell —
 because the Sidebar holds all branding, and the expand button has to live outside `<aside>` once
