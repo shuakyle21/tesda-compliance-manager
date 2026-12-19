@@ -5,7 +5,7 @@ description: How a URL becomes a rendered screen in the App Router — proxy.ts 
 tags: [routing, app-router, route-groups, auth-gate, tenant-scope, route-handlers, legacy-redirects, failure-modes]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-11T11:52:07.506Z
+    at: 2026-12-19T01:47:06.082Z
 sources:
   - id: openwiki-source-8b8ccbee2926d1d4e2880059
     resource: repo://app/(dashboard)/activity-log/page.tsx
@@ -277,8 +277,7 @@ Past the gate the layout does the reads every descendant depends on, once: the `
 the trainer nav, then `Promise.all([getProfileSnapshot, resolveIsPlatformAdmin])` on one snapshot for
 the admin row (`isAdmin`, narrowed by `resolveTrustedRole` — not `resolveRouteRole`, whose `?role=`
 preview would let a caller conjure the row), the name, the tenant list and the default school
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-([`layout.tsx`](../../app/(dashboard)/layout.tsx)). `isPlatformAdmin` is a separate axis read from
+([`layout.tsx`](../../app/%28dashboard%29/layout.tsx)). `isPlatformAdmin` is a separate axis read from
 `platform_admins` through a `security definer` RPC, never from `profiles.role`. All of it is
 **hiding, not denying**: a failed profile read yields a `null` role and an empty list, and the route,
 the action and RLS re-check. The KPI row is not here either — a root layout does not re-render on
@@ -297,17 +296,17 @@ Four routes sit inside `(dashboard)` — so they get the session gate and the sh
 
 | Route | Gate (all trusted-role / platform axis, never `?role=`) | Outcome outside it |
 |---|---|---|
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-| [`/overview`](../../app/(dashboard)/overview/page.tsx) | `resolveTrustedRole(profile.role) === 'admin'` | redirect `/dashboard` (a retry link only on `unknown`) |
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-| [`/users/new`](../../app/(dashboard)/users/new/page.tsx) | `resolveTrustedRole` is `admin` | `EmptyState` "Only admins can add users" |
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-| [`/schools/new`](../../app/(dashboard)/schools/new/page.tsx) | `getPlatformAdminSnapshot().isPlatformAdmin` | `EmptyState` "Only the platform operator can add schools" |
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-| [`/profile`](../../app/(dashboard)/profile/page.tsx) | none — it is the caller's own account | — |
+| [`/overview`](../../app/%28dashboard%29/overview/page.tsx) | `resolveTrustedRole(profile.role) === 'admin'` | redirect `/dashboard` (a retry link only on `unknown`) |
+| [`/users/new`](../../app/%28dashboard%29/users/new/page.tsx) | `resolveTrustedRole` is `admin` | `EmptyState` "Only admins can add users" |
+| [`/schools/new`](../../app/%28dashboard%29/schools/new/page.tsx) | `getPlatformAdminSnapshot().isPlatformAdmin` | `EmptyState` "Only the platform operator can add schools" |
+| [`/profile`](../../app/%28dashboard%29/profile/page.tsx) | none — it is the caller's own account | — |
 
-`/overview` is the one screen that legitimately spans schools: it reads every school the caller
-belongs to and groups figures per school, so it must *not* call `requireScope`. `/schools/new` is the
+`/overview` reads the caller through `getSignedInProfile` before its admin check, so the read's own
+verdict escapes the redirect: an `unknown` read renders the try-again `EmptyState` with a retry link
+back to `/overview`, while a `none` read or a non-admin is sent to `/dashboard`, and only past that
+pair does the check end at a `NoTenantAccessState` for a caller with no memberships. `/overview` is
+the one screen that legitimately spans schools: it reads every school the caller belongs to and
+groups figures per school, so it must *not* call `requireScope`. `/schools/new` is the
 inverse case — a school with no members cannot satisfy a membership-scoped `tenants` policy — which
 is why the registry gate is platform admin, a different axis from `profile_role` (ADR-006).
 `/users/new` and `/schools/new` also render *before* redirecting anyone: a signed-out hit gets a
@@ -316,8 +315,7 @@ is why the registry gate is platform admin, a different axis from `profile_role`
 ## The scoped segment: `/t/[tenantCode]`
 
 Office screens take the school from the URL segment (ADR-001 K1: SSR-native, shareable, never
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-dropped). [`t/[tenantCode]/layout.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/layout.tsx) turns
+dropped). [`t/[tenantCode]/layout.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/layout.tsx) turns
 that segment into a validated scope *before any page renders* and is the only place that renders a
 non-`ok` arm of `resolveRouteScope`:
 
@@ -336,8 +334,7 @@ a scope exists only for a school in `profile.tenants`, so it is *selection, not 
 
 `(sections)` is a group, not a URL segment, so the seven section screens under it share one
 `loading.tsx`
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-([`(sections)/loading.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/(sections)/loading.tsx)) and gain
+([`(sections)/loading.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/(sections)/loading.tsx)) and gain
 no path depth from it. Their bottom bar is the same `cache()`d `resolveRouteScope` the layout already
 awaited, so a settled page costs no second profile read; the first one, during a school switch, is the
 only suspension, and `t/loading.tsx` (below) is what covers it.
@@ -371,8 +368,7 @@ Three consequences follow for anything new under the segment:
 `requireScope` and `resolveRouteScope` are `cache()`-wrapped, so the layout and the page share one
 profile read per request — dedupe, not persistent caching.
 
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-**Loading placement.** [`t/loading.tsx`](../../app/(dashboard)/t/loading.tsx) sits *above*
+**Loading placement.** [`t/loading.tsx`](../../app/%28dashboard%29/t/loading.tsx) sits *above*
 `[tenantCode]/layout.tsx` because a loading file does not cover its own folder's layout, and that
 layout awaits the scope; it therefore shows during a school switch, the one placement in the tree
 that is load-bearing rather than cosmetic. Loading and state expectations are RULES rule 24.
@@ -381,12 +377,13 @@ that is load-bearing rather than cosmetic. Loading and state expectations are RU
 
 `/trainer/**` is unscoped (ADR-001 K1-redirect): trainer routes address by batch, `/trainer/classes`
 and `/trainer/classes/[batchId]/…` carry a `batchId` in the path, and the row carries its own
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-`tenant_id`, so a trainer never picks a school. [`trainer/page.tsx`](../../app/(dashboard)/trainer/page.tsx)
+`tenant_id`, so a trainer never picks a school. [`trainer/page.tsx`](../../app/%28dashboard%29/trainer/page.tsx)
 reads batches through `getBatchesSnapshot()` with no tenant filter at all, because `can_read_batch`
-already limits the rows and `deriveTrainerMetrics` strips billing fields server-side. Nothing sends
-someone *out* of `/trainer` either: the redirect is one-way, and `Topbar`'s bell is dropped for the
-same reason.
+already limits the rows and `deriveTrainerMetrics` strips billing fields server-side. The leaf
+screens are still placeholders — `classes`, `classes/[batchId]/attendance` and
+`classes/[batchId]/documents` are synchronous components that never touch `params` and render an
+EmptyState — so the `batchId` segment is currently structural only. Nothing sends someone *out* of
+`/trainer` either: the redirect is one-way, and `Topbar`'s bell is dropped for the same reason.
 
 **A trainer must never land inside the office tree** — those screens hand full batch DTOs (billing
 deadline, BSRS) to client components, which RULES rule 5 forbids. So `requireScope` redirects to
@@ -401,17 +398,19 @@ objects, and the two pages that did redirect still let a trainer through wheneve
 failed. Today every one of the eight scoped pages calls `requireScope`, so the refusal is uniformly
 on the path.
 
-Two screens *repeat* it themselves rather than trusting the shared one, because they need the trusted
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-role anyway: [`(sections)/billing/page.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/(sections)/billing/page.tsx)
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-and [`(sections)/report/page.tsx`](../../app/(dashboard)/t/%5BtenantCode%5D/(sections)/report/page.tsx)
+Two screens *repeat* it themselves rather than trusting the shared one:
+[`(sections)/billing/page.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/(sections)/billing/page.tsx)
+and [`(sections)/report/page.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/(sections)/report/page.tsx)
 re-derive `resolveTrustedRole(dbRole)` from a fresh read and `redirect('/trainer')` before fetching —
 the gate is on `profiles.role` only, because a real trainer requesting `?role=admin` must not skip it.
-The same screens also derive their `tenantAccess` from that snapshot so the `no-tenant-access` fold
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-needs no extra fetch ([`resolveTenantAccess`](../../app/(dashboard)/tenant-access.ts) still exists
-unimported, kept for a route that wants the verdict without a profile).
+The school dashboard repeats the refusal too, but more cheaply: it re-checks the raw
+`profile.role === 'trainer'` off the scope `requireScope` already returned
+([`dashboard/page.tsx`](../../app/%28dashboard%29/t/%5BtenantCode%5D/dashboard/page.tsx#L74-L78)).
+The billing and report screens also derive their `tenantAccess` from that snapshot so the
+`no-tenant-access` fold needs no extra fetch
+([`resolveTenantAccess`](../../app/%28dashboard%29/tenant-access.ts) still exists unimported, kept for
+a route that wants the verdict without a profile). `batch-cards`, `documents` and `table-view` resolve
+the trusted role too, but only to narrow what they render — the refusal is `requireScope`'s.
 
 There is a second reason the check cannot live in a layout: the `/dashboard` dispatch has to read
 `profile.role` to know *whether* to refuse, and a layout would pay that read on every office route.
@@ -421,8 +420,7 @@ The refusal is cheap only because it rides a scope resolution the page needed an
 
 An action is a separate POST target into the same route segment — nothing about the rendering request
 is replayed, so it inherits neither the layout gate nor the page's `requireScope`.
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-[`t/[tenantCode]/actions.ts`](../../app/(dashboard)/t/%5BtenantCode%5D/actions.ts) therefore re-runs
+[`t/[tenantCode]/actions.ts`](../../app/%28dashboard%29/t/%5BtenantCode%5D/actions.ts) therefore re-runs
 its own authority chain per request: the school is re-resolved from the URL code carried in the
 `FormData` (never a tenant id from the form), the role is read through `resolveTrustedRole` (never the
 `?role=` preview), and anything but admin/coordinator is `denied` — before a single write. An
@@ -430,10 +428,8 @@ its own authority chain per request: the school is re-resolved from the URL code
 The file's own comment states the ceiling: the checks are defence in depth and usability, and the
 boundary stays the `batches` UPDATE policy, which for anyone else matches zero rows and surfaces as
 `conflict-or-denied`. `users/new/actions.ts` and `schools/new/actions.ts` share the shape
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-([`authorizeAdminCaller`](../../app/(dashboard)/users/new/actions.ts),
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-[`authorizePlatformAdmin`](../../app/(dashboard)/schools/new/actions.ts) — a different axis again);
+([`authorizeAdminCaller`](../../app/%28dashboard%29/users/new/actions.ts),
+[`authorizePlatformAdmin`](../../app/%28dashboard%29/schools/new/actions.ts) — a different axis again);
 the create-user one carries an un-RLS'd Clerk invitation that makes its admin check load-bearing,
 unlike the rest.
 
@@ -450,16 +446,16 @@ uncalled — a non-member and a viewer are both `denied`, an `unknown` scope is 
 the `batches` UPDATE policy itself fires.
 
 **Page-level role narrowing is durability, not the boundary.** `batch-cards`, `documents`,
-`table-view` and `dashboard` all resolve `resolveTrustedRole(profile.role)` to decide whether to pass
-an edit path at all, and comment it as usability only. That is the shape to copy: a screen narrows
-what it renders, and the action plus RLS still refuse.
+`table-view` and `dashboard` all resolve `resolveTrustedRole(profile.role)` (or `toOfficeRole` on the
+raw role, for the dashboard's read-only note) to decide whether to pass an edit path at all, and
+comment it as usability only. That is the shape to copy: a screen narrows what it renders, and the
+action plus RLS still refuse.
 
 ## The legacy unscoped paths and the `/dashboard` dispatch
 
 `/batch-cards`, `/documents`, `/report`, `/table-view`, `/analytics`, `/activity-log`, `/billing`
 survive for bookmarks as three-line stubs built by `legacyRoute(section)` in
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-[`legacy-redirect.tsx`](../../app/(dashboard)/legacy-redirect.tsx) — each a real route file, because
+[`legacy-redirect.tsx`](../../app/%28dashboard%29/legacy-redirect.tsx) — each a real route file, because
 `next.config.ts` declares no `redirects()`. `redirectToDefaultScope()` re-encodes every search param —
 repeated keys included, through `URLSearchParams` — onto `/t/<default school>/<section>`, which is
 what keeps `?batch=`/`?state=`/`?role=` intact across the hop; a bare-path redirect would silently drop
@@ -467,8 +463,7 @@ the caller's context. Only "no school" and "could not verify" render here, and t
 points back at the *legacy* path rather than at a school, because no school resolved.
 
 The stubs are the only place `redirectToDefaultScope` is reached from; it lives in
-<!-- openwiki: broken internal link [../../app/(dashboard] file "../../app/(dashboard" does not exist. Fix the href or restore the target, then delete this comment. -->
-[`tenant-scope.ts`](../../app/(dashboard)/tenant-scope.ts) beside `requireScope` because it is the
+[`tenant-scope.ts`](../../app/%28dashboard%29/tenant-scope.ts) beside `requireScope` because it is the
 mirror problem — a legacy path has no segment to resolve from, so the *default* school stands in.
 
 `/dashboard` runs the same machinery behind a dispatch from `profile.role` (trainers → `/trainer`,
