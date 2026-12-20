@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Concurrency test for the first-membership trigger in migration
-# 20261117120000_harden_profile_and_membership_policies.sql (section 8).
+# 20261212164415_harden_profile_and_membership_policies.sql (section 8).
 #
 # Two admins of different schools add the same unassigned person at the same
 # time. The script holds session A's transaction open with a gate and only
