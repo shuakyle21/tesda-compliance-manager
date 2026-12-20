@@ -87,7 +87,7 @@ rather more open — the bucket's policies check school membership and nothing e
 security finding **F-05**.
 
 > [!IMPORTANT]
-> **Status.** `domain/compliance.ts` is live and load-bearing: twelve application files import it
+> **Status.** `domain/compliance.ts` is live and load-bearing: ten application files import it
 > (both billing gates, the `/documents` route and island, the dashboard KPI, the donut, the batch
 > table, analytics, the attention queue and the alert engine), plus two unit suites. Everything else in
 > the module is a seam with **no caller** — neither `getDocumentRequirementsSnapshot` nor

@@ -222,13 +222,16 @@ itself lives in `modules/documents/domain/compliance.ts`, and callers must read 
 ADR-008 (**BD1**) makes `billing_deadline` a nullable date recording the batch's billing submission
 deadline as an *explicit operational commitment entered by a person*. It is not the training end
 date and never inferred from `end_date`; ADR-003 **P5**'s "derived, not stored" still governs
-per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. `docs/adr/ADR-008`
-is *Proposed* and `20261024110000_add_dashboard_operational_fields.sql` is marked **NOT APPLIED** in
-its own header, so on the live project the column is absent and every batch correctly reads "not
-recorded". `lib/supabase/database.types.ts` nevertheless already carries the column (by hand, ahead
-of the migration): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update`
-declare it optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database
-that has not been migrated. Whoever applies it must follow rule 36 and regenerate types (rule 20).
+per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. ADR-008 is
+*Accepted* and states the column **is live**, while `supabase/migrations/README.md` records
+`20261024110000` as unrecorded in the migration ledger (`batches.billing_deadline` present, version
+missing) and the SQL file's own header still says **NOT APPLIED** — so nobody can tell from the repo
+alone whether a given environment has it, and every never-entered deadline must read "not recorded"
+either way. `lib/supabase/database.types.ts` carries the column (by hand, ahead of the ledger
+repair): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update` declare it
+optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database without
+the column. Repairing the ledger or pushing is rule 36 territory and types must be regenerated
+(rule 20).
 
 Two mapper rules exist because both were bugs, and both are load-bearing on an unmigrated database:
 

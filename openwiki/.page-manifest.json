@@ -19,8 +19,8 @@
       "pageVersion": "sha256:c7052ba2b7d1bcfff6b721e10b05449d925c1be5b53c139d053aa767d28aca96",
       "completedBy": "openwiki/0.9.0",
       "completedRunId": "f3b9c667-4c56-480e-9322-20325dc10b89",
-      "gitHead": "ef123dbe7718488e3e5989b6236debc05d34492c",
-      "sourceFingerprint": "sha256:1c9c91836c7c7938e03856540ecacbf874976221a8c5607acce94c83aeadd220"
+      "gitHead": "a26a4da866c087400c26ab4f28e0aa2681426c01",
+      "sourceFingerprint": "sha256:757b6100821b6c6205ba3eb69f4914ea09b6512646736d956a7e0b3c3add43cd"
     },
     "/openwiki/architecture/overview.md": {
       "gitHead": "1fbb880cf1ca37e272584417b4128bf9d3c89804",
