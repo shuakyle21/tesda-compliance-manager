@@ -3,8 +3,15 @@ name: OpenWiki Update
 on:
   workflow_dispatch:
   schedule:
-    # 23:00 UTC = 7:00 AM PHT, inside the 5pm-8am PHT off-peak window.
-    - cron: "0 23 * * *"
+    # Weekly, Sunday 23:00 UTC = Monday 7:00 AM PHT, inside the 5pm-8am PHT
+    # off-peak window. A full run is hours of model calls, so it does not run
+    # nightly. Use "Run workflow" when the wiki is needed sooner.
+    - cron: "0 23 * * 0"
+
+# A manual run and a scheduled run would both write the openwiki/update branch.
+concurrency:
+  group: openwiki-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
