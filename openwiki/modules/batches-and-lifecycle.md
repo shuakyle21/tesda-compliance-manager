@@ -222,22 +222,28 @@ itself lives in `modules/documents/domain/compliance.ts`, and callers must read 
 ADR-008 (**BD1**) makes `billing_deadline` a nullable date recording the batch's billing submission
 deadline as an *explicit operational commitment entered by a person*. It is not the training end
 date and never inferred from `end_date`; ADR-003 **P5**'s "derived, not stored" still governs
-per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. `docs/adr/ADR-008`
-is *Proposed* and `20261024110000_add_dashboard_operational_fields.sql` is marked **NOT APPLIED** in
-its own header, so on the live project the column is absent and every batch correctly reads "not
-recorded". `lib/supabase/database.types.ts` nevertheless already carries the column (by hand, ahead
-of the migration): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update`
-declare it optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database
-that has not been migrated. Whoever applies it must follow rule 36 and regenerate types (rule 20).
+per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded.
+ADR-008 is *Accepted* and states the column is **live**, so the deadline-shaped surfaces are
+reachable — but the migration ledger is unrepaired drift: `supabase/migrations/README.md` records
+`batches.billing_deadline` as present while version `20261024110000` is missing from
+`supabase_migrations.schema_migrations`, the SQL file's own header still reads **NOT APPLIED**, and
+a `db push` would try to re-run the file. `lib/supabase/database.types.ts` carries the column by hand
+(the `Row` declares `billing_deadline: string | null`, the `Insert`/`Update` declare it optional) and
+ADR-008 asks that the file be regenerated once the ledger is repaired (rule 20);
+rule 36 still forbids running statements against the live project without permission. Because there
+is no edit or import path, a live batch whose coordinator never enters a deadline still reads "not
+recorded" — the tolerance below is exercised against a live column, not a missing one.
 
-Two mapper rules exist because both were bugs, and both are load-bearing on an unmigrated database:
+Two mapper rules exist because both were bugs, and both are load-bearing whichever way the ledger
+drift resolves:
 
 - **A missing `billing_deadline` reads `null`, not `undefined`.** `row.billing_deadline ?? null` is
   deliberate: `select('*')` on a table without the column yields `undefined`, which would slip past
   every `!== null` "no deadline recorded" check downstream. `tests/unit/batches.test.ts` pins that
   absent-column path directly (`delete row.billing_deadline`, expect `null` and `Infinity`) — the
-  with-a-value fixtures pass only because the fixture object carries the key, so the absent-key case
-  is the pre-migration pin to keep green when the migration lands, not dead code to tidy away.
+  ordinary cases pass only because the fixture object carries the key, so the deletion is the only
+  test exercising the branch a dropped column would take; it stays load-bearing now that the column
+  is live, and is not dead code to tidy away.
 - **`daysUntil` returns `Infinity`, not `NaN`, for an absent or unparseable date.** `Infinity` is the
   established "no known deadline" sentinel; a `NaN` would silently corrupt sorting and every urgency
   comparison. `urgencyTier` maps it to `muted`, `hasRecordedBillingDeadline` refuses to count it
@@ -459,9 +465,27 @@ an anonymous figure. `schoolSummaries` computes each school's metrics and attent
 same functions the school dashboard uses — so the overview and that school cannot disagree — keeps
 schools with no batches present so none silently drops out, and sorts by urgent count, then open
 items, then name. It passes `syncFailed: false` for every school, because one unscoped read has
-already succeeded by the time it runs. `crossSchoolExceptions` flattens only the urgent items, each
-labelled with its school, for the admin landing view. Completing a batch, verifying BSRS or moving the
-billing stage done closes its obligation and removes it from both.
+already succeeded by the time it runs. `crossSchoolQueue` flattens **every** school's open items,
+each labelled with its school, and re-sorts urgent before due — so a small school's overdue batch can
+outrank a busier school's due items, which is the one thing the per-school ordering cannot do.
+Completing a batch, verifying BSRS or moving the billing stage done closes its obligation and removes
+it from both.
+
+Three companions share the module, and each has its own invariant:
+
+- **`todayIso` is the caller's single clock read**, a Manila calendar date (`Asia/Manila`, formatted
+  `en-CA`) because training dates are Philippine dates and a UTC date lags a day until 08:00.
+  `isPastTrainingEnd` is the only consumer: `status === 'ongoing'` *and* a recorded `trainingEnd`
+  strictly before that date — a recorded contradiction rather than an inferred deadline, so an empty
+  end date is `false`, not a guess.
+- **`stageDistribution` counts each batch exactly once** — blocked, completed, or its active lifecycle
+  stage — and treats "every stage done" as a completion even when `status` lags. Every pipeline stage
+  is listed with a real zero, while Blocked / Completed / "Stage not recorded" appear only when
+  counted, so a zero never reads as a category.
+- **The three filters only narrow what the caller was already handed.** Values are matched after
+  trimming and case-folding (so `NC II` and `nc ii ` are one choice, the first spelling as label), an
+  unknown value means "All" rather than an error, and a program/qualification filter reports
+  `hiddenSchools` so the table can say how many schools have no match.
 
 ## Where the routes fold in
 
@@ -475,15 +499,25 @@ an empty school and swallows the problem, so the failure must be tested first an
 *count* may be tested alongside it. A `sync-failed` with rows still renders the data plus
 `DashboardCallouts` and a `sync-failed` row at the head of the queue, and the stamp prints only
 `snapshot.fetchedAt`. The dashboard also feeds `attention` counts to `KpiSummary`, where an urgent
-count alone makes the card critical. `/overview` does not keep the two apart — any non-`ok` snapshot
-becomes one "Unable to load data" state — and `/trainer` renders `null` metrics and so collapses every
-non-`ok` status to "no KPI row", with no banner at all.
+count alone makes the card critical. `/overview` does not keep those two apart — `unconfigured` gets
+its own "Data source not connected" state, but every other non-`ok` status becomes one "Unable to load
+data" state, so a sync failure with rows still reads as a load failure — and `/trainer` renders `null`
+metrics and so collapses every non-`ok` status to "no KPI row", with no banner at all.
 
 The batch-cards and table-view routes resolve the trusted role and pass `rqmEdit` only for
 `admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a save
 shows in the open modal without a stored copy. `/report` gates on `resolveTrustedRole` alone (never the
-`?role=` override) and redirects a trainer before it reads batches or the roster. The overview page
-composes `schoolSummaries` and `crossSchoolExceptions` the same way.
+`?role=` override) and redirects a trainer before it reads batches or the roster.
+
+`app/(dashboard)/overview/page.tsx` is admin-only on the trusted role (anyone else redirects to
+`/dashboard`) and filters on its own three params after `overviewFilterOptions`/`parseOverviewFilters`,
+so an unknown value narrows nothing. Two details there are load-bearing: the page takes its single
+clock read itself (`Asia/Manila`) and passes it to `schoolSummaries`, and the activity feed is fetched
+only when one school is selected — because activity events carry no school name — with `'failed'`
+passed through rather than a missing section when that read fails (rule 19). `SchoolsOverview` then
+uses one `KpiSummary` with `population` ("across N schools") and deliberately **no** billing card:
+batch codes are not unique across schools, so billing stays per school in the table, and the KPI's
+attention count reads the flattened queue rather than any one school's.
 
 One edge worth knowing before touching this area: `Batch.ntpLag` has no source, so a lag alert cannot
 fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard`/`BatchModal` print
