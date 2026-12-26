@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c01eab41ea7cf2f436400b8c18d8d9deaeb21936e2bba28184890a262624254a",
+  "pageVersion": "sha256:3aabc35c1ece48e8120c1ed6db5bdba7007a4d1570f9737785e2bdba439f9bfe",
   "claims": [
     {
       "id": "claim_2451e47bfaa74c17ab764a2de4103019",
@@ -116,7 +116,7 @@
         },
         {
           "resource": "repo://docs/adr/ADR-005-demo-account-tenant-scoping.md#L64-L68",
-          "version": "repo-lines-v1:sha256:dea8b593fe90da02b8788601b72d233f406b29f16477b507a0dcf02a631ea161:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNjZmY2OTgzZmQyNjE5NjExOTc0NDUzNDZkNTBlMjE1NjI2ZmQ1MjU0YTJkMTYzYzFiYzQyNDZhYzQyNzIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgzYWM2MTQ5YTMwOWUwYzUzMmUwNjIwZjcwNzlhNzMzZGNiNzIwNjVhYzJjYTk1MThiMDkxM2U5ZGI5YzRhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5YTUxYWI1ZmRjMzVhOGJmYTFlMGQzY2VjYTMwZjI1Yjc3YmI3YjA0YTVmNWZlMzVkYzE3ODBjYjNjOTc5ZSJ9"
+          "version": "repo-lines-v1:sha256:734cd0b5748cb96598082bd32c1b754cf1bbe2e2881037ef246d54c924d0ad14:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNjZmY2OTgzZmQyNjE5NjExOTc0NDUzNDZkNTBlMjE1NjI2ZmQ1MjU0YTJkMTYzYzFiYzQyNDZhYzQyNzIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgzYWM2MTQ5YTMwOWUwYzUzMmUwNjIwZjcwNzlhNzMzZGNiNzIwNjVhYzJjYTk1MThiMDkxM2U5ZGI5YzRhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5YTUxYWI1ZmRjMzVhOGJmYTFlMGQzY2VjYTMwZjI1Yjc3YmI3YjA0YTVmNWZlMzVkYzE3ODBjYjNjOTc5ZSJ9"
         },
         {
           "resource": "repo://supabase/migrations/20260528160300_create_tenant_scoped_schema.sql#L754-L764",
@@ -761,8 +761,8 @@
       "statement": "program_modules and scholarship_cost_schedule are global reference tables with no tenant_id — TESDA's module lists and rates are the same for every school, and a tenant_id would not be extra safety, it would assert that two schools can hold different official rates for the same qualification, the exact drift a compliance tool exists to prevent; both reference scholarship_programs (the funding program) AND qualifications (the national TESDA registry) — the two axes ADR-006 keeps apart, since collapsing them corrupts the billing model; scholarship_cost_schedule holds current rates only (BB1-prune: no circular_no/effectivity_date, because version-safety lives in the batch snapshot and effectivity columns here would create a second, competing versioning mechanism) and records assessment_fee for completeness while the app never bills it (TVI-scope: the Assessment Center does); program_modules is unique on (program_id, qualification_code, module_order), and the lamr_reports.module_id FK that would enforce one LAMR per module per batch is deferred to a separate migration.",
       "evidence": [
         {
-          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L58-L79",
-          "version": "repo-lines-v1:sha256:79a5f5992da88c4407cb3b1899f8249a77af4ff961cf34e51a011f67894cd8da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NmQ2MjMzZDk4MmZkN2YyMmY4NWVmOWZhZjk0MTIyMjllNzZhZmM2MDZkYTI4MTMxMDk0MGVkZGY4ZDU4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YWUxOGI2ZmYzNmFiM2VlMGVkOTMwMjU2ODlkNGMzNjVmMDFiZmZjY2Q1ZDIxMGRlMjM4NThhMmM5MmMyMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMDJhNDhmN2UxYWZmNzA4Y2FkMmY1Y2Q0MjMyYmM5YTFiZTc0ZWFiZTQwYzE0ZmYwNzEwZmUyMGE1YWJhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTQ3Zjk4ZGExNGRmZTk1ZDM2YzA3YzFhMGIyOGUwYjVhNTA2YmQ1Y2IyNDJlYzk2YjQ5MWE4M2JjMzIzOWIifQ"
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L58-L80",
+          "version": "repo-lines-v1:sha256:e6842cd864b2ed193e8159d318dceeac09dbbe9a5344dc16564aa98879a5080b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NmQ2MjMzZDk4MmZkN2YyMmY4NWVmOWZhZjk0MTIyMjllNzZhZmM2MDZkYTI4MTMxMDk0MGVkZGY4ZDU4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NjQxMWU2NDY2NGFlMDI5NzQxOTc3MTJlZTQwMjk2N2FjYTQ2MjA1M2FlNzIwNzA3NTdmNzk1MzIxZGZhNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMjNiMzBmNjdjNGE1YTQ2OTExYjgyOGYwODM0ZWJhYmE3YWJkODhkNjRlOGNjMTE3Njg4ZWI3MWZjYWRkZDAifQ"
         },
         {
           "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md#L19-L29",
@@ -904,11 +904,11 @@
     },
     {
       "id": "claim_b599719c6fef4c8ea34acbce3754a91d",
-      "statement": "The pending billing-domain migration seeds scholarship_cost_schedule with traceable values only — one row each for TWSP and CFSP via a select from scholarship_programs (zero rows rather than failure if the programs are absent; idempotent via on conflict (program_id, qualification_code)), with every figure appearing verbatim in ADR-001 §3, which cites Circular 015 s.2026: 360 hrs → 45 days, TSF 45 × ₱160 = ₱7,200, New Normal ₱1,000, Insurance ₱100.80, Entrepreneurship ₱800, Training Cost ₱15,390 carried from the source template 'BILLING - FULL TRAINING COST.docx'; CFSP-only components are left null rather than zeroed on the TWSP row (null reads 'does not apply to this program', zero reads 'applies, and is free'); the Rice Machinery Operations and Cookery rates in modules/billing/domain/rates.ts are deliberately not seeded because that file's own header calls them representative stand-ins — a missing rate row is a visible gap that stops a document generating, while a wrong one generates an official TESDA document with a wrong peso amount on it; the seed uses qualification code AFFACP211 although ADR-001 §3 writes the same qualification as AFFACP213 — an unresolved discrepancy (the school-registry migration seeded AFFACP211, the FK requires that row to exist, and which code is correct against TESDA's registry has not been verified — if it is AFFACP213, both this seed and the registry seed need correcting); the seed comment also records a reltuples trap, where an earlier draft called scholarship_programs empty from a list_tables estimate until a real count(*) corrected it (2 rows, and qualifications holds 6 including AFFACP211 — so the seed inserts both rows on the current database).",
+      "statement": "The billing-domain migration 20260910120000 (applied; repair-recorded 2026-10-04 with its object inventory verified live) seals scholarship_cost_schedule with traceable values only — one row each for TWSP and CFSP via a select from scholarship_programs (zero rows rather than failure if the programs are absent; idempotent via on conflict (program_id, qualification_code) do update), with every figure appearing verbatim in ADR-001 §3, which cites Circular 015 s.2026: 360 hrs → 45 days, TSF 45 × ₱160 = ₱7,200, New Normal ₱1,000, Insurance ₱100.80, Entrepreneurship ₱800, Training Cost ₱15,390 carried from the source template 'BILLING - FULL TRAINING COST.docx'; CFSP-only components are left null rather than zeroed on the TWSP row (null reads 'does not apply to this program', zero reads 'applies, and is free'); the Rice Machinery Operations and Cookery rates in modules/billing/domain/rates.ts are deliberately not seeded because that file's own header calls them representative stand-ins — a missing rate row is a visible gap that stops a document generating, while a wrong one generates an official TESDA document with a wrong peso amount on it; the seed uses qualification code AFFACP211 although ADR-001 §3 writes the same qualification as AFFACP213 — an unresolved discrepancy (the school-registry migration seeded AFFACP211, the FK requires that row to exist, and which code is correct against TESDA's registry has not been verified — if it is AFFACP213, both this seed and the registry seed need correcting); the seed comment also records a reltuples trap, where an earlier draft called scholarship_programs empty from a list_tables estimate until a real count(*) corrected it (2 rows, and qualifications holds 6 including AFFACP211 — so the seed inserts both rows on the current database).",
       "evidence": [
         {
-          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L65-L79",
-          "version": "repo-lines-v1:sha256:194b4e2d48a1a7333f56de2abf4c474bb2f7568292de44802337bc6220cb28cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMmU0OTVkZTVhOWJjMjgzZmI0YzJmM2IyMDI2ZWVjNGZmYWRlOGY3NzJkZmIxMGEyM2M1NmFlNmNmYzk1OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YWUxOGI2ZmYzNmFiM2VlMGVkOTMwMjU2ODlkNGMzNjVmMDFiZmZjY2Q1ZDIxMGRlMjM4NThhMmM5MmMyMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YjM4ZWUxZDdmZTk2ZmM5ZTZiOTIwNDM1MGIxMDQ3NTJlMGU3ZTIyODRkNDYyZGY3MDkyNTE0ZDU2NmMxNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTQ3Zjk4ZGExNGRmZTk1ZDM2YzA3YzFhMGIyOGUwYjVhNTA2YmQ1Y2IyNDJlYzk2YjQ5MWE4M2JjMzIzOWIifQ"
+          "resource": "repo://docs/adr/ADR-001-billing-and-domain-model.md#L60-L80",
+          "version": "repo-lines-v1:sha256:569720cfee8f3548e145995b7f5a8c9ed89fec0e3cceddbe7a647169af13a284:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1M2NmOTdhNzJhMzVjYTZkOGNhODg0NDFhYTQzYzQ3MGM4YTVhODE5NjVkYjMyNDAyMjM0OTQ4ODk5NTU0Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYmYyMjIxNzQwNDIxMjkwZjI3ODA0N2Y1YzA5MGMzNTBhZDliNTVkOGZhMTQ2YWRmMGE4ZTNhMWUyM2VmYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMjNiMzBmNjdjNGE1YTQ2OTExYjgyOGYwODM0ZWJhYmE3YWJkODhkNjRlOGNjMTE3Njg4ZWI3MWZjYWRkZDAifQ"
         },
         {
           "resource": "repo://modules/billing/domain/rates.ts#L1-L13",
@@ -921,6 +921,10 @@
         {
           "resource": "repo://supabase/migrations/20260910120000_add_adr001_billing_domain.sql#L624-L692",
           "version": "repo-lines-v1:sha256:c448647534959e8eefd995a9696694eabed33532eac5c82fc24452a71a043332:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NGY2MmM3MzcyMTZjNjgwMjMzYWQ5YjMyNDRhMDk0ZjU3Mjk1YTNiZGEwODBmZGQ4MGIzMjNmNzU2OTU3ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOGQzODU1OGEwNDFhMmFmYjAwN2E2MTA1NDExYzQyNWYzMGIxZGJlZmE0YWZmYmUxMmFiYzFhNDlmZjkzMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZTIwYWViNGU1MmI0YWRiNzU1YTJkMDMyMzQ4ODQ2MzgwY2RiNWQ5MjdlNDg4ZDk3ZjAzOGYwNmU3M2M1ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L50-L60",
+          "version": "repo-lines-v1:sha256:01503aecba6bc125fe56fd5dd898f40b406c84d22a815f899b0d45d55a05b366:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYTc4NTRlMzYxZWExNTQ2MDEwZTUwYTRhYTRkOWMyZDdjZTdjOThlMDdiZjM0MTk1YmE1MmE2NWVlZTZmYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmY2E1MTFiYmYwNTU3NDNmMjVmNmNiMWM3ZTZmN2E3NDBiYmY0ZmZkZTFkYzAyYTA0MWJjM2E5NjNhOWJiOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNTE2MGJkZGM5NGFlNzQ1MWFmZTZlZGMwMGI5YWVmZjk0NjFmODhjZGFlZTY4ZTExZmMxOWU5MDc4NjNhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjM2FmNzVlYjU0Y2Y4YTAxZDk5ZWJmMDk3MWVhNjMxMDMyM2M2MDAxMGE3YWUwOTlmODY1NGY1ZDMzN2Q2ZTAifQ"
         }
       ]
     },
@@ -1015,8 +1019,12 @@
           "version": "repo-lines-v1:sha256:7c59217f5b544a8330dbf5d1c885e438f81b623fa8acd96de3c26b3258a94830:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzZhNTEyMjM3NTkyYWQyZWIyMWE5MmY2NDkyMDQxMDEyMTYxMzFmY2UwNGM0ZGFhMDA4NzVkNWJkYjBlNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZjk4Y2Y2N2Q3OTA1Y2IzOTExMGY2MDllYWQzMDE4OWViZDBjYTUxMDJlY2RiYWFlNTI2ZDI3MjIzYjY2YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjBhMmUyNDEzZmRkZWE4NDQyZWJlNjIyMjM2N2Q1NGE4YjNlMDFkOTk2NWJiYTI2ODM4MDRjZjZkNTIyZDMifQ"
         },
         {
-          "resource": "repo://tests/unit/tenant-scope.test.ts#L24-L52",
-          "version": "repo-lines-v1:sha256:06f614f7a913f8e66a48021fd7ddf5cc1a8f12bc3f5cd7455ffe849169f2a1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2E2NDQwYTQ0ODE0NTdmY2QyMjM0YWE5M2ZhN2RlY2VhMjFmMWE3NWQyM2U4MDM0NWRiMzgzNDE2YmYyZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMDBkYThlMWYzY2Q2OGU1NTA1NmUwMTk1YTU4NzdhNzMxNzI5ZWMyOTFkMjJkODExMjIzNmRiMWE2NDBlNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L24-L35",
+          "version": "repo-lines-v1:sha256:2b7ab41b45ed09aea74b7fd4a9a8c580fb46b2cbe72297bb8c46c63529e944fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2E2NDQwYTQ0ODE0NTdmY2QyMjM0YWE5M2ZhN2RlY2VhMjFmMWE3NWQyM2U4MDM0NWRiMzgzNDE2YmYyZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMDBkYThlMWYzY2Q2OGU1NTA1NmUwMTk1YTU4NzdhNzMxNzI5ZWMyOTFkMjJkODExMjIzNmRiMWE2NDBlNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NWEwZmQ5MTYwYWU0NDdmZDVmNWE0MzllNDcxYjY5MzA0Nzk1YjE4ZDlkMDEyZjRlZDI5ZjAzZmQ3ZmY2NGYifQ"
+        },
+        {
+          "resource": "repo://tests/unit/tenant-scope.test.ts#L45-L52",
+          "version": "repo-lines-v1:sha256:dc91b469cb0ffcaf136af8c87569a3518283fd7fd733957ff100af58eee693ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZjMzBkNzNmYWNiZGQ3Y2MyZWFiMDAyMjYyZWM1ZWM5ODU5Y2FiNjhmMjdmMWE0NWJlNDhhNDBjMzMxMDZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
         }
       ]
     },
@@ -1484,7 +1492,7 @@
       "evidence": [
         {
           "resource": "repo://docs/adr/ADR-007-attendance-based-dropout-rule.md",
-          "version": "repo-file-v1:sha256:4a3f432f6002eb2c9f51760aa1bcbff9ac39461197a4516b7a829b2505df962a"
+          "version": "repo-file-v1:sha256:1565e16398d11cb9d3757f313d91d2cf0a3350377d577db4329ad7c4148954f7"
         },
         {
           "resource": "repo://modules/batches/data/batches.ts#L106-L124",
@@ -1628,7 +1636,7 @@
         },
         {
           "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md",
-          "version": "repo-file-v1:sha256:ec6c5635a48d09fd2a904d9ee7a1de2911049655515f03a6750cb61239a981c2"
+          "version": "repo-file-v1:sha256:147a175216e5889df0454aecdb8e6a8d41eaef9e241c73bc4c28120b665fc634"
         },
         {
           "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L337-L372",
@@ -2388,31 +2396,27 @@
     },
     {
       "id": "claim_79b537fc1e2c4808ba9a6873ef966b2a",
-      "statement": "app_private.is_platform_admin() reaches four tables through policies — tenants, qualifications, tenant_qualifications, profile_tenant_memberships — plus the unassigned-only SELECT branch of the profiles policy, which is the fifth target only if the branch is counted rather than the table. Checkable as `grep is_platform_admin` over supabase/migrations, which hits only 20260906114735 and a ledger mention; its only non-policy call sites are its own definition, the public.current_user_is_platform_admin() wrapper and the grant/revoke pair. Widening it to a compliance table is a documented boundary change under rule 30 / ADR-006, and the later T2MIS file touches the boundary only structurally, through a composite FK it does not widen.",
+      "statement": "The platform-admin reach is checkable as `grep is_platform_admin` over supabase/migrations: hits appear only in 20260906114735 (the definition, the public.current_user_is_platform_admin() wrapper, the grant/revoke pair, and the policies on tenants, qualifications, tenant_qualifications, the unassigned-only branch of profiles and profile_tenant_memberships), in the unapplied 20261117120000 (two policies still on profiles and profile_tenant_memberships, plus its separate per-profile helper profile_is_platform_admin(uuid)), and as a mention in the ledger — and nothing in the base, billing, ADR-007 or T2MIS files. Counting the profiles branch as its table makes five targets: tenants, qualifications, tenant_qualifications, profiles and profile_tenant_memberships.",
       "evidence": [
         {
-          "resource": "repo://RULES.md#L102-L110",
-          "version": "repo-lines-v1:sha256:9c1f57b36f17e438494e61631edb3c9cfde71fa6f9f1951596a684c06febbb5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZmZjM2NTZkOThhMGMyYzBjNDNmYWNhMDYxNTI3N2ZiZDMwM2E4NjQ3NzA0MTU4NDdlNmY2YTJiNjExNmM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJmYzkxMmYyNzI0MTUzMGIwYjliMmNhYTZiZjYyYzg4NmIwOWY5YzE1NzU1YjA5MTllZTRhNWQ2NGY4MjdkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY4ZmVkYjU5OWM3ZDQwNjk0MjY1YzEyZjc1YTliMmNmNGRlY2JlOWJiNWI0NTZjNGRkYjA4ZWY1ZDkwYzk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRiZDRkMDcyOGJiOGVmYjkzZmQ0NjY3ZGEzNmMxYzVhYmFmYzExZGQ0NGEwYWYyYTczM2QxOTYwMGY3OWExZiJ9"
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L195-L201",
+          "version": "repo-lines-v1:sha256:cad8afb4dfb9e952348ded64ac1c12944935471564c4570f7f8ea43e9db5dc58:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBlNmNiOWJmMzNlMTkyNzE0ODA1NWE4NDIxOWUwZWQ1ODI3NjZjMzZkZmFkMGMxOTA4ZmY0MzExOGFjN2I3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkwZThmYzAzZjI2ZTJiMjAxZGZlZjg2OWQ0ZmViMmNiZTI4MTE3YTY3YWM5ZmYxZTEwNGI5MGFmNGZmMDBlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI5MjZjZjAzNWFkZmJiMmMzYWMyNTEyMDI3Yjk4N2Y3MWIzM2ZlN2E0MDM3MmE0MTQ4NjU5Y2EwYTBhNzUyNCJ9"
         },
         {
-          "resource": "repo://docs/adr/ADR-006-platform-admin-and-school-registry.md",
-          "version": "repo-file-v1:sha256:ec6c5635a48d09fd2a904d9ee7a1de2911049655515f03a6750cb61239a981c2"
-        },
-        {
-          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L200-L201",
-          "version": "repo-lines-v1:sha256:6819750ce507310362d478f50d6a8dca61e4adb8b609277a8e5a60cf64dd2745:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBmODVjY2NiOWM1NDg4MmJjYTk5OGFjNjFkMmZmMDliOTkxZjI2Nzk4ODEwNTU5Y2JiOTIwZDgxZTg3YTUwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBlNmNiOWJmMzNlMTkyNzE0ODA1NWE4NDIxOWUwZWQ1ODI3NjZjMzZkZmFkMGMxOTA4ZmY0MzExOGFjN2I3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg4MmE3ZmIxMDA5MTBhODAxMjdiOGQ5NzY2ZTRjY2EzNjUzNzQ3MGIxZTNjMmUzM2JmZTI2NGUxYzMzMWI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI5MjZjZjAzNWFkZmJiMmMzYWMyNTEyMDI3Yjk4N2Y3MWIzM2ZlN2E0MDM3MmE0MTQ4NjU5Y2EwYTBhNzUyNCJ9"
-        },
-        {
-          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L342-L366",
-          "version": "repo-lines-v1:sha256:cefd9d072d3c6f8d831ab87c08a8065def2e6fc5c8c68bb32f1ee9d897c119e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwM2MwNzhjYTY4Y2E0NDI0OWNmM2VkZGFmMGZjMjAyYWVjMjZmMWQ5NWYxMGVmMmM1MWY3ZTVjMjljMjZjYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwM2MwNzhjYTY4Y2E0NDI0OWNmM2VkZGFmMGZjMjAyYWVjMjZmMWQ5NWYxMGVmMmM1MWY3ZTVjMjljMjZjYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YjIyODAwMDI5ZTc3NmUyN2ZjZTMwODI1NDY0ZTQ0NmZlMzE1Y2JiN2I3ZWJmZWY2NjFhODFkNDJjYWM5MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMWJjMWE2YjI0OGM0ZjZjODgyOTA2NjUzN2E4ZmMwMGI2MGFjNjcwYWFjNzQ0ZTRjN2Y1ZWViMTU2NTY0NmYifQ"
+          "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L340-L370",
+          "version": "repo-lines-v1:sha256:4f4decea73b97c5cd403768ac92848900fa359b3d957d284ddc02b19b1cc6b20:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDlhYmZkYjQ3ZWEzYjEyMTJhMGI4YzFlYjJkNjZjYjgxYjMzZDRkM2Q2OGU4ZTRmMGVmMzVmYWI4ZjA2NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNTdjNGY1MDI0YWQxMmZmZjk2ZjE5MmI2Njc0NGQ4Y2UxNzQ2YjYxZWU0OWM0ZmY3ZDhjYTU3NjYxODY5ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOTQ2MGJjYTRlNTExZGUzYWRiODAwMjc4NGNjZmRkZGUzY2MwODNiZTMwOWQ4MDlhM2Y0M2JhMDc5OTc4ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0N2EyNmU3NTJjMmYxZjE5MjdjYzJlZDkxNzczYzY5MzIxYmMyZDk2NTgyMGFjMmU5NzgxYTZhOTA5Y2Y5MTYifQ"
         },
         {
           "resource": "repo://supabase/migrations/20260906114735_add_school_registry_and_platform_admin.sql#L93-L126",
           "version": "repo-lines-v1:sha256:929ea3b008a0c1ca2cbd5fe97e04c4b9391598712414cae049faf7fd8797311a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDJiMjkwNzlmZDYzOWQxOWIxYjc5M2QyYzQ3ZGFlMjE4MjY1OTA5MTY3YzQxMTFhMDM0ZDkxM2U2OGQ3YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZjVlMjBkNWEzMTliYjkwN2NhNDk3ZWI3OWQzZjg4NjIzYjU1ZGEwMzE4OTAwOWRiODIwMzRhZjJkOTA2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNDRmZTc4MTAyNjdiODQwMDhhNTI4Yzc2MWUzNzM5OTRjZWNmOWZhNmIzOTFhNzAzYTc3MDYzODk4MjA2NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMjdmZWYxOTU1Y2UzYzkwNzAwZWI4ZDZiMTA3ZTQwNWFhYjE1NGQ2NjVkOTgwOWM4ZjliNGMwYmM0NmU4M2MifQ"
         },
         {
-          "resource": "repo://supabase/migrations/20261111120000_add_t2mis_terminal_report_fields.sql#L43-L53",
-          "version": "repo-lines-v1:sha256:72a44114ae39e9fb9c69ec9cf844db62746d071d9aa185ba35d5de25411f7639:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZmVlYzRlOGI0ZTU5NTdjZTE3MDk1ZDQ4ZDQxMzZjOTQ5NTNmYzkwNDlhN2IwNzc0OWRiOTc0MjZkZjRlYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NmVkNDAyZWRhZWZiNGRlMjY4NDFmMjZmNDNiODRlMjY0YjkxNDZkNTQ3ZjU5NWJhMzRmNDdkODU0NTA4ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNDMzNTA1YWNjZTg1NzQ2ZGE5NDA5N2UxNTk4Y2IwNmY3NzlmODU0MzgxNGFjNzJmOTA3M2I2MjMyYTE3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNmVlMGQ5NDU5MzVlMjJjNDc2Nzk2NTk4ZTkyNDk1YmYyOWI0MmFmZGEzNzNmMDU2ZThhNWFiZmE2YzQ4MjcifQ"
+          "resource": "repo://supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql#L195-L330",
+          "version": "repo-lines-v1:sha256:872fe068d38d5d27b043b8835ed121bc6037efa0c608042327fcc3b140d6f68e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MDQ2MGE1MjJlMGZiNzRiZTE3YWY2MGZkY2ZmNGNhYjE5MWI5OTJmNWVkMjhmMzM5NzdlOGZiYTE0MjkwZDkxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0OTk2N2VjMWVkMzgzNmY4ZWIxN2FmZjE3MmI1YmZlZjdkZTYwNDg1YTQzOWM2Y2ExMWM1OTFlMTc1NTczOWFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzODY5MjM4ZDYyNGVjYWExMjYyMWZhMDU1OGE1YmQwMzdiZThiMjMyOTBjM2E4NzkwMzkzNjE4MWJlNDdjNWI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjOGFlN2NmODE0OTM1Y2M2YTc0ZDgxYzU1NWIyYjZjZWY4ZTMxNjQyZGZkNzRhOTM1MDMzY2U4YzY1YjY5YTExIn0"
+        },
+        {
+          "resource": "repo://supabase/migrations/README.md#L93-L99",
+          "version": "repo-lines-v1:sha256:67cd7406b198e682e1e07d045c14edb723cdeb1a9d1c30736ad24e1d5a2f6fac:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQwZjRiOTI5NzM1ODJjNDY3ZGE4OTM5ZmQ5YWM4ODdmZDAyYThhODFmMjMwNGJkODMxMGQ3NDgzYTg5ZjhmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg0ZDNiOGM0NjI1ZDc3ODVkMzQ4ZDVmOTAzYjFhOWI3Yjk0M2FlY2Q1ZGZhNmQ3ZDVjYzRmZjBiNjlkOGEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjEwNDE4NDQ1ZWQ0Nzk4N2VjYjJlZGU1YWM1MDhlZjM0YTdhMGE2ZTdmZmRmNDM0NDlmNDY5NmZjMzgyZjViNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkYjAxMDA2ODcxMDU4Y2JkYzUwNjIyNDUwOGMzNDQ3NzhhOWM1MTBhNTU3NDM4OTNmNjk4OWM4ZGU1ODE3OCJ9"
         }
       ]
     },
@@ -2461,6 +2465,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T12:02:17.805Z"
+    "at": "2026-12-26T02:42:10.288Z"
   }
 }

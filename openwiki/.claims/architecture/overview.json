@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0ad7e4631dc0f6c058ef7ab0c3d4e06cf668e616fb32d25960016757bc90c0f6",
+  "pageVersion": "sha256:5f256df666b84733398a5a027ae0afd24a4d62bce240b9fa7c955d633808c8da",
   "claims": [
     {
       "id": "claim_58571fbf5c11477fa82a96febbe5080c",
@@ -280,7 +280,7 @@
     },
     {
       "id": "claim_89acb997629141b3bebdcc753f7ccdb4",
-      "statement": "RULES rule 34 ('no test runner yet — pnpm test is a placeholder') is known drift predating the Vitest stand-up: pnpm test now runs vitest run over tests/unit/**, which holds 29 unit spec files.",
+      "statement": "RULES rule 34 ('no test runner yet — pnpm test is a placeholder') is known drift predating the Vitest stand-up: pnpm test now runs vitest run over tests/unit/**, which holds 34 unit spec files.",
       "evidence": [
         {
           "resource": "repo://RULES.md#L123-L128",
@@ -295,8 +295,8 @@
           "version": "repo-file-v1:sha256:a732ba72fb5ca2113b3f1a52970317e589bfeb84bda740a9396b02c3295b036f"
         },
         {
-          "resource": "repo://vitest.config.mts#L11-L14",
-          "version": "repo-lines-v1:sha256:d7505e5b3ea407a5bf4ac105b0d8dee1f0c7f69b39dcc93c42c9b923053f2604:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkzNmRmN2E1YTNhYWYxODBjZmZkMWQ2NWM2NDZlZjZhZWEzNTJjYzI3Nzc0Njg2MTk5Y2Q4ZmIzZTg5OWM3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0NTI3Zjc2M2I2MjJhY2MxMDFhNDlkMTRmNzYzZTVhODkxNjVlODg5YjY0NjZhMjlkYjQwMzQ3ODg1NDNkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+          "resource": "repo://tests/unit/user-access.test.ts",
+          "version": "repo-file-v1:sha256:5846e03f05e9c7fa4efce9e98e88e6053b6f2e4c124f13ca0945e76115e3ce87"
         }
       ]
     },
@@ -568,19 +568,15 @@
     },
     {
       "id": "claim_8cf24a4363914784b6648912bcab1a19",
-      "statement": "pnpm test runs Vitest over tests/unit/, which is substantial and green is the merge gate (mappers and domain rules with fixed as-of dates), but the gate is local only: no CI workflow runs tsc, vitest, lint or build. The single Playwright spec proves unauthenticated access to /dashboard is redirected to /sign-in by the layout, not proxy.ts, and boots its own dev server so it costs Clerk test keys. Real-Supabase RLS/tenant-isolation tests are still outstanding, must run against the hosted project with no mocks (RULES rule 35), and therefore sit behind rule 36's permission gate.",
+      "statement": "pnpm test runs Vitest over tests/unit/ (mappers, domain rules with fixed as-of dates, and the route-scope/tenant-access folds), e2e/auth.spec.ts is the single Playwright spec and proves an unauthenticated /dashboard lands on /sign-in because of the layout rather than proxy.ts, and real-Supabase RLS/tenant-isolation tests are still outstanding (rule 35) so they sit behind rule 36's permission gate.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L33-L35",
           "version": "repo-lines-v1:sha256:7a2f753ab7f04247ec045c3fe9aa725235b89ae95578678786647ea6bcbb3563:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ViN2VkNGMxNmI2YmEzOTE0NmNkNzBiMzIwMGIyNjU5NTc5YmU1YzgzOTc1NGIzNDg1MTNiY2YzN2JmNjc0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU0OWJjNDg4OTZiZjBjOTEwYjJjZWFiYzhkZmMzZWYyMmQyNDg4ZjIyZjk4ZWFkYWE0NzA0NWE5YThkNmQ3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgzN2MxNDk4YzM5ZWZkNzk1MWE2NjkyZWE2ZjM0ZjNiYjg2YzMxZjA1YjMxYjUxODcyNzJmODQ4ZjJkMWI3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdhNzU3OTk3M2ZiMDZkZGEzZjcwYzIyMzhjNDIxYTFlMDBkZjE2MjEwZGUzMjY3ZGJhYTgyZDRhZTZmNjJkYSJ9"
         },
         {
-          "resource": "repo://RULES.md#L123-L128",
-          "version": "repo-lines-v1:sha256:53993c0c457e16701d630200c7a7fa76be2feafc73608bbd5bf44449fc159d77:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQyYWE4ODYxZDUwMzdiOTIwZGU5MjMzZTE1NzE0MDNlN2FiMjZlNmUyODFlOTNiYjIyMGZjOTkwYmVkYmExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI0NGI2NTgzNzEyM2NlNTY0N2Y0M2QxZTAzY2ViZmIzMGRlOWUxOWIwMTMwMjk4OTViOWU2Y2E1ZjBiNjAwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q1MDk4ODI2YjUwMjhkNjNhZTVlMTA5ZTVhMzNhZjg0NmZkZDNkNTg5ZTA1ZWIxZTE3YjYwZTJhZTE3ZGZjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyJ9"
-        },
-        {
-          "resource": "repo://RULES.md#L132-L134",
-          "version": "repo-lines-v1:sha256:c401cfda6a6584427d0fef03bc49b36ba840a64cb6ac97c10b468beefeae2b5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwNTlmZDk3YTQwYzg4Yzg2YzZmZGVkNWE3YTEyZTYwNDMzNTdmM2I5ZWRmODc2YzA0MTllMDBjNzhiNmE5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU2MTNiMWM1NWY3MzkxMDMyOWI2MTE4OWUyZTBiMThmZWI0NWVmZWUxMzI0YWRjYjBkZWI2MzFkZGVlMGM0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgxNWEzOGU4ZDUwZDZkMjg0ZDk2NDFhYjgxZGNiY2FlYTAzYTFlMDE1N2RmN2QwOTRjNjMzNGNjNDAyZTNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmYzNTI2Y2U0OWUzNGM1ZTA3N2MwYTQ2ODU5OWI5N2EzNTI0NWY2YzkzZmMxZGJhZDliY2MxYmQ0NzliNTQ1YiJ9"
+          "resource": "repo://RULES.md#L123-L134",
+          "version": "repo-lines-v1:sha256:70442dd2b46ab4fd505070d967cd30501449a24f443d2bf81ce46ab1d0adc2c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMmFhODg2MWQ1MDM3YjkyMGRlOTIzM2UxNTcxNDAzZTdhYjI2ZTZlMjgxZTkzYmIyMjBmYzk5MGJlZGJhMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNjEzYjFjNTVmNzM5MTAzMjliNjExODllMmUwYjE4ZmViNDVlZmVlMTMyNGFkY2IwZGViNjMxZGRlZTBjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNTA5ODgyNmI1MDI4ZDYzYWU1ZTEwOWU1YTMzYWY4NDZmZGQzZDU4OWUwNWViMWUxN2I2MGUyYWUxN2RmYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMzUyNmNlNDllMzRjNWUwNzdjMGE0Njg1OTliOTdhMzUyNDVmNmM5M2ZjMWRiYWQ5YmNjMWJkNDc5YjU0NWIifQ"
         },
         {
           "resource": "repo://e2e/auth.spec.ts#L1-L15",
@@ -588,7 +584,7 @@
         },
         {
           "resource": "repo://package.json#L16-L18",
-          "version": "repo-lines-v1:sha256:80b12121a032209247e099c1fa47576ee4484ec0ea81b83dd3ae30433d29fbad:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZGY4NzJmNWRjYWM3MWI0NDIzNmY0MDBhNzRmOGJiMTgyMDczY2FiNzA3YzY1Y2ZiMTk4ODI2ODY0NGQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUxNjg3NWVmZTIzYmMzZDQzZjE5MjcwNDg2OGVkYjU1Njc0MGEwNWJkMTYwMmFlODQ3MDBlNWJmNWVlNzVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk2ODkwYTJjYmRkNDZjZmU0NjI5MDAzMjNiZmM5YTBmZTM2OGNhNTgxZmVhMDdiNTY2Y2ZkNzNkZjdmODJhNCJ9"
+          "version": "repo-lines-v1:sha256:80b12121a032209247e099c1fa47576ee4484ec0ea81b83dd3ae30433d29fbad:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZGY4NzJmNWRjYWM3MWI0NDIzNmY0MDBhNzRmOGJiMTgyMDczY2FiNzA3YzY1Y2ZiMTk4ODI2ODY0NGQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUxNjg3NWVmZTIzYmMzZDQzZjE5MjcwNDg2OGVkYjU1Njc0MGEwNWJkMTYwMmFlODQ3MDBlNWJmNWVlNzVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhhOTJiZmZlNGVkY2MxYTMyNzMyZDczYzU4ZDNiNGYzMGZmNDFlYWQ0NWNiMzZhNjc1ZjQyOTIyYThjZWExNCJ9"
         }
       ]
     },
@@ -1653,10 +1649,76 @@
           "version": "repo-file-v1:sha256:82980a8addc46db7c544769fb26d96695a912361cf42355923f46e94cca21b0d"
         }
       ]
+    },
+    {
+      "id": "claim_13fbdc106e7e41c4994781b1ffcb4ced",
+      "statement": "ADR-010 (roster CSV import into NTP batches) is Accepted but not yet built: the import must run against a batch the coordinator chose because the T2MIS file carries no RQM column, warns without blocking when rows exceed approved_slots, skips existing ULIs, and saves all-or-nothing in one transaction — while the current code's importLearnersCsv writes learners and learner_details in separate requests, reconciles application-side, and is unwired to ImportCsvModal.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/ADR-010-roster-csv-import-into-ntp-batches.md#L1-L79",
+          "version": "repo-lines-v1:sha256:24b45149f7b983565006c7e91e1a668a29e5d7a29c26339535eea758fca7e2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyN2NlMmNiZTRlYWE1ZDY3OWU5ZDVkMjZkMzBmODNiZjYwMTkwNzVkZjc1NGZlM2IyNWQzNmY3NDAzMTVmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZWFhNTdiMmJhZDk1YjU2YzJjZWFhMDhjZjU4M2VlNzM3NzdlY2I2ODk3ODk3NDIwM2NkYTZiODllNjhmNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NDBjYWRmM2UwZDQ0NjAwYmVkOGEwYTkyYWQzMTRhZjk2OTY1MGU1MDhiNGU0NjQ3ZTRiOWZkYjVlOTdjYzYifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/README.md#L3-L23",
+          "version": "repo-lines-v1:sha256:d9fb61254b7ae32d5c32de84e024dbfec03699f5e572dd44675ac4b9ded1679a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMmI2MzcwMTQ1NDExYjZhNDYwZmE1MGJmZTFkMWMyMDJiNDI2Y2NjNDM3NDUwNTMwZTA1ODc0Y2FjN2U5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYjk4ZDM1MmIwNGJiMzI0MDgxMjMxNzA5MTlkNjA0MDIzNWQyYmI0ZTViYTFiZmFjYmRiNmZlOTBiYjFhMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMTEyNDYwYWUxMjk1MTY3MDAyMTAxNzQ4MDc1ZDllZjU5NDEwNjUyMjUzY2NmNTg4ZTVkZmVhYjI1MzBjNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/import-export/ui/ImportCsvModal.tsx#L1-L25",
+          "version": "repo-lines-v1:sha256:fb86a27e3902691a29969847057022a239714eccef83d7f275b279fcf57f1267:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYjI4NjI2OTJiZjg1OWMzMTU1OGMwOWVlZjJmZDU0NDIwNjM2YmU3NmY2OTkxNTFlZWFlZDg4ZmJkNjY1N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZThjOTQwZDIyZGUzZjZkMmFhZmRlZWE4YWY0NjlhZDM4NTBjZWNhYThiMTdkZmI5ZTExNzZkZTlmNDMzMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f22a38c12aba4842ab37fd9304fb1cc5",
+      "statement": "modules/analytics holds only ui/AnalyticsView.tsx — a client Component using Tremor charts, the module's one departure from the hand-rolled primitives — with no data/ or domain/ layer, so the analytics page fetches the batches snapshot itself and hands rows to it; modules/settings likewise holds only ui/SettingsModal.tsx, an overlay whose Preferences toggles are session-local because no tenant_settings table exists.",
+      "evidence": [
+        {
+          "resource": "repo://app/(dashboard)/t/%5BtenantCode%5D/(sections)/analytics/page.tsx#L10-L50",
+          "version": "repo-lines-v1:sha256:21d649cfcee6b069d98d9ac720689431917e130b4b040484d3101f9dd9349171:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNTYzMDRiMGVlYWJkODhhZDRjYmRkNjBiZGY0NjY1MWFkODU3YWQxZTAxMDRlNDJhYmZmNmIwNDNhZThlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMzRhNTNhOTlhMGM1M2Q2NTk5Mzg3NmUxYTZkOTE4NjFiYWE4NDJiZWI0YTYxOWRiMWNlNDcxNzUwYTBhMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMifQ"
+        },
+        {
+          "resource": "repo://modules/analytics/README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:65459f8463f6cd8db17fa77655dca8fd1f22f0e0f4a4815e40c8ebbace16f6ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMWQ5NzdiNTkzODc0ZTczZGE1ZWM3OWE3YWVjMTNlZDE5MTYwOGVmOTg4MTYxZjY5YjJjZTZlMTVmMTE4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5ODgwYjMyY2I3ODJjZDdhZDlkYjE2NTJiMjZmZmRmYThlMjg4NDIxNDUxYjRkYTBlNmJjMWJjMzQwM2E4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://modules/analytics/ui/AnalyticsView.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:7003fe152ce50d8c80f4652924b521c8a5fcf1c7a9f68c9d475d737f7c88f568:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MmYyOTZkYmU4MmIyNDJmOTgxZjU3ODk4MDRjMWZmOTE0M2RlOTNlNTA1NjQwZTlmZDQwZDdjMzljZmQzNzUifQ"
+        },
+        {
+          "resource": "repo://modules/settings/README.md#L1-L12",
+          "version": "repo-lines-v1:sha256:cb9122e08ea1c22a7ba3e538da3785155088c7691ee6863fd25d542acc68e91c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTQyMmU3NzZhMWU2ODU4ZmFlZGFmZjNmYmUwNWRmNDRhMjgyMDc0ODAyNmEzZTVmYjU3OTcyOTRmMjE5NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MjMwY2I3NGE2OWY3NzIwYmIwY2FlOGJmYzAwNjQ0ZDZlZjgzN2JlNTcyM2QzNjM5YjA3ZmRlMWU4MmE2NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/settings/ui/SettingsModal.tsx#L2-L31",
+          "version": "repo-lines-v1:sha256:ed0c0b0d3d4814f2b417e4dc6639f0e12c5bfd61bb4a56b2b16541330e199005:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2Y2NiZjZjNTAxOTkyMGZmMmQ3MzczZmI4OTdiYzYwY2M2ODMzYmQ5MDY0OWEzMjU3YzQ4YWJiZjZmYWFkZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNmEwMzhkOWIzOTZjYTFmNzUxZDU0YzRhNzUwMWI3NjMxNmZlZmM2YWQwYjc1MDNhMmRiNjM0MmZmOTQxOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15b3a5e744134ca0aef2b046984b4af3",
+      "statement": "modules/shell is a module rather than shared/ precisely because its chrome carries tenant and data context (Sidebar is the tenant switcher and also the only mount point for the ImportCsvModal and SettingsModal overlays, MetricsRow renders batch metrics) and shared/ must never import modules/ or data context.",
+      "evidence": [
+        {
+          "resource": "repo://RULES.md#L42-L43",
+          "version": "repo-lines-v1:sha256:54055b0c997097fef6d52303e7d6cb8ff474d9e063fbadfe9b10538fabcec749:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgyM2E4ZDM4ODU0ZTFiYjBiZWE3YmU5ZDJiODY1OWQzMzFhNDA5NThmYjlmY2MxZjYxZTE2NWQyMmYwOTVjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJkYzUxYjUzYmY0MTY0ZmJiYzlmMzQ4MjhmMTIyNTE5NjJjZjAyMjE5ZWE5YmNkYzE0YzRmY2RjYWEwNDIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUwMTRmNTRlMGJiNzAzZGNlNmNiZjUxYWZkZjk0MDk5MGM2OTI4MzNhYWUxOGU1ZDc1MTQ1NzIwMjE0YTQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJhYjlhNTNjNjYzNTBlMjY1ZWUzNWUzMDUwNzZmZTEzYmNlYTkwZmE5NjNhMjJjM2IwZTNjOWNkMDhkZTg4MiJ9"
+        },
+        {
+          "resource": "repo://modules/shell/README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:0b3ad7f52bf70db937b8478e32bbe6d1c5bf18ac1c5e1fb8436cc58834954dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlYWVkMDZiMzdiZmQ0MWIzYjdmN2M5MzFlMmViYTY0MDExMDVlNGJjY2VkZmY4ZTI1MGYzMzI5ZDkwYTIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyM2NiMTQ1Zjc3ZjFmYzRmMjIwZmI4MzFhNWUzNjYxYTVjNzFjMzUzZTVhMjgwZjYxOWI2NmM0YzI1NjViZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L20-L21",
+          "version": "repo-lines-v1:sha256:f31a835bedbc02e520fa547d90bba8563af3386240baa4da5567f60e9795e173:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJhOTAyYTk4YjgxMzg2Y2I3ZWI4ZmQzNTZkNTBlODgyNWYyNzViYTE2MWZjZmU4MTQ0YWY5M2M2NGJjNWY1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1NDE0ZjVmYjlkODcxNzBkOTNlZmY3YjFmYzBhMTNlZGU3N2JlMGRjNWVmMDljMGZjNDUzYzJmNTRiMWJkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDIzM2U4Mzk3OGJlNjA2OWY0N2U4MTNmYjQzOWMxMTZkNjU5NjVmNTUyMmZjNTM2NDFjNWMxNzliMzczNWU0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFiMmMzZTllMDkzYTZhNGY0OTY1ZjgzZTQ2MGI2N2NlY2ZiNTI5N2U4ZjA3YzE4YjU4M2RmMzkyMzYwNWM1NCJ9"
+        },
+        {
+          "resource": "repo://modules/shell/ui/Sidebar.tsx#L402-L413",
+          "version": "repo-lines-v1:sha256:ff3f01a5ca5e7678f1538a06f29f3e99f8044c98dfdfa4ac3a321a564da30755:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTY4NDc2OWE4MWMzMzU0Y2U1YzFkMDgzYTExMzQ0Zjk2ZjE4M2Q4NzE5ZTAxN2ZiNDVkYzdlYjRkMTBkMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZGQ1YmEyZmNkOTRhOTI4MTE3ZWI3ZTU4YjY0NzcxOGY2MTBiZDljMjRhZWIxYmZkMTRlMWVhOTMyYzViOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzZjgxNWE1MzkzM2U3NDM0NzQwYWQ4NmYyNTcyYmY4YTExYjU5NmNjMDQxZmY1NzFkNTg5YzdjODUwMWM2NDEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T09:51:35.844Z"
+    "at": "2026-12-26T02:42:10.288Z"
   }
 }
