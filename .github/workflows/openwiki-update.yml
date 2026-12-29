@@ -41,15 +41,10 @@ jobs:
         # first, the job is cancelled and the PR step below (which banks the
         # pages finished so far) is skipped.
         timeout-minutes: 330
-        # Each attempt gets its own 100-minute limit. Without it, one model call
-        # that hangs with no error holds attempt 1 until the 330-minute step
-        # limit, and attempts 2 and 3 never run (every run 2026-12-16..20).
-        # Budget: 3 x (100m + 2m kill grace) + 90s of sleeps = ~308m < 330m.
-        # SIGINT first so OpenWiki can stop cleanly; SIGKILL 2m later if not.
         run: |
           for attempt in 1 2 3; do
             echo "OpenWiki attempt ${attempt}/3"
-            if timeout --signal=INT --kill-after=2m 100m openwiki code --update --print; then
+            if openwiki code --update --print; then
               exit 0
             fi
 
