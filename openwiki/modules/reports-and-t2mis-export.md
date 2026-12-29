@@ -83,7 +83,9 @@ the T2MIS-shaped workbook that is assembled from the same batch tree.
 Two framings govern the page:
 
 - **Producing the file is not a submission.** TESDA SIS/T2MIS/BSRS stay authoritative, so no copy
-  may say a report was *filed* or *sent* (rule 27). The layout contract lives in
+  may say a report was *filed* or *sent* (rule 27) — [ADR-002](../../docs/adr/ADR-002-design-prototype-portrays-adr-001-target.md)
+  fixes that discipline for exports ("T2MIS-compatible layout", never "Export to TESDA"), and
+  ADR-003 **P3** is the same framing for a billing mark. The layout contract lives in
   [`import-export/domain/t2mis.ts`](import-export.md), whose header says "This is an internal working
   copy. Producing the file is not a submission." — and the employment footnote says schools "must
   file" with TESDA, not that this app does. A `submitted` packet mark elsewhere

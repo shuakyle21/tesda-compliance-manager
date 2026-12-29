@@ -220,17 +220,18 @@ itself lives in `modules/documents/domain/compliance.ts`, and callers must read 
 ### `billing_deadline`: recorded by a person, never derived
 
 ADR-008 (**BD1**) makes `billing_deadline` a nullable date recording the batch's billing submission
-deadline as an *explicit operational commitment entered by a person*. It is not the training end
-date and never inferred from `end_date`; ADR-003 **P5**'s "derived, not stored" still governs
-per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. `docs/adr/ADR-008`
-is *Proposed* and `20261024110000_add_dashboard_operational_fields.sql` is marked **NOT APPLIED** in
-its own header, so on the live project the column is absent and every batch correctly reads "not
-recorded". `lib/supabase/database.types.ts` nevertheless already carries the column (by hand, ahead
-of the migration): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update`
-declare it optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database
-that has not been migrated. Whoever applies it must follow rule 36 and regenerate types (rule 20).
+deadline as an *explicit operational commitment entered by a person*; the ADR is **Accepted** and the
+column is live. It is not the training end date and never inferred from `end_date`; ADR-003 **P5**'s
+"derived, not stored" still governs per-tranche packet due dates (**BD5**) — only the batch-level
+commitment is recorded. What is not settled is the record: `20261024110000_add_dashboard_operational_fields.sql`
+is missing from the migration ledger ("recorded ❌, objects partly checked"), its own header still says
+**NOT APPLIED**, and a `db push` would try to re-run it. `lib/supabase/database.types.ts` carries the
+column by hand: the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update` declare
+it optional, so `mapBatchRow` and the fixtures still compile against a database that has not been
+migrated. Repairing the ledger is governance, not code — rule 36 plus a types regeneration (rule 20).
 
-Two mapper rules exist because both were bugs, and both are load-bearing on an unmigrated database:
+Two mapper rules exist because both were bugs, and both are load-bearing while the column may be
+absent:
 
 - **A missing `billing_deadline` reads `null`, not `undefined`.** `row.billing_deadline ?? null` is
   deliberate: `select('*')` on a table without the column yields `undefined`, which would slip past
@@ -455,13 +456,32 @@ redirect is the load-bearing guard — not the sidebar.
 ## Cross-school overview
 
 `domain/overview.ts` is the one place batches from several schools meet, and it never sums them into
-an anonymous figure. `schoolSummaries` computes each school's metrics and attention list with the
-same functions the school dashboard uses — so the overview and that school cannot disagree — keeps
-schools with no batches present so none silently drops out, and sorts by urgent count, then open
-items, then name. It passes `syncFailed: false` for every school, because one unscoped read has
-already succeeded by the time it runs. `crossSchoolExceptions` flattens only the urgent items, each
-labelled with its school, for the admin landing view. Completing a batch, verifying BSRS or moving the
-billing stage done closes its obligation and removes it from both.
+an anonymous figure without stating the population. `schoolSummaries(batches, schools, todayIso)`
+computes each school's metrics and attention list with the same functions the school dashboard uses —
+so the overview and that school cannot disagree — keeps schools with no batches present so none
+silently drops out, and sorts by urgent count, then open items, then name. It passes
+`syncFailed: false` for every school, because one unscoped read has already succeeded by the time it
+runs. It also counts `pastTrainingEnd` per school through `isPastTrainingEnd` — an `ongoing` batch
+whose recorded `trainingEnd` date is before `todayIso`, a recorded contradiction rather than an
+inferred deadline (no end date → false). `todayIso` is a parameter rather than a clock read inside
+the domain, and the page formats it in `Asia/Manila`, matching the roster's `asOf`.
+
+`crossSchoolQueue(summaries)` flattens **every** school's open items (not only the urgent ones), each
+labelled with its school, and stable-sorts urgent ahead of due while otherwise keeping school order and
+each school's own queue order — so the cross-school queue cannot reorder work inside a school.
+
+The rest of the module is the filter and distribution layer for that same admin screen, and it can only
+narrow: `parseOverviewFilters` accepts a value only if it matches one of the options the caller was
+already handed (`overviewFilterOptions`), so an unknown value means "All" and a filter never widens the
+read. Values compare through a `trim().toLowerCase()` normalizer, because schools type their own titles
+("NC II" and "nc ii " must be one choice). A school filter keeps that school; a program or
+qualification filter drops schools left with no matching batch and reports the count as `hiddenSchools`.
+`stageDistribution` counts each batch once — `blocked`, `completed` (or every stage `done`), its active
+stage, else "Stage not recorded" — listing every lifecycle stage even at a real zero while those three
+extras appear only when counted.
+
+Completing a batch, verifying BSRS or moving the billing stage done closes its obligation and removes
+it from the per-school attention list, the queue and every total.
 
 ## Where the routes fold in
 
@@ -475,15 +495,23 @@ an empty school and swallows the problem, so the failure must be tested first an
 *count* may be tested alongside it. A `sync-failed` with rows still renders the data plus
 `DashboardCallouts` and a `sync-failed` row at the head of the queue, and the stamp prints only
 `snapshot.fetchedAt`. The dashboard also feeds `attention` counts to `KpiSummary`, where an urgent
-count alone makes the card critical. `/overview` does not keep the two apart — any non-`ok` snapshot
-becomes one "Unable to load data" state — and `/trainer` renders `null` metrics and so collapses every
-non-`ok` status to "no KPI row", with no banner at all.
+count alone makes the card critical.
+
+`/overview` splits only two ways: `unconfigured` gets its own "Data source not connected" state and
+every other non-`ok` status collapses into one "Unable to load data" — so a `sync-failed` there never
+shows partial data. The overview row is also structurally different: it reads the one unscoped
+snapshot, narrows it with `applyOverviewFilters`, then derives per-school summaries, the cross-school
+queue and one set of totals over the filtered batches, all from the same filtered set, and its
+`KpiSummary` passes `population` ("across N schools") and no `billing` prop because batch codes are
+not unique across schools, so the next-billing cell is per school in the table. `/trainer` renders
+`null` metrics and so collapses every non-`ok` status to "no KPI row", with no banner at all.
 
 The batch-cards and table-view routes resolve the trusted role and pass `rqmEdit` only for
 `admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a save
 shows in the open modal without a stored copy. `/report` gates on `resolveTrustedRole` alone (never the
-`?role=` override) and redirects a trainer before it reads batches or the roster. The overview page
-composes `schoolSummaries` and `crossSchoolExceptions` the same way.
+`?role=` override) and redirects a trainer before it reads batches or the roster. The overview page is
+admin-only on the resolved trusted role, reads `profile.tenants` as the school list, and passes the
+Manila `todayIso` as data rather than letting the domain read a clock.
 
 One edge worth knowing before touching this area: `Batch.ntpLag` has no source, so a lag alert cannot
 fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard`/`BatchModal` print
@@ -502,8 +530,13 @@ fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard
 - `tests/unit/dashboard-domain.test.ts` reads no clock: `daysToBilling` is precomputed, so every case
   is fixed-as-of by construction. It pins the tier sentinel, obligation closing, the due window, the
   single aggregate data-gap row, RQM-code labelling, per-catalog document measurement, the trim's
-  runtime absence, the null progress percentage with its tracked denominator, and the overview's
-  per-school grouping and urgent-only exceptions.
+  runtime absence, the null progress percentage with its tracked denominator, the overview's per-school
+  grouping, `pastTrainingEnd`, the cross-school queue's urgent-before-due order, the filter rules and
+  `stageDistribution`'s bucketing.
+- `tests/unit/overview-render.test.ts` composes the overview exactly as the page does and asserts the
+  copy contract: every total states its population, a no-source figure never prints `0`/`NaN`/
+  `Infinity`, one filter drives every section, and an empty school reads "No batches yet" rather than
+  "No batches match these filters".
 - `tests/unit/urgency.test.ts`, `tests/unit/bill-tone.test.ts` and `tests/unit/rqm.test.ts` pin the
   boundaries: tier edges at 6/7 and 21/22, the neutral `muted` tone, dash folding, the request-number
   rejection, provider zero-stripping, PDF rejoin, and `setBatchRqmCode`'s `23505` → `duplicate` and
