@@ -222,22 +222,25 @@ itself lives in `modules/documents/domain/compliance.ts`, and callers must read 
 ADR-008 (**BD1**) makes `billing_deadline` a nullable date recording the batch's billing submission
 deadline as an *explicit operational commitment entered by a person*. It is not the training end
 date and never inferred from `end_date`; ADR-003 **P5**'s "derived, not stored" still governs
-per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. `docs/adr/ADR-008`
-is *Proposed* and `20261024110000_add_dashboard_operational_fields.sql` is marked **NOT APPLIED** in
-its own header, so on the live project the column is absent and every batch correctly reads "not
-recorded". `lib/supabase/database.types.ts` nevertheless already carries the column (by hand, ahead
-of the migration): the `Row` declares `billing_deadline: string | null` and the `Insert`/`Update`
-declare it optional, which is what keeps `mapBatchRow` and the fixtures compiling against a database
-that has not been migrated. Whoever applies it must follow rule 36 and regenerate types (rule 20).
+per-tranche packet due dates (**BD5**) — only the batch-level commitment is recorded. ADR-008 is
+**Accepted**, and the column is live: the `supabase/migrations/README.md` ledger's 2026-11-11 block
+records `batches.billing_deadline` present. The *record* is the part still drifting —
+`20261024110000_add_dashboard_operational_fields.sql` is missing from the ledger and its own header
+still reads **NOT APPLIED**, so the column comment and `batches_tenant_billing_deadline_idx` were
+never checked and a `db push` would try to re-run the file (the ADR's Applying section says not to;
+verify the objects by name and insert the version by hand, rule 36).
+`lib/supabase/database.types.ts` carries the column by hand: the `Row` declares
+`billing_deadline: string | null` and the `Insert`/`Update` declare it optional — ahead of its record,
+which is why a regeneration against a database that lost it would drop it (rule 20).
 
-Two mapper rules exist because both were bugs, and both are load-bearing on an unmigrated database:
+Two mapper rules exist because both were bugs, and both keep the absent column survivable:
 
 - **A missing `billing_deadline` reads `null`, not `undefined`.** `row.billing_deadline ?? null` is
   deliberate: `select('*')` on a table without the column yields `undefined`, which would slip past
   every `!== null` "no deadline recorded" check downstream. `tests/unit/batches.test.ts` pins that
   absent-column path directly (`delete row.billing_deadline`, expect `null` and `Infinity`) — the
   with-a-value fixtures pass only because the fixture object carries the key, so the absent-key case
-  is the pre-migration pin to keep green when the migration lands, not dead code to tidy away.
+  is the pre-migration pin to keep green when the migration is recorded, not dead code to tidy away.
 - **`daysUntil` returns `Infinity`, not `NaN`, for an absent or unparseable date.** `Infinity` is the
   established "no known deadline" sentinel; a `NaN` would silently corrupt sorting and every urgency
   comparison. `urgencyTier` maps it to `muted`, `hasRecordedBillingDeadline` refuses to count it
@@ -459,9 +462,31 @@ an anonymous figure. `schoolSummaries` computes each school's metrics and attent
 same functions the school dashboard uses — so the overview and that school cannot disagree — keeps
 schools with no batches present so none silently drops out, and sorts by urgent count, then open
 items, then name. It passes `syncFailed: false` for every school, because one unscoped read has
-already succeeded by the time it runs. `crossSchoolExceptions` flattens only the urgent items, each
-labelled with its school, for the admin landing view. Completing a batch, verifying BSRS or moving the
-billing stage done closes its obligation and removes it from both.
+already succeeded by the time it runs. Each summary also carries `pastTrainingEnd`: the count of
+batches still `ongoing` whose recorded training end date has passed (`isPastTrainingEnd`) — a
+recorded contradiction, not an inferred deadline, so no end date counts as false.
+
+`crossSchoolQueue` flattens **every** school's open items, each labelled with its school, with urgent
+before due and otherwise left in school order and each school's own queue order (the sort is stable).
+The admin view renders school totals and queues through `SchoolsOverview`, which imports
+`describeAttention`/`SEVERITY` from the school dashboard's `NeedsAttentionQueue` so the two surfaces
+cannot word the same item differently. Because it renders *all* open items rather than only urgent
+ones, the overview's composition is pinned by `tests/unit/overview-render.test.ts`: totals state
+their population ("across N schools"), no-source figures never print a zero, and no section disagrees
+with the filtered set.
+
+Filters only ever select among rows the caller was already handed. `overviewFilterOptions` offers the
+caller's schools plus the distinct programs and qualifications present in their batches, normalized
+trim-and-lowercase so a school typing "NC II" and "nc ii " yields one choice; `parseOverviewFilters`
+accepts only an offered value case-insensitively and reads anything else as `null` ("All"), never an
+error and never a wider read. A program or qualification filter drops schools left with no matching
+batch and returns the count as `hiddenSchools`, so the table can say how many were hidden.
+
+`stageDistribution` counts each batch once — blocked, completed (including "every stage done" even
+when `status` lags), its active lifecycle stage, or "not recorded" — listing every lifecycle stage
+even at zero, since a real zero is data, while the three extra buckets appear only when counted.
+Completing a batch, verifying BSRS or moving the billing stage done closes its obligation and removes
+it from the queue.
 
 ## Where the routes fold in
 
@@ -482,8 +507,10 @@ non-`ok` status to "no KPI row", with no banner at all.
 The batch-cards and table-view routes resolve the trusted role and pass `rqmEdit` only for
 `admin`/`coordinator`; `CardsView` and `TableView` look the open batch up from the live list, so a save
 shows in the open modal without a stored copy. `/report` gates on `resolveTrustedRole` alone (never the
-`?role=` override) and redirects a trainer before it reads batches or the roster. The overview page
-composes `schoolSummaries` and `crossSchoolExceptions` the same way.
+`?role=` override) and redirects a trainer before it reads batches or the roster. `/overview` composes
+`schoolSummaries`, `crossSchoolQueue` and the whole filtered set's `deriveDashboardMetrics` the same
+way, and — like `/trainer` — reads one unscoped `getBatchesSnapshot()` with no `tenant_id` filter,
+because RLS already limits rows to the caller's own schools.
 
 One edge worth knowing before touching this area: `Batch.ntpLag` has no source, so a lag alert cannot
 fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard`/`BatchModal` print
@@ -502,8 +529,10 @@ fire; `tests/unit/batches.test.ts` pins that it never claims one, and `BatchCard
 - `tests/unit/dashboard-domain.test.ts` reads no clock: `daysToBilling` is precomputed, so every case
   is fixed-as-of by construction. It pins the tier sentinel, obligation closing, the due window, the
   single aggregate data-gap row, RQM-code labelling, per-catalog document measurement, the trim's
-  runtime absence, the null progress percentage with its tracked denominator, and the overview's
-  per-school grouping and urgent-only exceptions.
+  runtime absence, the null progress percentage with its tracked denominator, the overview's
+  per-school grouping and schools-with-no-batches retention, the `pastTrainingEnd` rule, the
+  cross-school queue's urgent-first lift, the filter parsing and hidden-school counting, and
+  `stageDistribution`'s once-only completion counting.
 - `tests/unit/urgency.test.ts`, `tests/unit/bill-tone.test.ts` and `tests/unit/rqm.test.ts` pin the
   boundaries: tier edges at 6/7 and 21/22, the neutral `muted` tone, dash folding, the request-number
   rejection, provider zero-stripping, PDF rejoin, and `setBatchRqmCode`'s `23505` → `duplicate` and
