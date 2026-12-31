@@ -1,4 +1,4 @@
--- Tests for migration 20261117120000_harden_profile_and_membership_policies.sql
+-- Tests for migration 20261212164415_harden_profile_and_membership_policies.sql
 -- (security remediation item 1.1, findings F-01 and F-02).
 --
 -- Plain SQL, not pgTAP (pgTAP is not installed on the local test cluster). One

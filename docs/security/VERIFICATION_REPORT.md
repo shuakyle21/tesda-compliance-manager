@@ -74,8 +74,8 @@ the diff with the finding.
 
 ## 5. Item 1.1 verification detail (F-01, F-02)
 
-Files: `supabase/migrations/20261117120000_harden_profile_and_membership_policies.sql`,
-`supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql`,
+Files: `supabase/migrations/20261212164415_harden_profile_and_membership_policies.sql`,
+`supabase/rollbacks/20261212164415_harden_profile_and_membership_policies.rollback.sql`,
 `supabase/tests/profile_membership_hardening.test.sql`.
 
 | Evidence | Result |

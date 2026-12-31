@@ -8,7 +8,7 @@
  * Every statement here goes through `createSupabaseServerClient()` — the
  * anon-key client carrying the caller's Clerk token — so Postgres RLS decides
  * what is allowed (policies in migrations 20260904120000, tightened by
- * 20261117120000). The service-role
+ * 20261212164415). The service-role
  * client is deliberately not used: it bypasses RLS and belongs only to the
  * Clerk webhook, which has no session to scope by.
  *
@@ -59,7 +59,7 @@ export function escapeLikePattern(value: string): string {
 
 /**
  * A person an admin can act on: already signed up with Clerk, so a `profiles`
- * row exists to assign. Under RLS (migration 20261117120000) that means either
+ * row exists to assign. Under RLS (migration 20261212164415) that means either
  * someone who shares a school with the caller, or someone who belongs to no
  * school at all. `tenantIds` are only the memberships the *caller* can see
  * (RLS scopes the join), which is enough to tell "already in this school" from
@@ -150,7 +150,7 @@ export function mapExistingUserRow(row: ProfileLookupRow): ExistingUser {
  * the UI: it means "no row this caller can see", which covers "nobody has
  * signed up with that address", "they exist but belong only to another
  * school", and "they are a platform admin" (policies in migration
- * 20261117120000 hide all of those from a school admin). Distinguishing them
+ * 20261212164415 hide all of those from a school admin). Distinguishing them
  * would leak the membership of other tenants. The invitation path that follows
  * ends in the equally ambiguous `duplicate` state when Clerk already holds an
  * account for the address.
@@ -299,7 +299,7 @@ async function grantMembership(
   const { error } = await supabase.from('profile_tenant_memberships').insert({
     profile_id: user.profileId,
     tenant_id: tenantId,
-    // False is safe both before and after migration 20261117120000 is
+    // False is safe both before and after migration 20261212164415 is
     // applied: `mapProfileRow` falls back to the first membership when none is
     // flagged. Before the migration, `user.tenantIds` (an RLS-scoped join)
     // cannot prove this is the person's first school, so `true` could write a
@@ -316,7 +316,7 @@ async function grantMembership(
   // to roll it back with, so undo it explicitly: a grant that failed should
   // leave no trace of itself. This matters beyond tidiness — a half-applied
   // promotion to `admin` can read and set roles on the pool of unassigned
-  // profiles (migration 20261117120000), so leaving the role behind widens
+  // profiles (migration 20261212164415), so leaving the role behind widens
   // access the admin never finished granting.
   //
   // The update policy still matches the row, because the person is unchanged
@@ -343,7 +343,7 @@ async function grantMembership(
  *
  * Stopping there would still not be free, which is why the INSERT failure path
  * restores the prior role rather than leaving it. The profile policies in
- * migration 20261117120000 are keyed on `current_role() = 'admin'` and match
+ * migration 20261212164415 are keyed on `current_role() = 'admin'` and match
  * profiles belonging to *no* tenant, so a half-applied promotion to `admin`
  * can read — and set roles on — the pool of unassigned profiles, with no
  * membership required. The compensating UPDATE closes that window.
@@ -356,7 +356,7 @@ async function grantMembership(
  *
  * Only `role` and `full_name` are written to `profiles` from here: the
  * database lets the API role update just `role`, `is_active` and `full_name`
- * (column privileges, migration 20261117120000), so `email` and the
+ * (column privileges, migration 20261212164415), so `email` and the
  * `clerk_user_id` login link cannot be changed through this client.
  *
  * An UPDATE blocked by RLS is not an error in PostgREST — the row simply does

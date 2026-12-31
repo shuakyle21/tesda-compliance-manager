@@ -1,4 +1,4 @@
--- ROLLBACK for 20261117120000_harden_profile_and_membership_policies.sql
+-- ROLLBACK for 20261212164415_harden_profile_and_membership_policies.sql
 --
 -- WARNING: ROLLING THIS BACK RE-OPENS THE CRITICAL FINDING F-01 (and F-02).
 -- After it runs, any school admin can read and edit user profiles in every

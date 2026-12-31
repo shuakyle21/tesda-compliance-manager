@@ -1,7 +1,7 @@
 # Database tests
 
 `profile_membership_hardening.test.sql` covers migration
-`20261117120000_harden_profile_and_membership_policies.sql` (security
+`20261212164415_harden_profile_and_membership_policies.sql` (security
 remediation item 1.1, findings F-01 and F-02). It is plain SQL, not pgTAP:
 one `PASS:` or `FAIL:` notice per case, a summary, and a non-zero exit when
 any case fails. It runs in a transaction that is rolled back.
@@ -44,7 +44,7 @@ psql "$(supabase status -o env | grep ^DB_URL | cut -d= -f2- | tr -d '"')" \
    `psql -q -o /dev/null -v ON_ERROR_STOP=1 -d <db> -f supabase/tests/profile_membership_hardening.test.sql`
 
 To prove the tests detect the vulnerability, run the same file against a
-database built WITHOUT `20261117120000`: the security cases must fail.
+database built WITHOUT `20261212164415`: the security cases must fail.
 
 ## Concurrency test (first-membership trigger)
 
@@ -62,7 +62,7 @@ PGHOST=<socket dir or host> PGPORT=<port> PGUSER=<superuser> \
   supabase/tests/profile_membership_concurrency.test.sh <dbname>
 ```
 
-The database needs every migration applied, including `20261117120000`. It
+The database needs every migration applied, including `20261212164415`. It
 must be throwaway: the script commits its own fixture rows (tenants `CONC_A`,
 `CONC_B` and three `*.example.test` profiles) and deletes them on exit. It
 exits non-zero on failure. To see it detect the problem, drop the trigger

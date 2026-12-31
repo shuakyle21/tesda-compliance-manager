@@ -69,7 +69,7 @@ function bannerFor(state: CreateUserFormState): Banner | null {
       // does not send anyone to check an inbox that may hold nothing, and it
       // does not say which school the account belongs to. Someone who already
       // belongs to another school cannot be added by a school admin (roles are
-      // global, migration 20261117120000), so the next step is the platform
+      // global, migration 20261212164415), so the next step is the platform
       // operator.
       return {
         icon: 'alert-triangle',

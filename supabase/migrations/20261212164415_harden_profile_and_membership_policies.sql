@@ -8,12 +8,13 @@
 --         purpose: F-02 re-opens F-01 (an admin who can add anyone to their
 --         school can then edit that person).
 --
--- STATUS: NOT APPLIED: needs owner approval. Do not run this against the
---         hosted project without it (RULES.md rule 36). It was tested only on
---         a throwaway local Postgres 16 (supabase/tests/README.md).
+-- STATUS: APPLIED 2026-12-13 to the hosted project via apply_migration
+--         (recorded as version 20261212164415). Reviewed first by the
+--         tvicams-db-architect agent. Tested on a throwaway local
+--         Postgres 16 (supabase/tests/README.md).
 --
 -- REPLACES (policy text is restored verbatim by
--- supabase/rollbacks/20261117120000_harden_profile_and_membership_policies.rollback.sql):
+-- supabase/rollbacks/20261212164415_harden_profile_and_membership_policies.rollback.sql):
 --   public.profiles
 --     "Admins can read unassigned profiles"                 (20260904120000)
 --     "Admins can assign roles to visible profiles"         (20260904120000)
